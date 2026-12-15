@@ -1,0 +1,2 @@
+Stockfish 19 (version "lite single" para navegador) - licencia GNU GPL v3 (ver COPYING-Stockfish.txt).
+Codigo fuente: https://github.com/official-stockfish/Stockfish y https://github.com/nmrugg/stockfish.js
