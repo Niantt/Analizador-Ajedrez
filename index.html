@@ -69,6 +69,8 @@ button:focus-visible,input:focus-visible,textarea:focus-visible{outline:3px soli
 #graph.hid{display:none}
 #themes{position:absolute;z-index:30;background:var(--card);border:1px solid var(--line);border-radius:12px;padding:10px;box-shadow:0 6px 20px rgba(0,0,0,.3);display:grid;grid-template-columns:repeat(3,auto);gap:8px}
 #themes.hid{display:none}
+body.engame #sum,body.engame #rtabs [data-rt="tabR"],body.engame #ecard{display:none!important}#moves .gmv{padding:2px 6px}
+#themes[data-modo="estilo"] .thd [data-tab="aj"],#themes[data-modo="aj"] .thd button:not([data-tab="aj"]),#themes[data-modo="aj"] .thn{display:none!important}#themes[data-modo="aj"] .thd [data-tab="aj"]{pointer-events:none}#themes[data-modo="aj"] .ajg{max-height:calc(100vh - 90px)}
 #themes button{display:flex;flex-direction:column;align-items:center;gap:4px;height:auto;padding:6px;font-size:13px}
 #themes button.on{outline:3px solid var(--acc)}
 #themes .sw{display:grid;grid-template-columns:1fr 1fr;width:44px;height:44px;border-radius:4px;overflow:hidden}
@@ -625,7 +627,7 @@ try{(function(){var ls=localStorage,b=document.body,m=ls.getItem('modo');
 <button id="snd" title="Sonido">🔊</button>
 <button id="voz" title="Leer las explicaciones en voz alta">🗣</button>
 </div>
-<div id="themes" class="hid" role="menu"></div>
+<div id="themes" class="hid" role="menu" data-modo="estilo"></div>
 </section>
 <div id="split" role="separator" aria-orientation="vertical" title="Arrastra para cambiar el tamaño del tablero"></div>
 <section id="side">
@@ -696,6 +698,13 @@ function endState(fen){if(view&&view.endres)return {...view.endres,key:'r'+fen};
 function parseFen(f){const rows=f.split(' ')[0].split('/');return rows.map(r=>{const o=[];for(const c of r){if(/\d/.test(c))for(let i=0;i<+c;i++)o.push(null);else o.push(c)}return o})}
 
 var flippedGame;
+// mientras juegas con el entrenador, el panel muestra esa partida y no el análisis de la partida anterior
+// (el análisis no se borra: vuelve a aparecer al salir)
+var PANELG=false,PANELN=-1;
+function syncGamePanel(){const gm=!!game,n=gm?game.sans.length:-1;if(gm===PANELG&&n===PANELN)return;const entra=gm&&!PANELG;PANELG=gm;PANELN=n;
+  document.body.classList.toggle('engame',gm);
+  if(entra){const c=document.getElementById('ecard');if(c)c.classList.add('hid');const t=document.querySelector('#rtabs [data-rt=""]');if(t&&$('movc').className.match(/\btab[RI]\b/))t.click()}
+  list();drawGraph()}
 function draw(){
   if(!view&&!game)flippedGame=flipped;
   try{if(LASTBAR)setBar(...LASTBAR);else{$('efill').style.top=flipped?'0':'auto';$('efill').style.bottom=flipped?'auto':'0'}}catch(e){}
@@ -736,10 +745,12 @@ function draw(){
   if(view&&view.trying)CUR.innerHTML='<p class="msg">Modo entrenamiento: oculto la explicación para no darte la respuesta.</p>';
   else coach();
   const W=[meta.White||'Blancas',meta.WhiteElo||''],B=[meta.Black||'Negras',meta.BlackElo||''];
-  const [t,bo]=PZN&&!game?[[PZN,''],['Tú','']]:flipped?[W,B]:[B,W];
+  const gN=c=>c===game.color?['Tú','']:[game.lesson?'Rival':game.elo?eloTxt(game.elo):'Rival',''];
+  const [t,bo]=game?[gN(flipped?'w':'b'),gN(flipped?'b':'w')]:PZN?[[PZN,''],['Tú','']]:flipped?[W,B]:[B,W];
   $('top').innerHTML=`<span>${esc(t[0])}</span><span>${esc(t[1])}</span>${!game&&LIVEREV&&liveSaved()?`<button type="button" class="backg" data-live="1" title="Vuelve a tu partida contra el rival, tal como la dejaste">⏯ Seguir tu partida · jugada ${Math.ceil(liveSaved().sans.length/2)||1}</button>`:game&&!game.lesson&&!(trySt&&trySt.game)?`<button type="button" class="backg" title="Vuelve a tu partida contra el rival, tal como la dejaste">⟵ Volver a tu partida · jugada ${Math.ceil(game.sans.length/2)||1}</button>`:view&&hist.length&&!game?`<button type="button" class="backg" title="Salir de lo que estás viendo y volver a tu partida, en la misma jugada">⟵ Volver a tu partida · ${idx?`jugada ${Math.ceil(idx/2)}`:'inicio'}</button>`:''}`;
   const bg=$('top').querySelector('.backg');if(bg)bg.onclick=bg.dataset.live?()=>{const S=liveSaved();LIVEREV=false;if(S)restoreGame(S)}:backToGame;
   $('bot').innerHTML=`<span>${esc(bo[0])}</span><span>${esc(bo[1])}</span>`;
+  syncGamePanel();
   document.querySelectorAll('#moves button').forEach(x=>x.classList.toggle('on',+x.dataset.i===idx));
   // desplaza solo la lista de jugadas, nunca la página entera
   const on=document.querySelector('#moves button.on'),box=$('moves');
@@ -748,6 +759,9 @@ function draw(){
 
 function list(){
   let h='';
+  if(game){const S=game.sans||[];for(let i=0;i<S.length;i+=2)h+=`<span class="n">${i/2+1}.</span><span class="gmv">${esc(es(S[i]))}</span>${S[i+1]?`<span class="gmv">${esc(es(S[i+1]))}</span>`:'<span></span>'}`;
+    $('moves').innerHTML=h||'<span class="n" style="grid-column:1/-1">Aquí irán las jugadas de esta partida.</span>';$('moves').scrollTop=$('moves').scrollHeight;
+    $('title').textContent=game.lesson?'Jugadas':'Tu partida con el entrenador';return}
   for(let i=0;i<hist.length;i+=2){
     h+=`<span class="n">${i/2+1}.</span><button data-i="${i+1}">${esc(es(hist[i].san))}${tagOf(i)}${timeTag(i)}${noteMark(i+1)}</button>`;
     h+=hist[i+1]?`<button data-i="${i+2}">${esc(es(hist[i+1].san))}${tagOf(i+1)}${timeTag(i+1)}${noteMark(i+2)}</button>`:'<span></span>';
@@ -2394,7 +2408,7 @@ const setTheme=setSkin;
   const pc=(n,a,b)=>`<button type="button" data-g="pz" data-k="${n}" role="menuitem"><span class="sw psw"><img src="${a}" alt=""><img src="${b}" alt=""></span>${n==='cburnett'?'Clásicas':PSETS[n].n}</button>`;
   const Pz=pc('cburnett',PIECES0.wN,PIECES0.bQ)+Object.keys(PSETS).map(k=>pc(k,psrc(PSETS[k].s.wN),psrc(PSETS[k].s.bQ))).join('');
   $('themes').innerHTML=`<div class="thd" role="tablist"><button type="button" data-tab="tema" class="on">Tema de la app</button><button type="button" data-tab="tab">Tablero</button><button type="button" data-tab="pz">Piezas</button></div><div class="tgr" data-p="tema">${T}</div><div class="tgr hid" data-p="tab">${B}</div><div class="tgr hid" data-p="pz">${Pz}</div><p class="thn">El tablero y las piezas se quedan como los elijas aunque cambies de tema.</p>`})();
-$('theme').onclick=e=>{const m=$('themes');m.classList.toggle('hid');if(!m.classList.contains('hid')){const r=$('theme').getBoundingClientRect();m.style.left=Math.max(8,Math.min(r.left,innerWidth-m.offsetWidth-8))+'px';m.style.top=Math.max(8,r.top-m.offsetHeight-8)+'px'}e.stopPropagation()};
+$('theme').onclick=e=>{const m=$('themes');m.classList.toggle('hid');if(!m.classList.contains('hid')){if(e.isTrusted){m.dataset.modo='estilo';const a=m.querySelector('[data-tab="aj"].on'),t0=m.querySelector('[data-tab="tema"]');if(a&&t0)t0.click()}const r=$('theme').getBoundingClientRect();m.style.left=Math.max(8,Math.min(r.left,innerWidth-m.offsetWidth-8))+'px';m.style.top=Math.max(8,r.top-m.offsetHeight-8)+'px'}e.stopPropagation()};
 $('themes').onclick=e=>{e.stopPropagation();const t=e.target.closest('button[data-tab]');if(t){$('themes').querySelectorAll('[data-tab]').forEach(x=>x.classList.toggle('on',x===t));$('themes').querySelectorAll('.tgr').forEach(g=>g.classList.toggle('hid',g.dataset.p!==t.dataset.tab));return}
   const b=e.target.closest('button[data-k]');if(!b)return;const g=b.dataset.g;if(g==='tema')setSkin(b.dataset.k);else if(g==='tab')setBoard(b.dataset.k);else setPieces(b.dataset.k)};
 document.addEventListener('click',e=>{if(!e.target.closest('#themes'))$('themes').classList.add('hid')});
@@ -2402,7 +2416,7 @@ try{setSkin(localStorage.getItem('tema')||'noche')}catch(e){setSkin('noche')}
 setPieces(LSk.get('piezas','cburnett'),true);
 // ---------- Gráfico de evaluación ----------
 function drawGraph(){
-  const g=$('graph');if(!an){g.classList.add('hid');return}
+  const g=$('graph');if(!an||game){g.classList.add('hid');return}
   g.classList.remove('hid');const n=an.pos.length-1||1;
   const pts=an.pos.map((p,i)=>`${(i/n*100).toFixed(2)},${(100-winPct(p.cp)).toFixed(2)}`);
   let h=`<path d="M0,100 L${pts.join(' L')} L100,100 Z" fill="#f4f4f4"/><line x1="0" y1="50" x2="100" y2="50" stroke="#999" stroke-width="1" vector-effect="non-scaling-stroke" stroke-dasharray="3 3"/>`;
@@ -3822,6 +3836,24 @@ function runPremove(G){if(game!==G)return;if(!PRE||!PRE.to){if(PRE){PRE=null;dra
 SETTINGS.push(()=>`<h4>♟ Al jugar</h4><div class="ajck">${[['soloClic','Mover solo con clics (sin arrastrar)',false],['confirmar','Confirmar cada jugada en las partidas',false],['autoDama','Coronar siempre en dama (si lo quitas, eliges la pieza)',true],['premove','Premovimientos: elige tu jugada mientras piensa el rival',true]].map(([k,n,d])=>`<label><input type="checkbox" data-s="bool" data-k="${k}"${LS.get(k,d)?' checked':''}> ${n}</label>`).join('')}</div>`);
 SETCH.bool=t=>LS.set(t.dataset.k,t.checked);
 
+// rueda del ratón más lenta en la explicación del entrenador: baja poco a poco y con suavidad
+var RUEDA={el:null,dest:0,raf:0};
+function ruedaScroller(t){for(let e=t;e&&e!==document.body;e=e.parentElement){const s=getComputedStyle(e).overflowY;if((s==='auto'||s==='scroll')&&e.scrollHeight>e.clientHeight+1)return e}return null}
+document.addEventListener('wheel',e=>{if(e.ctrlKey||!e.deltaY)return;const coach=$('coach');if(!coach||!coach.contains(e.target))return;
+  const el=ruedaScroller(e.target);if(!el||!coach.contains(el))return;
+  const paso=+LS.get('ruedaPaso',40);if(paso<=0)return; // -1 = velocidad normal del navegador
+  const max=el.scrollHeight-el.clientHeight;if((e.deltaY<0&&el.scrollTop<=0)||(e.deltaY>0&&el.scrollTop>=max-1))return;
+  e.preventDefault();
+  let n=e.deltaMode===1?e.deltaY/3:e.deltaMode===2?e.deltaY*3:e.deltaY/100; // muescas de la rueda
+  if(Math.abs(n)>1)n=Math.sign(n); // una muesca = un paso, aunque el ratón mande más
+  if(RUEDA.el!==el||!RUEDA.raf)RUEDA.dest=el.scrollTop;RUEDA.el=el;
+  RUEDA.dest=Math.max(0,Math.min(max,RUEDA.dest+n*paso));
+  RUEDA.from=el.scrollTop;RUEDA.t0=performance.now();
+  if(!RUEDA.raf){const go=now=>{const k=Math.min(1,(now-RUEDA.t0)/140),e2=1-(1-k)*(1-k);el.scrollTop=RUEDA.from+(RUEDA.dest-RUEDA.from)*e2;RUEDA.raf=k<1?requestAnimationFrame(go):0};RUEDA.raf=requestAnimationFrame(go)}
+},{passive:false});
+SETTINGS.push(()=>`<h4>🖱 Rueda del ratón</h4><label>En la explicación del entrenador: <select data-s="rueda">${[[20,'Muy lenta'],[40,'Lenta'],[70,'Media'],[-1,'Normal (la del navegador)']].map(([v,n])=>`<option value="${v}"${+LS.get('ruedaPaso',40)===v?' selected':''}>${n}</option>`).join('')}</select></label>`);
+SETCH.rueda=t=>LS.set('ruedaPaso',+t.value);
+
 
 // diseño E: mueve los paneles existentes (mismos id) a un solo panel derecho, como Chess.com
 function buildE(){if($('rtabs'))return;const side=$('side'),mc=$('movc');
@@ -3974,8 +4006,10 @@ function drawer(id,on){const d=$(id);if(!d)return;if(d.classList.contains('pinne
 const openGames=()=>{hideHome();desk()?drawer('drawer',true):($('drawer').classList.add('open'))};
 const openOpen=()=>{hideHome();exitEmpty();desk()?drawer('odrawer'):click('otab')};
 function themeMenu(tab,anchor){hideHome();setTimeout(()=>{const m=$('themes');if(m.classList.contains('hid'))$('theme').click();
+  m.dataset.modo=tab==='aj'?'aj':'estilo'; // Estilo y Ajustes son menús separados
   if(tab){const t=m.querySelector(`[data-tab="${tab}"]`);if(t)t.click()}
-  if(desk()){const r=(anchor||$('rail')).getBoundingClientRect();m.style.left=(desk()&&anchor?r.right+8:84)+'px';m.style.top=Math.max(8,Math.min(r.top,innerHeight-m.offsetHeight-8))+'px'}},0)}
+  if(desk()){const r=(anchor||$('rail')).getBoundingClientRect();m.style.left=(desk()&&anchor?r.right+8:84)+'px';m.style.bottom='auto';m.style.top='8px'; // medir con todo el alto, si no se achica en cada clic
+    m.style.top=Math.max(8,Math.min(r.top,innerHeight-m.offsetHeight-8))+'px'}},0)}
 const go=f=>()=>{hideHome();exitEmpty();f()};
 const A={
   inicio:()=>showHome(),
