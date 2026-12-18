@@ -1,5 +1,5 @@
-// guarda la app en el teléfono para que funcione sin internet (versión 7d0be34f6f)
-const C='ajedrez-7d0be34f6f',FILES=["./", "index.html", "manifest.json", "chess.min.js", "icono-192.png", "icono-512.png", "sf/stockfish-19-lite-single.js", "sf/stockfish-19-lite-single.wasm"];
+// guarda la app en el teléfono para que funcione sin internet (versión c33d0084a8)
+const C='ajedrez-c33d0084a8',FILES=["./", "index.html", "manifest.json", "chess.min.js", "icono-192.png", "icono-512.png", "sf/stockfish-19-lite-single.js", "sf/stockfish-19-lite-single.wasm"];
 self.addEventListener('install',e=>{self.skipWaiting();e.waitUntil(caches.open(C).then(c=>c.addAll(FILES)))});
 self.addEventListener('activate',e=>e.waitUntil(caches.keys().then(ks=>Promise.all(ks.filter(k=>k!==C).map(k=>caches.delete(k)))).then(()=>self.clients.claim())));
 self.addEventListener('fetch',e=>{const u=new URL(e.request.url);if(e.request.method!=='GET'||u.origin!==location.origin)return;
