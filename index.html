@@ -760,7 +760,7 @@ const $=id=>document.getElementById(id);
 const PIECES={"wP": "data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSI0NSIgaGVpZ2h0PSI0NSI+PHBhdGggZD0iTTIyLjUgOWMtMi4yMSAwLTQgMS43OS00IDQgMCAuODkuMjkgMS43MS43OCAyLjM4QzE3LjMzIDE2LjUgMTYgMTguNTkgMTYgMjFjMCAyLjAzLjk0IDMuODQgMi40MSA1LjAzLTMgMS4wNi03LjQxIDUuNTUtNy40MSAxMy40N2gyM2MwLTcuOTItNC40MS0xMi40MS03LjQxLTEzLjQ3IDEuNDctMS4xOSAyLjQxLTMgMi40MS01LjAzIDAtMi40MS0xLjMzLTQuNS0zLjI4LTUuNjIuNDktLjY3Ljc4LTEuNDkuNzgtMi4zOCAwLTIuMjEtMS43OS00LTQtNHoiIGZpbGw9IiNmZmYiIHN0cm9rZT0iIzAwMCIgc3Ryb2tlLXdpZHRoPSIxLjUiIHN0cm9rZS1saW5lY2FwPSJyb3VuZCIvPjwvc3ZnPg==", "wB": "data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSI0NSIgaGVpZ2h0PSI0NSI+PGcgZmlsbD0ibm9uZSIgZmlsbC1ydWxlPSJldmVub2RkIiBzdHJva2U9IiMwMDAiIHN0cm9rZS13aWR0aD0iMS41IiBzdHJva2UtbGluZWNhcD0icm91bmQiIHN0cm9rZS1saW5lam9pbj0icm91bmQiPjxnIGZpbGw9IiNmZmYiIHN0cm9rZS1saW5lY2FwPSJidXR0Ij48cGF0aCBkPSJNOSAzNmMzLjM5LS45NyAxMC4xMS40MyAxMy41LTIgMy4zOSAyLjQzIDEwLjExIDEuMDMgMTMuNSAyIDAgMCAxLjY1LjU0IDMgMi0uNjguOTctMS42NS45OS0zIC41LTMuMzktLjk3LTEwLjExLjQ2LTEzLjUtMS0zLjM5IDEuNDYtMTAuMTEuMDMtMTMuNSAxLTEuMzU0LjQ5LTIuMzIzLjQ3LTMtLjUgMS4zNTQtMS45NCAzLTIgMy0yeiIvPjxwYXRoIGQ9Ik0xNSAzMmMyLjUgMi41IDEyLjUgMi41IDE1IDAgLjUtMS41IDAtMiAwLTIgMC0yLjUtMi41LTQtMi41LTQgNS41LTEuNSA2LTExLjUtNS0xNS41LTExIDQtMTAuNSAxNC01IDE1LjUgMCAwLTIuNSAxLjUtMi41IDQgMCAwLS41LjUgMCAyeiIvPjxwYXRoIGQ9Ik0yNSA4YTIuNSAyLjUgMCAxIDEtNSAwIDIuNSAyLjUgMCAxIDEgNSAweiIvPjwvZz48cGF0aCBkPSJNMTcuNSAyNmgxME0xNSAzMGgxNW0tNy41LTE0LjV2NU0yMCAxOGg1IiBzdHJva2UtbGluZWpvaW49Im1pdGVyIi8+PC9nPjwvc3ZnPg==", "wN": "data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSI0NSIgaGVpZ2h0PSI0NSI+PGcgZmlsbD0ibm9uZSIgZmlsbC1ydWxlPSJldmVub2RkIiBzdHJva2U9IiMwMDAiIHN0cm9rZS13aWR0aD0iMS41IiBzdHJva2UtbGluZWNhcD0icm91bmQiIHN0cm9rZS1saW5lam9pbj0icm91bmQiPjxwYXRoIGQ9Ik0yMiAxMGMxMC41IDEgMTYuNSA4IDE2IDI5SDE1YzAtOSAxMC02LjUgOC0yMSIgZmlsbD0iI2ZmZiIvPjxwYXRoIGQ9Ik0yNCAxOGMuMzggMi45MS01LjU1IDcuMzctOCA5LTMgMi0yLjgyIDQuMzQtNSA0LTEuMDQyLS45NCAxLjQxLTMuMDQgMC0zLTEgMCAuMTkgMS4yMy0xIDItMSAwLTQuMDAzIDEtNC00IDAtMiA2LTEyIDYtMTJzMS44OS0xLjkgMi0zLjVjLS43My0uOTk0LS41LTItLjUtMyAxLTEgMyAyLjUgMyAyLjVoMnMuNzgtMS45OTIgMi41LTNjMSAwIDEgMyAxIDMiIGZpbGw9IiNmZmYiLz48cGF0aCBkPSJNOS41IDI1LjVhLjUuNSAwIDEgMS0xIDAgLjUuNSAwIDEgMSAxIDB6bTUuNDMzLTkuNzVhLjUgMS41IDMwIDEgMS0uODY2LS41LjUgMS41IDMwIDEgMSAuODY2LjV6IiBmaWxsPSIjMDAwIi8+PC9nPjwvc3ZnPg==", "wR": "data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSI0NSIgaGVpZ2h0PSI0NSI+PGcgZmlsbD0iI2ZmZiIgZmlsbC1ydWxlPSJldmVub2RkIiBzdHJva2U9IiMwMDAiIHN0cm9rZS13aWR0aD0iMS41IiBzdHJva2UtbGluZWNhcD0icm91bmQiIHN0cm9rZS1saW5lam9pbj0icm91bmQiPjxwYXRoIGQ9Ik05IDM5aDI3di0zSDl2M3ptMy0zdi00aDIxdjRIMTJ6bS0xLTIyVjloNHYyaDVWOWg1djJoNVY5aDR2NSIgc3Ryb2tlLWxpbmVjYXA9ImJ1dHQiLz48cGF0aCBkPSJNMzQgMTRsLTMgM0gxNGwtMy0zIi8+PHBhdGggZD0iTTMxIDE3djEyLjVIMTRWMTciIHN0cm9rZS1saW5lY2FwPSJidXR0IiBzdHJva2UtbGluZWpvaW49Im1pdGVyIi8+PHBhdGggZD0iTTMxIDI5LjVsMS41IDIuNWgtMjBsMS41LTIuNSIvPjxwYXRoIGQ9Ik0xMSAxNGgyMyIgZmlsbD0ibm9uZSIgc3Ryb2tlLWxpbmVqb2luPSJtaXRlciIvPjwvZz48L3N2Zz4=", "wQ": "data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSI0NSIgaGVpZ2h0PSI0NSI+PGcgZmlsbD0iI2ZmZiIgZmlsbC1ydWxlPSJldmVub2RkIiBzdHJva2U9IiMwMDAiIHN0cm9rZS13aWR0aD0iMS41IiBzdHJva2UtbGluZWNhcD0icm91bmQiIHN0cm9rZS1saW5lam9pbj0icm91bmQiPjxwYXRoIGQ9Ik04IDEyYTIgMiAwIDEgMS00IDAgMiAyIDAgMSAxIDQgMHptMTYuNS00LjVhMiAyIDAgMSAxLTQgMCAyIDIgMCAxIDEgNCAwek00MSAxMmEyIDIgMCAxIDEtNCAwIDIgMiAwIDEgMSA0IDB6TTE2IDguNWEyIDIgMCAxIDEtNCAwIDIgMiAwIDEgMSA0IDB6TTMzIDlhMiAyIDAgMSAxLTQgMCAyIDIgMCAxIDEgNCAweiIvPjxwYXRoIGQ9Ik05IDI2YzguNS0xLjUgMjEtMS41IDI3IDBsMi0xMi03IDExVjExbC01LjUgMTMuNS0zLTE1LTMgMTUtNS41LTE0VjI1TDcgMTRsMiAxMnoiIHN0cm9rZS1saW5lY2FwPSJidXR0Ii8+PHBhdGggZD0iTTkgMjZjMCAyIDEuNSAyIDIuNSA0IDEgMS41IDEgMSAuNSAzLjUtMS41IDEtMS41IDIuNS0xLjUgMi41LTEuNSAxLjUuNSAyLjUuNSAyLjUgNi41IDEgMTYuNSAxIDIzIDAgMCAwIDEuNS0xIDAtMi41IDAgMCAuNS0xLjUtMS0yLjUtLjUtMi41LS41LTIgLjUtMy41IDEtMiAyLjUtMiAyLjUtNC04LjUtMS41LTE4LjUtMS41LTI3IDB6IiBzdHJva2UtbGluZWNhcD0iYnV0dCIvPjxwYXRoIGQ9Ik0xMS41IDMwYzMuNS0xIDE4LjUtMSAyMiAwTTEyIDMzLjVjNi0xIDE1LTEgMjEgMCIgZmlsbD0ibm9uZSIvPjwvZz48L3N2Zz4=", "wK": "data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSI0NSIgaGVpZ2h0PSI0NSI+PGcgZmlsbD0ibm9uZSIgZmlsbC1ydWxlPSJldmVub2RkIiBzdHJva2U9IiMwMDAiIHN0cm9rZS13aWR0aD0iMS41IiBzdHJva2UtbGluZWNhcD0icm91bmQiIHN0cm9rZS1saW5lam9pbj0icm91bmQiPjxwYXRoIGQ9Ik0yMi41IDExLjYzVjZNMjAgOGg1IiBzdHJva2UtbGluZWpvaW49Im1pdGVyIi8+PHBhdGggZD0iTTIyLjUgMjVzNC41LTcuNSAzLTEwLjVjMCAwLTEtMi41LTMtMi41cy0zIDIuNS0zIDIuNWMtMS41IDMgMyAxMC41IDMgMTAuNSIgZmlsbD0iI2ZmZiIgc3Ryb2tlLWxpbmVjYXA9ImJ1dHQiIHN0cm9rZS1saW5lam9pbj0ibWl0ZXIiLz48cGF0aCBkPSJNMTEuNSAzN2M1LjUgMy41IDE1LjUgMy41IDIxIDB2LTdzOS00LjUgNi0xMC41Yy00LTYuNS0xMy41LTMuNS0xNiA0VjI3di0zLjVjLTMuNS03LjUtMTMtMTAuNS0xNi00LTMgNiA1IDEwIDUgMTBWMzd6IiBmaWxsPSIjZmZmIi8+PHBhdGggZD0iTTExLjUgMzBjNS41LTMgMTUuNS0zIDIxIDBtLTIxIDMuNWM1LjUtMyAxNS41LTMgMjEgMG0tMjEgMy41YzUuNS0zIDE1LjUtMyAyMSAwIi8+PC9nPjwvc3ZnPg==", "bP": "data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSI0NSIgaGVpZ2h0PSI0NSI+PHBhdGggZD0iTTIyLjUgOWMtMi4yMSAwLTQgMS43OS00IDQgMCAuODkuMjkgMS43MS43OCAyLjM4QzE3LjMzIDE2LjUgMTYgMTguNTkgMTYgMjFjMCAyLjAzLjk0IDMuODQgMi40MSA1LjAzLTMgMS4wNi03LjQxIDUuNTUtNy40MSAxMy40N2gyM2MwLTcuOTItNC40MS0xMi40MS03LjQxLTEzLjQ3IDEuNDctMS4xOSAyLjQxLTMgMi40MS01LjAzIDAtMi40MS0xLjMzLTQuNS0zLjI4LTUuNjIuNDktLjY3Ljc4LTEuNDkuNzgtMi4zOCAwLTIuMjEtMS43OS00LTQtNHoiIHN0cm9rZT0iIzAwMCIgc3Ryb2tlLXdpZHRoPSIxLjUiIHN0cm9rZS1saW5lY2FwPSJyb3VuZCIvPjwvc3ZnPg==", "bB": "data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSI0NSIgaGVpZ2h0PSI0NSI+PGcgZmlsbD0ibm9uZSIgZmlsbC1ydWxlPSJldmVub2RkIiBzdHJva2U9IiMwMDAiIHN0cm9rZS13aWR0aD0iMS41IiBzdHJva2UtbGluZWNhcD0icm91bmQiIHN0cm9rZS1saW5lam9pbj0icm91bmQiPjxnIGZpbGw9IiMwMDAiIHN0cm9rZS1saW5lY2FwPSJidXR0Ij48cGF0aCBkPSJNOSAzNmMzLjM5LS45NyAxMC4xMS40MyAxMy41LTIgMy4zOSAyLjQzIDEwLjExIDEuMDMgMTMuNSAyIDAgMCAxLjY1LjU0IDMgMi0uNjguOTctMS42NS45OS0zIC41LTMuMzktLjk3LTEwLjExLjQ2LTEzLjUtMS0zLjM5IDEuNDYtMTAuMTEuMDMtMTMuNSAxLTEuMzU0LjQ5LTIuMzIzLjQ3LTMtLjUgMS4zNTQtMS45NCAzLTIgMy0yeiIvPjxwYXRoIGQ9Ik0xNSAzMmMyLjUgMi41IDEyLjUgMi41IDE1IDAgLjUtMS41IDAtMiAwLTIgMC0yLjUtMi41LTQtMi41LTQgNS41LTEuNSA2LTExLjUtNS0xNS41LTExIDQtMTAuNSAxNC01IDE1LjUgMCAwLTIuNSAxLjUtMi41IDQgMCAwLS41LjUgMCAyeiIvPjxwYXRoIGQ9Ik0yNSA4YTIuNSAyLjUgMCAxIDEtNSAwIDIuNSAyLjUgMCAxIDEgNSAweiIvPjwvZz48cGF0aCBkPSJNMTcuNSAyNmgxME0xNSAzMGgxNW0tNy41LTE0LjV2NU0yMCAxOGg1IiBzdHJva2U9IiNlY2VjZWMiIHN0cm9rZS1saW5lam9pbj0ibWl0ZXIiLz48L2c+PC9zdmc+", "bN": "data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSI0NSIgaGVpZ2h0PSI0NSI+PGcgZmlsbD0ibm9uZSIgZmlsbC1ydWxlPSJldmVub2RkIiBzdHJva2U9IiMwMDAiIHN0cm9rZS13aWR0aD0iMS41IiBzdHJva2UtbGluZWNhcD0icm91bmQiIHN0cm9rZS1saW5lam9pbj0icm91bmQiPjxwYXRoIGQ9Ik0yMiAxMGMxMC41IDEgMTYuNSA4IDE2IDI5SDE1YzAtOSAxMC02LjUgOC0yMSIgZmlsbD0iIzAwMCIvPjxwYXRoIGQ9Ik0yNCAxOGMuMzggMi45MS01LjU1IDcuMzctOCA5LTMgMi0yLjgyIDQuMzQtNSA0LTEuMDQyLS45NCAxLjQxLTMuMDQgMC0zLTEgMCAuMTkgMS4yMy0xIDItMSAwLTQuMDAzIDEtNC00IDAtMiA2LTEyIDYtMTJzMS44OS0xLjkgMi0zLjVjLS43My0uOTk0LS41LTItLjUtMyAxLTEgMyAyLjUgMyAyLjVoMnMuNzgtMS45OTIgMi41LTNjMSAwIDEgMyAxIDMiIGZpbGw9IiMwMDAiLz48cGF0aCBkPSJNOS41IDI1LjVhLjUuNSAwIDEgMS0xIDAgLjUuNSAwIDEgMSAxIDB6bTUuNDMzLTkuNzVhLjUgMS41IDMwIDEgMS0uODY2LS41LjUgMS41IDMwIDEgMSAuODY2LjV6IiBmaWxsPSIjZWNlY2VjIiBzdHJva2U9IiNlY2VjZWMiLz48cGF0aCBkPSJNMjQuNTUgMTAuNGwtLjQ1IDEuNDUuNS4xNWMzLjE1IDEgNS42NSAyLjQ5IDcuOSA2Ljc1UzM1Ljc1IDI5LjA2IDM1LjI1IDM5bC0uMDUuNWgyLjI1bC4wNS0uNWMuNS0xMC4wNi0uODgtMTYuODUtMy4yNS0yMS4zNC0yLjM3LTQuNDktNS43OS02LjY0LTkuMTktNy4xNmwtLjUxLS4xeiIgZmlsbD0iI2VjZWNlYyIgc3Ryb2tlPSJub25lIi8+PC9nPjwvc3ZnPg==", "bR": "data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSI0NSIgaGVpZ2h0PSI0NSI+PGcgZmlsbC1ydWxlPSJldmVub2RkIiBzdHJva2U9IiMwMDAiIHN0cm9rZS13aWR0aD0iMS41IiBzdHJva2UtbGluZWNhcD0icm91bmQiIHN0cm9rZS1saW5lam9pbj0icm91bmQiPjxwYXRoIGQ9Ik05IDM5aDI3di0zSDl2M3ptMy41LTdsMS41LTIuNWgxN2wxLjUgMi41aC0yMHptLS41IDR2LTRoMjF2NEgxMnoiIHN0cm9rZS1saW5lY2FwPSJidXR0Ii8+PHBhdGggZD0iTTE0IDI5LjV2LTEzaDE3djEzSDE0eiIgc3Ryb2tlLWxpbmVjYXA9ImJ1dHQiIHN0cm9rZS1saW5lam9pbj0ibWl0ZXIiLz48cGF0aCBkPSJNMTQgMTYuNUwxMSAxNGgyM2wtMyAyLjVIMTR6TTExIDE0VjloNHYyaDVWOWg1djJoNVY5aDR2NUgxMXoiIHN0cm9rZS1saW5lY2FwPSJidXR0Ii8+PHBhdGggZD0iTTEyIDM1LjVoMjFtLTIwLTRoMTltLTE4LTJoMTdtLTE3LTEzaDE3TTExIDE0aDIzIiBmaWxsPSJub25lIiBzdHJva2U9IiNlY2VjZWMiIHN0cm9rZS13aWR0aD0iMSIgc3Ryb2tlLWxpbmVqb2luPSJtaXRlciIvPjwvZz48L3N2Zz4=", "bQ": "data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSI0NSIgaGVpZ2h0PSI0NSI+PGcgZmlsbC1ydWxlPSJldmVub2RkIiBzdHJva2U9IiMwMDAiIHN0cm9rZS13aWR0aD0iMS41IiBzdHJva2UtbGluZWNhcD0icm91bmQiIHN0cm9rZS1saW5lam9pbj0icm91bmQiPjxnIHN0cm9rZT0ibm9uZSI+PGNpcmNsZSBjeD0iNiIgY3k9IjEyIiByPSIyLjc1Ii8+PGNpcmNsZSBjeD0iMTQiIGN5PSI5IiByPSIyLjc1Ii8+PGNpcmNsZSBjeD0iMjIuNSIgY3k9IjgiIHI9IjIuNzUiLz48Y2lyY2xlIGN4PSIzMSIgY3k9IjkiIHI9IjIuNzUiLz48Y2lyY2xlIGN4PSIzOSIgY3k9IjEyIiByPSIyLjc1Ii8+PC9nPjxwYXRoIGQ9Ik05IDI2YzguNS0xLjUgMjEtMS41IDI3IDBsMi41LTEyLjVMMzEgMjVsLS4zLTE0LjEtNS4yIDEzLjYtMy0xNC41LTMgMTQuNS01LjItMTMuNkwxNCAyNSA2LjUgMTMuNSA5IDI2eiIgc3Ryb2tlLWxpbmVjYXA9ImJ1dHQiLz48cGF0aCBkPSJNOSAyNmMwIDIgMS41IDIgMi41IDQgMSAxLjUgMSAxIC41IDMuNS0xLjUgMS0xLjUgMi41LTEuNSAyLjUtMS41IDEuNS41IDIuNS41IDIuNSA2LjUgMSAxNi41IDEgMjMgMCAwIDAgMS41LTEgMC0yLjUgMCAwIC41LTEuNS0xLTIuNS0uNS0yLjUtLjUtMiAuNS0zLjUgMS0yIDIuNS0yIDIuNS00LTguNS0xLjUtMTguNS0xLjUtMjcgMHoiIHN0cm9rZS1saW5lY2FwPSJidXR0Ii8+PHBhdGggZD0iTTExIDM4LjVhMzUgMzUgMSAwIDAgMjMgMCIgZmlsbD0ibm9uZSIgc3Ryb2tlLWxpbmVjYXA9ImJ1dHQiLz48cGF0aCBkPSJNMTEgMjlhMzUgMzUgMSAwIDEgMjMgMG0tMjEuNSAyLjVoMjBtLTIxIDNhMzUgMzUgMSAwIDAgMjIgMG0tMjMgM2EzNSAzNSAxIDAgMCAyNCAwIiBmaWxsPSJub25lIiBzdHJva2U9IiNlY2VjZWMiLz48L2c+PC9zdmc+", "bK": "data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSI0NSIgaGVpZ2h0PSI0NSI+PGcgZmlsbD0ibm9uZSIgZmlsbC1ydWxlPSJldmVub2RkIiBzdHJva2U9IiMwMDAiIHN0cm9rZS13aWR0aD0iMS41IiBzdHJva2UtbGluZWNhcD0icm91bmQiIHN0cm9rZS1saW5lam9pbj0icm91bmQiPjxwYXRoIGQ9Ik0yMi41IDExLjYzVjYiIHN0cm9rZS1saW5lam9pbj0ibWl0ZXIiLz48cGF0aCBkPSJNMjIuNSAyNXM0LjUtNy41IDMtMTAuNWMwIDAtMS0yLjUtMy0yLjVzLTMgMi41LTMgMi41Yy0xLjUgMyAzIDEwLjUgMyAxMC41IiBmaWxsPSIjMDAwIiBzdHJva2UtbGluZWNhcD0iYnV0dCIgc3Ryb2tlLWxpbmVqb2luPSJtaXRlciIvPjxwYXRoIGQ9Ik0xMS41IDM3YzUuNSAzLjUgMTUuNSAzLjUgMjEgMHYtN3M5LTQuNSA2LTEwLjVjLTQtNi41LTEzLjUtMy41LTE2IDRWMjd2LTMuNWMtMy41LTcuNS0xMy0xMC41LTE2LTQtMyA2IDUgMTAgNSAxMFYzN3oiIGZpbGw9IiMwMDAiLz48cGF0aCBkPSJNMjAgOGg1IiBzdHJva2UtbGluZWpvaW49Im1pdGVyIi8+PHBhdGggZD0iTTMyIDI5LjVzOC41LTQgNi4wMy05LjY1QzM0LjE1IDE0IDI1IDE4IDIyLjUgMjQuNWwuMDEgMi4xLS4wMS0yLjFDMjAgMTggOS45MDYgMTQgNi45OTcgMTkuODVjLTIuNDk3IDUuNjUgNC44NTMgOSA0Ljg1MyA5IiBzdHJva2U9IiNlY2VjZWMiLz48cGF0aCBkPSJNMTEuNSAzMGM1LjUtMyAxNS41LTMgMjEgMG0tMjEgMy41YzUuNS0zIDE1LjUtMyAyMSAwbS0yMSAzLjVjNS41LTMgMTUuNS0zIDIxIDAiIHN0cm9rZT0iI2VjZWNlYyIvPjwvZz48L3N2Zz4="};
 // la explicación detallada vive dentro del globo del entrenador, debajo de su mensaje
 // número de versión (lo pone tools/build_web.py en cada actualización)
-const APPVER='1.1.13';
+const APPVER='1.1.15';
 document.body.insertAdjacentHTML('beforeend',`<div id="ver" title="Versión de la app">v${APPVER}</div>`);
 const CUR=document.createElement('div');CUR.id='cur';
 CUR.addEventListener('click',e=>{if(!e.target.closest('.jtog'))return;e.stopPropagation();JERGA=!JERGA;try{localStorage.setItem('jerga',JERGA?'1':'0')}catch(x){}drawAnalysis();if(!view&&an&&idx>0&&!(an.ia&&an.ia[idx-1]))coach()});
@@ -869,6 +869,32 @@ function list(){
   $('title').textContent=hist.length?`${meta.White||'?'} vs ${meta.Black||'?'}${r}`:'Jugadas';$('title').title=hist.length?gameWhen(meta):'';
 }
 
+// evaluaciones que trae el PGN (Lichess las añade como { [%eval 0.45] } tras cada jugada; ignora las variantes entre paréntesis)
+var LIEV=null;
+function parseEvals(pgn,n){try{const ln=String(pgn).replace(/\r/g,'').split('\n');let h=0;while(h<ln.length&&(/^\s*\[/.test(ln[h])||!ln[h].trim()))h++;
+  const b=ln.slice(h).join('\n'),L=b.length,ev=new Array(n).fill(null);let i=0,d=0,k=0,any=0;
+  while(i<L){const c=b[i];
+    if(c==='{'){let j=b.indexOf('}',i);if(j<0)j=L;if(!d&&k>0&&k<=n){const m=b.slice(i+1,j).match(/\[%eval\s+(#?)(-?\d+(?:\.\d+)?)/);if(m){ev[k-1]=m[1]?{t:'mate',v:+m[2]}:{cp:Math.round(+m[2]*100)};any++}}i=j+1;continue}
+    if(c===';'){let j=b.indexOf('\n',i);i=j<0?L:j+1;continue}
+    if(c==='('){d++;i++;continue}if(c===')'){d=Math.max(0,d-1);i++;continue}
+    if(/\s/.test(c)){i++;continue}
+    let j=i;while(j<L&&!/[\s{}();]/.test(b[j]))j++;const t=b.slice(i,j).replace(/^\d+\.+/,'');i=j;if(!d&&/^[a-zA-Z]/.test(t))k++}
+  return any?ev:null}catch(e){return null}}
+// criterio para clasificar: 'li' (como Lichess) o 'cc' (como Chess.com). Automático: según dónde se jugó la partida
+function critMode(){let c='auto';try{c=JSON.parse(localStorage.getItem('criterio'))||'auto'}catch(e){}
+  if(c==='li'||c==='cc')return c;return /lichess\.org/i.test(String(meta.Site||''))||(LIEV&&/lichess/i.test(String(meta.Annotator||'')))?'li':'cc'}
+// veredicto de Lichess (lila Advice): mates creados/perdidos y caída de "winning chances" de 0.1 / 0.2 / 0.3
+function liJudge(b,a,sgn){if(!b||!a||(a.sc&&a.sc.t==='mate'&&a.sc.v===0))return null;
+  const mt=p=>p.sc&&p.sc.t==='mate'&&p.sc.v!==0?Math.sign(p.sc.v)*sgn:0,mb=mt(b),ma=mt(a),cb=sgn*b.cp,ca=sgn*a.cp;
+  if(!mb&&ma<0)return cb<-999?'inac':cb<-700?'mist':'blun';      // ahora el mate es inevitable
+  if(mb>0&&ma<0)return 'blun';
+  if(mb>0&&!ma)return ca>999?'inac':ca>700?'mist':'blun';         // se te escapó un mate forzado
+  if(mb||ma)return null;
+  const wc=c=>2/(1+Math.exp(-0.00368208*Math.max(-1000,Math.min(1000,c))))-1,dl=wc(cb)-wc(ca);
+  return dl>=.3?'blun':dl>=.2?'mist':dl>=.1?'inac':null}
+// pérdida promedio en centipeones (ACPL, como la muestra Lichess)
+function sideAcpl(w){if(!an)return null;const cl=p=>Math.max(-1000,Math.min(1000,p.cp||0));let s=0,n=0;
+  an.moves.forEach((m,i)=>{if(m.white!==w)return;const g=w?1:-1;s+=Math.max(0,g*(cl(an.pos[i])-cl(an.pos[i+1])));n++});return n?Math.round(s/n):null}
 var PZN='',CURPGN='';function load(pgn){PZN='';LASTG=null;
   const g=new Chess();
   // Chess.com añade comentarios {[%clk ...]} que no necesitamos
@@ -876,7 +902,7 @@ var PZN='',CURPGN='';function load(pgn){PZN='';LASTG=null;
   const clean=pgn.replace(/\{[^}]*\}/g,'').replace(/\r/g,'').trim();
   if(!g.load_pgn(clean,{sloppy:true}))return false;
   try{if(game){game=null;trySt=null;view=null}}catch(e){}
-  meta=g.header();hist=g.history({verbose:true});
+  meta=g.header();hist=g.history({verbose:true});LIEV=parseEvals(pgn,hist.length);
   // tiempo usado en cada jugada (si el PGN trae los relojes)
   TIME=null;{const tc=String(meta.TimeControl||''),mm=tc.match(/^(\d+)(?:\+(\d+(?:\.\d+)?))?$/);
     if(mm&&clkRaw.length>=hist.length-1&&hist.length){const base=+mm[1],inc=+(mm[2]||0);
@@ -1014,6 +1040,12 @@ $('analyze').onclick=async()=>{
       await Promise.all(es_.map(work));
       try{localStorage.setItem(key,JSON.stringify(pos))}catch(e){}
     }
+    // si la partida se jugó en Lichess y el PGN trae su análisis, usamos sus mismas evaluaciones (así coinciden las etiquetas)
+    const LM=critMode()==='li';let liUsed=false;
+    if(LM&&LIEV&&LIEV.length===hist.length){let ok=0;
+      for(let i=0;i<hist.length;i++){const e=LIEV[i],p=pos[i+1];if(!e||!p||(p.sc&&p.sc.t==='mate'&&p.sc.v===0))continue;
+        if(e.t==='mate')pos[i+1]={...p,cp:(e.v>0?1:-1)*(10000-Math.abs(e.v)*10),sc:{t:'mate',v:e.v}};else pos[i+1]={...p,cp:e.cp,sc:{t:'cp',v:e.cp}};ok++}
+      if(ok>=hist.length*.8){liUsed=true;if(fens[0]===new Chess().fen())pos[0]={...pos[0],cp:15,sc:{t:'cp',v:15}}}}
     let bookN=0;if(fens[0]===new Chess().fen()){let t=OT;for(const h of hist){const u=h.from+h.to+(h.promotion||'');if(!t.ch[u])break;t=t.ch[u];bookN++}}
     const moves=hist.map((m,i)=>{
       const white=m.color==='w',sgn=white?1:-1;
@@ -1030,18 +1062,19 @@ $('analyze').onclick=async()=>{
       let cat=brill?'brill':onlyMove?'great':isBest?'best':allowsMate?'blun':loss<=2?'exc':loss<=5?'good':loss<=10?'inac':loss<=20?'mist':'blun';
       // como Chess.com: si sigues claramente ganando, o ya estabas perdido, no es un error grave
       const rank=['brill','great','best','exc','good','inac','mist','blun'];
-      if(!allowsMate&&(after>=85||before<=15)&&rank.indexOf(cat)>rank.indexOf('inac'))cat='inac';
-      if(!brill&&!onlyMove&&!isBest)cat=refineCat(cat,pos[i],pos[i+1],sgn);
+      if(LM){const j=liJudge(pos[i],pos[i+1],sgn);if(j)cat=j;else if(rank.indexOf(cat)>rank.indexOf('good'))cat=isBest?'best':loss<=2?'exc':'good'}
+      else{if(!allowsMate&&(after>=85||before<=15)&&rank.indexOf(cat)>rank.indexOf('inac'))cat='inac';
+      if(!brill&&!onlyMove&&!isBest)cat=refineCat(cat,pos[i],pos[i+1],sgn)}
       // apertura: jugadas teóricas de las primeras jugadas
       if(i<bookN&&i<20&&loss<=3&&!brill&&!onlyMove)cat='book';
       // oportunidad perdida: el rival acababa de equivocarse y esta jugada no lo aprovecha
-      let miss=false;if(i>0&&['inac','mist','blun'].includes(cat)&&!allowsMate){const w0=winPct(sgn*pos[i-1].cp),gain=before-w0;if(gain>=10&&after-w0<=gain*.4)miss=true}
+      let miss=false;if(!LM&&i>0&&['inac','mist','blun'].includes(cat)&&!allowsMate){const w0=winPct(sgn*pos[i-1].cp),gain=before-w0;if(gain>=10&&after-w0<=gain*.4)miss=true}
       const acc=Math.max(0,Math.min(100,103.1668*Math.exp(-0.04354*loss)-3.1669));
       return {cat,miss,loss,acc,white,isBest:!!isBest,best:pos[i].best,bestSan:uciToSan(fens[i],pos[i].best)};
     });
-    an={pos,moves};an.acc=lichessAcc(pos,moves);
+    an={pos,moves,crit:LM?'li':'cc',liEv:liUsed};an.acc=lichessAcc(pos,moves,LM);
     list();draw();summary();saveGame();try{markGames(true)}catch(e){}try{showEndCard()}catch(e){}
-    $('amsg').textContent=`Análisis terminado con ${engineName} a profundidad ${depth}. Recorre las jugadas para ver cada una.`;
+    $('amsg').textContent=`Análisis terminado con ${engineName} a profundidad ${depth}${LM?(liUsed?', con las evaluaciones y el criterio de Lichess':', con el criterio de Lichess'):''}. Recorre las jugadas para ver cada una.`;
   }catch(err){$('amsg').textContent=err.message||String(err)}
   finally{btn.disabled=false;pr.classList.add('inv')}
 };
@@ -1050,7 +1083,7 @@ function summary(){
   if(!an){$('sum').innerHTML='';$('movc').classList.remove('done');drawGraph();return}
   const side=w=>an.moves.filter(m=>m.white===w);
   const acc=w=>{const a=sideAcc(w);return a==null?'–':a.toFixed(1)};
-  let h=`<div class="accs"><span><i>${esc(meta.White||'Blancas')}</i> <b>${acc(true)}</b></span><span>Precisión<br><small>Elo est. ~${gameElo(true)||'–'} · ~${gameElo(false)||'–'}</small></span><span><b>${acc(false)}</b> <i>${esc(meta.Black||'Negras')}</i></span></div><div class="cnts">`;
+  let h=`<div class="accs"><span><i>${esc(meta.White||'Blancas')}</i> <b>${acc(true)}</b></span><span>Precisión<br><small>Elo est. ~${gameElo(true)||'–'} · ~${gameElo(false)||'–'}</small>${an.crit==='li'?`<small title="Pérdida promedio en centipeones, como la muestra Lichess">Criterio Lichess${an.liEv?' (sus evaluaciones)':''} · pérdida ${sideAcpl(true)} · ${sideAcpl(false)}</small>`:''}</span><span><b>${acc(false)}</b> <i>${esc(meta.Black||'Negras')}</i></span></div><div class="cnts">`;
   for(const k in CATS){const c=CATS[k];if(!an.moves.some(m=>dcat(m)===k))continue;
     h+=`<span title="${c[1]}"><span class="tag ${c[2]}">${c[0]}</span><em class="cl">${c[1]}</em> <span class="cv"><span>${side(true).filter(m=>dcat(m)===k).length}</span><span>${side(false).filter(m=>dcat(m)===k).length}</span></span></span>`}
   h+=`<button type="button" class="small legb" title="Qué significa cada símbolo">ⓘ Símbolos</button><button type="button" class="small ecopen" title="Ver la tarjeta con el resumen del entrenador">🏁 Tarjeta</button>`;
@@ -3090,7 +3123,7 @@ let seenUrls=new Set(),newUrls=new Set(),refreshing=false,searchedSite='';
 // descarga las últimas partidas (máx. 40) y las deja con el mismo formato que las de Chess.com
 async function fetchGames(u,site){
   if(site==='li'){
-    const r=await fetch(`https://lichess.org/api/games/user/${encodeURIComponent(u)}?max=40&pgnInJson=true&clocks=true&evals=false&opening=false`,{headers:{Accept:'application/x-ndjson'},cache:'no-store'});
+    const r=await fetch(`https://lichess.org/api/games/user/${encodeURIComponent(u)}?max=40&pgnInJson=true&clocks=true&evals=true&opening=false`,{headers:{Accept:'application/x-ndjson'},cache:'no-store'});
     if(r.status===404)throw new Error('No encontré ese usuario en Lichess.');
     if(r.status===429)throw new Error('Lichess pide esperar un minuto antes de volver a consultar.');
     if(!r.ok)throw new Error('Lichess respondió con un error ('+r.status+').');
@@ -3384,15 +3417,15 @@ var ELOACC=[[0,100],[15,200],[25,400],[35,550],[45,700],[55,850],[65,1050],[72,1
 function estElo(acc){if(!(acc>=0))return null;for(let k=0;k<ELOACC.length-1;k++){const [a,ea]=ELOACC[k],[b,eb]=ELOACC[k+1];if(acc<=b)return Math.round((ea+(eb-ea)*(acc-a)/(b-a))/25)*25}return 3200}
 // sin contar las jugadas de libro (inflan la precisión); con menos de 5 jugadas propias no se estima
 function gameElo(w){const a=an?an.moves.filter(m=>m.white===w&&m.cat!=='book'):[];return a.length>=5?estElo(sideAcc(w)):null}
-function sideAcc(w){if(!an)return null;if(!an.acc)an.acc=lichessAcc(an.pos,an.moves);const v=an.acc[w?'w':'b'];return v==null?null:v}
+function sideAcc(w){if(!an)return null;if(!an.acc)an.acc=lichessAcc(an.pos,an.moves,an.crit==='li');const v=an.acc[w?'w':'b'];return v==null?null:v}
 // precisión de la partida como Lichess: media ponderada por volatilidad + media armónica (castiga los errores graves)
-function lichessAcc(pos,moves){const out={w:null,b:null};try{const W=pos.map(p=>winPct(Math.max(-1000,Math.min(1000,p.cp||0)))),n=moves.length;if(!n)return out;
+function lichessAcc(pos,moves,pure){const out={w:null,b:null};try{const W=pos.map(p=>winPct(Math.max(-1000,Math.min(1000,p.cp||0)))),n=moves.length;if(!n)return out;
   const ws=Math.max(2,Math.min(8,Math.floor(n/10))),first=W.slice(0,ws),wins=[];for(let k=0;k<Math.min(ws,W.length)-2;k++)wins.push(first);for(let k=0;k+ws<=W.length;k++)wins.push(W.slice(k,k+ws));
   const sd=a=>{const m=a.reduce((x,y)=>x+y,0)/a.length;return Math.sqrt(a.reduce((x,y)=>x+(y-m)*(y-m),0)/a.length)};const wt=wins.map(a=>Math.max(.5,Math.min(12,sd(a))));
   const LL={w:[],b:[]};moves.forEach((m,i)=>{const sg=m.white?1:-1;LL[m.white?'w':'b'].push(Math.max(0,sg*(W[i]-W[i+1])))});
   for(const c of ['w','b']){let sw=0,sa=0,inv=0,cnt=0;moves.forEach((m,i)=>{if((m.white?'w':'b')!==c)return;const sg=m.white?1:-1,b=sg>0?W[i]:100-W[i],a=sg>0?W[i+1]:100-W[i+1];
       const acc=Math.max(0,Math.min(100,103.1668100711649*Math.exp(-0.04354415386753951*(b-a))-3.166924740191411+1)),w=wt[i]!=null?wt[i]:1;sw+=w;sa+=acc*w;inv+=1/Math.max(1,acc);cnt++});
-    if(cnt){const L=LL[c],avg=L.reduce((x,y)=>x+y,0)/L.length,cc=Math.max(0,Math.min(100,103.1668*Math.exp(-ACCK*Math.pow(avg,ACCP))-3.1669));out[c]=Math.min((sa/sw+cnt/inv)/2,cc)}}}catch(e){}return out}
+    if(cnt){const L=LL[c],avg=L.reduce((x,y)=>x+y,0)/L.length,cc=Math.max(0,Math.min(100,103.1668*Math.exp(-ACCK*Math.pow(avg,ACCP))-3.1669));out[c]=pure?(sa/sw+cnt/inv)/2:Math.min((sa/sw+cnt/inv)/2,cc)}}}catch(e){}return out}
 var ACCK=0.045,ACCP=1.4;// calibrado con Maos12345-whkseqwe (Chess.com ~21/22)
 // --- notas por fase
 var GRADES=[[90,'⭐','Excelente','#3f9a4a'],[80,'👍','Bien','#6aa84f'],[65,'〰','Regular','#d6a21e'],[0,'⚠','Floja','#c8352b']];
@@ -3698,6 +3731,8 @@ function wireSettings(){const box=$('themes').querySelector('[data-p="aj"]');if(
     else if(s==='ast')LS.set('autoStop',[...box.querySelectorAll('[data-s="ast"]:checked')].map(x=>x.value));
     else if(SETCH[s])SETCH[s](t)})})();
 var SETCH={};
+SETTINGS.push(()=>`<h4>🔎 Criterio del análisis</h4><p class="line">Cada web clasifica las jugadas a su manera. En automático, las partidas de Lichess se juzgan como en Lichess (y si traen su análisis, con sus mismas evaluaciones) y las demás como en Chess.com.</p><label>Clasificar las jugadas: <select data-s="crit">${[['auto','Automático (según dónde se jugó)'],['cc','Siempre como Chess.com'],['li','Siempre como Lichess']].map(([v,n])=>`<option value="${v}"${LS.get('criterio','auto')===v?' selected':''}>${n}</option>`).join('')}</select></label>`);
+SETCH.crit=t=>{LS.set('criterio',t.value);if(an&&hist.length)setTimeout(()=>$('analyze').click(),0)};
 // asentado muy sutil de la pieza al caer (y vibración corta en el celular)
 // "física" sutil al agarrar una pieza: se levanta un poco y se inclina como un resorte según hacia dónde la mueves
 function phyStart(d,x){if(!LS.get('asentar',true)||matchMedia('(prefers-reduced-motion: reduce)').matches)return;
