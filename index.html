@@ -76,6 +76,7 @@ body.engame #sum,body.engame #rtabs [data-rt="tabR"],body.engame #ecard{display:
 #themes button{display:flex;flex-direction:column;align-items:center;gap:4px;height:auto;padding:6px;font-size:13px}
 #themes button.on{outline:3px solid var(--acc)}
 #themes .sw{display:grid;grid-template-columns:1fr 1fr;width:44px;height:44px;border-radius:4px;overflow:hidden}
+.src{display:inline-block;font-size:.72em;font-weight:700;padding:0 6px;border-radius:9px;margin-right:4px;vertical-align:1px;color:#fff}.src.cc{background:#5d9948}.src.li{background:#555}
 #games button.newg{border-color:var(--acc);border-width:2px}
 #games button.cur{border:2px solid var(--acc);background:color-mix(in srgb,var(--acc) 15%,var(--card));box-shadow:0 0 0 3px color-mix(in srgb,var(--acc) 28%,transparent)}
 .gst{display:block;width:fit-content;font-size:11.5px;font-weight:700;border-radius:999px;padding:1px 9px;margin-bottom:4px;line-height:1.55;color:var(--ink)}
@@ -2723,7 +2724,7 @@ function saveGame(){
   const kinds={},kindAt={};
   an.moves.forEach((m,i)=>{if(m.white===myW&&['inac','mist','blun'].includes(m.cat)){errs[phaseOf(i)]++;
     try{const k=explain(i).K[0];if(k){kinds[k]=(kinds[k]||0)+1;kindAt[i]=k}}catch(e){}}});
-  const H=LS.get('historial',{});if(!H[key])dg('game');H[key]={date,acc:+acc.toFixed(1),elo:gameElo(myW),r,fam,errs,kinds,vs:myW?meta.Black:meta.White,color:myW?'w':'b'};LS.set('historial',H);
+  const H=LS.get('historial',{});if(!H[key])dg('game');H[key]={date,acc:+acc.toFixed(1),elo:gameElo(myW),r,fam,errs,kinds,vs:myW?meta.Black:meta.White,color:myW?'w':'b',src:/lichess/i.test((meta.Site||'')+(meta.Link||''))?'Lichess':/chess\.com/i.test((meta.Site||'')+(meta.Link||''))?'Chess.com':meta.Site?'PGN':''};LS.set('historial',H);
   const P=LS.get('puzzles',{});
   an.moves.forEach((m,i)=>{if(m.white===myW&&['mist','blun'].includes(m.cat)&&m.best){const id=fens[i];
     const extra={prevFen:i>0?fens[i-1]:null,prev:i>0?hist[i-1].from+hist[i-1].to+(hist[i-1].promotion||''):null,playedU:hist[i].from+hist[i].to+(hist[i].promotion||'')};
@@ -2940,7 +2941,7 @@ function showStats(){
   h+=`<h3>Tu precisión partida a partida</h3><svg viewBox="0 0 ${W} ${Ht}" style="width:100%;height:auto;max-height:200px">`+
     [25,50,75,100].map(v=>{const y=Ht-10-(v/100)*(Ht-30);return `<line x1="30" x2="${W}" y1="${y}" y2="${y}" stroke="currentColor" opacity=".15"/><text x="0" y="${y+4}" font-size="11" fill="currentColor" opacity=".6">${v}</text>`}).join('')+
     `<polyline fill="none" stroke="#2f7d4f" stroke-width="2.5" points="${pts.map(p=>p.join(',')).join(' ')}"/>`+
-    pts.map((p,i)=>`<circle cx="${p[0]}" cy="${p[1]}" r="4" fill="${L[i].r==='victoria'?'#2f7d4f':L[i].r==='derrota'?'#ca3431':'#999'}"><title>${esc(L[i].date)} vs ${esc(L[i].vs||'?')}: ${L[i].acc} (${L[i].r})</title></circle>`).join('')+'</svg><p class="msg">Verde: victoria · rojo: derrota · gris: tablas.</p>';
+    pts.map((p,i)=>`<circle cx="${p[0]}" cy="${p[1]}" r="4" fill="${L[i].r==='victoria'?'#2f7d4f':L[i].r==='derrota'?'#ca3431':'#999'}"><title>${esc(L[i].date)} vs ${esc(L[i].vs||'?')}${L[i].src?' · '+esc(L[i].src):''}: ${L[i].acc} (${L[i].r})</title></circle>`).join('')+'</svg><p class="msg">Verde: victoria · rojo: derrota · gris: tablas.</p>';
   // errores más repetidos (todas las partidas)
   const KA={};for(const g of H)for(const k in (g.kinds||{}))KA[k]=(KA[k]||0)+g.kinds[k];
   const ks=Object.entries(KA).filter(([k])=>KINDS[k]).sort((x,y)=>y[1]-x[1]).slice(0,5);
@@ -3122,6 +3123,8 @@ async function fetchGames(u,site){
   }
   return list;
 }
+// etiqueta del sitio de donde viene cada partida
+const srcOf=u=>/lichess\.org/i.test(u||'')?'li':/chess\.com/i.test(u||'')?'cc':'',srcTag=u=>{const k=srcOf(u);return k?`<span class="src ${k}" title="Partida de ${SITE[k]}">${SITE[k]}</span>`:''};
 // la lista se guarda para mostrarla al instante la próxima vez que abras la página (LS 'listaPartidas' {u,s,g})
 function showGames(u){const m=$('ccmsg');
   const nw=games.filter(g=>newUrls.has(g.url)).length;
@@ -3132,7 +3135,7 @@ function showGames(u){const m=$('ccmsg');
     const me=g.white.username.toLowerCase()===u?g.white:g.black;
     const res=me.result==='win'?'Ganada':['agreed','repetition','stalemate','insufficient','50move','timevsinsufficient'].includes(me.result)?'Tablas':'Perdida';
     const d=new Date(g.end_time*1000).toLocaleString('es',{day:'numeric',month:'short',year:'numeric',hour:'2-digit',minute:'2-digit'});
-    return `<button data-g="${i}"${newUrls.has(g.url)?' class="newg"':''}>${newUrls.has(g.url)?'<span class="nb">Nueva</span> ':''}<b>${esc(g.white.username)}</b> (${esc(g.white.rating)}) vs <b>${esc(g.black.username)}</b> (${esc(g.black.rating)})<br><small>${esc(res)} · ${esc(g.time_class)} · ${esc(d)}</small></button>`}).join('');
+    return `<button data-g="${i}"${newUrls.has(g.url)?' class="newg"':''}>${newUrls.has(g.url)?'<span class="nb">Nueva</span> ':''}<b>${esc(g.white.username)}</b> (${esc(g.white.rating)}) vs <b>${esc(g.black.username)}</b> (${esc(g.black.rating)})<br><small>${srcTag(g.url)}${esc(res)} · ${esc(g.time_class)} · ${esc(d)}</small></button>`}).join('');
   markGames()}
 async function search(u,quiet){
   if(refreshing){if(!quiet||u!==searched)again=u;if(!quiet)$('ccmsg').textContent='Buscando partidas nuevas…';return}
