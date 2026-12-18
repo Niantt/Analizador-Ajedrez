@@ -76,6 +76,7 @@ body.engame #sum,body.engame #rtabs [data-rt="tabR"],body.engame #ecard{display:
 #themes button{display:flex;flex-direction:column;align-items:center;gap:4px;height:auto;padding:6px;font-size:13px}
 #themes button.on{outline:3px solid var(--acc)}
 #themes .sw{display:grid;grid-template-columns:1fr 1fr;width:44px;height:44px;border-radius:4px;overflow:hidden}
+.src{display:inline-block;font-size:.72em;font-weight:700;padding:0 6px;border-radius:9px;margin-right:4px;vertical-align:1px;color:#fff}.src.cc{background:#5d9948}.src.li{background:#555}
 #games button.newg{border-color:var(--acc);border-width:2px}
 #games button.cur{border:2px solid var(--acc);background:color-mix(in srgb,var(--acc) 15%,var(--card));box-shadow:0 0 0 3px color-mix(in srgb,var(--acc) 28%,transparent)}
 .gst{display:block;width:fit-content;font-size:11.5px;font-weight:700;border-radius:999px;padding:1px 9px;margin-bottom:4px;line-height:1.55;color:var(--ink)}
@@ -2756,7 +2757,7 @@ function saveGame(){
   const kinds={},kindAt={};
   an.moves.forEach((m,i)=>{if(m.white===myW&&['inac','mist','blun'].includes(m.cat)){errs[phaseOf(i)]++;
     try{const k=explain(i).K[0];if(k){kinds[k]=(kinds[k]||0)+1;kindAt[i]=k}}catch(e){}}});
-  const H=LS.get('historial',{});if(!H[key])dg('game');H[key]={date,acc:+acc.toFixed(1),elo:gameElo(myW),r,fam,errs,kinds,vs:myW?meta.Black:meta.White,color:myW?'w':'b'};LS.set('historial',H);
+  const H=LS.get('historial',{});if(!H[key])dg('game');H[key]={date,acc:+acc.toFixed(1),elo:gameElo(myW),r,fam,errs,kinds,vs:myW?meta.Black:meta.White,color:myW?'w':'b',src:/lichess/i.test((meta.Site||'')+(meta.Link||''))?'Lichess':/chess\.com/i.test((meta.Site||'')+(meta.Link||''))?'Chess.com':meta.Site?'PGN':''};LS.set('historial',H);
   const P=LS.get('puzzles',{});
   an.moves.forEach((m,i)=>{if(m.white===myW&&['mist','blun'].includes(m.cat)&&m.best){const id=fens[i];
     const extra={prevFen:i>0?fens[i-1]:null,prev:i>0?hist[i-1].from+hist[i-1].to+(hist[i-1].promotion||''):null,playedU:hist[i].from+hist[i].to+(hist[i].promotion||'')};
@@ -2973,7 +2974,7 @@ function showStats(){
   h+=`<h3>Tu precisión partida a partida</h3><svg viewBox="0 0 ${W} ${Ht}" style="width:100%;height:auto;max-height:200px">`+
     [25,50,75,100].map(v=>{const y=Ht-10-(v/100)*(Ht-30);return `<line x1="30" x2="${W}" y1="${y}" y2="${y}" stroke="currentColor" opacity=".15"/><text x="0" y="${y+4}" font-size="11" fill="currentColor" opacity=".6">${v}</text>`}).join('')+
     `<polyline fill="none" stroke="#2f7d4f" stroke-width="2.5" points="${pts.map(p=>p.join(',')).join(' ')}"/>`+
-    pts.map((p,i)=>`<circle cx="${p[0]}" cy="${p[1]}" r="4" fill="${L[i].r==='victoria'?'#2f7d4f':L[i].r==='derrota'?'#ca3431':'#999'}"><title>${esc(L[i].date)} vs ${esc(L[i].vs||'?')}: ${L[i].acc} (${L[i].r})</title></circle>`).join('')+'</svg><p class="msg">Verde: victoria · rojo: derrota · gris: tablas.</p>';
+    pts.map((p,i)=>`<circle cx="${p[0]}" cy="${p[1]}" r="4" fill="${L[i].r==='victoria'?'#2f7d4f':L[i].r==='derrota'?'#ca3431':'#999'}"><title>${esc(L[i].date)} vs ${esc(L[i].vs||'?')}${L[i].src?' · '+esc(L[i].src):''}: ${L[i].acc} (${L[i].r})</title></circle>`).join('')+'</svg><p class="msg">Verde: victoria · rojo: derrota · gris: tablas.</p>';
   // errores más repetidos (todas las partidas)
   const KA={};for(const g of H)for(const k in (g.kinds||{}))KA[k]=(KA[k]||0)+g.kinds[k];
   const ks=Object.entries(KA).filter(([k])=>KINDS[k]).sort((x,y)=>y[1]-x[1]).slice(0,5);
@@ -3119,7 +3120,9 @@ $('setme').onclick=()=>{const u=$('user').value.trim().toLowerCase();if(!u)retur
 $('ccf').onsubmit=e=>{e.preventDefault();const u=$('user').value.trim().toLowerCase();if(u)search(u)};
 let searched='';
 // lista de partidas; con quiet=true solo busca partidas nuevas sin borrar la lista
-let seenUrls=new Set(),newUrls=new Set(),refreshing=false,searchedSite='';
+let seenUrls=new Set(),newUrls=new Set(),refreshing=false,searchedSite='',again=null;
+// solo los datos que usa la lista (así la copia guardada ocupa poco)
+const slimG=g=>({url:g.url,pgn:g.pgn,white:{username:g.white.username,rating:g.white.rating,result:g.white.result},black:{username:g.black.username,rating:g.black.rating,result:g.black.result},time_class:g.time_class||'',end_time:g.end_time});
 // descarga las últimas partidas (máx. 40) y las deja con el mismo formato que las de Chess.com
 async function fetchGames(u,site){
   if(site==='li'){
@@ -3132,45 +3135,70 @@ async function fetchGames(u,site){
       .map(g=>{const P=c=>{const p=(g.players||{})[c]||{};return {username:p.user?p.user.name:p.aiLevel?'Stockfish nivel '+p.aiLevel:'Anónimo',rating:p.rating||'?',result:g.winner?(g.winner===c?'win':'lose'):'agreed'}};
         return {url:'https://lichess.org/'+g.id,pgn:g.pgn,white:P('white'),black:P('black'),time_class:g.speed||'',end_time:Math.round((g.lastMoveAt||g.createdAt||Date.now())/1000)}});
   }
-  const a=await fetch(`https://api.chess.com/pub/player/${encodeURIComponent(u)}/games/archives`,{cache:'no-store'});
+  // Chess.com: pide directo el mes actual y el anterior, a la vez (antes primero pedía la lista de meses,
+  // que Chess.com guarda en caché por horas: a comienzo de mes el mes nuevo ni aparecía)
+  const base=`https://api.chess.com/pub/player/${encodeURIComponent(u)}/games/`;
+  const ym=d=>d.getUTCFullYear()+'/'+String(d.getUTCMonth()+1).padStart(2,'0');
+  const now=new Date(),months=[ym(now),ym(new Date(Date.UTC(now.getUTCFullYear(),now.getUTCMonth()-1,1)))];
+  const month=async url=>{try{const r=await fetch(url,{cache:'no-store'});if(!r.ok)return null;
+    return ((await r.json()).games||[]).filter(g=>g.pgn&&(!g.rules||g.rules==='chess')).reverse()}catch(e){return null}};
+  const got=await Promise.all(months.map(m=>month(base+m)));
+  let list=[].concat(...got.map(x=>x||[]));
+  if(list.length>=40)return list;
+  // pocas partidas en estos dos meses (o falló): busca en los meses anteriores con la lista de archivos
+  const a=await fetch(base+'archives',{cache:'no-store'});
   if(a.status===404)throw new Error('No encontré ese usuario en Chess.com.');
-  if(!a.ok)throw new Error('Chess.com respondió con un error ('+a.status+').');
-  const arch=(await a.json()).archives||[];
-  let list=[];
+  if(!a.ok){if(got.some(Boolean))return list;throw new Error('Chess.com respondió con un error ('+a.status+').')}
+  const arch=((await a.json()).archives||[]).filter(url=>!months.some(m=>url.endsWith('/'+m)));
   for(const url of arch.slice(-3).reverse()){
-    const r=await fetch(url,{cache:'no-store'});if(!r.ok)continue;
-    const gs=((await r.json()).games||[]).filter(g=>g.pgn&&(!g.rules||g.rules==='chess')).reverse();
+    const gs=await month(url);if(!gs)continue;
     list.push(...gs);if(list.length>=40)break;
   }
   return list;
 }
+// etiqueta del sitio de donde viene cada partida
+const srcOf=u=>/lichess\.org/i.test(u||'')?'li':/chess\.com/i.test(u||'')?'cc':'',srcTag=u=>{const k=srcOf(u);return k?`<span class="src ${k}" title="Partida de ${SITE[k]}">${SITE[k]}</span>`:''};
+// la lista se guarda para mostrarla al instante la próxima vez que abras la página (LS 'listaPartidas' {u,s,g})
+function showGames(u){const m=$('ccmsg');
+  const nw=games.filter(g=>newUrls.has(g.url)).length;
+  m.classList.remove('err');
+  m.textContent=`${games.length} partidas recientes${nw?` · ${nw} ${nw>1?'nuevas':'nueva'}`:''}. Actualizado a las ${new Date().toLocaleTimeString('es',{hour:'2-digit',minute:'2-digit'})}.`;
+  $('dtab').textContent=nw?`Partidas · ${nw} ${nw>1?'nuevas':'nueva'}`:'Partidas';$('dtab').classList.toggle('new',nw>0);
+  $('games').innerHTML=games.map((g,i)=>{
+    const me=g.white.username.toLowerCase()===u?g.white:g.black;
+    const res=me.result==='win'?'Ganada':['agreed','repetition','stalemate','insufficient','50move','timevsinsufficient'].includes(me.result)?'Tablas':'Perdida';
+    const d=new Date(g.end_time*1000).toLocaleString('es',{day:'numeric',month:'short',year:'numeric',hour:'2-digit',minute:'2-digit'});
+    return `<button data-g="${i}"${newUrls.has(g.url)?' class="newg"':''}>${newUrls.has(g.url)?'<span class="nb">Nueva</span> ':''}<b>${esc(g.white.username)}</b> (${esc(g.white.rating)}) vs <b>${esc(g.black.username)}</b> (${esc(g.black.rating)})<br><small>${srcTag(g.url)}${esc(res)} · ${esc(g.time_class)} · ${esc(d)}</small></button>`}).join('');
+  markGames()}
 async function search(u,quiet){
-  if(refreshing)return;refreshing=true;
-  const m=$('ccmsg');
-  if(!quiet||u!==searched){searched=u;searchedSite=site;seenUrls=new Set();newUrls=new Set();m.classList.remove('err');m.textContent='Buscando partidas…';$('games').innerHTML='';}
+  if(refreshing){if(!quiet||u!==searched)again=u;if(!quiet)$('ccmsg').textContent='Buscando partidas nuevas…';return}
+  refreshing=true;
+  const m=$('ccmsg'),btn=quiet==='btn';
+  if(btn){m.classList.remove('err');m.textContent=m.textContent.replace(/ ?Actualizado a las.*$/,' ')+'Buscando partidas nuevas…'}
+  if(!quiet||u!==searched){
+    const fresh=u!==searched||site!==searchedSite;searched=u;searchedSite=site;
+    if(fresh){seenUrls=new Set();newUrls=new Set();games=[];$('games').innerHTML='';
+      const c=LS.get('listaPartidas',null);
+      if(c&&c.u===u&&c.s===site&&Array.isArray(c.g)&&c.g.length){games=c.g;games.forEach(g=>seenUrls.add(g.url));showGames(u)}}
+    m.classList.remove('err');m.textContent=(games.length?m.textContent.replace(/ ?Actualizado a las.*$/,' '):'')+'Buscando partidas nuevas…';
+  }
   try{
-    let list=(await fetchGames(u,searchedSite)).slice(0,40);
+    let list=(await fetchGames(u,searchedSite)).slice(0,40).map(slimG);
     const first=seenUrls.size===0;
     for(const g of list)if(!seenUrls.has(g.url)){if(!first)newUrls.add(g.url);seenUrls.add(g.url)}
     games=list;
-    if(!games.length){m.textContent='No hay partidas recientes para ese usuario.';return}
-    const nw=games.filter(g=>newUrls.has(g.url)).length;
-    m.textContent=`${games.length} partidas recientes${nw?` · ${nw} ${nw>1?'nuevas':'nueva'}`:''}. Actualizado a las ${new Date().toLocaleTimeString('es',{hour:'2-digit',minute:'2-digit'})}.`;
-    $('dtab').textContent=nw?`Partidas · ${nw} ${nw>1?'nuevas':'nueva'}`:'Partidas';$('dtab').classList.toggle('new',nw>0);
-    $('games').innerHTML=games.map((g,i)=>{
-      const me=g.white.username.toLowerCase()===u?g.white:g.black;
-      const res=me.result==='win'?'Ganada':['agreed','repetition','stalemate','insufficient','50move','timevsinsufficient'].includes(me.result)?'Tablas':'Perdida';
-      const d=new Date(g.end_time*1000).toLocaleString('es',{day:'numeric',month:'short',year:'numeric',hour:'2-digit',minute:'2-digit'});
-      return `<button data-g="${i}"${newUrls.has(g.url)?' class="newg"':''}>${newUrls.has(g.url)?'<span class="nb">Nueva</span> ':''}<b>${esc(g.white.username)}</b> (${esc(g.white.rating)}) vs <b>${esc(g.black.username)}</b> (${esc(g.black.rating)})<br><small>${esc(res)} · ${esc(g.time_class)} · ${esc(d)}</small></button>`}).join('');
-    markGames();
-  }catch(err){if(!quiet){m.classList.add('err');
+    if(!games.length){m.textContent='No hay partidas recientes para ese usuario.';$('games').innerHTML='';return}
+    if(me&&meUser()===u&&meSite()===searchedSite)LS.set('listaPartidas',{u,s:searchedSite,g:games});
+    showGames(u);
+  }catch(err){if(!quiet||btn){m.classList.add('err');
     m.textContent=err instanceof TypeError?`No pude conectar con ${SITE[searchedSite]}. Revisa tu conexión, o usa la pestaña "Pegar PGN".`:err.message}}
-  finally{refreshing=false}
+  finally{refreshing=false;if(again){const a=again;again=null;search(a,a===searched)}}
 }
-// revisa si hay partidas nuevas cada 90 segundos mientras la página está abierta
-setInterval(()=>{if(searched&&document.visibilityState==='visible')search(searched,true)},90000);
-document.addEventListener('visibilitychange',()=>{if(searched&&document.visibilityState==='visible')search(searched,true)});
-$('refresh').onclick=()=>{const u=searched||$('user').value.trim().toLowerCase();if(u)search(u,site===searchedSite)};
+// revisa si hay partidas nuevas cada 30 segundos mientras la página está a la vista, y al volver a ella
+setInterval(()=>{if(searched&&document.visibilityState==='visible')search(searched,true)},30000);
+let lastBack=0;const backCheck=()=>{if(searched&&document.visibilityState==='visible'&&Date.now()-lastBack>5000){lastBack=Date.now();search(searched,true)}};
+document.addEventListener('visibilitychange',backCheck);window.addEventListener('focus',backCheck);
+$('refresh').onclick=()=>{const u=searched||$('user').value.trim().toLowerCase();if(u)search(u,site===searchedSite&&u===searched?'btn':false)};
 $('dtab').onclick=()=>$('drawer').classList.toggle('open');
 const closeDrawer=()=>{$('drawer').classList.remove('open');document.activeElement&&document.activeElement.blur()};
 $('games').onclick=e=>{const b=e.target.closest('button');if(!b)return;closeDrawer();
