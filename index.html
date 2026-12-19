@@ -2792,7 +2792,7 @@ $('snd').textContent=muted?'🔇':'🔊';
 $('snd').onclick=()=>{muted=!muted;$('snd').textContent=muted?'🔇':'🔊';try{localStorage.setItem('mute',muted?'1':'0')}catch(e){}};
 const SEV=[['move','Tu jugada','Move'],['opp','Jugada del rival','Move'],['capture','Captura','Capture'],['castle','Enroque','Castles|Move'],['check','Jaque','Check|Move'],['promote','Coronación','Confirmation|Move'],['illegal','Jugada ilegal','Error'],['premove','Premovimiento','Select|Move'],['start','Empieza la partida','GenericNotify'],['win','Ganas la partida','Victory'],['lose','Pierdes la partida','Defeat'],['draw','Tablas','Draw'],['lowtime','Poco tiempo','LowTime'],['correct','Puzzle resuelto / acierto','Confirmation|Victory'],['wrong','Puzzle fallado','Error'],['brill','Brillante / Genial','Confirmation|GenericNotify'],['blun','Error / Error grave','Error'],['logro','Logro y metas','GenericNotify']];
 const SPACKS=[['madera','🪵 Madera (propio)'],['suave','☁️ Suave (propio)'],['bits','👾 8 bits (propio)'],['standard','Lichess estándar'],['piano','🎹 Piano'],['nes','🎮 Retro NES'],['sfx','💥 Efectos'],['woodland','🌲 Bosque'],['robot','🤖 Robot'],['futuristic','🚀 Futurista'],['lisp','🗣 Voces (inglés)']];
-function ctx(){actx=actx||new AudioContext();if(actx.state==='suspended')actx.resume();if(!OUTG){OUTG=actx.createGain();OUTG.connect(actx.destination)}OUTG.gain.value=LS.get('vol',60)/100;return actx}
+function ctx(){actx=actx||new AudioContext();if(actx.state!=='running'&&actx.state!=='closed'){const r=actx.resume();if(r&&r.catch)r.catch(()=>{})}if(!OUTG){OUTG=actx.createGain();OUTG.connect(actx.destination)}OUTG.gain.value=LS.get('vol',60)/100;return actx}
 function tone(f,t0,d,type,vol){const c=ctx(),o=c.createOscillator(),g=c.createGain();o.type=type;o.frequency.value=f;
   g.gain.setValueAtTime(vol,c.currentTime+t0);g.gain.exponentialRampToValueAtTime(.001,c.currentTime+t0+d);o.connect(g).connect(OUTG);o.start(c.currentTime+t0);o.stop(c.currentTime+t0+d)}
 let NBUF=null;function nz(t0,f,d,v,q){const c=ctx();if(!NBUF){NBUF=c.createBuffer(1,c.sampleRate*.3,c.sampleRate);const a=NBUF.getChannelData(0);for(let i=0;i<a.length;i++)a[i]=Math.random()*2-1}
@@ -2828,19 +2828,25 @@ const SYNV={
   doble:['✔ Doble nota',({T})=>{T(659,0,.12,'sine',.13);T(988,.09,.25,'sine',.12)}],
   baja:['↘ Nota baja',({T})=>{T(262,0,.16,'sine',.13);T(196,.12,.25,'sine',.12)}],
   zumbido:['⛔ Zumbido',({T})=>{T(170,0,.12,'sine',.18);T(150,.07,.1,'sine',.14)}]};
-const SBUF={};function sbuf(i){if(SBUF[i])return SBUF[i];const b=Uint8Array.from(atob(SNDB[i]),c=>c.charCodeAt(0)).buffer;return SBUF[i]=ctx().decodeAudioData(b)}
+// SBUF: promesa del sonido decodificado; SBUFR: el sonido ya listo, para tocarlo al instante (sin esperar)
+const SBUF={},SBUFR={};function sbuf(i){if(SBUF[i])return SBUF[i];const b=Uint8Array.from(atob(SNDB[i]),c=>c.charCodeAt(0)).buffer;
+  return SBUF[i]=ctx().decodeAudioData(b).then(x=>SBUFR[i]=x,e=>{delete SBUF[i];throw e})}
 const MINE={};// sonidos propios: IndexedDB
 function sdb(){return new Promise((ok,ko)=>{const r=indexedDB.open('analizador-sonidos',1);r.onupgradeneeded=()=>r.result.createObjectStore('f');r.onsuccess=()=>ok(r.result);r.onerror=ko})}
 async function sGet(k){const d=await sdb();return new Promise(ok=>{const r=d.transaction('f').objectStore('f').get(k);r.onsuccess=()=>ok(r.result||null);r.onerror=()=>ok(null)})}
 async function sPut(k,v){const d=await sdb();return new Promise(ok=>{const t=d.transaction('f','readwrite');v==null?t.objectStore('f').delete(k):t.objectStore('f').put(v,k);t.oncomplete=ok;t.onerror=ok})}
 function evPack(ev){const o=LS.get('sndEv',{});return o[ev]||LS.get('sndPack','madera')}
-async function playBuf(p,rate,vol){try{const b=await p;const c=ctx(),s=c.createBufferSource();s.buffer=b;s.playbackRate.value=rate||1;const g=c.createGain();g.gain.value=vol==null?1:vol;s.connect(g).connect(OUTG);s.start()}catch(e){}}
-function play(ev,force){if(muted&&!force)return;try{const pk=evPack(ev);if(pk==='none')return;
+function srcBuf(b,rate,vol){const c=ctx(),s=c.createBufferSource();s.buffer=b;s.playbackRate.value=rate||1;const g=c.createGain();g.gain.value=vol==null?1:vol;s.connect(g).connect(OUTG);s.start()}
+async function playBuf(p,rate,vol){try{srcBuf(await p,rate,vol)}catch(e){}}
+function play(ev,force){if(muted&&!force)return;try{const pk=evPack(ev);if(pk==='none')return;ctx();
   if(pk==='mine'){if(MINE[ev])return playBuf(MINE[ev]);if(!force)return;return}
   if(pk.startsWith('v:')){const v=SYNV[pk.slice(2)];return v&&v[1](SYNI.madera)}
   if(SYNI[pk])return SYN[ev]&&SYN[ev](SYNI[pk]);
   const S=SNDS[pk];if(!S)return;const e=SEV.find(x=>x[0]===ev);const n=e&&e[2].split('|').find(x=>S[x]!=null);if(n==null)return;
-  playBuf(sbuf(S[n]),ev==='opp'?.9:1,['move','opp','capture','castle','check','premove'].includes(ev)?1:.5)}catch(e){}}
+  const rt=ev==='opp'?.9:1,vl=['move','opp','capture','castle','check','premove'].includes(ev)?1:.5;
+  // ya decodificado: suena en el mismo instante (y dentro del toque, que algunos navegadores exigen para reactivar el audio)
+  if(SBUFR[S[n]])return srcBuf(SBUFR[S[n]],rt,vl);
+  playBuf(sbuf(S[n]),rt,vl)}catch(e){}}
 async function loadMine(){try{for(const [ev] of SEV){const f=await sGet(ev);if(f)MINE[ev]=f.arrayBuffer().then(b=>ctx().decodeAudioData(b))}}catch(e){}}
 // compatibilidad con el resto del código
 function sound(m){if(!m)return play('opp');
@@ -2848,6 +2854,12 @@ function sound(m){if(!m)return play('opp');
   play(/[+#]/.test(m.san||'')?'check':m.flags&&m.flags.includes('p')?'promote':m.flags&&/[kq]/.test(m.flags)?'castle':m.captured?'capture':mine?'move':'opp')}
 function sfx(kind){play(kind==='ok'?'correct':kind==='bad'?'wrong':kind)}
 ['pointerdown','keydown'].forEach(e=>addEventListener(e,function f(){removeEventListener(e,f,true);if(Object.values(LS.get('sndEv',{})).includes('mine'))loadMine()},true));
+// El audio se puede quedar en pausa (el navegador lo suspende, otra app usó el audio, el celular se bloqueó…).
+// Solo se puede reactivar dentro de un toque o tecla, así que en cada toque lo despertamos y dejamos listos los sonidos del paquete.
+function sndWake(){if(muted)return;try{const c=ctx();if(!sndWake.ok){sndWake.ok=1;const b=c.createBuffer(1,1,22050),s=c.createBufferSource();s.buffer=b;s.connect(c.destination);s.start()}
+  const P=new Set(SEV.map(([e])=>evPack(e)));P.forEach(pk=>{const S=SNDS[pk];if(S)Object.values(S).forEach(i=>{if(!SBUF[i])sbuf(i).catch(()=>{})})})}catch(e){}}
+['pointerdown','pointerup','touchend','keydown','click'].forEach(e=>addEventListener(e,sndWake,true));
+document.addEventListener('visibilitychange',()=>{if(!document.hidden&&actx&&actx.state!=='running'){const r=actx.resume();if(r&&r.catch)r.catch(()=>{})}});
 // ---------- Modo explorar ----------
 let exStack=[];
 function startExplore0(){
