@@ -1,10 +1,10 @@
 {
- "name": "Analizador de partidas",
- "short_name": "Ajedrez",
+ "name": "Jaque y Mate",
+ "short_name": "Jaque y Mate",
  "start_url": "./",
  "scope": "./",
  "display": "standalone",
- "background_color": "#14181a",
+ "background_color": "#0b0b0c",
  "theme_color": "#101415",
  "lang": "es",
  "icons": [
