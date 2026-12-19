@@ -256,6 +256,7 @@ select{font:inherit;font-size:16px;min-height:44px;border-radius:8px;border:1px 
 .bigsq{display:inline-block;font-size:30px;font-weight:800;min-width:2.2em;vertical-align:middle;color:var(--acc)}
 #board.nocoord .co{visibility:hidden}
 svg.clk{display:block;width:100%;height:70px;margin:6px 0;background:rgba(0,0,0,.04);border-radius:6px}
+.apf{display:flex;gap:10px;flex-wrap:wrap;align-items:center;margin:8px 0}.apf select{min-height:34px}.apres{display:flex;height:12px;width:110px;border-radius:4px;overflow:hidden;background:var(--line)}.apres i{display:block;height:100%}.apchip{display:inline-block;padding:1px 8px;border-radius:10px;font-size:12px;white-space:nowrap}.apchip.st{background:#c0504d22;color:#c0504d}.apchip.ok{background:#2f7d4f22;color:#2f7d4f}.aptip{border:1px solid var(--line);border-radius:8px;padding:8px 12px;margin:8px 0}.aptip p{margin:4px 0}#sbody td .small{white-space:nowrap}
 ol.thrl{margin:4px 0 4px 18px;padding:0}.blindl{display:inline-block;margin:4px 0;font-size:15px;letter-spacing:.3px}.cw-mist{color:#d9731f}.cw-blun{color:#c8352b}
 /* ---------- temas ---------- */
 :root{--accfg:#fff;--hdr:#1f3a2b;--hdrfg:#fff;--gbg:#403d39;--font:system-ui,-apple-system,"Segoe UI",sans-serif;--hfont:inherit;--rb:8px;--rc:10px}
@@ -804,7 +805,7 @@ const $=id=>document.getElementById(id);
 const PIECES={"wP": "data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSI0NSIgaGVpZ2h0PSI0NSI+PHBhdGggZD0iTTIyLjUgOWMtMi4yMSAwLTQgMS43OS00IDQgMCAuODkuMjkgMS43MS43OCAyLjM4QzE3LjMzIDE2LjUgMTYgMTguNTkgMTYgMjFjMCAyLjAzLjk0IDMuODQgMi40MSA1LjAzLTMgMS4wNi03LjQxIDUuNTUtNy40MSAxMy40N2gyM2MwLTcuOTItNC40MS0xMi40MS03LjQxLTEzLjQ3IDEuNDctMS4xOSAyLjQxLTMgMi40MS01LjAzIDAtMi40MS0xLjMzLTQuNS0zLjI4LTUuNjIuNDktLjY3Ljc4LTEuNDkuNzgtMi4zOCAwLTIuMjEtMS43OS00LTQtNHoiIGZpbGw9IiNmZmYiIHN0cm9rZT0iIzAwMCIgc3Ryb2tlLXdpZHRoPSIxLjUiIHN0cm9rZS1saW5lY2FwPSJyb3VuZCIvPjwvc3ZnPg==", "wB": "data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSI0NSIgaGVpZ2h0PSI0NSI+PGcgZmlsbD0ibm9uZSIgZmlsbC1ydWxlPSJldmVub2RkIiBzdHJva2U9IiMwMDAiIHN0cm9rZS13aWR0aD0iMS41IiBzdHJva2UtbGluZWNhcD0icm91bmQiIHN0cm9rZS1saW5lam9pbj0icm91bmQiPjxnIGZpbGw9IiNmZmYiIHN0cm9rZS1saW5lY2FwPSJidXR0Ij48cGF0aCBkPSJNOSAzNmMzLjM5LS45NyAxMC4xMS40MyAxMy41LTIgMy4zOSAyLjQzIDEwLjExIDEuMDMgMTMuNSAyIDAgMCAxLjY1LjU0IDMgMi0uNjguOTctMS42NS45OS0zIC41LTMuMzktLjk3LTEwLjExLjQ2LTEzLjUtMS0zLjM5IDEuNDYtMTAuMTEuMDMtMTMuNSAxLTEuMzU0LjQ5LTIuMzIzLjQ3LTMtLjUgMS4zNTQtMS45NCAzLTIgMy0yeiIvPjxwYXRoIGQ9Ik0xNSAzMmMyLjUgMi41IDEyLjUgMi41IDE1IDAgLjUtMS41IDAtMiAwLTIgMC0yLjUtMi41LTQtMi41LTQgNS41LTEuNSA2LTExLjUtNS0xNS41LTExIDQtMTAuNSAxNC01IDE1LjUgMCAwLTIuNSAxLjUtMi41IDQgMCAwLS41LjUgMCAyeiIvPjxwYXRoIGQ9Ik0yNSA4YTIuNSAyLjUgMCAxIDEtNSAwIDIuNSAyLjUgMCAxIDEgNSAweiIvPjwvZz48cGF0aCBkPSJNMTcuNSAyNmgxME0xNSAzMGgxNW0tNy41LTE0LjV2NU0yMCAxOGg1IiBzdHJva2UtbGluZWpvaW49Im1pdGVyIi8+PC9nPjwvc3ZnPg==", "wN": "data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSI0NSIgaGVpZ2h0PSI0NSI+PGcgZmlsbD0ibm9uZSIgZmlsbC1ydWxlPSJldmVub2RkIiBzdHJva2U9IiMwMDAiIHN0cm9rZS13aWR0aD0iMS41IiBzdHJva2UtbGluZWNhcD0icm91bmQiIHN0cm9rZS1saW5lam9pbj0icm91bmQiPjxwYXRoIGQ9Ik0yMiAxMGMxMC41IDEgMTYuNSA4IDE2IDI5SDE1YzAtOSAxMC02LjUgOC0yMSIgZmlsbD0iI2ZmZiIvPjxwYXRoIGQ9Ik0yNCAxOGMuMzggMi45MS01LjU1IDcuMzctOCA5LTMgMi0yLjgyIDQuMzQtNSA0LTEuMDQyLS45NCAxLjQxLTMuMDQgMC0zLTEgMCAuMTkgMS4yMy0xIDItMSAwLTQuMDAzIDEtNC00IDAtMiA2LTEyIDYtMTJzMS44OS0xLjkgMi0zLjVjLS43My0uOTk0LS41LTItLjUtMyAxLTEgMyAyLjUgMyAyLjVoMnMuNzgtMS45OTIgMi41LTNjMSAwIDEgMyAxIDMiIGZpbGw9IiNmZmYiLz48cGF0aCBkPSJNOS41IDI1LjVhLjUuNSAwIDEgMS0xIDAgLjUuNSAwIDEgMSAxIDB6bTUuNDMzLTkuNzVhLjUgMS41IDMwIDEgMS0uODY2LS41LjUgMS41IDMwIDEgMSAuODY2LjV6IiBmaWxsPSIjMDAwIi8+PC9nPjwvc3ZnPg==", "wR": "data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSI0NSIgaGVpZ2h0PSI0NSI+PGcgZmlsbD0iI2ZmZiIgZmlsbC1ydWxlPSJldmVub2RkIiBzdHJva2U9IiMwMDAiIHN0cm9rZS13aWR0aD0iMS41IiBzdHJva2UtbGluZWNhcD0icm91bmQiIHN0cm9rZS1saW5lam9pbj0icm91bmQiPjxwYXRoIGQ9Ik05IDM5aDI3di0zSDl2M3ptMy0zdi00aDIxdjRIMTJ6bS0xLTIyVjloNHYyaDVWOWg1djJoNVY5aDR2NSIgc3Ryb2tlLWxpbmVjYXA9ImJ1dHQiLz48cGF0aCBkPSJNMzQgMTRsLTMgM0gxNGwtMy0zIi8+PHBhdGggZD0iTTMxIDE3djEyLjVIMTRWMTciIHN0cm9rZS1saW5lY2FwPSJidXR0IiBzdHJva2UtbGluZWpvaW49Im1pdGVyIi8+PHBhdGggZD0iTTMxIDI5LjVsMS41IDIuNWgtMjBsMS41LTIuNSIvPjxwYXRoIGQ9Ik0xMSAxNGgyMyIgZmlsbD0ibm9uZSIgc3Ryb2tlLWxpbmVqb2luPSJtaXRlciIvPjwvZz48L3N2Zz4=", "wQ": "data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSI0NSIgaGVpZ2h0PSI0NSI+PGcgZmlsbD0iI2ZmZiIgZmlsbC1ydWxlPSJldmVub2RkIiBzdHJva2U9IiMwMDAiIHN0cm9rZS13aWR0aD0iMS41IiBzdHJva2UtbGluZWNhcD0icm91bmQiIHN0cm9rZS1saW5lam9pbj0icm91bmQiPjxwYXRoIGQ9Ik04IDEyYTIgMiAwIDEgMS00IDAgMiAyIDAgMSAxIDQgMHptMTYuNS00LjVhMiAyIDAgMSAxLTQgMCAyIDIgMCAxIDEgNCAwek00MSAxMmEyIDIgMCAxIDEtNCAwIDIgMiAwIDEgMSA0IDB6TTE2IDguNWEyIDIgMCAxIDEtNCAwIDIgMiAwIDEgMSA0IDB6TTMzIDlhMiAyIDAgMSAxLTQgMCAyIDIgMCAxIDEgNCAweiIvPjxwYXRoIGQ9Ik05IDI2YzguNS0xLjUgMjEtMS41IDI3IDBsMi0xMi03IDExVjExbC01LjUgMTMuNS0zLTE1LTMgMTUtNS41LTE0VjI1TDcgMTRsMiAxMnoiIHN0cm9rZS1saW5lY2FwPSJidXR0Ii8+PHBhdGggZD0iTTkgMjZjMCAyIDEuNSAyIDIuNSA0IDEgMS41IDEgMSAuNSAzLjUtMS41IDEtMS41IDIuNS0xLjUgMi41LTEuNSAxLjUuNSAyLjUuNSAyLjUgNi41IDEgMTYuNSAxIDIzIDAgMCAwIDEuNS0xIDAtMi41IDAgMCAuNS0xLjUtMS0yLjUtLjUtMi41LS41LTIgLjUtMy41IDEtMiAyLjUtMiAyLjUtNC04LjUtMS41LTE4LjUtMS41LTI3IDB6IiBzdHJva2UtbGluZWNhcD0iYnV0dCIvPjxwYXRoIGQ9Ik0xMS41IDMwYzMuNS0xIDE4LjUtMSAyMiAwTTEyIDMzLjVjNi0xIDE1LTEgMjEgMCIgZmlsbD0ibm9uZSIvPjwvZz48L3N2Zz4=", "wK": "data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSI0NSIgaGVpZ2h0PSI0NSI+PGcgZmlsbD0ibm9uZSIgZmlsbC1ydWxlPSJldmVub2RkIiBzdHJva2U9IiMwMDAiIHN0cm9rZS13aWR0aD0iMS41IiBzdHJva2UtbGluZWNhcD0icm91bmQiIHN0cm9rZS1saW5lam9pbj0icm91bmQiPjxwYXRoIGQ9Ik0yMi41IDExLjYzVjZNMjAgOGg1IiBzdHJva2UtbGluZWpvaW49Im1pdGVyIi8+PHBhdGggZD0iTTIyLjUgMjVzNC41LTcuNSAzLTEwLjVjMCAwLTEtMi41LTMtMi41cy0zIDIuNS0zIDIuNWMtMS41IDMgMyAxMC41IDMgMTAuNSIgZmlsbD0iI2ZmZiIgc3Ryb2tlLWxpbmVjYXA9ImJ1dHQiIHN0cm9rZS1saW5lam9pbj0ibWl0ZXIiLz48cGF0aCBkPSJNMTEuNSAzN2M1LjUgMy41IDE1LjUgMy41IDIxIDB2LTdzOS00LjUgNi0xMC41Yy00LTYuNS0xMy41LTMuNS0xNiA0VjI3di0zLjVjLTMuNS03LjUtMTMtMTAuNS0xNi00LTMgNiA1IDEwIDUgMTBWMzd6IiBmaWxsPSIjZmZmIi8+PHBhdGggZD0iTTExLjUgMzBjNS41LTMgMTUuNS0zIDIxIDBtLTIxIDMuNWM1LjUtMyAxNS41LTMgMjEgMG0tMjEgMy41YzUuNS0zIDE1LjUtMyAyMSAwIi8+PC9nPjwvc3ZnPg==", "bP": "data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSI0NSIgaGVpZ2h0PSI0NSI+PHBhdGggZD0iTTIyLjUgOWMtMi4yMSAwLTQgMS43OS00IDQgMCAuODkuMjkgMS43MS43OCAyLjM4QzE3LjMzIDE2LjUgMTYgMTguNTkgMTYgMjFjMCAyLjAzLjk0IDMuODQgMi40MSA1LjAzLTMgMS4wNi03LjQxIDUuNTUtNy40MSAxMy40N2gyM2MwLTcuOTItNC40MS0xMi40MS03LjQxLTEzLjQ3IDEuNDctMS4xOSAyLjQxLTMgMi40MS01LjAzIDAtMi40MS0xLjMzLTQuNS0zLjI4LTUuNjIuNDktLjY3Ljc4LTEuNDkuNzgtMi4zOCAwLTIuMjEtMS43OS00LTQtNHoiIHN0cm9rZT0iIzAwMCIgc3Ryb2tlLXdpZHRoPSIxLjUiIHN0cm9rZS1saW5lY2FwPSJyb3VuZCIvPjwvc3ZnPg==", "bB": "data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSI0NSIgaGVpZ2h0PSI0NSI+PGcgZmlsbD0ibm9uZSIgZmlsbC1ydWxlPSJldmVub2RkIiBzdHJva2U9IiMwMDAiIHN0cm9rZS13aWR0aD0iMS41IiBzdHJva2UtbGluZWNhcD0icm91bmQiIHN0cm9rZS1saW5lam9pbj0icm91bmQiPjxnIGZpbGw9IiMwMDAiIHN0cm9rZS1saW5lY2FwPSJidXR0Ij48cGF0aCBkPSJNOSAzNmMzLjM5LS45NyAxMC4xMS40MyAxMy41LTIgMy4zOSAyLjQzIDEwLjExIDEuMDMgMTMuNSAyIDAgMCAxLjY1LjU0IDMgMi0uNjguOTctMS42NS45OS0zIC41LTMuMzktLjk3LTEwLjExLjQ2LTEzLjUtMS0zLjM5IDEuNDYtMTAuMTEuMDMtMTMuNSAxLTEuMzU0LjQ5LTIuMzIzLjQ3LTMtLjUgMS4zNTQtMS45NCAzLTIgMy0yeiIvPjxwYXRoIGQ9Ik0xNSAzMmMyLjUgMi41IDEyLjUgMi41IDE1IDAgLjUtMS41IDAtMiAwLTIgMC0yLjUtMi41LTQtMi41LTQgNS41LTEuNSA2LTExLjUtNS0xNS41LTExIDQtMTAuNSAxNC01IDE1LjUgMCAwLTIuNSAxLjUtMi41IDQgMCAwLS41LjUgMCAyeiIvPjxwYXRoIGQ9Ik0yNSA4YTIuNSAyLjUgMCAxIDEtNSAwIDIuNSAyLjUgMCAxIDEgNSAweiIvPjwvZz48cGF0aCBkPSJNMTcuNSAyNmgxME0xNSAzMGgxNW0tNy41LTE0LjV2NU0yMCAxOGg1IiBzdHJva2U9IiNlY2VjZWMiIHN0cm9rZS1saW5lam9pbj0ibWl0ZXIiLz48L2c+PC9zdmc+", "bN": "data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSI0NSIgaGVpZ2h0PSI0NSI+PGcgZmlsbD0ibm9uZSIgZmlsbC1ydWxlPSJldmVub2RkIiBzdHJva2U9IiMwMDAiIHN0cm9rZS13aWR0aD0iMS41IiBzdHJva2UtbGluZWNhcD0icm91bmQiIHN0cm9rZS1saW5lam9pbj0icm91bmQiPjxwYXRoIGQ9Ik0yMiAxMGMxMC41IDEgMTYuNSA4IDE2IDI5SDE1YzAtOSAxMC02LjUgOC0yMSIgZmlsbD0iIzAwMCIvPjxwYXRoIGQ9Ik0yNCAxOGMuMzggMi45MS01LjU1IDcuMzctOCA5LTMgMi0yLjgyIDQuMzQtNSA0LTEuMDQyLS45NCAxLjQxLTMuMDQgMC0zLTEgMCAuMTkgMS4yMy0xIDItMSAwLTQuMDAzIDEtNC00IDAtMiA2LTEyIDYtMTJzMS44OS0xLjkgMi0zLjVjLS43My0uOTk0LS41LTItLjUtMyAxLTEgMyAyLjUgMyAyLjVoMnMuNzgtMS45OTIgMi41LTNjMSAwIDEgMyAxIDMiIGZpbGw9IiMwMDAiLz48cGF0aCBkPSJNOS41IDI1LjVhLjUuNSAwIDEgMS0xIDAgLjUuNSAwIDEgMSAxIDB6bTUuNDMzLTkuNzVhLjUgMS41IDMwIDEgMS0uODY2LS41LjUgMS41IDMwIDEgMSAuODY2LjV6IiBmaWxsPSIjZWNlY2VjIiBzdHJva2U9IiNlY2VjZWMiLz48cGF0aCBkPSJNMjQuNTUgMTAuNGwtLjQ1IDEuNDUuNS4xNWMzLjE1IDEgNS42NSAyLjQ5IDcuOSA2Ljc1UzM1Ljc1IDI5LjA2IDM1LjI1IDM5bC0uMDUuNWgyLjI1bC4wNS0uNWMuNS0xMC4wNi0uODgtMTYuODUtMy4yNS0yMS4zNC0yLjM3LTQuNDktNS43OS02LjY0LTkuMTktNy4xNmwtLjUxLS4xeiIgZmlsbD0iI2VjZWNlYyIgc3Ryb2tlPSJub25lIi8+PC9nPjwvc3ZnPg==", "bR": "data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSI0NSIgaGVpZ2h0PSI0NSI+PGcgZmlsbC1ydWxlPSJldmVub2RkIiBzdHJva2U9IiMwMDAiIHN0cm9rZS13aWR0aD0iMS41IiBzdHJva2UtbGluZWNhcD0icm91bmQiIHN0cm9rZS1saW5lam9pbj0icm91bmQiPjxwYXRoIGQ9Ik05IDM5aDI3di0zSDl2M3ptMy41LTdsMS41LTIuNWgxN2wxLjUgMi41aC0yMHptLS41IDR2LTRoMjF2NEgxMnoiIHN0cm9rZS1saW5lY2FwPSJidXR0Ii8+PHBhdGggZD0iTTE0IDI5LjV2LTEzaDE3djEzSDE0eiIgc3Ryb2tlLWxpbmVjYXA9ImJ1dHQiIHN0cm9rZS1saW5lam9pbj0ibWl0ZXIiLz48cGF0aCBkPSJNMTQgMTYuNUwxMSAxNGgyM2wtMyAyLjVIMTR6TTExIDE0VjloNHYyaDVWOWg1djJoNVY5aDR2NUgxMXoiIHN0cm9rZS1saW5lY2FwPSJidXR0Ii8+PHBhdGggZD0iTTEyIDM1LjVoMjFtLTIwLTRoMTltLTE4LTJoMTdtLTE3LTEzaDE3TTExIDE0aDIzIiBmaWxsPSJub25lIiBzdHJva2U9IiNlY2VjZWMiIHN0cm9rZS13aWR0aD0iMSIgc3Ryb2tlLWxpbmVqb2luPSJtaXRlciIvPjwvZz48L3N2Zz4=", "bQ": "data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSI0NSIgaGVpZ2h0PSI0NSI+PGcgZmlsbC1ydWxlPSJldmVub2RkIiBzdHJva2U9IiMwMDAiIHN0cm9rZS13aWR0aD0iMS41IiBzdHJva2UtbGluZWNhcD0icm91bmQiIHN0cm9rZS1saW5lam9pbj0icm91bmQiPjxnIHN0cm9rZT0ibm9uZSI+PGNpcmNsZSBjeD0iNiIgY3k9IjEyIiByPSIyLjc1Ii8+PGNpcmNsZSBjeD0iMTQiIGN5PSI5IiByPSIyLjc1Ii8+PGNpcmNsZSBjeD0iMjIuNSIgY3k9IjgiIHI9IjIuNzUiLz48Y2lyY2xlIGN4PSIzMSIgY3k9IjkiIHI9IjIuNzUiLz48Y2lyY2xlIGN4PSIzOSIgY3k9IjEyIiByPSIyLjc1Ii8+PC9nPjxwYXRoIGQ9Ik05IDI2YzguNS0xLjUgMjEtMS41IDI3IDBsMi41LTEyLjVMMzEgMjVsLS4zLTE0LjEtNS4yIDEzLjYtMy0xNC41LTMgMTQuNS01LjItMTMuNkwxNCAyNSA2LjUgMTMuNSA5IDI2eiIgc3Ryb2tlLWxpbmVjYXA9ImJ1dHQiLz48cGF0aCBkPSJNOSAyNmMwIDIgMS41IDIgMi41IDQgMSAxLjUgMSAxIC41IDMuNS0xLjUgMS0xLjUgMi41LTEuNSAyLjUtMS41IDEuNS41IDIuNS41IDIuNSA2LjUgMSAxNi41IDEgMjMgMCAwIDAgMS41LTEgMC0yLjUgMCAwIC41LTEuNS0xLTIuNS0uNS0yLjUtLjUtMiAuNS0zLjUgMS0yIDIuNS0yIDIuNS00LTguNS0xLjUtMTguNS0xLjUtMjcgMHoiIHN0cm9rZS1saW5lY2FwPSJidXR0Ii8+PHBhdGggZD0iTTExIDM4LjVhMzUgMzUgMSAwIDAgMjMgMCIgZmlsbD0ibm9uZSIgc3Ryb2tlLWxpbmVjYXA9ImJ1dHQiLz48cGF0aCBkPSJNMTEgMjlhMzUgMzUgMSAwIDEgMjMgMG0tMjEuNSAyLjVoMjBtLTIxIDNhMzUgMzUgMSAwIDAgMjIgMG0tMjMgM2EzNSAzNSAxIDAgMCAyNCAwIiBmaWxsPSJub25lIiBzdHJva2U9IiNlY2VjZWMiLz48L2c+PC9zdmc+", "bK": "data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSI0NSIgaGVpZ2h0PSI0NSI+PGcgZmlsbD0ibm9uZSIgZmlsbC1ydWxlPSJldmVub2RkIiBzdHJva2U9IiMwMDAiIHN0cm9rZS13aWR0aD0iMS41IiBzdHJva2UtbGluZWNhcD0icm91bmQiIHN0cm9rZS1saW5lam9pbj0icm91bmQiPjxwYXRoIGQ9Ik0yMi41IDExLjYzVjYiIHN0cm9rZS1saW5lam9pbj0ibWl0ZXIiLz48cGF0aCBkPSJNMjIuNSAyNXM0LjUtNy41IDMtMTAuNWMwIDAtMS0yLjUtMy0yLjVzLTMgMi41LTMgMi41Yy0xLjUgMyAzIDEwLjUgMyAxMC41IiBmaWxsPSIjMDAwIiBzdHJva2UtbGluZWNhcD0iYnV0dCIgc3Ryb2tlLWxpbmVqb2luPSJtaXRlciIvPjxwYXRoIGQ9Ik0xMS41IDM3YzUuNSAzLjUgMTUuNSAzLjUgMjEgMHYtN3M5LTQuNSA2LTEwLjVjLTQtNi41LTEzLjUtMy41LTE2IDRWMjd2LTMuNWMtMy41LTcuNS0xMy0xMC41LTE2LTQtMyA2IDUgMTAgNSAxMFYzN3oiIGZpbGw9IiMwMDAiLz48cGF0aCBkPSJNMjAgOGg1IiBzdHJva2UtbGluZWpvaW49Im1pdGVyIi8+PHBhdGggZD0iTTMyIDI5LjVzOC41LTQgNi4wMy05LjY1QzM0LjE1IDE0IDI1IDE4IDIyLjUgMjQuNWwuMDEgMi4xLS4wMS0yLjFDMjAgMTggOS45MDYgMTQgNi45OTcgMTkuODVjLTIuNDk3IDUuNjUgNC44NTMgOSA0Ljg1MyA5IiBzdHJva2U9IiNlY2VjZWMiLz48cGF0aCBkPSJNMTEuNSAzMGM1LjUtMyAxNS41LTMgMjEgMG0tMjEgMy41YzUuNS0zIDE1LjUtMyAyMSAwbS0yMSAzLjVjNS41LTMgMTUuNS0zIDIxIDAiIHN0cm9rZT0iI2VjZWNlYyIvPjwvZz48L3N2Zz4="};
 // la explicación detallada vive dentro del globo del entrenador, debajo de su mensaje
 // número de versión (lo pone tools/build_web.py en cada actualización)
-const APPVER='1.1.22';
+const APPVER='1.1.23';
 document.body.insertAdjacentHTML('beforeend',`<div id="ver" title="Versión de la app">v${APPVER}</div>`);
 const CUR=document.createElement('div');CUR.id='cur';
 CUR.addEventListener('click',e=>{if(!e.target.closest('.jtog'))return;e.stopPropagation();JERGA=!JERGA;try{localStorage.setItem('jerga',JERGA?'1':'0')}catch(x){}drawAnalysis();if(!view&&an&&idx>0&&!(an.ia&&an.ia[idx-1]))coach()});
@@ -950,7 +951,7 @@ var PZN='',CURPGN='';function load(pgn){PZN='';LASTG=null;
   // tiempo usado en cada jugada (si el PGN trae los relojes)
   TIME=null;{const tc=String(meta.TimeControl||''),mm=tc.match(/^(\d+)(?:\+(\d+(?:\.\d+)?))?$/);
     if(mm&&clkRaw.length>=hist.length-1&&hist.length){const base=+mm[1],inc=+(mm[2]||0);
-      TIME={base,inc,spent:hist.map((_,i)=>i<clkRaw.length?Math.max(0,(i<2?base:clkRaw[i-2])-clkRaw[i]+(i<2?(clkRaw[i]>base?inc:0):inc)):null)}}}
+      TIME={base,inc,left:hist.map((_,i)=>i<clkRaw.length?clkRaw[i]:null),spent:hist.map((_,i)=>i<clkRaw.length?Math.max(0,(i<2?base:clkRaw[i-2])-clkRaw[i]+(i<2?(clkRaw[i]>base?inc:0):inc)):null)}}}
   const r=new Chess(meta.FEN||undefined);fens=[r.fen()];
   for(const m of hist){r.move(m.san,{sloppy:true});fens.push(r.fen())}
   idx=0;an=null;setTimeout(renderOpenings,0);$('sum').innerHTML='';$('movc').classList.remove('done');drawGraph();$('amsg').textContent='Pulsa "Analizar partida" para evaluar cada jugada.';list();draw();
@@ -987,9 +988,9 @@ function gameWhen(m){m=m||{};const d=(m.UTCDate||'').replace(/\./g,'-'),t=m.UTCT
 const fmtT=x=>x==null?'?':x<60?`${x<10?x.toFixed(1):Math.round(x)} s`:`${Math.floor(x/60)} min ${Math.round(x%60)} s`;
 // ⚡ = error jugado muy rápido · 🐢 = pensaste muchísimo
 function timeFlag(i){if(!TIME||TIME.spent[i]==null)return '';const t=TIME.spent[i],m=an&&an.moves[i];
-  if(m&&['inac','mist','blun'].includes(m.cat)&&t<=Math.max(2,TIME.base*.01))return 'fast';
+  if(m&&['inac','mist','blun'].includes(m.cat)){const b=clkBefore(i);if(b!=null&&b<=lowLim())return 'low';if(t<=fastLim(hist[i].color))return 'fast'}
   if(t>=Math.max(20,TIME.base*.08))return 'slow';return ''}
-const timeTag=i=>{const f=timeFlag(i);return f==='fast'?`<span class="tt" title="Jugada en ${fmtT(TIME.spent[i])}: te apuraste">⚡</span>`:f==='slow'?`<span class="tt" title="Pensaste ${fmtT(TIME.spent[i])}">🐢</span>`:''};
+const timeTag=i=>{const f=timeFlag(i);return f==='low'?`<span class="tt" title="Te quedaban ${fmtT(clkBefore(i))} en el reloj: apuro de tiempo">⏳</span>`:f==='fast'?`<span class="tt" title="Jugada en ${fmtT(TIME.spent[i])}: te apuraste">⚡</span>`:f==='slow'?`<span class="tt" title="Pensaste ${fmtT(TIME.spent[i])}">🐢</span>`:''};
 function tagOf(i){const m=an&&an.moves[i];if(!m)return '';const c=CATS[dcat(m)];return `<span class="tag ${c[2]}" title="${c[1]}">${c[0]}</span>`}
 let engines=null,engineName='';
 // el servidor del PC solo se busca cuando la página se abre en el mismo computador (o desde servidor.py);
@@ -1473,7 +1474,8 @@ function drawAnalysis(){
     }
     if(!rv&&p.best&&p.best!=='(none)'&&!ex.bad){const rs=uciToSan(fens[idx],p.best);if(rs)t+=`<div class="sec line">Ahora el rival seguramente juega <b>${esc(es(rs))}</b> (flecha roja).</div>`}
     if(TIME&&TIME.spent[idx-1]!=null){const f=timeFlag(idx-1),ts=fmtT(TIME.spent[idx-1]);
-      if(f==='fast')t+=`<div class="sec line">⚡ ${mine?`Jugaste esto en ${ts}: te apuraste. Con unos segundos más quizá lo veías.`:`Tu rival jugó esto en ${ts}: se apuró.`}</div>`;
+      if(f==='low')t+=`<div class="sec line">⏳ ${mine?`Te quedaban solo ${fmtT(clkBefore(idx-1))} en el reloj: con tan poco tiempo cuesta ver todo. Para llegar con más reloj, juega más rápido la apertura y las jugadas obvias.`:`A tu rival le quedaban ${fmtT(clkBefore(idx-1))}: estaba apurado de tiempo.`}</div>`;
+      else if(f==='fast')t+=`<div class="sec line">⚡ ${mine?`Jugaste esto en ${ts}: te apuraste. Con unos segundos más quizá lo veías.`:`Tu rival jugó esto en ${ts}: se apuró.`}</div>`;
       else if(f==='slow')t+=`<div class="sec line">🐢 ${mine?`Pensaste ${ts} esta jugada${m.isBest||['best','exc','great','brill'].includes(m.cat)?' y valió la pena.':'. Ojo con el reloj: si es una posición sencilla, decide más rápido.'}`:`Tu rival pensó ${ts}.`}</div>`;}
     t+=`<div class="sec line">${sit}</div>`;
     const det=[`Evaluación: <b>${fmt(p.cp,p.sc)}</b> (positivo = ventaja de blancas)`];
@@ -2832,7 +2834,7 @@ function saveGame(){
   const kinds={},kindAt={};
   an.moves.forEach((m,i)=>{if(m.white===myW&&['inac','mist','blun'].includes(m.cat)){errs[phaseOf(i)]++;
     try{const k=explain(i).K[0];if(k){kinds[k]=(kinds[k]||0)+1;kindAt[i]=k}}catch(e){}}});
-  const H=LS.get('historial',{});if(!H[key])dg('game');H[key]={date,acc:+acc.toFixed(1),elo:gameElo(myW),r,fam,errs,kinds,vs:myW?meta.Black:meta.White,color:myW?'w':'b',src:/lichess/i.test((meta.Site||'')+(meta.Link||''))?'Lichess':/chess\.com/i.test((meta.Site||'')+(meta.Link||''))?'Chess.com':meta.Site?'PGN':''};LS.set('historial',H);
+  const H=LS.get('historial',{});if(!H[key])dg('game');H[key]={clk:clkSave(myW),date,acc:+acc.toFixed(1),elo:gameElo(myW),r,fam,errs,kinds,vs:myW?meta.Black:meta.White,color:myW?'w':'b',src:/lichess/i.test((meta.Site||'')+(meta.Link||''))?'Lichess':/chess\.com/i.test((meta.Site||'')+(meta.Link||''))?'Chess.com':meta.Site?'PGN':''};LS.set('historial',H);
   const P=LS.get('puzzles',{});
   an.moves.forEach((m,i)=>{if(m.white===myW&&['mist','blun'].includes(m.cat)&&m.best){const id=fens[i];
     const extra={prevFen:i>0?fens[i-1]:null,prev:i>0?hist[i-1].from+hist[i-1].to+(hist[i-1].promotion||''):null,playedU:hist[i].from+hist[i].to+(hist[i].promotion||'')};
@@ -2992,7 +2994,7 @@ async function importAll(onProg){const PF=LS.get('perfiles',{})||{},raw0=(localS
   if(!list.length)throw new Error('Primero guarda tu usuario en el panel "Partidas".');
   const T=LS.get('todas',{user:'',g:{},done:[]}),sig=list.join('|');
   if(T.user!==sig&&!(T.user&&sig.split('|').includes(T.user))){T.g={};T.done=[]}
-  T.user=sig;if(T.v!==2){T.v=2;T.done=[]}
+  T.user=sig;if(T.v!==3){T.v=3;T.done=[]}
   for(const raw of list){const li=raw.startsWith('li:'),u=li?raw.slice(3):raw,lc=u.toLowerCase();
   if(li){onProg('Descargando tus partidas de Lichess (puede tardar un minuto)…');
     const r=await fetch(`https://lichess.org/api/games/user/${encodeURIComponent(u)}?max=2000&moves=true&opening=true&accuracy=true`,{headers:{Accept:'application/x-ndjson'}});
@@ -3001,7 +3003,7 @@ async function importAll(onProg){const PF=LS.get('perfiles',{})||{},raw0=(localS
       if(!g||(g.variant&&g.variant!=='standard')||['aborted','noStart','created','started'].includes(g.status))continue;
       const pw=g.players&&g.players.white,c=pw&&pw.user&&pw.user.name.toLowerCase()===lc?'w':'b',P=g.players[c==='w'?'white':'black']||{};
       const t=Math.round((g.createdAt||0)/1000);
-      T.g['li'+g.id]={t,c,r:g.winner?(g.winner===(c==='w'?'white':'black')?'v':'d'):'t',op:g.opening?esName(g.opening.name.split(':')[0]):'Sin nombre',tc:g.speed||'',me:P.rating||null,acc:P.analysis&&P.analysis.accuracy!=null?P.analysis.accuracy:null,mv:(g.moves||'').split(' ').slice(0,16).join(' ')}}
+      T.g['li'+g.id]={t,c,r:g.winner?(g.winner===(c==='w'?'white':'black')?'v':'d'):'t',op:g.opening?esName(g.opening.name.split(':')[0]):'Sin nombre',tc:g.speed||'',e:g.status==='outoftime'&&g.winner?(g.winner===(c==='w'?'white':'black')?'g':'p'):'',me:P.rating||null,acc:P.analysis&&P.analysis.accuracy!=null?P.analysis.accuracy:null,mv:(g.moves||'').split(' ').slice(0,16).join(' ')}}
   }else{const a=await fetch(`https://api.chess.com/pub/player/${encodeURIComponent(u)}/games/archives`);
     if(a.status===404)throw new Error('No encontré ese usuario en Chess.com.');if(!a.ok)throw new Error('Chess.com respondió con un error ('+a.status+').');
     const arch=(await a.json()).archives||[];let k=0;
@@ -3010,7 +3012,7 @@ async function importAll(onProg){const PF=LS.get('perfiles',{})||{},raw0=(localS
       const r=await fetch(url);if(!r.ok)continue;
       for(const g of (await r.json()).games||[]){if(!g.pgn||(g.rules&&g.rules!=='chess'))continue;
         const c=g.white.username.toLowerCase()===lc?'w':'b',P=c==='w'?g.white:g.black;
-        T.g[g.url]={t:g.end_time,c,r:P.result==='win'?'v':DRAWS.includes(P.result)?'t':'d',op:openingOfPgn(g.pgn),tc:g.time_class||'',me:P.rating||null,acc:g.accuracies?g.accuracies[c==='w'?'white':'black']:null,mv:pgnMoves(g.pgn)}}
+        T.g[g.url]={t:g.end_time,c,r:P.result==='win'?'v':DRAWS.includes(P.result)?'t':'d',op:openingOfPgn(g.pgn),tc:g.time_class||'',e:P.result==='timeout'?'p':(c==='w'?g.black:g.white).result==='timeout'?'g':'',me:P.rating||null,acc:g.accuracies?g.accuracies[c==='w'?'white':'black']:null,mv:pgnMoves(g.pgn)}}
       if(!cur&&!T.done.includes(url))T.done.push(url);LS.set('todas',T)}}
   }
   LS.set('todas',T);return Object.keys(T.g).length}
@@ -3527,22 +3529,25 @@ $('coach').addEventListener('click',e=>{const b=e.target.closest('button');if(!b
 $('trainbtn').onclick=showTrain;updTrainBtn();
 
 // --- análisis del reloj de la partida
-function showClock(){if(!an||!TIME)return;const myW=!flipped,M=[];
-  an.moves.forEach((m,i)=>{if(m.white===myW&&TIME.spent[i]!=null)M.push({i,t:TIME.spent[i],cat:m.cat})});if(!M.length)return;
+function showClock(){if(!an||!TIME)return;const myW=!flipped,S=clkStats(myW);if(!S)return;const M=S.M;
   const mx=Math.max(...M.map(x=>x.t),1),W=M.length,col=c=>c==='blun'?'#ca3431':c==='mist'?'#e6812c':c==='inac'?'#e0b43a':'#9aa59b';
   const bars=M.map((x,k)=>{const h=Math.max(1.5,Math.sqrt(x.t/mx)*56);return `<rect x="${k+.12}" y="${60-h}" width=".76" height="${h}" fill="${col(x.cat)}"><title>${Math.floor(x.i/2)+1}. ${esc(es(hist[x.i].san))}: ${fmtT(x.t)}</title></rect>`}).join('');
-  const tot=M.reduce((s,x)=>s+x.t,0),avg=tot/M.length,errs=M.filter(x=>['inac','mist','blun'].includes(x.cat));
-  const fast=errs.filter(x=>x.t<=Math.max(3,avg*.35)),slow=M.filter(x=>x.t>=Math.max(20,avg*3)),slowBad=slow.filter(x=>['mist','blun'].includes(x.cat));
-  const ph={apertura:0,'medio juego':0,final:0};M.forEach(x=>ph[phaseOf(x.i)]+=x.t);
-  const L=M.slice().sort((a,b)=>b.t-a.t)[0],pct=k=>Math.round(ph[k]/tot*100);
-  const fastAll=M.filter(x=>x.t<=Math.max(3,avg*.35)),fastErrPct=fastAll.length?Math.round(fast.length/fastAll.length*100):0;
-  let tip=fast.length>=2?`Tus errores vienen sobre todo de <b>jugar rápido</b>: ${fast.length} de ${errs.length}. Antes de mover, mira 5 segundos qué puede hacer tu rival.`
-    :slowBad.length?`Pensaste mucho y aun así fallaste en ${slowBad.length} ${slowBad.length>1?'jugadas':'jugada'}: cuando dudes mucho, elige la jugada más segura.`
+  // reloj que le quedaba a cada uno, jugada a jugada
+  let lines='';if(TIME.left&&TIME.left.some(v=>v!=null)){const n=hist.length,top=Math.max(TIME.base,...TIME.left.filter(v=>v!=null)),X=i=>(i+1)/n*300,Y=v=>58-v/top*54;
+    const pl=c=>[`0,${Y(TIME.base)}`,...TIME.left.map((v,i)=>v==null||hist[i].color!==c?'':X(i)+','+Y(v)).filter(Boolean)].join(' ');
+    const me=myW?'w':'b',lw=Y(lowLim());
+    lines=`<span class="line">Reloj que les quedaba: <b style="color:#2f7d4f">tú</b> · <b style="color:#8a8f95">tu rival</b>. La zona roja es apuro de tiempo.</span><svg class="clk" viewBox="0 0 300 60" preserveAspectRatio="none"><rect x="0" y="${lw}" width="300" height="${60-lw}" fill="#ca3431" opacity=".12"/><polyline fill="none" stroke="#8a8f95" stroke-width="1.5" vector-effect="non-scaling-stroke" points="${pl(me==='w'?'b':'w')}"/><polyline fill="none" stroke="#2f7d4f" stroke-width="2.5" vector-effect="non-scaling-stroke" points="${pl(me)}"/></svg>`}
+  const L=M.slice().sort((a,b)=>b.t-a.t)[0],pct=k=>S.tot?Math.round(S.ph[k]/S.tot*100):0,nm=i=>`${Math.floor(i/2)+1}${hist[i].color==='w'?'.':'...'} ${es(hist[i].san)}`;
+  const R=M.filter(x=>x.f==='fast'||x.f==='low');
+  let tip=S.fast>=2&&S.fast>=S.errs/2?`<b>Te apuraste:</b> ${S.fast} de tus ${S.errs} fallos fueron jugadas hechas muy rápido (menos de ${fmtT(S.fl)}, cuando tu ritmo normal era ${fmtT(S.avg)}). Antes de mover, mira 5 segundos qué puede hacer tu rival.`
+    :S.low>=2?`<b>Te quedaste sin reloj:</b> ${S.low} de tus ${S.errs} fallos llegaron con menos de ${fmtT(lowLim())} en el reloj. Juega más rápido la apertura para tener tiempo al final.`
+    :S.slowBad?`Pensaste mucho y aun así fallaste en ${S.slowBad} ${S.slowBad>1?'jugadas':'jugada'}: cuando dudes mucho, elige la jugada más segura.`
     :pct('apertura')>40?'Gastaste mucho tiempo en la apertura: aprender tus aperturas te ahorrará reloj para el medio juego.'
-    :errs.length?'Tu reparto del tiempo fue razonable: tus fallos no se deben al reloj.':'¡Buen uso del reloj y sin fallos!';
-  puzSay(`<b>⏱ Tu reloj en esta partida</b> <span class="line">Cada barra es una jugada tuya (más alta = más tiempo). Colores: rojo error grave, naranja error, amarillo imprecisión.</span>
-  <svg class="clk" viewBox="0 0 ${W} 60" preserveAspectRatio="none">${bars}</svg>
-  <span class="line">Media: ${fmtT(avg)} por jugada · Pensaste más en ${Math.floor(L.i/2)+1}. ${esc(es(hist[L.i].san))} (${fmtT(L.t)}) · Tiempo: apertura ${pct('apertura')}%, medio juego ${pct('medio juego')}%, final ${pct('final')}%${fastAll.length?` · De tus jugadas rápidas, ${fastErrPct}% fueron fallos`:''}.</span><br>${tip}`,'<button data-c="vsback">Volver al resumen</button>')}
+    :S.errs?'Tu reparto del tiempo fue razonable: tus fallos no se deben al reloj.':'¡Buen uso del reloj y sin fallos!';
+  puzSay(`<b>⏱ Tu reloj en esta partida</b> <span class="line">Cada barra es una jugada tuya (más alta = más tiempo). Rojo error grave, naranja error, amarillo imprecisión.</span>
+  <svg class="clk" viewBox="0 0 ${W} 60" preserveAspectRatio="none">${bars}</svg>${lines}
+  <span class="line">Media: ${fmtT(S.avg)} por jugada · Pensaste más en ${esc(nm(L.i))} (${fmtT(L.t)}) · Tiempo: apertura ${pct('apertura')}%, medio juego ${pct('medio juego')}%, final ${pct('final')}%.</span><br>${tip}
+  ${R.length?`<div class="lessons">${R.map(x=>{const c=CATS[dcat(an.moves[x.i])];return `<button data-c="kgo" data-to="${x.i+1}">${x.f==='low'?'⏳':'⚡'} ${esc(nm(x.i))} <span class="tag ${c[2]}">${c[0]}</span> ${x.f==='low'?`te quedaban ${fmtT(clkBefore(x.i))}`:`la jugaste en ${fmtT(x.t)}`}</button>`}).join('')}</div>`:''}`,'<button data-c="vsback">Volver al resumen</button>')}
 
 // ================= Revisión al estilo de las grandes webs (diseño propio) =================
 // --- Elo estimado de una partida a partir de la precisión (aproximado)
@@ -3604,6 +3609,8 @@ function takeaways(){const myW=!flipped,me=myW?'w':'b',T=[];
   if(misses.length)T.push(['✗','A mejorar',`Tu rival se equivocó y <b>no lo aprovechaste ${misses.length>1?misses.length+' veces':'en '+esc(nm(misses[0].i))}</b>. Después de cada jugada del rival, pregúntate: «¿qué dejó sin defender?»`,misses[0].i+1]);
   else if(top&&KINDS[top[0]])T.push(['🎯','A mejorar',`<b>${KINDS[top[0]][0]}</b> (por ejemplo en ${esc(nm(at[top[0]]))}). ${KINDS[top[0]][1]}`,at[top[0]]+1]);
   else{const P=phaseAcc(myW),wp=Object.entries(P).filter(([,v])=>v).sort((x,y)=>x[1].a-y[1].a)[0];if(wp)T.push(['🎯','A mejorar',`Tu fase más floja fue <b>${wp[0]}</b> (precisión ${wp[1].a.toFixed(0)}).`,0])}
+  try{const C=TIME&&clkStats(myW);if(C&&C.errs&&(C.fast+C.low)>=2&&(C.fast+C.low)*2>=C.errs){const f=C.M.find(x=>x.f==='fast'||x.f==='low');
+    T.push(['⏱','Tu reloj',C.fast>=C.low?`<b>${C.fast} de tus ${C.errs} fallos</b> fueron por jugar muy rápido.`:`<b>${C.low} de tus ${C.errs} fallos</b> llegaron con muy poco reloj.`,f?f.i+1:null,['Ver tu reloj','clk','']])}}catch(e){}
   // qué practicar
   const k=top&&top[0],P=phaseAcc(myW),weak=Object.entries(P).filter(([,v])=>v).sort((x,y)=>x[1].a-y[1].a)[0];
   let pr;
@@ -4130,6 +4137,95 @@ $('sbody').addEventListener('click',e=>{const b=e.target.closest('[data-st]');if
     const R=$('sbody').querySelector('[data-p="res"]'),X=$('sbody').querySelector('[data-p="x"]');R.classList.toggle('hid',k!=='res');X.classList.toggle('hid',k==='res');
     const f=STABS.find(t=>t[0]===k);if(f&&f[2])X.innerHTML=f[2]()}
   else if(s==='brgo')briOpen(+b.dataset.n);else if(s==='ypng')yearPng()});
+
+// ================= Control del reloj =================
+// reloj que quedaba ANTES de la jugada i
+function clkBefore(i){if(!TIME||!TIME.left)return null;const v=i<2?TIME.base:TIME.left[i-2];return v==null?null:v}
+// apuro de tiempo: menos del 10% del reloj inicial (mínimo 10 s)
+function lowLim(){return TIME?Math.max(10,TIME.base*.1):10}
+// "te apuraste": bastante más rápido que tu propio ritmo en esta partida
+function sideAvgT(c){const L=TIME?TIME.spent.filter((t,i)=>t!=null&&hist[i]&&hist[i].color===c):[];return L.length?L.reduce((a,b)=>a+b,0)/L.length:0}
+function fastLim(c){if(!TIME)return 0;if(!TIME.fl)TIME.fl={};if(TIME.fl[c]==null)TIME.fl[c]=Math.max(2,Math.min(sideAvgT(c)*.35,TIME.base*.05));return TIME.fl[c]}
+function clkStats(myW){if(!an||!TIME)return null;const c=myW?'w':'b',M=[];
+  an.moves.forEach((m,i)=>{if(m.white===myW&&TIME.spent[i]!=null)M.push({i,t:TIME.spent[i],cat:m.cat,f:timeFlag(i)})});if(!M.length)return null;
+  const isE=x=>['inac','mist','blun'].includes(x.cat),tot=M.reduce((s,x)=>s+x.t,0),avg=tot/M.length,ph={apertura:0,'medio juego':0,final:0};M.forEach(x=>ph[phaseOf(x.i)]+=x.t);
+  return {M,n:M.length,tot,avg,ph,fl:fastLim(c),errs:M.filter(isE).length,fast:M.filter(x=>x.f==='fast').length,low:M.filter(x=>x.f==='low').length,
+    slowBad:M.filter(x=>x.f==='slow'&&['mist','blun'].includes(x.cat)).length,minLeft:TIME.left?Math.min(...TIME.left.filter((v,i)=>v!=null&&hist[i].color===c)):null}}
+// lo que se guarda en el historial para "⏱ Mi reloj"
+function clkSave(myW){try{const S=clkStats(myW);if(!S)return null;const r=x=>Math.round(x*10)/10;
+  return {tc:TIME.base+'+'+TIME.inc,n:S.n,avg:r(S.avg),e:S.errs,f:S.fast,l:S.low,op:r(S.ph.apertura),mj:r(S.ph['medio juego']),fi:r(S.ph.final),min:S.minLeft==null?null:r(S.minLeft),base:TIME.base}}catch(e){return null}}
+function clockTab(){const H=Object.values(LS.get('historial',{})).filter(g=>g.clk).sort((a,b)=>a.date.localeCompare(b.date));
+  const T=LS.get('todas',null),G=T?Object.values(T.g):[],withE=G.filter(g=>g.e!=null),lost=withE.filter(g=>g.r==='d'),lostT=lost.filter(g=>g.e==='p').length,wonT=withE.filter(g=>g.e==='g').length;
+  let h='<h3>⏱ Cómo usas el reloj</h3>';
+  if(withE.length&&lost.length)h+=`<div class="kpi"><div><b>${lostT}</b><span>derrotas por tiempo (${Math.round(lostT/lost.length*100)}% de tus derrotas)</span></div><div><b>${wonT}</b><span>victorias porque a tu rival se le acabó el tiempo</span></div></div><p class="msg">De ${withE.length} partidas en "Todas mis partidas".</p>`;
+  else if(T)h+='<p class="msg">Pulsa "Actualizar todas mis partidas" en el Resumen para ver cuántas partidas pierdes por tiempo.</p>';
+  if(!H.length)return h+'<p>Todavía no hay partidas analizadas con reloj. Analiza una partida de Chess.com o Lichess (traen el reloj de cada jugada) y aquí verás si tus errores vienen de jugar rápido o de quedarte sin tiempo.</p>';
+  const S=H.reduce((o,g)=>{const c=g.clk;o.e+=c.e;o.f+=c.f;o.l+=c.l;o.n+=c.n;o.t+=c.avg*c.n;o.op+=c.op;o.mj+=c.mj;o.fi+=c.fi;return o},{e:0,f:0,l:0,n:0,t:0,op:0,mj:0,fi:0});
+  const pc=(a,b)=>b?Math.round(a/b*100):0,ph=S.op+S.mj+S.fi;
+  h+=`<div class="kpi"><div><b>${pc(S.f,S.e)}%</b><span>de tus fallos fueron por jugar muy rápido ⚡</span></div><div><b>${pc(S.l,S.e)}%</b><span>de tus fallos fueron con poco reloj ⏳</span></div><div><b>${pc(S.e-S.f-S.l,S.e)}%</b><span>fallos pensando con calma</span></div></div><p class="msg">${H.length} partidas analizadas con reloj · ${S.e} fallos tuyos en total.</p>`;
+  const L=H.slice(-15),MX=Math.max(1,...L.map(g=>g.clk.e)),CL={f:'#e6812c',l:'#ca3431',o:'#9aa59b'};
+  h+='<h3>Tus fallos partida a partida</h3><svg viewBox="0 0 600 150" style="width:100%;height:auto;max-height:170px">'+L.map((g,k)=>{let y=130,o='';const w=Math.min(40,Math.max(8,560/L.length-8)),x=30+k*(560/L.length)+(560/L.length-w)/2-4,c=g.clk;
+    for(const [key,v,t] of [['f',c.f,'muy rápido'],['l',c.l,'con poco reloj'],['o',c.e-c.f-c.l,'con calma']]){const hh=v/MX*110;if(v){y-=hh;o+=`<rect x="${x}" y="${y}" width="${w}" height="${hh}" fill="${CL[key]}"><title>${esc(g.date)} vs ${esc(g.vs||'?')} · ${v} ${t}</title></rect>`}}
+    return o+`<text x="${x+w/2}" y="145" font-size="9" text-anchor="middle" fill="currentColor" opacity=".6">${esc(g.date.slice(5))}</text>`}).join('')+'</svg>'+
+    `<p class="msg"><span style="color:${CL.f}">■</span> jugadas muy rápido · <span style="color:${CL.l}">■</span> con poco reloj · <span style="color:${CL.o}">■</span> pensando con calma</p>`;
+  if(ph)h+='<h3>Dónde gastas tu tiempo</h3>'+[['Apertura',S.op],['Medio juego',S.mj],['Final',S.fi]].map(([k,v])=>`<div class="bar"><span>${k}</span><i style="width:${pc(v,ph)*.6}%"></i><span>${pc(v,ph)}%</span></div>`).join('');
+  const R={};for(const g of H)(R[g.clk.tc]||(R[g.clk.tc]=[])).push(g);const tcN=k=>{const [b,i]=k.split('+');return (b>=60?Math.round(b/60)+' min':b+' s')+(+i?' + '+i+' s':'')};
+  const RR=Object.entries(R).sort((a,b)=>b[1].length-a[1].length).slice(0,4);
+  if(RR.length>1||RR[0][1].length>1)h+='<h3>Por ritmo</h3><div style="overflow-x:auto"><table><tr><th>Ritmo</th><th class="n">Partidas</th><th class="n">Tiempo por jugada</th><th class="n">Fallos rápidos</th><th class="n">Fallos sin reloj</th></tr>'+
+    RR.map(([k,L])=>{const e=L.reduce((s,g)=>s+g.clk.e,0),f=L.reduce((s,g)=>s+g.clk.f,0),l=L.reduce((s,g)=>s+g.clk.l,0),n=L.reduce((s,g)=>s+g.clk.n,0),t=L.reduce((s,g)=>s+g.clk.avg*g.clk.n,0);
+      return `<tr><td>${tcN(k)}</td><td class="n">${L.length}</td><td class="n">${fmtT(n?t/n:0)}</td><td class="n">${pc(f,e)}%</td><td class="n">${pc(l,e)}%</td></tr>`}).join('')+'</table></div>';
+  const tip=S.e<3?'Todavía hay pocos fallos para sacar conclusiones: sigue analizando partidas.'
+    :S.f>=S.l&&pc(S.f,S.e)>=30?'<b>Tu problema principal es la prisa.</b> Antes de cada jugada hazte tres preguntas: ¿qué amenaza mi rival?, ¿qué piezas quedan sin defender?, ¿hay jaques o capturas? En partidas rápidas, prueba un ritmo con incremento (por ejemplo 10+5).'
+    :pc(S.l,S.e)>=30?'<b>Llegas sin reloj al final.</b> Juega más rápido la apertura (repasa tus líneas en "📖 Mis aperturas") y no pienses mucho las jugadas obvias.'
+    :ph&&pc(S.op,ph)>35?'Gastas mucho tiempo en la apertura. Conocer bien tus aperturas te deja más reloj para el medio juego.'
+    :'Tus fallos no vienen tanto del reloj: entrena táctica con los puzzles de tus errores.';
+  return h+`<div class="aptip"><p>${tip}</p></div>`}
+
+// ================= Mis aperturas en números =================
+var APF={tc:'',per:0};
+function famEntry(fam){let best=null;for(const o of OPENINGS){if(esName(o[1].split(':')[0])!==fam)continue;const n=o[2].split(' ').length;if(!best||n<best[0]||(n===best[0]&&!o[1].includes(':')&&best[1][1].includes(':')))best=[n,o]}return best?best[1]:null}
+function apGames(){const T=LS.get('todas',null),H=Object.values(LS.get('historial',{}));let G,src;
+  if(T&&Object.keys(T.g).length){G=Object.values(T.g).map(g=>({c:g.c,r:g.r,op:g.op,tc:g.tc||'',t:g.t||0,acc:g.acc}));src='todas'}
+  else{G=H.filter(g=>g.color&&g.fam).map(g=>({c:g.color,r:g.r==='victoria'?'v':g.r==='tablas'?'t':g.r==='derrota'?'d':'',op:g.fam,tc:'',t:Date.parse(g.date)/1000||0,acc:g.acc})).filter(g=>g.r);src='hist'}
+  return {G,H,src}}
+function openTab(){const {G:G0,H,src}=apGames();
+  let h='<h3>📖 Mis aperturas en números</h3>';
+  if(!G0.length)return h+'<p>Todavía no tengo partidas tuyas. Ve al Resumen y pulsa <b>"📥 Importar todas mis partidas"</b>: traigo tus partidas de Chess.com y Lichess y te digo con qué aperturas ganas y con cuáles pierdes.</p>';
+  const tcs=[...new Set(G0.map(g=>g.tc).filter(Boolean))],TC={bullet:'Bala',blitz:'Blitz',rapid:'Rápida',daily:'Diaria',classical:'Clásica',correspondence:'Correspondencia',ultraBullet:'Ultrabala'};
+  if(APF.tc&&!tcs.includes(APF.tc))APF.tc='';
+  const now=Date.now()/1000,G=G0.filter(g=>(!APF.tc||g.tc===APF.tc)&&(!APF.per||g.t>=now-APF.per*86400));
+  h+=`<div class="apf">${tcs.length>1?`<label>Ritmo <select data-apf="tc"><option value="">Todos</option>${tcs.map(k=>`<option value="${k}"${k===APF.tc?' selected':''}>${TC[k]||k}</option>`).join('')}</select></label>`:''}
+    <label>Período <select data-apf="per">${[[0,'Desde siempre'],[365,'Último año'],[90,'Últimos 3 meses'],[30,'Último mes']].map(([v,t])=>`<option value="${v}"${v===APF.per?' selected':''}>${t}</option>`).join('')}</select></label>
+    <span class="msg">${src==='todas'?`${G.length} de tus partidas`:`${G.length} partidas analizadas aquí. Para ver todas, importa tus partidas desde el Resumen.`}</span></div>`;
+  if(!G.length)return h+'<p>No hay partidas con estos filtros.</p>';
+  // datos de las partidas analizadas aquí: precisión y fallos en la apertura por apertura y color
+  const A={};for(const g of H){if(!g.fam||!g.color)continue;const k=g.color+'|'+g.fam,a=A[k]||(A[k]={n:0,acc:0,eo:0});a.n++;a.acc+=g.acc||0;a.eo+=(g.errs&&g.errs.apertura)||0}
+  const pts=L=>L.reduce((s,g)=>s+(g.r==='v'?1:g.r==='t'?.5:0),0),pc=(a,b)=>b?Math.round(a/b*100):0,recs=[];
+  let body='';
+  for(const c of ['w','b']){const L=G.filter(g=>g.c===c);if(!L.length)continue;const avg=pts(L)/L.length,O={};
+    for(const g of L)(O[g.op]||(O[g.op]=[])).push(g);
+    const min=L.length>=60?5:L.length>=20?3:2;
+    const rows=Object.entries(O).filter(([k])=>k!=='Sin nombre').map(([k,M])=>{const v=M.filter(g=>g.r==='v').length,t=M.filter(g=>g.r==='t').length,d=M.length-v-t,sc=pts(M)/M.length,a=A[c+'|'+k];
+      const acc=M.filter(g=>g.acc!=null),accA=acc.length?acc.reduce((s,g)=>s+g.acc,0)/acc.length:null;
+      const st=M.length>=min&&(sc<=avg-.08||(a&&a.n>=2&&a.eo/a.n>=1.5&&sc<avg+.08))?'st':M.length>=min&&sc>=avg+.08?'ok':'';
+      return {k,n:M.length,v,t,d,sc,acc:accA,a,st,lostPts:M.length*(avg-sc)}}).sort((x,y)=>y.n-x.n);
+    const study=rows.filter(r=>r.st==='st').sort((x,y)=>y.lostPts-x.lostPts)[0],strong=rows.filter(r=>r.st==='ok').sort((x,y)=>(y.sc-avg)*y.n-(x.sc-avg)*x.n)[0];
+    if(study)recs.push(`<p>📚 Con ${c==='w'?'blancas':'negras'}, estudia primero la <b>${esc(study.k)}</b>: ganas el ${pc(study.v,study.n)}% y pierdes el ${pc(study.d,study.n)}% (${study.n} partidas), peor que tu media con ${c==='w'?'blancas':'negras'}.${study.a&&study.a.n?` En las que analizaste cometiste ${(study.a.eo/study.a.n).toFixed(1)} fallos de apertura por partida.`:''} ${famEntry(study.k)?`<button type="button" class="small pri" data-apl="${esc(study.k)}" data-col="${c}">Aprenderla</button>`:''}</p>`);
+    if(strong)recs.push(`<p>💪 Con ${c==='w'?'blancas':'negras'}, tu arma es la <b>${esc(strong.k)}</b>: ganas el ${pc(strong.v,strong.n)}% en ${strong.n} partidas. Sigue jugándola.</p>`);
+    const shown=rows.slice(0,12),rest=rows.length-shown.length,sinN=(O['Sin nombre']||[]).length;
+    body+=`<h3>${c==='w'?'⚪ Con blancas':'⚫ Con negras'} · ${L.length} partidas · ganas el ${pc(L.filter(g=>g.r==='v').length,L.length)}%</h3>
+      <div style="overflow-x:auto"><table><tr><th>Apertura</th><th class="n">Partidas</th><th>Resultados</th><th class="n">G / T / P</th><th class="n">% victorias</th><th class="n" title="Precisión media de las partidas analizadas">Precisión</th><th></th><th></th></tr>`+
+      shown.map(r=>`<tr><td>${esc(r.k)}</td><td class="n">${r.n}</td><td><span class="apres" title="${r.v} ganadas · ${r.t} tablas · ${r.d} perdidas"><i style="width:${pc(r.v,r.n)}%;background:#2f7d4f"></i><i style="width:${pc(r.t,r.n)}%;background:#9aa59b"></i><i style="width:${pc(r.d,r.n)}%;background:#c0504d"></i></span></td><td class="n">${r.v} / ${r.t} / ${r.d}</td><td class="n">${pc(r.v,r.n)}%</td><td class="n">${r.acc!=null?r.acc.toFixed(1):r.a&&r.a.n?(r.a.acc/r.a.n).toFixed(1):'–'}</td>
+        <td>${r.st==='st'?'<span class="apchip st">📚 Estudiar</span>':r.st==='ok'?'<span class="apchip ok">💪 Tu fuerte</span>':r.n<min?'<span class="msg">pocas partidas</span>':''}</td>
+        <td>${famEntry(r.k)?`<button type="button" class="small" data-apl="${esc(r.k)}" data-col="${c}" title="Te enseño esta apertura jugada a jugada">Aprender</button>`:''}</td></tr>`).join('')+'</table></div>'+
+      `<p class="msg">${rest>0?`Y ${rest} aperturas más con pocas partidas. `:''}${sinN?`${sinN} partidas sin nombre de apertura. `:''}📚 = te va peor que tu media con ${c==='w'?'blancas':'negras'} (${pc(pts(L),L.length)}% de los puntos) · 💪 = te va mejor.</p>`}
+  return h+(recs.length?`<div class="aptip"><b>Qué hacer</b>${recs.join('')}</div>`:'')+body}
+function apLearn(fam,col){const o=famEntry(fam);if(!o)return;const path=o[2].split(' ');let t=OT;for(const u of path)t=t&&t.ch[u];if(!t)return;
+  if(hist.length){window.open(location.pathname+location.search+'#ap=l.'+col+'.'+encodeURIComponent(o[1]),'_blank');return}
+  $('stats').classList.add('hid');startPractice({named:{name:o[1],eco:o[0]},path,color:col==='b'?'b':'w',node:t,dev:-1},true)}
+STABS.splice(1,0,['ape','📖 Mis aperturas',openTab],['rel','⏱ Mi reloj',clockTab]);
+$('sbody').addEventListener('change',e=>{const s=e.target.closest('[data-apf]');if(!s)return;APF[s.dataset.apf]=s.dataset.apf==='per'?+s.value:s.value;const X=$('sbody').querySelector('[data-p="x"]');if(X)X.innerHTML=openTab()});
+$('sbody').addEventListener('click',e=>{const b=e.target.closest('[data-apl]');if(b)apLearn(b.dataset.apl,b.dataset.col)});
 
 // --- 🤖 bots con personalidad y apertura favorita
 var STY={'':['⚖','Equilibrado','Juega normal para su nivel'],ata:['🔥','Atacante','Busca jaques, capturas y ataques al rey'],mur:['🛡','Muralla','Juega seguro, cambia piezas y defiende'],tra:['🎣','Tramposo','Prefiere jugadas con amenazas escondidas'],cao:['🎲','Caótico','Impredecible: a veces juega cosas raras']};
