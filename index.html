@@ -163,6 +163,10 @@ main{padding-left:52px;padding-right:52px}
 .lessons{display:flex;flex-direction:column;gap:6px;margin-top:6px}.lessons button{text-align:left}
 #coach select{max-width:100%}
 #coach .aidl{display:block;margin-top:6px;padding:6px 8px;border-radius:8px;background:rgba(240,190,60,.14);border:1px solid rgba(240,190,60,.45);font-size:14px}
+.wlist{display:grid;grid-template-columns:1fr 1fr;gap:4px;margin-top:6px}.wlist .wt{display:flex;align-items:center;gap:6px;text-align:left;padding:4px 8px;min-width:0}
+.wlist .wt.weak{border-color:#d0473c;box-shadow:inset 0 0 0 1px #d0473c}.wlist .wi{font-size:18px;flex:none}.wlist .wx{flex:1;min-width:0;line-height:1.2;display:flex;flex-direction:column}
+.wlist .wx b{font-size:13px}.wlist .wx .line{font-size:12px;margin:0}.wlist .wbar{width:34px;height:5px;border-radius:3px;background:rgba(127,127,127,.25);overflow:hidden;flex:none}.wlist .wbar span{display:block;height:100%;background:#d0473c}
+.lessons.wtop{flex-direction:row;gap:4px}.lessons.wtop button{flex:1;width:auto;padding:5px 8px}
 .lessons h4{margin:8px 0 2px;font-size:14px;color:var(--mute)}
 .week{background:var(--bg2,rgba(47,125,79,.08));border:1px solid var(--line);border-radius:10px;padding:12px 14px;margin:10px 0}
 .io{gap:8px;flex-wrap:wrap;align-items:center;margin:6px 0 4px}.io .msg{margin:0}
@@ -805,7 +809,7 @@ const $=id=>document.getElementById(id);
 const PIECES={"wP": "data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSI0NSIgaGVpZ2h0PSI0NSI+PHBhdGggZD0iTTIyLjUgOWMtMi4yMSAwLTQgMS43OS00IDQgMCAuODkuMjkgMS43MS43OCAyLjM4QzE3LjMzIDE2LjUgMTYgMTguNTkgMTYgMjFjMCAyLjAzLjk0IDMuODQgMi40MSA1LjAzLTMgMS4wNi03LjQxIDUuNTUtNy40MSAxMy40N2gyM2MwLTcuOTItNC40MS0xMi40MS03LjQxLTEzLjQ3IDEuNDctMS4xOSAyLjQxLTMgMi40MS01LjAzIDAtMi40MS0xLjMzLTQuNS0zLjI4LTUuNjIuNDktLjY3Ljc4LTEuNDkuNzgtMi4zOCAwLTIuMjEtMS43OS00LTQtNHoiIGZpbGw9IiNmZmYiIHN0cm9rZT0iIzAwMCIgc3Ryb2tlLXdpZHRoPSIxLjUiIHN0cm9rZS1saW5lY2FwPSJyb3VuZCIvPjwvc3ZnPg==", "wB": "data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSI0NSIgaGVpZ2h0PSI0NSI+PGcgZmlsbD0ibm9uZSIgZmlsbC1ydWxlPSJldmVub2RkIiBzdHJva2U9IiMwMDAiIHN0cm9rZS13aWR0aD0iMS41IiBzdHJva2UtbGluZWNhcD0icm91bmQiIHN0cm9rZS1saW5lam9pbj0icm91bmQiPjxnIGZpbGw9IiNmZmYiIHN0cm9rZS1saW5lY2FwPSJidXR0Ij48cGF0aCBkPSJNOSAzNmMzLjM5LS45NyAxMC4xMS40MyAxMy41LTIgMy4zOSAyLjQzIDEwLjExIDEuMDMgMTMuNSAyIDAgMCAxLjY1LjU0IDMgMi0uNjguOTctMS42NS45OS0zIC41LTMuMzktLjk3LTEwLjExLjQ2LTEzLjUtMS0zLjM5IDEuNDYtMTAuMTEuMDMtMTMuNSAxLTEuMzU0LjQ5LTIuMzIzLjQ3LTMtLjUgMS4zNTQtMS45NCAzLTIgMy0yeiIvPjxwYXRoIGQ9Ik0xNSAzMmMyLjUgMi41IDEyLjUgMi41IDE1IDAgLjUtMS41IDAtMiAwLTIgMC0yLjUtMi41LTQtMi41LTQgNS41LTEuNSA2LTExLjUtNS0xNS41LTExIDQtMTAuNSAxNC01IDE1LjUgMCAwLTIuNSAxLjUtMi41IDQgMCAwLS41LjUgMCAyeiIvPjxwYXRoIGQ9Ik0yNSA4YTIuNSAyLjUgMCAxIDEtNSAwIDIuNSAyLjUgMCAxIDEgNSAweiIvPjwvZz48cGF0aCBkPSJNMTcuNSAyNmgxME0xNSAzMGgxNW0tNy41LTE0LjV2NU0yMCAxOGg1IiBzdHJva2UtbGluZWpvaW49Im1pdGVyIi8+PC9nPjwvc3ZnPg==", "wN": "data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSI0NSIgaGVpZ2h0PSI0NSI+PGcgZmlsbD0ibm9uZSIgZmlsbC1ydWxlPSJldmVub2RkIiBzdHJva2U9IiMwMDAiIHN0cm9rZS13aWR0aD0iMS41IiBzdHJva2UtbGluZWNhcD0icm91bmQiIHN0cm9rZS1saW5lam9pbj0icm91bmQiPjxwYXRoIGQ9Ik0yMiAxMGMxMC41IDEgMTYuNSA4IDE2IDI5SDE1YzAtOSAxMC02LjUgOC0yMSIgZmlsbD0iI2ZmZiIvPjxwYXRoIGQ9Ik0yNCAxOGMuMzggMi45MS01LjU1IDcuMzctOCA5LTMgMi0yLjgyIDQuMzQtNSA0LTEuMDQyLS45NCAxLjQxLTMuMDQgMC0zLTEgMCAuMTkgMS4yMy0xIDItMSAwLTQuMDAzIDEtNC00IDAtMiA2LTEyIDYtMTJzMS44OS0xLjkgMi0zLjVjLS43My0uOTk0LS41LTItLjUtMyAxLTEgMyAyLjUgMyAyLjVoMnMuNzgtMS45OTIgMi41LTNjMSAwIDEgMyAxIDMiIGZpbGw9IiNmZmYiLz48cGF0aCBkPSJNOS41IDI1LjVhLjUuNSAwIDEgMS0xIDAgLjUuNSAwIDEgMSAxIDB6bTUuNDMzLTkuNzVhLjUgMS41IDMwIDEgMS0uODY2LS41LjUgMS41IDMwIDEgMSAuODY2LjV6IiBmaWxsPSIjMDAwIi8+PC9nPjwvc3ZnPg==", "wR": "data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSI0NSIgaGVpZ2h0PSI0NSI+PGcgZmlsbD0iI2ZmZiIgZmlsbC1ydWxlPSJldmVub2RkIiBzdHJva2U9IiMwMDAiIHN0cm9rZS13aWR0aD0iMS41IiBzdHJva2UtbGluZWNhcD0icm91bmQiIHN0cm9rZS1saW5lam9pbj0icm91bmQiPjxwYXRoIGQ9Ik05IDM5aDI3di0zSDl2M3ptMy0zdi00aDIxdjRIMTJ6bS0xLTIyVjloNHYyaDVWOWg1djJoNVY5aDR2NSIgc3Ryb2tlLWxpbmVjYXA9ImJ1dHQiLz48cGF0aCBkPSJNMzQgMTRsLTMgM0gxNGwtMy0zIi8+PHBhdGggZD0iTTMxIDE3djEyLjVIMTRWMTciIHN0cm9rZS1saW5lY2FwPSJidXR0IiBzdHJva2UtbGluZWpvaW49Im1pdGVyIi8+PHBhdGggZD0iTTMxIDI5LjVsMS41IDIuNWgtMjBsMS41LTIuNSIvPjxwYXRoIGQ9Ik0xMSAxNGgyMyIgZmlsbD0ibm9uZSIgc3Ryb2tlLWxpbmVqb2luPSJtaXRlciIvPjwvZz48L3N2Zz4=", "wQ": "data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSI0NSIgaGVpZ2h0PSI0NSI+PGcgZmlsbD0iI2ZmZiIgZmlsbC1ydWxlPSJldmVub2RkIiBzdHJva2U9IiMwMDAiIHN0cm9rZS13aWR0aD0iMS41IiBzdHJva2UtbGluZWNhcD0icm91bmQiIHN0cm9rZS1saW5lam9pbj0icm91bmQiPjxwYXRoIGQ9Ik04IDEyYTIgMiAwIDEgMS00IDAgMiAyIDAgMSAxIDQgMHptMTYuNS00LjVhMiAyIDAgMSAxLTQgMCAyIDIgMCAxIDEgNCAwek00MSAxMmEyIDIgMCAxIDEtNCAwIDIgMiAwIDEgMSA0IDB6TTE2IDguNWEyIDIgMCAxIDEtNCAwIDIgMiAwIDEgMSA0IDB6TTMzIDlhMiAyIDAgMSAxLTQgMCAyIDIgMCAxIDEgNCAweiIvPjxwYXRoIGQ9Ik05IDI2YzguNS0xLjUgMjEtMS41IDI3IDBsMi0xMi03IDExVjExbC01LjUgMTMuNS0zLTE1LTMgMTUtNS41LTE0VjI1TDcgMTRsMiAxMnoiIHN0cm9rZS1saW5lY2FwPSJidXR0Ii8+PHBhdGggZD0iTTkgMjZjMCAyIDEuNSAyIDIuNSA0IDEgMS41IDEgMSAuNSAzLjUtMS41IDEtMS41IDIuNS0xLjUgMi41LTEuNSAxLjUuNSAyLjUuNSAyLjUgNi41IDEgMTYuNSAxIDIzIDAgMCAwIDEuNS0xIDAtMi41IDAgMCAuNS0xLjUtMS0yLjUtLjUtMi41LS41LTIgLjUtMy41IDEtMiAyLjUtMiAyLjUtNC04LjUtMS41LTE4LjUtMS41LTI3IDB6IiBzdHJva2UtbGluZWNhcD0iYnV0dCIvPjxwYXRoIGQ9Ik0xMS41IDMwYzMuNS0xIDE4LjUtMSAyMiAwTTEyIDMzLjVjNi0xIDE1LTEgMjEgMCIgZmlsbD0ibm9uZSIvPjwvZz48L3N2Zz4=", "wK": "data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSI0NSIgaGVpZ2h0PSI0NSI+PGcgZmlsbD0ibm9uZSIgZmlsbC1ydWxlPSJldmVub2RkIiBzdHJva2U9IiMwMDAiIHN0cm9rZS13aWR0aD0iMS41IiBzdHJva2UtbGluZWNhcD0icm91bmQiIHN0cm9rZS1saW5lam9pbj0icm91bmQiPjxwYXRoIGQ9Ik0yMi41IDExLjYzVjZNMjAgOGg1IiBzdHJva2UtbGluZWpvaW49Im1pdGVyIi8+PHBhdGggZD0iTTIyLjUgMjVzNC41LTcuNSAzLTEwLjVjMCAwLTEtMi41LTMtMi41cy0zIDIuNS0zIDIuNWMtMS41IDMgMyAxMC41IDMgMTAuNSIgZmlsbD0iI2ZmZiIgc3Ryb2tlLWxpbmVjYXA9ImJ1dHQiIHN0cm9rZS1saW5lam9pbj0ibWl0ZXIiLz48cGF0aCBkPSJNMTEuNSAzN2M1LjUgMy41IDE1LjUgMy41IDIxIDB2LTdzOS00LjUgNi0xMC41Yy00LTYuNS0xMy41LTMuNS0xNiA0VjI3di0zLjVjLTMuNS03LjUtMTMtMTAuNS0xNi00LTMgNiA1IDEwIDUgMTBWMzd6IiBmaWxsPSIjZmZmIi8+PHBhdGggZD0iTTExLjUgMzBjNS41LTMgMTUuNS0zIDIxIDBtLTIxIDMuNWM1LjUtMyAxNS41LTMgMjEgMG0tMjEgMy41YzUuNS0zIDE1LjUtMyAyMSAwIi8+PC9nPjwvc3ZnPg==", "bP": "data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSI0NSIgaGVpZ2h0PSI0NSI+PHBhdGggZD0iTTIyLjUgOWMtMi4yMSAwLTQgMS43OS00IDQgMCAuODkuMjkgMS43MS43OCAyLjM4QzE3LjMzIDE2LjUgMTYgMTguNTkgMTYgMjFjMCAyLjAzLjk0IDMuODQgMi40MSA1LjAzLTMgMS4wNi03LjQxIDUuNTUtNy40MSAxMy40N2gyM2MwLTcuOTItNC40MS0xMi40MS03LjQxLTEzLjQ3IDEuNDctMS4xOSAyLjQxLTMgMi40MS01LjAzIDAtMi40MS0xLjMzLTQuNS0zLjI4LTUuNjIuNDktLjY3Ljc4LTEuNDkuNzgtMi4zOCAwLTIuMjEtMS43OS00LTQtNHoiIHN0cm9rZT0iIzAwMCIgc3Ryb2tlLXdpZHRoPSIxLjUiIHN0cm9rZS1saW5lY2FwPSJyb3VuZCIvPjwvc3ZnPg==", "bB": "data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSI0NSIgaGVpZ2h0PSI0NSI+PGcgZmlsbD0ibm9uZSIgZmlsbC1ydWxlPSJldmVub2RkIiBzdHJva2U9IiMwMDAiIHN0cm9rZS13aWR0aD0iMS41IiBzdHJva2UtbGluZWNhcD0icm91bmQiIHN0cm9rZS1saW5lam9pbj0icm91bmQiPjxnIGZpbGw9IiMwMDAiIHN0cm9rZS1saW5lY2FwPSJidXR0Ij48cGF0aCBkPSJNOSAzNmMzLjM5LS45NyAxMC4xMS40MyAxMy41LTIgMy4zOSAyLjQzIDEwLjExIDEuMDMgMTMuNSAyIDAgMCAxLjY1LjU0IDMgMi0uNjguOTctMS42NS45OS0zIC41LTMuMzktLjk3LTEwLjExLjQ2LTEzLjUtMS0zLjM5IDEuNDYtMTAuMTEuMDMtMTMuNSAxLTEuMzU0LjQ5LTIuMzIzLjQ3LTMtLjUgMS4zNTQtMS45NCAzLTIgMy0yeiIvPjxwYXRoIGQ9Ik0xNSAzMmMyLjUgMi41IDEyLjUgMi41IDE1IDAgLjUtMS41IDAtMiAwLTIgMC0yLjUtMi41LTQtMi41LTQgNS41LTEuNSA2LTExLjUtNS0xNS41LTExIDQtMTAuNSAxNC01IDE1LjUgMCAwLTIuNSAxLjUtMi41IDQgMCAwLS41LjUgMCAyeiIvPjxwYXRoIGQ9Ik0yNSA4YTIuNSAyLjUgMCAxIDEtNSAwIDIuNSAyLjUgMCAxIDEgNSAweiIvPjwvZz48cGF0aCBkPSJNMTcuNSAyNmgxME0xNSAzMGgxNW0tNy41LTE0LjV2NU0yMCAxOGg1IiBzdHJva2U9IiNlY2VjZWMiIHN0cm9rZS1saW5lam9pbj0ibWl0ZXIiLz48L2c+PC9zdmc+", "bN": "data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSI0NSIgaGVpZ2h0PSI0NSI+PGcgZmlsbD0ibm9uZSIgZmlsbC1ydWxlPSJldmVub2RkIiBzdHJva2U9IiMwMDAiIHN0cm9rZS13aWR0aD0iMS41IiBzdHJva2UtbGluZWNhcD0icm91bmQiIHN0cm9rZS1saW5lam9pbj0icm91bmQiPjxwYXRoIGQ9Ik0yMiAxMGMxMC41IDEgMTYuNSA4IDE2IDI5SDE1YzAtOSAxMC02LjUgOC0yMSIgZmlsbD0iIzAwMCIvPjxwYXRoIGQ9Ik0yNCAxOGMuMzggMi45MS01LjU1IDcuMzctOCA5LTMgMi0yLjgyIDQuMzQtNSA0LTEuMDQyLS45NCAxLjQxLTMuMDQgMC0zLTEgMCAuMTkgMS4yMy0xIDItMSAwLTQuMDAzIDEtNC00IDAtMiA2LTEyIDYtMTJzMS44OS0xLjkgMi0zLjVjLS43My0uOTk0LS41LTItLjUtMyAxLTEgMyAyLjUgMyAyLjVoMnMuNzgtMS45OTIgMi41LTNjMSAwIDEgMyAxIDMiIGZpbGw9IiMwMDAiLz48cGF0aCBkPSJNOS41IDI1LjVhLjUuNSAwIDEgMS0xIDAgLjUuNSAwIDEgMSAxIDB6bTUuNDMzLTkuNzVhLjUgMS41IDMwIDEgMS0uODY2LS41LjUgMS41IDMwIDEgMSAuODY2LjV6IiBmaWxsPSIjZWNlY2VjIiBzdHJva2U9IiNlY2VjZWMiLz48cGF0aCBkPSJNMjQuNTUgMTAuNGwtLjQ1IDEuNDUuNS4xNWMzLjE1IDEgNS42NSAyLjQ5IDcuOSA2Ljc1UzM1Ljc1IDI5LjA2IDM1LjI1IDM5bC0uMDUuNWgyLjI1bC4wNS0uNWMuNS0xMC4wNi0uODgtMTYuODUtMy4yNS0yMS4zNC0yLjM3LTQuNDktNS43OS02LjY0LTkuMTktNy4xNmwtLjUxLS4xeiIgZmlsbD0iI2VjZWNlYyIgc3Ryb2tlPSJub25lIi8+PC9nPjwvc3ZnPg==", "bR": "data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSI0NSIgaGVpZ2h0PSI0NSI+PGcgZmlsbC1ydWxlPSJldmVub2RkIiBzdHJva2U9IiMwMDAiIHN0cm9rZS13aWR0aD0iMS41IiBzdHJva2UtbGluZWNhcD0icm91bmQiIHN0cm9rZS1saW5lam9pbj0icm91bmQiPjxwYXRoIGQ9Ik05IDM5aDI3di0zSDl2M3ptMy41LTdsMS41LTIuNWgxN2wxLjUgMi41aC0yMHptLS41IDR2LTRoMjF2NEgxMnoiIHN0cm9rZS1saW5lY2FwPSJidXR0Ii8+PHBhdGggZD0iTTE0IDI5LjV2LTEzaDE3djEzSDE0eiIgc3Ryb2tlLWxpbmVjYXA9ImJ1dHQiIHN0cm9rZS1saW5lam9pbj0ibWl0ZXIiLz48cGF0aCBkPSJNMTQgMTYuNUwxMSAxNGgyM2wtMyAyLjVIMTR6TTExIDE0VjloNHYyaDVWOWg1djJoNVY5aDR2NUgxMXoiIHN0cm9rZS1saW5lY2FwPSJidXR0Ii8+PHBhdGggZD0iTTEyIDM1LjVoMjFtLTIwLTRoMTltLTE4LTJoMTdtLTE3LTEzaDE3TTExIDE0aDIzIiBmaWxsPSJub25lIiBzdHJva2U9IiNlY2VjZWMiIHN0cm9rZS13aWR0aD0iMSIgc3Ryb2tlLWxpbmVqb2luPSJtaXRlciIvPjwvZz48L3N2Zz4=", "bQ": "data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSI0NSIgaGVpZ2h0PSI0NSI+PGcgZmlsbC1ydWxlPSJldmVub2RkIiBzdHJva2U9IiMwMDAiIHN0cm9rZS13aWR0aD0iMS41IiBzdHJva2UtbGluZWNhcD0icm91bmQiIHN0cm9rZS1saW5lam9pbj0icm91bmQiPjxnIHN0cm9rZT0ibm9uZSI+PGNpcmNsZSBjeD0iNiIgY3k9IjEyIiByPSIyLjc1Ii8+PGNpcmNsZSBjeD0iMTQiIGN5PSI5IiByPSIyLjc1Ii8+PGNpcmNsZSBjeD0iMjIuNSIgY3k9IjgiIHI9IjIuNzUiLz48Y2lyY2xlIGN4PSIzMSIgY3k9IjkiIHI9IjIuNzUiLz48Y2lyY2xlIGN4PSIzOSIgY3k9IjEyIiByPSIyLjc1Ii8+PC9nPjxwYXRoIGQ9Ik05IDI2YzguNS0xLjUgMjEtMS41IDI3IDBsMi41LTEyLjVMMzEgMjVsLS4zLTE0LjEtNS4yIDEzLjYtMy0xNC41LTMgMTQuNS01LjItMTMuNkwxNCAyNSA2LjUgMTMuNSA5IDI2eiIgc3Ryb2tlLWxpbmVjYXA9ImJ1dHQiLz48cGF0aCBkPSJNOSAyNmMwIDIgMS41IDIgMi41IDQgMSAxLjUgMSAxIC41IDMuNS0xLjUgMS0xLjUgMi41LTEuNSAyLjUtMS41IDEuNS41IDIuNS41IDIuNSA2LjUgMSAxNi41IDEgMjMgMCAwIDAgMS41LTEgMC0yLjUgMCAwIC41LTEuNS0xLTIuNS0uNS0yLjUtLjUtMiAuNS0zLjUgMS0yIDIuNS0yIDIuNS00LTguNS0xLjUtMTguNS0xLjUtMjcgMHoiIHN0cm9rZS1saW5lY2FwPSJidXR0Ii8+PHBhdGggZD0iTTExIDM4LjVhMzUgMzUgMSAwIDAgMjMgMCIgZmlsbD0ibm9uZSIgc3Ryb2tlLWxpbmVjYXA9ImJ1dHQiLz48cGF0aCBkPSJNMTEgMjlhMzUgMzUgMSAwIDEgMjMgMG0tMjEuNSAyLjVoMjBtLTIxIDNhMzUgMzUgMSAwIDAgMjIgMG0tMjMgM2EzNSAzNSAxIDAgMCAyNCAwIiBmaWxsPSJub25lIiBzdHJva2U9IiNlY2VjZWMiLz48L2c+PC9zdmc+", "bK": "data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSI0NSIgaGVpZ2h0PSI0NSI+PGcgZmlsbD0ibm9uZSIgZmlsbC1ydWxlPSJldmVub2RkIiBzdHJva2U9IiMwMDAiIHN0cm9rZS13aWR0aD0iMS41IiBzdHJva2UtbGluZWNhcD0icm91bmQiIHN0cm9rZS1saW5lam9pbj0icm91bmQiPjxwYXRoIGQ9Ik0yMi41IDExLjYzVjYiIHN0cm9rZS1saW5lam9pbj0ibWl0ZXIiLz48cGF0aCBkPSJNMjIuNSAyNXM0LjUtNy41IDMtMTAuNWMwIDAtMS0yLjUtMy0yLjVzLTMgMi41LTMgMi41Yy0xLjUgMyAzIDEwLjUgMyAxMC41IiBmaWxsPSIjMDAwIiBzdHJva2UtbGluZWNhcD0iYnV0dCIgc3Ryb2tlLWxpbmVqb2luPSJtaXRlciIvPjxwYXRoIGQ9Ik0xMS41IDM3YzUuNSAzLjUgMTUuNSAzLjUgMjEgMHYtN3M5LTQuNSA2LTEwLjVjLTQtNi41LTEzLjUtMy41LTE2IDRWMjd2LTMuNWMtMy41LTcuNS0xMy0xMC41LTE2LTQtMyA2IDUgMTAgNSAxMFYzN3oiIGZpbGw9IiMwMDAiLz48cGF0aCBkPSJNMjAgOGg1IiBzdHJva2UtbGluZWpvaW49Im1pdGVyIi8+PHBhdGggZD0iTTMyIDI5LjVzOC41LTQgNi4wMy05LjY1QzM0LjE1IDE0IDI1IDE4IDIyLjUgMjQuNWwuMDEgMi4xLS4wMS0yLjFDMjAgMTggOS45MDYgMTQgNi45OTcgMTkuODVjLTIuNDk3IDUuNjUgNC44NTMgOSA0Ljg1MyA5IiBzdHJva2U9IiNlY2VjZWMiLz48cGF0aCBkPSJNMTEuNSAzMGM1LjUtMyAxNS41LTMgMjEgMG0tMjEgMy41YzUuNS0zIDE1LjUtMyAyMSAwbS0yMSAzLjVjNS41LTMgMTUuNS0zIDIxIDAiIHN0cm9rZT0iI2VjZWNlYyIvPjwvZz48L3N2Zz4="};
 // la explicación detallada vive dentro del globo del entrenador, debajo de su mensaje
 // número de versión (lo pone tools/build_web.py en cada actualización)
-const APPVER='1.1.24';
+const APPVER='1.1.25';
 document.body.insertAdjacentHTML('beforeend',`<div id="ver" title="Versión de la app">v${APPVER}</div>`);
 const CUR=document.createElement('div');CUR.id='cur';
 CUR.addEventListener('click',e=>{if(!e.target.closest('.jtog'))return;e.stopPropagation();JERGA=!JERGA;try{localStorage.setItem('jerga',JERGA?'1':'0')}catch(x){}drawAnalysis();if(!view&&an&&idx>0&&!(an.ia&&an.ia[idx-1]))coach()});
@@ -1532,10 +1536,10 @@ function coach(){
   const oppBad=!mine&&(bad||leftMate)&&an.pos[idx].best;
   if(mine&&bad){
     t=m.miss?`<p>✗ <b>Oportunidad perdida.</b> Tu rival acababa de equivocarse con <b>${esc(es(hist[i-1].san))}</b> y ${san} no lo aprovecha.</p><p>¿Encuentras cómo castigarlo?</p>`:`<p>${m.cat==='blun'?'¡Uy!':'Hmm…'} Jugaste ${san}. ${why?why.replace(/ a el /g,' al '):''}</p><p>Había algo mejor. ¿Quieres intentarlo?</p>`;
-    btn=`<button class="pri" data-c="try">Intentarlo</button><button data-c="show">Ver la mejor</button><button data-c="next">Seguir</button>`;
+    btn=`<button class="pri" data-c="try">Intentarlo</button><button data-c="show">Ver la mejor</button><button data-c="rejugar" data-at="${i}" title="Vuelve a la posición de antes de tu error y sigue la partida contra el bot desde ahí">♟ Rejugar</button><button data-c="next">Seguir</button>`;
   }else if(oppBad){
     t=leftMate?`<p>¡Tu rival jugó ${san} y te dejó un jaque mate en ${Math.abs(an.pos[idx].sc.v)}! ¿Lo encuentras?</p>`:`<p>Tu rival falló con ${san}. ¿Ves cómo aprovecharlo?</p>`;
-    btn=`<button class="pri" data-c="punish">Intentarlo</button><button data-c="showp">Ver la mejor</button><button data-c="next">Seguir</button>`;
+    btn=`<button class="pri" data-c="punish">Intentarlo</button><button data-c="showp">Ver la mejor</button><button data-c="rejugar" data-at="${idx}" title="Sigue la partida contra el bot desde aquí, a ver si aprovechas el error del rival">♟ Rejugar</button><button data-c="next">Seguir</button>`;
   }else if(mine){
     const praise={book:'Jugada de apertura, de las que se juegan en la teoría.',brill:'¡Brillante! Un sacrificio de verdad.',great:'¡Genial! Era la única buena jugada.',best:'¡Perfecto! Es justo lo que yo habría jugado.',exc:'¡Muy bien jugado!',good:'Bien.'}[m.cat];
     t=`<p>${san}: ${praise} ${ex.P[0]||''}</p>`+(m.cat==='good'&&best?`<p>Aún mejor era ${best}.</p>`:'');
@@ -1596,8 +1600,14 @@ $('coach').onclick=e=>{const b=e.target.closest('button');if(!b)return;if(b.data
   if(c==='kgo'){go(+b.dataset.to);return}
   if(c==='expgn'){exportPgn();return}
   if(c==='cpgn'){copyPgn();return}
-  if(c==='zday'){puzTema='';nextPuzzle('');return}
-  if(c==='ztema'){puzTema=b.dataset.t;nextPuzzle('',false);return}
+  if(c==='zday'){puzTema='';puzGrupo='';nextPuzzle('');return}
+  if(c==='ztema'){puzTema=b.dataset.t;puzGrupo='';nextPuzzle('',false);return}
+  if(c==='zgrp'){puzTema='';puzKind='';puzGrupo=b.dataset.g;nextPuzzle('',false);return}
+  if(c==='zgli'){lpGrupo(b.dataset.g);return}
+  if(c==='zmenu'){showPuzMenu();return}
+  if(c==='rejugar'&&an&&!game){startRetry(+b.dataset.at);return}
+  if(c==='rback'){retryBack();return}
+  if(c==='zplay'&&PZEND){const E=PZEND;PZEND=null;PZN='';startGame({fen:E.fen,color:E.color,elo:+localStorage.getItem('elo')||800,retry:{fromPuzzle:1,back:null,flip:flipped,san:E.played||'',vs:E.vs||''}});return}
   if(c==='mgame'){startGuess(b.dataset.g);return}
   if(c==='mskip'){guessSkip();return}
   if(c==='mlist'){showMasters();return}
@@ -2033,18 +2043,19 @@ function showPlaySetup(){
 $('playbtn').onclick=showPlaySetup;
 function startGame(o){PRE=null;PZN='';{const n=document.getElementById('livenote');if(n)n.remove()}
   prac=null;exStack=[];
-  game={t0:Date.now(),opts:o,style:o.style||'',fav:o.fav||'',variant:o.variant||'',fen0:o.fen,fen:o.fen,color:o.color,level:o.level||8,elo:o.elo||0,lesson:o.lesson||null,sans:[],stack:[],ev:null,busy:false,hints:0,errs:0,cnt:{inac:0,mist:0,blun:0}};
+  game={t0:Date.now(),opts:o,style:o.style||'',fav:o.fav||'',variant:o.variant||'',fen0:o.fen,fen:o.fen,color:o.color,level:o.level||8,elo:o.elo||0,lesson:o.lesson||null,retry:o.retry||null,sans:[],stack:[],ev:null,busy:false,hints:0,errs:0,cnt:{inac:0,mist:0,blun:0}};
   flipped=o.color==='b';
   trySt={fen:o.fen,best:'',sel:null,fails:0,game:true};
   view={fen:o.fen,hl:null,trying:true,marks:{},arrows:''};draw();
   const g=new Chess(o.fen);
   if(o.lesson){const L=g.turn()===o.color?refreshAid():'';gameSay(`<b>${esc(o.lesson.name)}</b><br>${o.lesson.intro}${L}`,gameBtns())}
+  else if(o.retry)gameSay(retryIntro(o),gameBtns());
   else gameSay(`¡A jugar! Rival: ${game.elo?eloTxt(game.elo):'nivel '+LVN[game.level-1]}${styleTag(game)}. Juegas con ${o.color==='w'?'blancas':'negras'}.${g.turn()===o.color?' Te toca.':''}`,gameBtns());
-  if(!o.lesson)play('start');
+  if(!o.lesson&&!o.retry)play('start');
   if(g.turn()!==o.color)setTimeout(engineMove,600);else userTurn('');
 }
 function gameBtns(end){const G=game,L=G&&G.lesson;
-  if(end)return `<div class="gch"><button class="pri big" data-c="gagain">${GI.again} ${L?'Otra vez':'Volver a jugar'}</button>${G&&!L&&G.sans.length>1?`<button class="big" data-c="gana">${GI.search} Analizar juntos</button>`:''}${L?'<button class="big" data-c="lessons">Otros finales</button>':''}<span class="sp"></span><button class="gh" data-c="cpgn" title="Copia la partida en formato PGN">📋 PGN</button><button class="gh" data-c="pback">${GI.exit} Salir</button></div>`;
+  if(end)return `<div class="gch"><button class="pri big" data-c="gagain">${GI.again} ${L?'Otra vez':'Volver a jugar'}</button>${G&&G.retry&&G.retry.back!=null?`<button class="big" data-c="rback">⟵ Volver a mi partida</button>`:G&&!L&&G.sans.length>1?`<button class="big" data-c="gana">${GI.search} Analizar juntos</button>`:''}${L?'<button class="big" data-c="lessons">Otros finales</button>':''}<span class="sp"></span><button class="gh" data-c="cpgn" title="Copia la partida en formato PGN">📋 PGN</button><button class="gh" data-c="pback">${GI.exit} Salir</button></div>`;
   return `<div class="gtiles">${L&&L.aid?`<button data-c="gaid" title="Dibuja sobre el tablero lo que hay que ver">${GI.eye}<span>${aidOn?'Ocultar ayuda':'Ver ayuda'}</span></button>`:''}<button data-c="ghint" title="Te marco la mejor jugada con una flecha">${GI.bulb}<span>Pista</span></button><button data-c="gundo" title="Vuelve atrás tu última jugada para probar otra">${GI.rew}<span>Rebobinar</span></button>${G&&!L?velBtn():''}${G&&!L&&G.sans.length>=8?`<button data-c="gana" title="Termina aquí y analizamos juntos la partida">${GI.search}<span>Analizar</span></button>`:''}${G&&!L&&G.sans.length>=2?`<button class="warn" data-c="gresign" title="Rendirse">${GI.flag}<span>Rendirse</span></button>`:''}</div><div class="gfoot">${G&&!L?sinpBtn('Seguir sin parar en los errores'):'<span></span>'}<span style="display:flex;gap:6px"><button class="gh" data-c="cpgn" title="Copia la partida tal como va, en formato PGN">📋 PGN</button><button class="gh" data-c="pback" title="Salir de la partida">${GI.exit} Salir</button></span></div>`}
 async function evalPos(fen,depth,ms){const es_=await getEngines();const x=await es_[0].eval(fen,depth,ms);const wtm=new Chess(fen).turn()==='w';
   return {cp:toCp(x.sc,wtm),sc:x.sc&&{t:x.sc.t,v:wtm?x.sc.v:-x.sc.v},best:x.best&&x.best!=='(none)'?x.best:null,pv:x.pv}}
@@ -2182,12 +2193,12 @@ function gameOver(){
   G.over=true;try{localStorage.removeItem('partidaViva')}catch(e){}if(!G.lesson&&G.opts)LASTG=G.opts;
   trySt=null;view.trying=false;view.arrows='';if(G.resigned)view.endres={kind:'resign',lose:G.color};if(g.in_draw())view.enddraw=1;draw();setTimeout(()=>play(win?'win':g.in_checkmate()||G.resigned?'lose':'draw'),250);
   if(!G.lesson&&G.sans.length>=10)dg('game');
-  if(!G.lesson&&win&&G.elo){const B=LS.get('bots',{best:0,n:0});B.n++;B.best=Math.max(B.best,G.elo);LS.set('bots',B)}
+  if(!G.lesson&&!G.retry&&win&&G.elo){const B=LS.get('bots',{best:0,n:0});B.n++;B.best=Math.max(B.best,G.elo);LS.set('bots',B)}
   if(G.lesson&&win){const F=LS.get('finales',{});F[G.lesson.id]=Math.max(F[G.lesson.id]||0,1);LS.set('finales',F)}
   const c=G.cnt,tot=c.inac+c.mist+c.blun,res=!G.lesson&&G.sans.length>1?`<span class="line">${tot?`Tus fallos: ${[c.blun&&`${c.blun} ${c.blun>1?'errores graves':'error grave'}`,c.mist&&`${c.mist} ${c.mist>1?'errores':'error'}`,c.inac&&`${c.inac} ${c.inac>1?'imprecisiones':'imprecisión'}`].filter(Boolean).join(', ')}.`:'¡Sin errores en toda la partida!'}${G.hints?` Pistas usadas: ${G.hints}.`:''}</span>`:'';
   if(G.lesson)gameSay(t+(win&&G.errs===0&&G.hints===0?' ¡Y sin ayuda!':'')+res,gameBtns(true));
   else gameSay(endCardG(G,g,t,win),gameBtns(true));
-  if(!G.lesson&&G.sans.length>=6){clearTimeout(reviewT);reviewT=setTimeout(()=>{if(game===G)reviewGame()},3500)}
+  if(!G.lesson&&!G.retry&&G.sans.length>=6){clearTimeout(reviewT);reviewT=setTimeout(()=>{if(game===G)reviewGame()},3500)}
   return true;
 }
 async function gameMove(from,to){
@@ -2228,6 +2239,7 @@ async function gameMove(from,to){
       msg=`Tu jugada <b>${esc(es(mv.san))}</b>: <b class="cw-${cat}">${head}</b> ${missed?`<b class="cw-mist">✗ Oportunidad perdida:</b> tu rival acababa de equivocarse con <b>${esc(es(G.sans[G.sans.length-2]||''))}</b> y no lo aprovechas. `:''}${(X.line&&cat!=='inac'?W.replace(/ Al final pierdes[^.]*\./,''):W)||(cat==='inac'?'Tu jugada es un poco lenta.':'Tu posición empeora bastante.')}${xs?' '+xs:''}${bs?` Era mejor ${bs}.`:''}${cat!=='inac'&&X.line?X.line:''}${rp}`;
     }else{const I=G.lesson?'':(moveIdea(fenB,mv.from+mv.to+(mv.promotion||'')).txt||'');
       msg=`Tu jugada <b>${esc(es(mv.san))}</b>: <b class="cw-ok">${CO().s[cat]}</b>${I?` Esto está bien: ${I}.`:''}`}
+    if(G.retry&&G.retry.san&&G.sans.length===1)msg=retryNote(G.retry,mv,cat)+msg;
     if(['mist','blun'].includes(cat))G.errs++;
     G.last={n:G.sans.length,san:mv.san,cat,fenB,best:before.best&&!isB?before.best:'',pv:before.pv||'',why:['inac','mist','blun'].includes(cat)?(G.lastWhy||''):''};
     if(G.cnt[cat]!=null)G.cnt[cat]++;
@@ -2431,15 +2443,62 @@ function temaOf(p){if(p.tema)return p.tema;let t='pos';
     else if(my.some(x=>/descubierto/.test(x.text)))t='disc';
     else if(my[0]&&my[0].mv.captured&&/ganas/.test(N.summary))t='free';}catch(e){}
   const P=LS.get('puzzles',{});if(P[p.fen]){P[p.fen].tema=t;LS.set('puzzles',P)}p.tema=t;return t}
+var puzGrupo='',LPG='',PZEND=null;
+// grupos de errores: une el tipo de error en que caíste (p.kind) y la táctica que se te escapó (temaOf) con los temas de los puzzles de Lichess
+const GRUPOS={
+  colg:{n:'Piezas colgadas',i:'🎁',d:'Piezas que se quedan sin defensa: las tuyas que pierdes y las del rival que no te comes.',k:['hang','capture','matLoss','badTrade'],t:['free'],lp:['hangingPiece','trappedPiece']},
+  fork:{n:'Horquillas',i:'🍴',d:'Una pieza que ataca dos cosas a la vez.',k:['fork'],t:['fork'],lp:['fork']},
+  pin:{n:'Clavadas y pinchos',i:'📌',d:'Piezas en la misma línea que no se pueden mover sin perder algo.',k:['pin','skewer'],t:['pin'],lp:['pin','skewer']},
+  disc:{n:'Ataques descubiertos',i:'💥',d:'Una pieza se mueve y destapa el ataque de otra.',k:['disc'],t:['disc'],lp:['discoveredAttack','doubleCheck']},
+  mate:{n:'Jaque mate',i:'👑',d:'Mates que te dan o que se te escapan.',k:['mateAllow','mateMiss','backRank'],t:['mate'],lp:['mateIn1','mateIn2','backRankMate']},
+  pos:{n:'Jugadas flojas',i:'🧭',d:'Sin táctica clara: jugadas lentas o que debilitan tu posición.',k:['slow','worse','block','queen','king','kingSafe','weakPawn'],t:['pos'],lp:[]}};
+function grupoOf(p){const t=temaOf(p);if(t!=='pos')for(const g in GRUPOS)if(GRUPOS[g].t.includes(t))return g;
+  for(const g in GRUPOS)if(GRUPOS[g].k.includes(p.kind))return g;return 'pos'}
+function grupoStats(){const all=Object.values(LS.get('puzzles',{})),C={};
+  for(const g in GRUPOS)C[g]={n:0,due:0,ok:0,tr:0,veces:0};
+  for(const p of all){const c=C[grupoOf(p)];c.n++;if(isDue(p))c.due++;c.ok+=p.solved||0;c.tr+=p.tries||0}
+  // veces que caíste en cada tipo de error en tus partidas analizadas (incluye imprecisiones)
+  for(const h of Object.values(LS.get('historial',{})))for(const k in (h.kinds||{}))for(const g in GRUPOS)if(GRUPOS[g].k.includes(k))C[g].veces+=h.kinds[k];
+  for(const g in C){const c=C[g];c.veces=Math.max(c.veces,c.n);c.acc=c.tr?Math.round(c.ok/c.tr*100):null}
+  return C}
 function showPuzMenu(){
-  const all=Object.values(LS.get('puzzles',{}));if(!all.length){nextPuzzle('');return}
-  game=null;gs=null;prac=null;trySt=null;view=null;draw();
-  const due=all.filter(isDue).length,C={};for(const p of all){const t=temaOf(p),c=C[t]||(C[t]={n:0,ok:0,tr:0});c.n++;c.ok+=p.solved||0;c.tr+=p.tries||0}
-  // punto débil: el tema con peor porcentaje de acierto (o con más puzzles si aún no hay intentos)
-  const weak=Object.entries(C).sort((a,b)=>((a[1].tr?a[1].ok/a[1].tr:1)-(b[1].tr?b[1].ok/b[1].tr:1))||(b[1].n-a[1].n))[0][0];
-  puzSay(`¿Qué quieres practicar?<div class="lessons"><button class="pri" data-c="zday">🔁 Repaso de hoy (${due} ${due===1?'puzzle':'puzzles'})</button>`+
-    Object.keys(TEMAS).filter(k=>C[k]).map(k=>`<button data-c="ztema" data-t="${k}">${TEMAS[k][1]} ${TEMAS[k][0]} (${C[k].n})${k===weak&&Object.keys(C).length>1?' · ⚠ tu punto débil':''}</button>`).join('')+'</div>','');
+  const all=Object.values(LS.get('puzzles',{}));
+  game=null;gs=null;prac=null;trySt=null;view=null;puzGrupo='';LPG='';draw();
+  const C=grupoStats(),due=all.filter(isDue).length;
+  const tac=Object.keys(GRUPOS).filter(g=>g!=='pos');
+  // lo que más fallas: más errores, y a igualdad, peor porcentaje de acierto
+  const rank=Object.keys(GRUPOS).filter(g=>C[g].veces).sort((a,b)=>(C[b].veces*(1.5-(C[b].acc==null?50:C[b].acc)/100))-(C[a].veces*(1.5-(C[a].acc==null?50:C[a].acc)/100)));
+  const weak=rank.find(g=>g!=='pos')||rank[0]||'';
+  const rows=[...rank,...tac.filter(g=>!rank.includes(g))].map(g=>{const G=GRUPOS[g],c=C[g];
+    const info=c.veces?`${c.veces} ${c.veces>1?'errores':'error'}${c.acc!=null?` · aciertas ${c.acc}%`:''}`:'sin errores aún';
+    return `<button class="wt${g===weak?' weak':''}" data-c="zgrp" data-g="${g}" title="${G.d}${c.n?` Tienes ${c.n} ${c.n>1?'puzzles':'puzzle'} con tus errores de este tipo.`:''}${G.lp.length?' Cuando se acaban, sigues con puzzles de Lichess del mismo tema.':''}"><span class="wi">${G.i}</span><span class="wx"><b>${G.n}</b><span class="line">${g===weak?'⚠ ':''}${info}</span></span></button>`}).join('');
+  puzSay(`<b title="Toca un tema: primero salen tus propios errores y luego puzzles de Lichess del mismo tema">🎯 Tus errores por tema</b>
+  <div class="lessons wtop">${weak&&GRUPOS[weak].lp.length?`<button class="pri" data-c="zgrp" data-g="${weak}" title="Entrena el tema donde más te equivocas">🎯 Lo que más fallo</button>`:''}<button${weak&&GRUPOS[weak].lp.length?'':' class="pri"'} data-c="zday" title="Tus puzzles que toca repasar hoy">🔁 Repaso de hoy (${due})</button></div><div class="wlist">${rows}</div>`,'');
 }
+// puzzles de Lichess (los que vienen dentro de la app) del mismo tema que un grupo de errores
+function lpGrupo(g,pre){const G=GRUPOS[g];if(!G||!G.lp.length){showPuzMenu();return}
+  puzGrupo=g;LPG=g;lpTema=G.lp.join(',');lpNext(pre)}
+// ---------- Rejugar desde tu error contra el bot ----------
+function rivalElo(){const myW=isMyGame()?myWhite():!flipped,e=+((myW?meta.BlackElo:meta.WhiteElo)||0),L=ELOS.filter(x=>x<3200);
+  if(!(e>0))return {elo:+localStorage.getItem('elo')||800,src:''};
+  return {elo:L.reduce((a,x)=>Math.abs(x-e)<Math.abs(a-e)?x:a,L[0]),src:e}}
+function startRetry(fi){if(!an||!(fi>=0)||fi>hist.length-1&&fi!==hist.length)return;
+  const fen=fens[fi],col=new Chess(fen).turn(),h=hist[fi],own=h&&h.color===col,m=own?an.moves[fi]:null,E=rivalElo();
+  if(new Chess(fen).game_over())return;
+  const R={fi,back:idx,flip:flipped,san:own?h.san:'',cat:m?m.cat:'',n:Math.floor(fi/2)+1,vs:(col==='w'?meta.Black:meta.White)||'',src:E.src,rivalErr:!own&&fi>0?hist[fi-1].san:''};
+  startGame({fen,color:col,elo:E.elo,retry:R})}
+function retryIntro(o){const R=o.retry,lab=R.cat&&CATS[R.cat]?CATS[R.cat][1].toLowerCase():'error';
+  const riv=`Rival: ${eloTxt(o.elo)}${R.src?` (como ${esc(R.vs||'tu rival')}, que tenía ${R.src})`:''}.`;
+  if(R.fromPuzzle)return `<b>♟ Seguir contra el bot</b><br>Ya encontraste la mejor jugada. Ahora sigue la partida y gánala. ${riv}`;
+  if(R.san)return `<b>♟ Rejugar desde tu error</b><br>Volvemos a la jugada ${R.n}, justo antes de <b>${esc(es(R.san))}</b> (${lab}). ${riv} Esta vez busca algo mejor y sigue la partida hasta el final. Te toca.`;
+  return `<b>♟ Jugar desde aquí</b><br>Tu rival acaba de equivocarse con <b>${esc(es(R.rivalErr||''))}</b>. ${riv} ¿Sabes aprovecharlo? Te toca.`}
+function retryNote(R,mv,cat){const was=`<b><s>${esc(es(R.san))}</s></b>`;
+  if(mv.san===R.san)return '🔁 Es la misma jugada que hiciste en la partida. ';
+  if(['best','exc','great','brill'].includes(cat))return `✨ ¡Esta vez sí! En la partida jugaste ${was}. `;
+  if(cat==='good')return `Mejor que lo que jugaste en la partida (${was}). `;
+  return `En la partida jugaste ${was}; esta tampoco es la mejor. `}
+function retryBack(){const G=game,R=G&&G.retry;PZN='';prac=null;trySt=null;view=null;game=null;gs=null;try{localStorage.removeItem('partidaViva')}catch(e){}
+  if(R&&R.flip!=null)flipped=R.flip;if(R&&R.back!=null)go(R.back);else draw()}
 // ---------- Momentos clave ----------
 function keyMoments(){if(!an)return [];return an.moves.map((m,i)=>({i,loss:m.loss,m})).filter(x=>x.loss>=8).sort((a,b)=>b.loss-a.loss).slice(0,4).sort((a,b)=>a.i-b.i)}
 function showMoments(){const K=keyMoments(),myC=flipped?'b':'w';
@@ -2878,6 +2937,10 @@ function nextPuzzle(kind,any){
   if(typeof kind!=='string')kind=puzKind;puzKind=kind||'';
   const P=LS.get('puzzles',{});let all=Object.values(P);
   if(puzKind){const f=all.filter(p=>p.kind===puzKind);if(f.length)all=f;else puzKind=''}
+  if(kind)puzGrupo='';
+  if(puzGrupo&&GRUPOS[puzGrupo]){const f=all.filter(p=>grupoOf(p)===puzGrupo);
+    if(!f.some(isDue)&&!any&&GRUPOS[puzGrupo].lp.length){lpGrupo(puzGrupo,f.length?`Ya repasaste hoy tus puzzles de <b>${GRUPOS[puzGrupo].n.toLowerCase()}</b>. Sigamos con puzzles de Lichess del mismo tema.`:`Todavía no tienes errores tuyos de <b>${GRUPOS[puzGrupo].n.toLowerCase()}</b>. Practica con puzzles de Lichess del mismo tema.`);return}
+    if(f.length){all=f;if(!f.some(isDue))any=true}else puzGrupo=''}
   if(puzTema){const f=all.filter(p=>temaOf(p)===puzTema);if(f.length){all=f;if(!all.some(isDue))any=true}else puzTema=''}
   if(!all.length){$('coach').className='';$('coach').innerHTML=`<div class="av">${AV}</div><div class="tx"><div class="say"><p>Todavía no hay puzzles. Analiza tus partidas: cada error o error grave tuyo se convierte en un ejercicio.</p></div><div class="row"></div></div>`;return}
   const due=all.filter(isDue);
@@ -2889,7 +2952,7 @@ function nextPuzzle(kind,any){
   const steps=(p.pv||p.best).split(' ').filter(Boolean);if(steps[0]!==p.best)steps.unshift(p.best);
   // solo verificamos hasta 2 jugadas tuyas (la mejor y, si la línea sigue, una más)
   trySt={fen:p.fen,best:p.best,sel:null,fails:0,puzzle:p,steps:steps.slice(0,3),step:0,busy:false};
-  const tm=TEMAS[temaOf(p)];
+  const tm=puzGrupo&&GRUPOS[puzGrupo]?['· entrenando '+GRUPOS[puzGrupo].n.toLowerCase(),GRUPOS[puzGrupo].i]:TEMAS[temaOf(p)];
   const intro=`${tm?`<span class="line">${tm[1]} ${tm[0]}</span><br>`:''}${p.box?'🔁 Repaso: ':''}Puzzle de tu partida contra ${esc(p.vs||'?')} (${esc(p.date)}). Juegan ${me==='w'?'blancas':'negras'}.`;
   const btns='<button data-c="zplayed">Lo que jugaste</button><button data-c="zhint">Pista</button><button data-c="zsol">Solución</button>';
   // muestra la última jugada del rival que llevó a esta posición
@@ -2935,9 +2998,10 @@ function finishPuzzle(mv){
     if(clean){q.box=Math.min((q.box||0)+1,GAPS.length);const d=GAPS[q.box-1];q.due=Date.now()+d*DAY-36e5;when=`Lo resolviste sin ayuda: volverá en ${d} ${d>1?'días':'día'}.`}
     else{q.box=0;q.due=Date.now()+DAY-36e5;when='Como necesitaste ayuda o fallaste, volverá mañana para repasarlo.'}
     LS.set('puzzles',P)}updPuzBtn();if(clean)dg('puz');
+  PZEND={fen:st.fen,color:new Chess(p.fen).turn(),vs:p.vs};
   view.badge={sq:mv.to,cat:'best'};view.trying=false;trySt=null;draw();
   const line=sanLine(p.fen,p.pv,5);
-  puzSay(`¡Resuelto! <b>${esc(es(uciToSan(p.fen,p.best)))}</b> era la mejor jugada. ${when}${line?` <span class="line">La idea: ${esc(line)}</span>`:''}`,'<button class="pri" data-c="znext">Siguiente puzzle</button>');
+  puzSay(`¡Resuelto! <b>${esc(es(uciToSan(p.fen,p.best)))}</b> era la mejor jugada. ${when}${line?` <span class="line">La idea: ${esc(line)}</span>`:''}`,'<button class="pri" data-c="znext">Siguiente puzzle</button><button data-c="zplay" title="Sigue la partida desde aquí contra el bot, para practicar cómo ganarla">♟ Seguir contra el bot</button>');
 }
 $('puzbtn').onclick=showPuzMenu;
 // --- estadísticas
@@ -3400,10 +3464,10 @@ function lpStart(p,mode){
   setTimeout(()=>{if(trySt!==st)return;view={fen:st.fen,hl:first,trying:true,marks:{},arrows:''};draw();animate(first.from,first.to,first);st.busy=false},450);
   return st}
 function lpSay(t,b){const st=trySt;if(st&&st.lp&&st.lp.mode==='rush')return rushSay(t);if(st&&st.lp&&LPH[st.lp.mode])return LPH[st.lp.mode].say(t,b);puzSay(t,b)}
-function lpNext(){const t=lpTema,p=lpPick(x=>!t||x[4].split(' ').includes(t),lpRating());if(!p){showTemas();return}
+function lpNext(pre){const t=lpTema,ts=t?t.split(','):[],p=lpPick(x=>!t||ts.some(k=>x[4].split(' ').includes(k)),lpRating());if(!p){LPG?showPuzMenu():showTemas();return}
   const st=lpStart(p,'tema'),T=LPT[t]||LPT[lpTh(p)];
-  lpSay(`${T?`<span class="line">${T[1]} ${T[0]}: ${T[2]}</span><br>`:''}Juegan ${st.lp.me==='w'?'blancas':'negras'}. Encuentra la mejor jugada. <span class="line">Puzzle de ${p[3]} puntos</span>`,lpBtns())}
-const lpBtns=()=>'<button data-c="lphint">Pista</button><button data-c="lpsol">Solución</button><button data-c="ttemas">Cambiar tema</button>';
+  lpSay(`${typeof pre==='string'&&pre?`${pre}<br>`:''}${LPG&&GRUPOS[LPG]?`<span class="line">${GRUPOS[LPG].i} Entrenando: ${GRUPOS[LPG].n.toLowerCase()}</span><br>`:''}${T?`<span class="line">${T[1]} ${T[0]}: ${T[2]}</span><br>`:''}Juegan ${st.lp.me==='w'?'blancas':'negras'}. Encuentra la mejor jugada. <span class="line">Puzzle de ${p[3]} puntos</span>`,lpBtns())}
+const lpBtns=()=>`<button data-c="lphint">Pista</button><button data-c="lpsol">Solución</button><button data-c="${LPG?'zmenu':'ttemas'}">Cambiar tema</button>`;
 function lpResult(st,ok){const L=st.lp,p=L.p,done=LS.get('lpdone',[]);if(!done.includes(p[0])){done.push(p[0]);LS.set('lpdone',done.slice(-1500))}
   if(L.mode==='tema'){const r=lpRating(),E=1/(1+Math.pow(10,(p[3]-r)/400)),nr=Math.max(100,Math.round(r+24*((ok?1:0)-E)));LS.set('lpr',nr);return nr-r}return 0}
 function lpMove(from,to){
@@ -3431,14 +3495,14 @@ function lpSolved(st,mv){const L=st.lp;setTimeout(()=>sfx('ok'),150);view.badge=
   if(LPH[L.mode])return LPH[L.mode].ok(st,mv);
   const d=L.fail?L.delta:lpResult(st,!L.hint);if(!L.fail)dg('puz');
   trySt=null;view.trying=false;draw();const T=LPT[lpTema]||LPT[lpTh(L.p)];
-  puzSay(`${CO().s.ok} ${L.fail||L.hint?'Lo lograste, aunque con ayuda.':'¡A la primera!'} ${d?`Tu nivel de puzzles: <b>${lpRating()}</b> (${d>0?'+':''}${d}).`:''}${T?` <span class="line">${T[1]} ${T[0]}: ${T[2]}</span>`:''}`,'<button class="pri" data-c="lpnext">Siguiente</button><button data-c="ttemas">Cambiar tema</button>')}
+  puzSay(`${CO().s.ok} ${L.fail||L.hint?'Lo lograste, aunque con ayuda.':'¡A la primera!'} ${d?`Tu nivel de puzzles: <b>${lpRating()}</b> (${d>0?'+':''}${d}).`:''}${T?` <span class="line">${T[1]} ${T[0]}: ${T[2]}</span>`:''}`,`<button class="pri" data-c="lpnext">Siguiente</button><button data-c="${LPG?'zmenu':'ttemas'}">Cambiar tema</button>`)}
 let solTok=0;
 function lpSolution(){const st=trySt;if(!st||!st.lp)return;const L=st.lp;if(!L.fail){L.fail=true;L.delta=lpResult(st,false)}
   const rest=L.mv.slice(L.k),line=sanLine(st.fen,rest.join(' '),rest.length);
   view.arrows=arrow(rest[0],'#5b9e3a');trySt=null;draw();
   const fen=st.fen;st.busy=true;let k=0;const g=new Chess(fen);
   const tok=++solTok;const step=()=>{if(k>=rest.length||tok!==solTok||trySt)return;const u=rest[k++],m=g.move({from:u.slice(0,2),to:u.slice(2,4),promotion:u[4]||'q'});if(!m)return;view={fen:g.fen(),hl:m,trying:true,marks:{},arrows:''};draw();animate(m.from,m.to,m);setTimeout(step,900)};setTimeout(step,700);
-  puzSay(`La solución era: <b>${esc(line)}</b>. ${L.delta?`Tu nivel de puzzles: <b>${lpRating()}</b> (${L.delta}).`:''}`,'<button class="pri" data-c="lpnext">Siguiente</button><button data-c="ttemas">Cambiar tema</button>')}
+  puzSay(`La solución era: <b>${esc(line)}</b>. ${L.delta?`Tu nivel de puzzles: <b>${lpRating()}</b> (${L.delta}).`:''}`,`<button class="pri" data-c="lpnext">Siguiente</button><button data-c="${LPG?'zmenu':'ttemas'}">Cambiar tema</button>`)}
 
 // --- Puzzle Rush: 3 minutos, 3 fallos y se acaba
 let rush=null;
@@ -3524,7 +3588,7 @@ const TRAIN_C={tplay:showPlaySetup,tmenu:showTrain,tcoaches:showCoaches,ttemas:s
 $('coach').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;const c=b.dataset.c;solTok++;
   if(c==='pback'||c==='tmenu'){if(rush){rush.over=true;clearInterval(rush.tick);rush=null}if(vis){clearInterval(vis.tick);vis=null}$('board').classList.remove('nocoord')}
   if(c==='tcoach'){setCoach(b.dataset.k);showCoaches();return}
-  if(c==='tlp'){lpTema=b.dataset.t;lpNext();return}
+  if(c==='tlp'){lpTema=b.dataset.t;LPG='';lpNext();return}
   if(TRAIN_C[c])TRAIN_C[c]()});
 $('trainbtn').onclick=showTrain;updTrainBtn();
 
