@@ -530,31 +530,40 @@ body.st-empty #startc{display:flex}
 body.guia-on #mkspot,body.guia-on #mktip{display:block}
 /* pantalla de inicio */
 body.home-on #home{display:block}
-#home{position:fixed;inset:0;z-index:45;background:var(--bg);color:var(--ink);overflow:auto;padding:28px 24px}
-#home .wrap{max-width:980px;margin:0 auto;display:flex;flex-direction:column;gap:20px}
-#home .top{display:flex;align-items:center;gap:14px}
-#home .top .av{flex:none;width:60px;height:60px;border-radius:50%;background:#fff;display:grid;place-items:center}#home .top .av img{width:46px}
-#home .bub{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:10px 16px;font-size:19px;flex:1}
-#home .bub small{display:block;color:var(--mute);font-size:14px}
-#home .x{flex:none;min-height:40px}
-#home .grid{display:grid;grid-template-columns:1.25fr 1fr;gap:18px}
-#home .c{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:20px 22px;display:flex;flex-direction:column;gap:8px;text-align:left}
-#home .c .ic{font-size:32px;line-height:1}
-#home .c h3{margin:0;font-size:21px}
-#home .c p{margin:0;color:var(--mute);font-size:15px;line-height:1.4}
-#home .c.big{grid-row:span 2;border:2px solid var(--acc)}
-#home .how{margin:6px 0 0;padding-left:22px;color:var(--ink);font-size:15.5px;line-height:1.7}#home .how li::marker{color:var(--acc);font-weight:700}
-#home .last{background:color-mix(in srgb,var(--ink) 6%,transparent);border-radius:12px;padding:12px;font-size:15px;margin-top:auto}
-#home .last small{color:var(--mute);font-size:13.5px}
-#home .c .bt{display:flex;flex-direction:column;align-items:flex-start;gap:8px;margin-top:4px}
-#home .c .bt .pri{font-size:17px;font-weight:700;min-height:48px;padding:0 22px}
-#home .chips{display:flex;gap:8px;flex-wrap:wrap}
-#home .chips button{min-height:34px;border-radius:999px;padding:0 13px;font-size:14px}
-#home .foot{display:flex;flex-wrap:wrap;gap:10px 24px;justify-content:center;align-items:center;color:var(--mute);font-size:14px}
-#home .foot b{color:var(--ink)}#home .foot button{min-height:34px;font-size:14px}
-#home .foot label{display:inline-flex;gap:6px;align-items:center;cursor:pointer}
-#home .foot input{width:auto;min-height:0;margin:0}
-@media(max-width:899px){#home{padding:14px 12px 24px}#home .top .av{width:44px;height:44px}#home .top .av img{width:34px}#home .bub small{display:none}#home .x .xt{display:none}#home .grid{grid-template-columns:1fr}#home .c.big{grid-row:auto}#home .bub{font-size:17px}}
+#home{position:fixed;inset:0;z-index:45;background:var(--bg);color:var(--ink);overflow:auto;padding:0}
+#home svg.hi{width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round;vertical-align:-3px;flex:none}
+#home .hero{position:relative;text-align:center;padding:44px 20px 38px;background:repeating-conic-gradient(color-mix(in srgb,var(--ink) 5%,transparent) 0 25%,transparent 0 50%) 0 0/72px 72px}
+#home .hero:after{content:"";position:absolute;inset:0;background:linear-gradient(transparent 30%,var(--bg));pointer-events:none}
+#home .hero>*{position:relative;z-index:1}
+#home .hero .crown{width:84px;height:84px;border-radius:22%;box-shadow:0 10px 30px #0007;display:inline-block}
+#home .hero h1{margin:14px 0 4px;font-size:46px;letter-spacing:-.02em;font-weight:800;line-height:1.1}
+#home .hero p{margin:0;color:var(--mute);font-size:18px}
+#home .hero .x{position:absolute;right:24px;top:20px;background:transparent;border:1px solid var(--line);color:var(--mute);font-size:14px;min-height:36px;padding:0 12px;display:inline-flex;gap:6px;align-items:center}
+#home .wrap{max-width:1080px;margin:0 auto;padding:0 28px 30px;display:flex;flex-direction:column;gap:22px}
+#home .tri{display:grid;grid-template-columns:1.2fr 1fr 1fr;gap:16px}
+#home .t{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:20px;display:flex;flex-direction:column;align-items:flex-start;gap:10px;text-align:left;min-width:0}
+#home .t.on{border-color:var(--acc);box-shadow:inset 0 3px 0 var(--acc)}
+#home .t .i{color:var(--acc);line-height:0}#home .t .i svg{width:28px;height:28px}
+#home .t h3{margin:0;font-size:19px}#home .t p{margin:0;color:var(--mute);font-size:14.5px;line-height:1.45}
+#home .t .sp{flex:1}
+#home .t .pri,#home .t .pri2{font-size:16px;font-weight:700;min-height:46px;padding:0 22px}
+#home .t .pri2{background:transparent;color:var(--ink);border:1.5px solid var(--ink);min-height:42px}
+#home .lnk{background:none!important;border:0!important;box-shadow:none!important;color:var(--mute);padding:4px 0;min-height:0;font-size:14px;cursor:pointer;text-decoration:underline;text-underline-offset:3px;text-decoration-color:color-mix(in srgb,var(--mute) 45%,transparent)}
+#home .lnk:hover{color:var(--ink)}
+#home .g2{display:flex;gap:14px;align-items:center;width:100%}#home .g2 .mb{width:118px;height:118px}
+#home .gm{font-size:15px;line-height:1.45;min-width:0}#home .gm small{color:var(--mute);font-size:13.5px}
+#home .gm .nw{display:inline-block;font-size:12px;color:var(--acc);font-weight:700;margin-bottom:2px}
+#home .how{margin:0;padding-left:20px;color:var(--ink);font-size:14.5px;line-height:1.6}#home .how li::marker{color:var(--acc);font-weight:700}
+#home .lk{display:flex;flex-direction:column;width:100%}
+#home .lk button{background:none;border:0;border-bottom:1px solid var(--line);border-radius:0;text-align:left;padding:8px 0;color:var(--ink);font-size:14.5px;min-height:0;box-shadow:none}
+#home .lk button:hover{color:var(--acc)}#home .lk small{color:var(--acc);font-weight:600}
+#home .strip{display:grid;grid-template-columns:1.2fr 1fr;gap:16px;align-items:start}
+#home .strip .acct{margin:0}
+#home .st{display:flex;flex-wrap:wrap;gap:14px 26px;align-items:center;padding:12px 6px;color:var(--mute)}
+#home .st small{display:block;font-size:12px;text-transform:uppercase;letter-spacing:.06em}#home .st b{font-size:18px;color:var(--ink)}
+#home .st label{display:inline-flex;gap:6px;align-items:center;cursor:pointer;font-size:13.5px;flex-basis:100%}
+#home .st input{width:auto;min-height:0;margin:0}
+@media(max-width:899px){#home .hero{padding:26px 14px 22px}#home .hero .crown{width:60px;height:60px}#home .hero h1{font-size:34px;margin-top:10px}#home .hero p{font-size:16px}#home .hero .x{right:10px;top:10px;padding:0 9px}#home .x .xt{display:none}#home .wrap{padding:0 12px 24px;gap:14px}#home .tri,#home .strip{grid-template-columns:1fr}}
 /* celular: un botón ☰ con todo */
 @media(max-width:899px){
  #mkham{display:inline-flex;align-items:center;justify-content:center;gap:6px;min-height:40px;font-size:15px}
@@ -3280,6 +3289,9 @@ document.addEventListener('click',e=>{const d=e.target.closest('[data-adel]'),m=
   if(d){delete PERF[d.dataset.adel];saveP();prof();if(myNames().length)mine()}
   else if(m){mine();if(window.matchMedia('(max-width:899px)').matches||!document.getElementById('drawer').classList.contains('open'))document.getElementById('drawer').classList.add('open')}});
 window.acctBox=acctBox;
+const MINIC={};window.gameMini=i=>{const g=games[+i];if(!g||!g.pgn)return '';if(MINIC[g.url])return MINIC[g.url];
+  try{const c=new Chess();if(!c.load_pgn(g.pgn.replace(/\{[^}]*\}/g,'').replace(/\r/g,'').trim(),{sloppy:true}))return '';const h=c.history({verbose:true}),l=h[h.length-1];
+    return MINIC[g.url]=miniBoard(c.fen(),l?l.from+l.to:'',gSide(g,'')==='b'?'b':'w')}catch(e){return ''}};
 $('setme').onclick=()=>{const u=$('user').value.trim().toLowerCase();if(!u)return;
   PERF[site]=u;saveP();try{localStorage.setItem('site',site)}catch(e){}prof();mine()};
 $('ccf').onsubmit=e=>{e.preventDefault();const u=$('user').value.trim().toLowerCase();if(u)search(u)};
@@ -4770,15 +4782,21 @@ function fillHome(){
   const r=J('racha',{}),today=new Date().toLocaleDateString('sv'),yd=new Date(Date.now()-864e5).toLocaleDateString('sv');
   const sk=r.last===today||r.last===yd?r.n||0:0,d=J('diario',{}),dd=d.d===today?d:{puz:0,game:0};
   const loaded=document.querySelector('#moves button[data-i]')?($('title')||{}).textContent:'';
-  const lastTxt=!g0&&loaded?`<div class="last"><small>Tu última partida</small><br><b>${esc(loaded)}</b></div>`:g0?`<div class="last">${g0.innerHTML.replace(/<span class="nb">[^<]*<\/span>/,'🆕')}</div>`:me?`<div class="last"><small>${esc(($('ccmsg')||{}).textContent||'Buscando tus partidas…')}</small></div>`:'';
-  HM.innerHTML=`<div class="wrap"><div class="top"><div class="av"><img alt="" src="${knight()}"></div><div class="bub">¡Hola${me?', '+esc(me):''}! ¿Qué quieres hacer hoy?<small>Elige una opción. Lo demás aparece cuando lo necesites.</small></div><button type="button" class="x" data-h="close" title="Tablero vacío, sin ninguna partida cargada"><span class="xt">Ir al tablero vacío </span>✕</button></div>
-  <div class="grid">
-   <div class="c big"><div class="ic">🔍</div><h3>Revisar mi partida</h3><p>Te explico cada jugada: qué estuvo bien, qué estuvo mal y qué era mejor.</p>${window.acctBox?window.acctBox():''}${lastTxt}
-    ${g0?'':'<ol class="how"><li>Agrega tu cuenta de Chess.com o Lichess arriba (o pega el PGN).</li><li>Elige una partida y pulsa Analizar.</li><li>Te muestro con flechas y símbolos qué estuvo bien, qué estuvo mal y qué era mejor.</li></ol>'}<div class="bt">${!g0&&loaded?'<button type="button" class="pri" data-h="rev2">Revisar esta partida →</button><button type="button" data-h="otra">Elegir otra partida (Chess.com, Lichess o PGN)</button>':g0?'<button type="button" class="pri" data-h="rev">Revisar esta partida →</button><button type="button" data-h="otra">Elegir otra partida (Chess.com, Lichess o PGN)</button>':'<button type="button" class="pri" data-h="empezar">Empezar →</button>'}</div></div>
-   <div class="c"><div class="ic">🎓</div><h3>Jugar con entrenador</h3><p>Juega contra la máquina a tu nivel y te aviso al momento si una jugada es mala.</p><div class="bt">${live?'<button type="button" class="pri" data-h="seguir">⏯ Seguir mi partida a medias</button>':''}<button type="button"${live?'':' class="pri"'} data-h="jugar">${live?'Nueva partida':'Jugar →'}</button></div></div>
-   <div class="c"><div class="ic">🧩</div><h3>Practicar</h3><p>Ejercicios hechos con tus propios errores.</p><div class="chips"><button type="button" data-h="puzzles">Puzzles${dueN()?' · '+dueN()+' para hoy':''}</button><button type="button" data-h="entrenar">Entrenamiento diario</button><button type="button" data-h="finales">Finales</button><button type="button" data-h="maestros">Maestros</button><button type="button" data-h="aperturas">Aperturas</button></div></div>
+  const sv=(d,c='hi')=>`<svg class="${c}" viewBox="0 0 24 24" aria-hidden="true">${d}</svg>`;
+  const IC={rev:'<circle cx="10.5" cy="10.5" r="6"/><path d="M15 15l5 5M8 10.5l2 2 3.5-4"/>',play:'<path d="M9 20h8M10 20l1-6h2l1 6M9 8a3 3 0 106 0 3 3 0 00-6 0M8.5 14h7"/>',puz:'<path d="M4 9h4a2 2 0 114 0h4v4a2 2 0 110 4v3H4v-4a2 2 0 100-4z"/>',x:'<path d="M6 6l12 12M18 6L6 18"/>',chev:'<path d="M9 6l6 6-6 6"/>'};
+  const crown=`<svg class="crown" viewBox="0 0 100 100" aria-hidden="true"><rect width="100" height="100" rx="22" fill="#0b0b0c"/><path d="M24 70V32l13 20 13-26 13 26 13-20v38z" fill="none" stroke="#fff" stroke-width="8" stroke-linejoin="round"/><g fill="#fff"><circle cx="24" cy="27" r="5"/><circle cx="50" cy="20" r="5"/><circle cx="76" cy="27" r="5"/></g><path d="M22 80h56" stroke="#fff" stroke-width="8" stroke-linecap="round"/></svg>`;
+  const mini=g0&&window.gameMini?window.gameMini(g0.dataset.g):'';
+  const gInfo=g0?`<div class="g2">${mini}<div class="gm">${g0.innerHTML.replace(/<span class="nb">[^<]*<\/span>\s*/,'<span class="nw">Nueva</span><br>')}</div></div>`:'';
+  const revBody=g0?gInfo:loaded?`<div class="gm"><small>Tu última partida</small><br><b>${esc(loaded)}</b></div>`:`<p>Te explico cada jugada: qué estuvo bien, qué estuvo mal y qué era mejor.</p>${me?`<div class="gm"><small>${esc(($('ccmsg')||{}).textContent||'Buscando tus partidas…')}</small></div>`:'<ol class="how"><li>Agrega tu cuenta de Chess.com o Lichess (o pega el PGN).</li><li>Elige una partida y pulsa Analizar.</li><li>Te muestro con flechas y símbolos qué estuvo bien, qué estuvo mal y qué era mejor.</li></ol>'}`;
+  const revBt=g0?'<button type="button" class="pri" data-h="rev">Revisar esta partida</button><button type="button" class="lnk" data-h="otra">Elegir otra partida</button>':loaded?'<button type="button" class="pri" data-h="rev2">Revisar esta partida</button><button type="button" class="lnk" data-h="otra">Elegir otra partida</button>':'<button type="button" class="pri" data-h="empezar">Empezar</button>';
+  const due=dueN();
+  HM.innerHTML=`<div class="hero"><button type="button" class="x" data-h="close" title="Tablero vacío, sin ninguna partida cargada"><span class="xt">Ir al tablero vacío</span>${sv(IC.x)}</button>${crown}<h1>Jaque y Mate</h1><p>${me?'Hola, '+esc(me)+'. ':'¡Hola! '}¿Qué hacemos hoy?</p></div>
+  <div class="wrap"><div class="tri">
+   <div class="t on"><span class="i">${sv(IC.rev)}</span><h3>Revisar mi partida</h3>${revBody}<span class="sp"></span>${revBt}</div>
+   <div class="t"><span class="i">${sv(IC.play)}</span><h3>Jugar con entrenador</h3><p>Contra la máquina a tu nivel. Te aviso al momento si una jugada es mala.</p><span class="sp"></span>${live?'<button type="button" class="pri" data-h="seguir">Seguir mi partida a medias</button><button type="button" class="lnk" data-h="jugar">Empezar una nueva</button>':'<button type="button" class="pri2" data-h="jugar">Jugar</button>'}</div>
+   <div class="t"><span class="i">${sv(IC.puz)}</span><h3>Practicar</h3><p>Ejercicios hechos con tus propios errores.</p><div class="lk"><button type="button" data-h="puzzles">Puzzles${due?` <small>· ${due} para hoy</small>`:''}</button><button type="button" data-h="entrenar">Entrenamiento diario</button><button type="button" data-h="finales">Finales</button><button type="button" data-h="aperturas">Aperturas</button><button type="button" data-h="maestros">Maestros</button></div></div>
   </div>
-  <div class="foot"><span>🔥 Racha: <b>${sk} ${sk===1?'día':'días'}</b></span><span>🎯 Hoy: <b>${Math.min(dd.puz||0,5)}/5 puzzles · ${Math.min(dd.game||0,1)}/1 partida</b></span><button type="button" data-h="progreso">📊 Mi progreso</button><button type="button" data-h="guia">❓ Ver la guía</button><label><input type="checkbox" data-h="show"${get('inicio','si')!=='no'?' checked':''}> Mostrar esta pantalla al abrir</label></div></div>`}
+  <div class="strip">${window.acctBox?window.acctBox():''}<div class="st"><div><small>Racha</small><b>${sk} ${sk===1?'día':'días'}</b></div><div><small>Hoy</small><b>${Math.min(dd.puz||0,5)}/5 puzzles · ${Math.min(dd.game||0,1)}/1 partida</b></div><button type="button" class="lnk" data-h="progreso">Mi progreso ${sv(IC.chev)}</button><button type="button" class="lnk" data-h="guia">Ver la guía ${sv(IC.chev)}</button><label><input type="checkbox" data-h="show"${get('inicio','si')!=='no'?' checked':''}> Mostrar esta pantalla al abrir</label></div></div></div>`}
 HM.addEventListener('click',e=>{const b=e.target.closest('[data-h]');if(!b)return;const k=b.dataset.h;
   if(k==='show'){put('inicio',b.checked?'si':'no');return}
   if(k==='close'){try{window.uxClearGame&&window.uxClearGame()}catch(e){}exited=false;hideHome();state();return}
