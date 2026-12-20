@@ -3344,23 +3344,27 @@ function go(i){if(game){gameNav(i);return}if(inSetup())return;PZN='';view=null;p
   else if(old-idx===1)animate(hist[idx].to,hist[idx].from,null)}
 // piezas que se están deslizando ahora: si el tablero se redibuja a mitad del viaje (revisión de tu jugada, fin de la partida,
 // premovimiento, tocar otra pieza…), la animación sigue en la pieza nueva desde donde iba en vez de cortarse
-var SLIDES=[],SLIDE_MS=220;
+var SLIDES=[];
 function runSlide(S,img){const size=$('board').clientWidth/8,[x1,y1]=sqXY(S.f),[x2,y2]=sqXY(S.t);
   // la casilla de destino se pone por encima de todas las demás mientras la pieza viaja
   const cell=img.closest('.sq');cell.style.zIndex=10;img.style.zIndex=10;
-  const a=img.animate([{translate:`${(x1-x2)*size}px ${(y1-y2)*size}px`},{translate:'0px 0px'}],{duration:SLIDE_MS,easing:'ease-out'});
-  a.currentTime=Math.min(SLIDE_MS,performance.now()-S.t0);
+  const a=img.animate([{translate:`${(x1-x2)*size}px ${(y1-y2)*size}px`},{translate:'0px 0px'}],{duration:S.ms,easing:'ease-out'});
+  a.currentTime=Math.min(S.ms,performance.now()-S.t0);
   a.onfinish=()=>{cell.style.zIndex='';const i=SLIDES.indexOf(S);if(i>=0)SLIDES.splice(i,1);if(img.isConnected)settle(img)}}
 function resumeSlides(){const now=performance.now();
-  for(let i=SLIDES.length-1;i>=0;i--){const S=SLIDES[i],img=now-S.t0<SLIDE_MS-15&&document.querySelector(`[data-sq="${S.t}"] .pc`);
+  for(let i=SLIDES.length-1;i>=0;i--){const S=SLIDES[i],img=now-S.t0<S.ms-15&&document.querySelector(`[data-sq="${S.t}"] .pc`);
     if(!img||img.alt!==S.alt){SLIDES.splice(i,1);continue}runSlide(S,img)}}
 // desliza la pieza desde la casilla de origen hasta la de destino
 function animate(from,to,m){
   sound(m);
-  if(matchMedia('(prefers-reduced-motion: reduce)').matches)return;
+  // no depende de "reducir animaciones" del sistema: el ahorro de batería del celular lo activa solo y entonces las jugadas
+  // del rival aparecían de golpe. Se puede apagar en Ajustes (Movimiento de las piezas).
+  if(!LS.get('animMov',true))return;
   SLIDES.length=0;
+  // la jugada del rival va un poco más lenta, para que se vea bien de dónde viene
+  const ms=game&&m&&m.color&&m.color!==game.color?320:220;
   const slide=(f,t)=>{const img=document.querySelector(`[data-sq="${t}"] .pc`);if(!img)return;
-    const S={f,t,alt:img.alt,t0:performance.now()};SLIDES.push(S);runSlide(S,img)};
+    const S={f,t,ms,alt:img.alt,t0:performance.now()};SLIDES.push(S);runSlide(S,img)};
   slide(from,to);
   if(m&&m.flags.includes('k'))slide('h'+m.from[1],'f'+m.from[1]);
   if(m&&m.flags.includes('q'))slide('a'+m.from[1],'d'+m.from[1]);
@@ -4096,8 +4100,8 @@ function brillFx(sq,cat){setTimeout(()=>play('brill'),200);if(!LS.get('asentar',
   cell.appendChild(sp);setTimeout(()=>sp.remove(),1200)}
 function settle(img){if(LS.get('asentar',true))img.animate(document.body.classList.contains('pz-oj')?[{transform:'scale(1.18,.78)'},{transform:'scale(.9,1.12)'},{transform:'scale(1.04,.97)'},{transform:'none'}]:[{transform:'scale(1.03)'},{transform:'scale(.992)'},{transform:'none'}],{duration:document.body.classList.contains('pz-oj')?380:150,easing:'ease-out'});
   if(LS.get('vibrar',true)&&navigator.vibrate&&matchMedia('(pointer:coarse)').matches)try{navigator.vibrate(8)}catch(e){}}
-SETTINGS.push(()=>`<h4>✨ Movimiento de las piezas</h4><div class="ajck"><label><input type="checkbox" data-s="asent"${LS.get('asentar',true)?' checked':''}> Física suave: la pieza se inclina al arrastrarla y rebota al caer</label><label><input type="checkbox" data-s="vibr"${LS.get('vibrar',true)?' checked':''}> Vibración suave en el celular</label></div>`);
-SETCH.asent=t=>LS.set('asentar',t.checked);SETCH.vibr=t=>LS.set('vibrar',t.checked);
+SETTINGS.push(()=>`<h4>✨ Movimiento de las piezas</h4><div class="ajck"><label><input type="checkbox" data-s="animmov"${LS.get('animMov',true)?' checked':''}> Deslizar las piezas al mover (tuyas y del rival)</label><label><input type="checkbox" data-s="asent"${LS.get('asentar',true)?' checked':''}> Física suave: la pieza se inclina al arrastrarla y rebota al caer</label><label><input type="checkbox" data-s="vibr"${LS.get('vibrar',true)?' checked':''}> Vibración suave en el celular</label></div>`);
+SETCH.asent=t=>LS.set('asentar',t.checked);SETCH.animmov=t=>LS.set('animMov',t.checked);SETCH.vibr=t=>LS.set('vibrar',t.checked);
 
 // ================= Puzzles: del día, camino por mundos, duelo y lecciones de táctica =================
 var LPH={};   // ganchos por modo de puzzle: ok(st,mv), fail(st,mv,g) -> true si lo maneja, say(t,b)
