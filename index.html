@@ -714,6 +714,13 @@ body.home-on #home{display:block}
 .backg{font:600 13px/1 var(--font)!important;display:inline-flex;align-items:center;gap:6px;height:30px;padding:0 12px 0 10px!important;border-radius:var(--rb)!important;color:var(--acc)!important;background:color-mix(in srgb,var(--acc) 12%,var(--card))!important;border:1px solid color-mix(in srgb,var(--acc) 55%,transparent)!important;box-shadow:none!important}
 .backg:hover{filter:none!important;background:color-mix(in srgb,var(--acc) 22%,var(--card))!important}
 .backg .gico{width:16px;height:16px}
+@media(max-width:420px){.backw .sgv{display:none}}
+.backw{position:absolute;right:0;top:50%;transform:translateY(-50%);display:flex;gap:6px;z-index:5}.backw .backg{position:static;transform:none}
+.gniv{display:block;margin:6px 0 2px;padding:5px 10px;border-radius:var(--rb);background:color-mix(in srgb,var(--acc) 9%,transparent);border:1px solid color-mix(in srgb,var(--acc) 30%,transparent);font-size:13.5px;line-height:1.4}
+.gniv-h{display:block}.gniv-w[hidden]{display:none!important}.gniv-w{display:block;margin-top:3px;color:var(--mute);font-size:12.5px}
+.gniv-b{font:600 13px/1 var(--font);padding:4px 9px;min-height:0;border-radius:var(--rb);border:1px solid var(--acc);background:transparent;color:var(--acc);cursor:pointer}.gniv-b.on{background:var(--acc);color:var(--card)}.gniv-q{font:inherit;font-size:12.5px;padding:0;min-height:0;border:0;background:none;color:var(--mute);text-decoration:underline dotted;cursor:pointer}
+.hniv{margin-top:8px!important;font-size:13.5px}.hniv b{color:var(--ink)}
+.gres-n{font-size:14px;color:var(--mute)}.gres-n b{color:var(--ink)}
 </style>
 <style id="b3d-css">
 /* ---------- tablero 3D (Ajustes > 3D) ---------- */
@@ -922,9 +929,10 @@ function draw(){
   const W=[meta.White||'Blancas',meta.WhiteElo||''],B=[meta.Black||'Negras',meta.BlackElo||''];
   const gN=c=>c===(game?game.color:(flipped?'b':'w'))?['Tú','']:[!game||game.lesson?'Rival':game.elo?eloTxt(game.elo):'Rival',''];
   const [t,bo]=game||inSetup()?[gN(flipped?'w':'b'),gN(flipped?'b':'w')]:PZN?[[PZN,''],['Tú','']]:flipped?[W,B]:[B,W];
-  $('top').innerHTML=`<span>${esc(t[0])}</span><span>${esc(t[1])}</span>${!game&&LIVEREV&&liveSaved()?`<button type="button" class="backg" data-live="1" title="Vuelve a tu partida contra el rival, tal como la dejaste">⏯ Seguir tu partida · jugada ${Math.ceil(liveSaved().sans.length/2)||1}</button>`:game&&!game.lesson&&!game.over&&!(trySt&&trySt.game)?`<button type="button" class="backg" title="Vuelve a tu partida contra el rival, tal como la dejaste">${GI.back} Volver a tu partida · jugada ${Math.ceil(game.sans.length/2)||1}</button>`:view&&hist.length&&!game?`<button type="button" class="backg" title="Salir de lo que estás viendo y volver a tu partida, en la misma jugada">⟵ Volver a tu partida · ${idx?`jugada ${Math.ceil(idx/2)}`:'inicio'}</button>`:''}${!game&&LASTG&&!view&&!(LIVEREV&&liveSaved())?'<button type="button" class="backg again" title="Otra partida contra el mismo rival, con los mismos ajustes">'+GI.again+' Volver a jugar</button>':''}`;
+  $('top').innerHTML=`<span>${esc(t[0])}</span><span>${esc(t[1])}</span>${!game&&LIVEREV&&liveSaved()?`<button type="button" class="backg" data-live="1" title="Vuelve a tu partida contra el rival, tal como la dejaste">⏯ Seguir tu partida · jugada ${Math.ceil(liveSaved().sans.length/2)||1}</button>`:game&&!game.lesson&&!game.over&&!(trySt&&trySt.game)?`<button type="button" class="backg" title="Vuelve a tu partida contra el rival, tal como la dejaste">${GI.back} Volver a tu partida · jugada ${Math.ceil(game.sans.length/2)||1}</button>`:view&&hist.length&&!game?`<button type="button" class="backg" title="Salir de lo que estás viendo y volver a tu partida, en la misma jugada">⟵ Volver a tu partida · ${idx?`jugada ${Math.ceil(idx/2)}`:'inicio'}</button>`:''}${!game&&LASTG&&!view&&!(LIVEREV&&liveSaved())?'<span class="backw">'+sugBtn('backg sug',LASTG.elo)+'<button type="button" class="backg again" title="Otra partida contra el mismo rival, con los mismos ajustes">'+GI.again+' Volver a jugar</button></span>':''}`;
   const ag=$('top').querySelector('.again');if(ag)ag.onclick=playAgain;
-  const bg=$('top').querySelector('.backg:not(.again)');if(bg)bg.onclick=bg.dataset.live?()=>{const S=liveSaved();LIVEREV=false;if(S)restoreGame(S)}:backToGame;
+  const sg=$('top').querySelector('.backg.sug');if(sg)sg.onclick=()=>playSug(+sg.dataset.e);
+  const bg=$('top').querySelector('.backg:not(.again):not(.sug)');if(bg)bg.onclick=bg.dataset.live?()=>{const S=liveSaved();LIVEREV=false;if(S)restoreGame(S)}:backToGame;
   $('bot').innerHTML=`<span>${esc(bo[0])}</span><span>${esc(bo[1])}</span>`;
   try{matBars(view?view.fen:(fens[idx]||new Chess().fen()))}catch(e){}
   syncGamePanel();
@@ -1614,6 +1622,9 @@ $('coach').onclick=e=>{const b=e.target.closest('button');if(!b)return;if(b.data
   if(c==='gresume'){const S=liveSaved();if(S)restoreGame(S);return}
   if(c==='bhist'){showBotHistory();return}
   if(c==='bhnew'){showPlaySetup();return}
+  if(c==='gsugsel'){const sl=$('glevel'),e=+b.dataset.e;if(sl){sl.value=e;try{localStorage.setItem('elo',e)}catch(x){}b.classList.add('on');b.textContent='✓ '+b.textContent.replace(/^✓ /,'')}return}
+  if(c==='gsug'){playSug(+b.dataset.e);return}
+  if(c==='gnivq'){const w=b.closest('.gniv').querySelector('.gniv-w');if(w){w.hidden=!w.hidden;b.setAttribute('aria-expanded',!w.hidden)}return}
   if((c==='gnew'||c==='ghere')&&$('glevel')){const elo=+$('glevel').value,c0=$('gcolor').value;try{localStorage.setItem('elo',elo)}catch(e){}LS.set('gcol',c0);
     const fen=c==='ghere'&&view&&view.here?view.here:new Chess().fen(),col=c==='ghere'?new Chess(fen).turn():c0==='r'?(Math.random()<.5?'w':'b'):c0;startGame(Object.assign({fen,color:col,elo},playExtras(c)));return}
   if(c==='gundo'){gameUndo();return}
@@ -1831,7 +1842,7 @@ function olArrow(){const old=document.getElementById('olarr');if(old)old.remove(
   $('arrows').insertAdjacentHTML('beforeend',`<g id="olarr">${arrow(now.u,'#3fae49')}</g>`)}
 ['mouseenter','mouseleave','transitionend','click'].forEach(ev=>$('odrawer').addEventListener(ev,()=>setTimeout(()=>{try{olArrow()}catch(e){}},30)));
 // partida contra el rival: volver a ella sin perderla, y guardarla por si se recarga la página
-function saveLive(){const G=game;if(!G||G.lesson||!G.opts||G.over)return;try{LS.set('partidaViva',{o:G.opts,t0:G.t0||0,sans:G.sans,tried:G.tried||[],cnt:G.cnt,errs:G.errs,hints:G.hints,t:Date.now()})}catch(e){}}
+function saveLive(){const G=game;if(!G||G.lesson||!G.opts||G.over)return;try{LS.set('partidaViva',{o:G.opts,t0:G.t0||0,sans:G.sans,tried:G.tried||[],cnt:G.cnt,cpl:G.cpl||{},errs:G.errs,hints:G.hints,t:Date.now()})}catch(e){}}
 function resumeGame(){const G=game;if(!G)return;{const n=document.getElementById('livenote');if(n)n.remove()}olTok++;PRE=null;prac=null;idea=null;
   for(const d of ['drawer','odrawer']){const e=$(d);if(e&&!e.classList.contains('pinned'))e.classList.remove('open')}
   const g=new Chess(G.fen0);let hl=null;for(const x of G.sans)hl=g.move(x)||hl;
@@ -1843,7 +1854,7 @@ function resumeGame(){const G=game;if(!G)return;{const n=document.getElementById
   else if(!G.ev||G.evFen!==G.fen){G.busy=false;userTurn('')}}
 function restoreGame(S){if(!S||!S.o)return;PRE=null;prac=null;exStack=[];const o=S.o,g=new Chess(o.fen),stack=[];
   for(const x of S.sans){if(g.turn()===o.color)stack.push(g.fen());if(!g.move(x))break}
-  game={t0:S.t0||0,opts:o,style:o.style||'',fav:o.fav||'',variant:o.variant||'',fen0:o.fen,fen:g.fen(),color:o.color,level:o.level||8,elo:o.elo||0,lesson:null,sans:g.history(),stack,ev:null,busy:false,hints:S.hints||0,errs:S.errs||0,cnt:S.cnt||{inac:0,mist:0,blun:0},tried:S.tried||[],say:[`Recuperé tu partida contra el rival (${game0Txt(o)}), jugada ${Math.ceil(S.sans.length/2)||1}. Seguimos.`,'']};
+  game={t0:S.t0||0,opts:o,style:o.style||'',fav:o.fav||'',variant:o.variant||'',fen0:o.fen,fen:g.fen(),color:o.color,level:o.level||8,elo:o.elo||0,lesson:null,sans:g.history(),stack,ev:null,busy:false,hints:S.hints||0,errs:S.errs||0,cnt:S.cnt||{inac:0,mist:0,blun:0},cpl:S.cpl||{},tried:S.tried||[],say:[`Recuperé tu partida contra el rival (${game0Txt(o)}), jugada ${Math.ceil(S.sans.length/2)||1}. Seguimos.`,'']};
   resumeGame()}
 function game0Txt(o){return o.elo?eloTxt(o.elo):'nivel '+LVN[(o.level||8)-1]}
 function liveSaved(){const S=LS.get('partidaViva',null);return S&&S.o&&S.sans&&S.sans.length&&Date.now()-(S.t||0)<14*864e5?S:null}
@@ -2225,7 +2236,7 @@ function showPlaySetup(){
   const fen=hereFen(),here=fen!==new Chess().fen(),col=LS.get('gcol','w'),cur=LS.get('coach','peon');
   game=null;gs=null;prac=null;trySt=null;view={fen:new Chess().fen(),hl:null,marks:{},arrows:'',preview:true};flipped=col==='b';draw();
   const vk=velKey(),sty=LS.get('gstyle',''),fav=LS.get('gfav',''),vr=LS.get('gvar','');
-  gameSay(`<span class="gsu${sty||fav||vr?' more':''}"><b class="gsu-t">Partida nueva con el entrenador</b><span class="gsu-s">Después de cada jugada te digo si está bien o mal y por qué.</span>
+  gameSay(`<span class="gsu${sty||fav||vr?' more':''}"><b class="gsu-t">Partida nueva con el entrenador</b><span class="gsu-s">Después de cada jugada te digo si está bien o mal y por qué.</span>${nivelSetup()}
     <span class="gfg"><span class="gl">Rival</span><span class="gtw"><select id="glevel" aria-label="Nivel del rival">${ELOS.map(e=>`<option value="${e}"${e===lv?' selected':''}>${e>=3200?'Máximo (Stockfish)':'Elo '+e+' · '+eloName(e)}</option>`).join('')}</select></span>
     <span class="gl">Juegas con</span><span class="seg colpick"><input type="hidden" id="gcolor" value="${col}">${[['w','Blancas',`<img src="${PIECES.wK}" alt="">`],['r','Al azar','<span class="cq">?</span>'],['b','Negras',`<img src="${PIECES.bK}" alt="">`]].map(([v,n,ic])=>`<button type="button" class="cpb cp-${v}${col===v?' on':''}" data-col="${v}" title="${n}" aria-pressed="${col===v}">${ic}${n}</button>`).join('')}</span>
     <span class="gl">Velocidad</span><span class="seg" id="gvseg" title="Cuánto espera el rival antes de jugar, para que leas el comentario"><input type="hidden" id="gvel" value="${vk}">${Object.keys(VEL).map(k=>`<button type="button" data-v="${k}" class="${k===vk?'on':''}" aria-pressed="${k===vk}" title="${VEL[k][0]?(VEL[k][0]/1000+' s').replace('.',','):'El rival espera a que pulses Seguir'}">${k==='manual'?'Yo pulso':VELC[k]}</button>`).join('')}</span>
@@ -2258,7 +2269,7 @@ function startGame(o){PRE=null;PZN='';{const n=document.getElementById('livenote
   if(g.turn()!==o.color)setTimeout(engineMove,600);else userTurn('');
 }
 function gameBtns(end){const G=game,L=G&&G.lesson;
-  if(end)return `<div class="gch"><button class="pri big" data-c="gagain">${GI.again} ${L?'Otra vez':'Volver a jugar'}</button>${G&&G.retry&&G.retry.back!=null?`<button class="big" data-c="rback">⟵ Volver a mi partida</button>`:G&&!L&&G.sans.length>1?`<button class="big" data-c="gana">${GI.search} Analizar juntos</button>`:''}${L?'<button class="big" data-c="lessons">Otros finales</button>':''}<span class="sp"></span>${L?'':botHistBtn()}<button class="gh" data-c="cpgn" title="Copia la partida en formato PGN">📋 PGN</button><button class="gh" data-c="pback">${GI.exit} Salir</button></div>`;
+  if(end)return `<div class="gch"><button class="pri big" data-c="gagain">${GI.again} ${L?'Otra vez':'Volver a jugar'}</button>${!L&&G&&!G.retry?sugBtn('gsugb',G.elo):''}${G&&G.retry&&G.retry.back!=null?`<button class="big" data-c="rback">⟵ Volver a mi partida</button>`:G&&!L&&G.sans.length>1?`<button class="big" data-c="gana">${GI.search} Analizar juntos</button>`:''}${L?'<button class="big" data-c="lessons">Otros finales</button>':''}<span class="sp"></span>${L?'':botHistBtn()}<button class="gh" data-c="cpgn" title="Copia la partida en formato PGN">📋 PGN</button><button class="gh" data-c="pback">${GI.exit} Salir</button></div>`;
   return `<div class="gtiles">${L&&L.aid?`<button data-c="gaid" title="Dibuja sobre el tablero lo que hay que ver">${GI.eye}<span>${aidOn?'Ocultar ayuda':'Ver ayuda'}</span></button>`:''}<button data-c="ghint" title="Te marco la mejor jugada con una flecha">${GI.bulb}<span>Pista</span></button><button data-c="gundo" title="Vuelve atrás tu última jugada para probar otra">${GI.rew}<span>Rebobinar</span></button>${G&&!L?velBtn():''}${G&&!L&&G.sans.length>=8?`<button data-c="gana" title="Termina aquí y analizamos juntos la partida">${GI.search}<span>Analizar</span></button>`:''}${G&&!L&&G.sans.length>=2?`<button class="warn" data-c="gresign" title="Rendirse">${GI.flag}<span>Rendirse</span></button>`:''}</div><div class="gfoot">${G&&!L?sinpBtn('Seguir sin parar en los errores'):'<span></span>'}<span style="display:flex;gap:6px"><button class="gh" data-c="cpgn" title="Copia la partida tal como va, en formato PGN">📋 PGN</button><button class="gh" data-c="pback" title="Salir de la partida">${GI.exit} Salir</button></span></div>`}
 async function evalPos(fen,depth,ms){const es_=await getEngines();const x=await es_[0].eval(fen,depth,ms);const wtm=new Chess(fen).turn()==='w';
   return {cp:toCp(x.sc,wtm),sc:x.sc&&{t:x.sc.t,v:wtm?x.sc.v:-x.sc.v},best:x.best&&x.best!=='(none)'?x.best:null,pv:x.pv}}
@@ -2382,7 +2393,8 @@ function endCardG(G,g,t,win){const draw_=!win&&(g.in_draw()||g.in_stalemate()),c
     txt=t.replace(/^(¡Jaque mate! 🎉 Ganaste\.|Te rendiste\.|Te dieron jaque mate\.)\s*/,'').trim();
   const chips=G.sans.length>1?`<span class="gres-c"><span class="ok"><b>${ok}</b> buena${ok===1?'':'s'}</span>${c.inac?`<span class="er"><b>${c.inac}</b> imprecisi${c.inac===1?'ón':'ones'}</span>`:''}<span class="${err?'bad':''}"><b>${err}</b> error${err===1?'':'es'}</span><span><b>${G.hints}</b> pista${G.hints===1?'':'s'}</span>${dur?`<span title="Duración de la partida">${GI.clock}<b>${dur}</b></span>`:''}</span>`:'';
   const tail=[txt,!err&&!c.inac&&G.sans.length>1?'¡Sin errores en toda la partida!':'',G.sans.length>=6?'En unos segundos la analizamos juntos…':''].filter(Boolean).join(' ');
-  return `<span class="gres"><span class="gres-h"><span class="gres-i ${kind}">${ic}</span><span><b class="gres-t">${tit}</b><span class="gres-s">${esc(sub)}</span></span></span>${chips}${tail?`<span class="gres-x">${tail}</span>`:''}</span>`}
+  let niv='';if(G.elo&&!G.retry)try{const N=nivelJugador();niv=N.need?`📈 Juega ${plur(N.need,'partida','partidas')} más y te digo tu nivel y qué rival te conviene.`:`📈 <b>Tu nivel: ~${N.est}.</b> ${N.sug===G.elo?`${eloTxt(G.elo)} sigue siendo el rival justo para ti.`:`Para seguir mejorando te sugiero <b>${eloTxt(N.sug)}</b>${N.dir==='down'?' por ahora':''}.`}`}catch(e){}
+  return `<span class="gres"><span class="gres-h"><span class="gres-i ${kind}">${ic}</span><span><b class="gres-t">${tit}</b><span class="gres-s">${esc(sub)}</span></span></span>${chips}${tail?`<span class="gres-x">${tail}</span>`:''}${niv?`<span class="gres-x gres-n">${niv}</span>`:''}</span>`}
 function gameOver(){
   const G=game,g=new Chess(G.fen);let t='',win=false;
   if(G.lesson&&G.lesson.goal==='promote'&&G.sans.some(x=>x.includes('=')))t='¡Coronaste! 🎉 Con la dama nueva la partida está ganada.',win=true;
@@ -2422,6 +2434,7 @@ async function gameMove(from,to){
   if(before&&after){const s=G.color==='w'?1:-1,loss=Math.max(0,winPct(s*before.cp)-winPct(s*after.cp));
     const isB=before.best&&before.best.slice(0,4)===mv.from+mv.to;
     cat=isB?'best':loss<=2?'exc':loss<=5?'good':loss<=10?'inac':loss<=20?'mist':'blun';
+    {const cl=v=>Math.max(-1000,Math.min(1000,v)),n=G.sans.length;G.cpl=G.cpl||{};if(G.cpl[n]==null&&!G.lesson)G.cpl[n]=Math.round(Math.max(0,cl(s*before.cp)-cl(s*after.cp)))}
     if(!isB)cat=refineCat(cat,before,after,s);
     let missed=false;
     if(['inac','mist','blun'].includes(cat)&&G.preRival&&!G.lesson){const w0=winPct(s*G.preRival.cp),wb=winPct(s*before.cp),wa=winPct(s*after.cp),gain=wb-w0;if(gain>=10&&wa-w0<=gain*.4)missed=true}
@@ -2536,6 +2549,7 @@ function saveBotGame(G,res){try{if(!G||G.lesson||G.retry||!G.opts||!G.sans||G.sa
   const g=new Chess(G.fen0);for(const x of G.sans)g.move(x);const mate=g.in_checkmate();
   const fin=res==='win'?(mate?'Ganaste por jaque mate':'Ganaste'):res==='lose'?(G.resigned?'Te rendiste':mate?'Te dieron jaque mate':'Perdiste'):res==='draw'?(g.in_stalemate()?'Tablas por ahogado':g.in_threefold_repetition()?'Tablas por repetición':'Tablas'):'Sin terminar';
   const t=Date.now(),id=G.t0||t,R={id,t,o:G.opts,fen0:G.fen0,sans:G.sans.slice(),color:G.color,elo:G.elo||0,level:G.level||8,res,fin,cnt:Object.assign({inac:0,mist:0,blun:0},G.cnt),hints:G.hints||0,dur:G.t0?Math.round((t-G.t0)/1000):0,tried:(G.tried||[]).slice(-30)};
+  {const v=Object.values(G.cpl||{});if(v.length){R.acpl=Math.round(v.reduce((a,b)=>a+b,0)/v.length);R.nm=v.length}}
   // la misma partida (o la versión a medias que guardaste antes) se reemplaza, no se repite
   const L=botGames().filter(x=>x.id!==id&&!(x.res==='aband'&&x.fen0===R.fen0&&x.color===R.color&&x.sans.length<=R.sans.length&&x.sans.every((m,i)=>m===R.sans[i])));
   L.unshift(R);LS.set('partidasBot',L.slice(0,BOTH_MAX))}catch(e){}}
@@ -2552,6 +2566,58 @@ function botWhen(t){const d=new Date(t),now=new Date(),hm=d.toLocaleTimeString('
     day=x=>x.toLocaleDateString('sv'),yd=new Date(now-864e5);
   return day(d)===day(now)?`hoy, ${hm}`:day(d)===day(yd)?`ayer, ${hm}`:d.toLocaleDateString('es',{day:'numeric',month:'short',year:d.getFullYear()===now.getFullYear()?undefined:'numeric'})+`, ${hm}`}
 function botHistBtn(){const n=botGames().length;return n?`<button class="gh" data-c="bhist" title="Revisa las partidas que jugaste con el entrenador">📜 Mis partidas (${n})</button>`:''}
+// 📈 Tu nivel: se calcula con tus últimas partidas contra el entrenador (resultado + cuánto pierdes por jugada)
+// y te sugiere el rival que más te hace mejorar: un poco más fuerte que tú
+const NIV_MIN=3;
+function nivelJugador(){
+  const START=new Chess().fen(),ok=r=>r&&r.elo&&r.elo<3200&&['win','lose','draw'].includes(r.res)&&r.sans&&r.sans.length>=14
+    &&!(r.o&&(r.o.variant==='koth'||r.o.variant==='3check'))&&(r.fen0===START||(r.o&&r.o.variant==='c960'));
+  const L=botGames().filter(ok).slice(0,10);
+  if(L.length<NIV_MIN)return {need:NIV_MIN-L.length,n:L.length};
+  // cuánto pierdes de media por jugada → Elo aproximado (≈100 → 1000, ≈65 → 1500, ≈40 → 2000)
+  const accElo=a=>Math.max(100,Math.min(2800,3100*Math.exp(-0.011*a)));
+  let sw=0,se=0;
+  L.forEach((r,k)=>{const help=Math.min(250,(r.hints||0)*30+(r.tried||[]).length*40);
+    const res=r.elo+(r.res==='win'?250-help:r.res==='draw'?-Math.min(help,150):-250);
+    const e=r.acpl!=null&&(r.nm||0)>=6?(res+accElo(r.acpl))/2:res,w=Math.pow(.85,k);sw+=w;se+=w*e});
+  // nunca más de 300 por encima del rival más fuerte al que le ganaste o empataste (lo que no has demostrado, no cuenta)
+  const top=Math.max(...L.map(r=>r.res==='lose'?0:r.elo)),cap=top?top+300:Math.max(...L.map(r=>r.elo));
+  let est=Math.max(100,Math.min(cap,Math.round(se/sw/50)*50)),cur=L[0].elo,EL=ELOS.filter(e=>e<3200);
+  const snap=x=>EL.reduce((a,e)=>Math.abs(e-x)<Math.abs(a-x)?e:a,EL[0]);
+  let sug=snap(Math.max(cur-300,Math.min(cur+200,est+100))); // se sube de a poco
+  // lo que pasó contra tu rival de ahora manda: si le ganas las últimas 3 subes, si pierdes las 3 bajas
+  const vsCur=L.filter(r=>r.elo===cur).slice(0,3),allW=vsCur.length===3&&vsCur.every(r=>r.res==='win'),allL=vsCur.length===3&&vsCur.every(r=>r.res==='lose');
+  const vs5=L.filter(r=>r.elo===cur).slice(0,5),w5=vs5.filter(r=>r.res==='win').length,l5=vs5.filter(r=>r.res==='lose').length;
+  if(sug>cur&&w5<=l5)sug=cur;if(sug<cur&&w5>l5)sug=cur; // no te sube si le pierdes más de lo que le ganas (ni te baja si le ganas)
+  if(l5>w5&&est>cur)est=cur;
+  if(allW&&sug<=cur)sug=EL.find(e=>e>cur)||cur;
+  if(allL&&sug>=cur)sug=[...EL].reverse().find(e=>e<cur)||cur;
+  const R5=L.slice(0,5),W=R5.filter(r=>r.res==='win').length,P=R5.filter(r=>r.res==='lose').length,D=R5.length-W-P,
+    err=R5.reduce((a,r)=>a+((r.cnt||{}).mist||0)+((r.cnt||{}).blun||0),0)/R5.length,
+    help=R5.reduce((a,r)=>a+(r.hints||0)+(r.tried||[]).length,0);
+  return {est,sug,cur,n:L.length,dir:sug>cur?'up':sug<cur?'down':'same',W,P,D,R:R5.length,err,help}}
+window.nivelJugador=nivelJugador;
+const plur=(n,a,b)=>`${n} ${n===1?a:b}`;
+// el porqué, en palabras simples
+function nivelPorque(N){const n1=x=>String(Math.round(x*10)/10).replace('.',',');
+  const res=`En tus últimas ${N.R} partidas ganaste ${N.W}, perdiste ${N.P}${N.D?` y empataste ${N.D}`:''}`,
+    er=N.err<.5?'casi sin errores':`con unos ${n1(N.err)} errores por partida`,hp=N.help?` y ${plur(N.help,'ayuda','ayudas')} (pistas o rebobinar)`:'';
+  const dec=N.dir==='up'?(N.W>N.P?`Ya le ganas seguido a ${eloTxt(N.cur)}, así que te conviene un rival un poco más fuerte para seguir mejorando.`:`Juegas mejor que ${eloTxt(N.cur)}, así que te conviene un rival un poco más fuerte para seguir mejorando.`)
+    :N.dir==='down'?`${eloTxt(N.cur)} todavía te cuesta. Baja un poco para afianzar lo que sabes, y cuando le ganes seguido vuelves a subir.`
+    :`${eloTxt(N.cur)} es el rival justo para ti ahora: a veces ganas y a veces no. Sigue con él hasta ganarle seguido.`;
+  return `${res}, ${er}${hp}. ${dec}`}
+const nivelIco=N=>N.dir==='up'?'⬆':N.dir==='down'?'⬇':'✓';
+// línea para la pantalla de partida nueva
+function nivelSetup(){const N=nivelJugador();
+  if(N.need)return `<span class="gniv"><span class="gniv-h">📈 Juega ${plur(N.need,'partida','partidas')} más contra el entrenador (de al menos 7 jugadas) y te digo tu nivel y qué rival te conviene.</span></span>`;
+  return `<span class="gniv"><span class="gniv-h">📈 <b>Tu nivel: ~${N.est}</b> · Te sugiero <button type="button" class="gniv-b" data-c="gsugsel" data-e="${N.sug}" title="Elegir este rival">${eloTxt(N.sug)}</button> <button type="button" class="gniv-q" data-c="gnivq" aria-expanded="false">¿Por qué?</button></span><span class="gniv-w" hidden>${nivelPorque(N)}</span></span>`}
+// botón para jugar ya contra el rival sugerido (mismos ajustes, otro Elo)
+function playSug(e){const src=(game&&game.opts)||LASTG;if(!src||!e)return;try{localStorage.setItem('elo',e)}catch(x){}
+  const o=Object.assign({},src,{elo:e});if(o.variant==='c960')try{o.fen=fen960()}catch(x){}
+  if(o.fen===new Chess().fen()&&LS.get('gcol','w')==='r')o.color=Math.random()<.5?'w':'b';
+  if(typeof hideHome==='function')hideHome();startGame(o)}
+function sugBtn(cls,elo){const N=nivelJugador();if(N.need||!elo||N.sug===elo)return '';
+  return `<button type="button" class="${cls}" data-c="gsug" data-e="${N.sug}" title="Tu nivel estimado es ~${N.est}: este rival te ayuda a seguir mejorando">${nivelIco(N)} <span class="sgv">${N.dir==='up'?'Subir':'Bajar'} a </span>Elo ${N.sug}</button>`}
 function showBotHistory(){const L=botGames();if(typeof hideHome==='function')hideHome();
   if(game&&!game.over&&!game.lesson)saveLive();
   PRE=null;game=null;gs=null;prac=null;trySt=null;clearTimeout(reviewT);
@@ -5069,7 +5135,7 @@ function fillHome(){
   HM.innerHTML=`<div class="hero"><button type="button" class="x" data-h="close" title="Tablero vacío, sin ninguna partida cargada"><span class="xt">Ir al tablero vacío</span>${sv(IC.x)}</button>${crown}<h1>Jaque y Mate</h1><p>${me?'Hola, '+esc(me)+'. ':'¡Hola! '}¿Qué hacemos hoy?</p></div>
   <div class="wrap"><div class="tri">
    <div class="t on"><span class="i">${sv(IC.rev)}</span><h3>Revisar mi partida</h3>${revBody}<span class="sp"></span>${revBt}</div>
-   <div class="t"><span class="i">${sv(IC.play)}</span><h3>Jugar con entrenador</h3><p>Contra la máquina a tu nivel. Te aviso al momento si una jugada es mala.</p><span class="sp"></span>${live?'<button type="button" class="pri" data-h="seguir">Seguir mi partida a medias</button><button type="button" class="lnk" data-h="jugar">Empezar una nueva</button>':'<button type="button" class="pri2" data-h="jugar">Jugar</button>'}${nBot?`<button type="button" class="lnk" data-h="bhist">📜 Mis partidas anteriores (${nBot})</button>`:''}</div>
+   <div class="t"><span class="i">${sv(IC.play)}</span><h3>Jugar con entrenador</h3><p>Contra la máquina a tu nivel. Te aviso al momento si una jugada es mala.</p>${(()=>{try{const N=window.nivelJugador&&window.nivelJugador();return N&&!N.need?`<p class="hniv">📈 Tu nivel: <b>~${N.est}</b> · Rival sugerido: <b>Elo ${N.sug}</b></p>`:''}catch(e){return ''}})()}<span class="sp"></span>${live?'<button type="button" class="pri" data-h="seguir">Seguir mi partida a medias</button><button type="button" class="lnk" data-h="jugar">Empezar una nueva</button>':'<button type="button" class="pri2" data-h="jugar">Jugar</button>'}${nBot?`<button type="button" class="lnk" data-h="bhist">📜 Mis partidas anteriores (${nBot})</button>`:''}</div>
    <div class="t"><span class="i">${sv(IC.puz)}</span><h3>Practicar</h3><p>Ejercicios hechos con tus propios errores.</p><div class="lk"><button type="button" data-h="puzzles">Puzzles${due?` <small>· ${due} para hoy</small>`:''}</button><button type="button" data-h="entrenar">Entrenamiento diario</button><button type="button" data-h="finales">Finales</button><button type="button" data-h="aperturas">Aperturas</button><button type="button" data-h="maestros">Maestros</button></div></div>
   </div>
   <div class="strip">${window.acctBox?window.acctBox():''}<div class="st"><div><small>Racha</small><b>${sk} ${sk===1?'día':'días'}</b></div><div><small>Hoy</small><b>${Math.min(dd.puz||0,5)}/5 puzzles · ${Math.min(dd.game||0,1)}/1 partida</b></div><button type="button" class="lnk" data-h="progreso">Mi progreso ${sv(IC.chev)}</button><button type="button" class="lnk" data-h="guia">Ver la guía ${sv(IC.chev)}</button><label><input type="checkbox" data-h="show"${get('inicio','si')!=='no'?' checked':''}> Mostrar esta pantalla al abrir</label></div></div></div>`}
