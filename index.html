@@ -827,7 +827,7 @@ const $=id=>document.getElementById(id);
 const PIECES={"wP": "data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSI0NSIgaGVpZ2h0PSI0NSI+PHBhdGggZD0iTTIyLjUgOWMtMi4yMSAwLTQgMS43OS00IDQgMCAuODkuMjkgMS43MS43OCAyLjM4QzE3LjMzIDE2LjUgMTYgMTguNTkgMTYgMjFjMCAyLjAzLjk0IDMuODQgMi40MSA1LjAzLTMgMS4wNi03LjQxIDUuNTUtNy40MSAxMy40N2gyM2MwLTcuOTItNC40MS0xMi40MS03LjQxLTEzLjQ3IDEuNDctMS4xOSAyLjQxLTMgMi40MS01LjAzIDAtMi40MS0xLjMzLTQuNS0zLjI4LTUuNjIuNDktLjY3Ljc4LTEuNDkuNzgtMi4zOCAwLTIuMjEtMS43OS00LTQtNHoiIGZpbGw9IiNmZmYiIHN0cm9rZT0iIzAwMCIgc3Ryb2tlLXdpZHRoPSIxLjUiIHN0cm9rZS1saW5lY2FwPSJyb3VuZCIvPjwvc3ZnPg==", "wB": "data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSI0NSIgaGVpZ2h0PSI0NSI+PGcgZmlsbD0ibm9uZSIgZmlsbC1ydWxlPSJldmVub2RkIiBzdHJva2U9IiMwMDAiIHN0cm9rZS13aWR0aD0iMS41IiBzdHJva2UtbGluZWNhcD0icm91bmQiIHN0cm9rZS1saW5lam9pbj0icm91bmQiPjxnIGZpbGw9IiNmZmYiIHN0cm9rZS1saW5lY2FwPSJidXR0Ij48cGF0aCBkPSJNOSAzNmMzLjM5LS45NyAxMC4xMS40MyAxMy41LTIgMy4zOSAyLjQzIDEwLjExIDEuMDMgMTMuNSAyIDAgMCAxLjY1LjU0IDMgMi0uNjguOTctMS42NS45OS0zIC41LTMuMzktLjk3LTEwLjExLjQ2LTEzLjUtMS0zLjM5IDEuNDYtMTAuMTEuMDMtMTMuNSAxLTEuMzU0LjQ5LTIuMzIzLjQ3LTMtLjUgMS4zNTQtMS45NCAzLTIgMy0yeiIvPjxwYXRoIGQ9Ik0xNSAzMmMyLjUgMi41IDEyLjUgMi41IDE1IDAgLjUtMS41IDAtMiAwLTIgMC0yLjUtMi41LTQtMi41LTQgNS41LTEuNSA2LTExLjUtNS0xNS41LTExIDQtMTAuNSAxNC01IDE1LjUgMCAwLTIuNSAxLjUtMi41IDQgMCAwLS41LjUgMCAyeiIvPjxwYXRoIGQ9Ik0yNSA4YTIuNSAyLjUgMCAxIDEtNSAwIDIuNSAyLjUgMCAxIDEgNSAweiIvPjwvZz48cGF0aCBkPSJNMTcuNSAyNmgxME0xNSAzMGgxNW0tNy41LTE0LjV2NU0yMCAxOGg1IiBzdHJva2UtbGluZWpvaW49Im1pdGVyIi8+PC9nPjwvc3ZnPg==", "wN": "data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSI0NSIgaGVpZ2h0PSI0NSI+PGcgZmlsbD0ibm9uZSIgZmlsbC1ydWxlPSJldmVub2RkIiBzdHJva2U9IiMwMDAiIHN0cm9rZS13aWR0aD0iMS41IiBzdHJva2UtbGluZWNhcD0icm91bmQiIHN0cm9rZS1saW5lam9pbj0icm91bmQiPjxwYXRoIGQ9Ik0yMiAxMGMxMC41IDEgMTYuNSA4IDE2IDI5SDE1YzAtOSAxMC02LjUgOC0yMSIgZmlsbD0iI2ZmZiIvPjxwYXRoIGQ9Ik0yNCAxOGMuMzggMi45MS01LjU1IDcuMzctOCA5LTMgMi0yLjgyIDQuMzQtNSA0LTEuMDQyLS45NCAxLjQxLTMuMDQgMC0zLTEgMCAuMTkgMS4yMy0xIDItMSAwLTQuMDAzIDEtNC00IDAtMiA2LTEyIDYtMTJzMS44OS0xLjkgMi0zLjVjLS43My0uOTk0LS41LTItLjUtMyAxLTEgMyAyLjUgMyAyLjVoMnMuNzgtMS45OTIgMi41LTNjMSAwIDEgMyAxIDMiIGZpbGw9IiNmZmYiLz48cGF0aCBkPSJNOS41IDI1LjVhLjUuNSAwIDEgMS0xIDAgLjUuNSAwIDEgMSAxIDB6bTUuNDMzLTkuNzVhLjUgMS41IDMwIDEgMS0uODY2LS41LjUgMS41IDMwIDEgMSAuODY2LjV6IiBmaWxsPSIjMDAwIi8+PC9nPjwvc3ZnPg==", "wR": "data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSI0NSIgaGVpZ2h0PSI0NSI+PGcgZmlsbD0iI2ZmZiIgZmlsbC1ydWxlPSJldmVub2RkIiBzdHJva2U9IiMwMDAiIHN0cm9rZS13aWR0aD0iMS41IiBzdHJva2UtbGluZWNhcD0icm91bmQiIHN0cm9rZS1saW5lam9pbj0icm91bmQiPjxwYXRoIGQ9Ik05IDM5aDI3di0zSDl2M3ptMy0zdi00aDIxdjRIMTJ6bS0xLTIyVjloNHYyaDVWOWg1djJoNVY5aDR2NSIgc3Ryb2tlLWxpbmVjYXA9ImJ1dHQiLz48cGF0aCBkPSJNMzQgMTRsLTMgM0gxNGwtMy0zIi8+PHBhdGggZD0iTTMxIDE3djEyLjVIMTRWMTciIHN0cm9rZS1saW5lY2FwPSJidXR0IiBzdHJva2UtbGluZWpvaW49Im1pdGVyIi8+PHBhdGggZD0iTTMxIDI5LjVsMS41IDIuNWgtMjBsMS41LTIuNSIvPjxwYXRoIGQ9Ik0xMSAxNGgyMyIgZmlsbD0ibm9uZSIgc3Ryb2tlLWxpbmVqb2luPSJtaXRlciIvPjwvZz48L3N2Zz4=", "wQ": "data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSI0NSIgaGVpZ2h0PSI0NSI+PGcgZmlsbD0iI2ZmZiIgZmlsbC1ydWxlPSJldmVub2RkIiBzdHJva2U9IiMwMDAiIHN0cm9rZS13aWR0aD0iMS41IiBzdHJva2UtbGluZWNhcD0icm91bmQiIHN0cm9rZS1saW5lam9pbj0icm91bmQiPjxwYXRoIGQ9Ik04IDEyYTIgMiAwIDEgMS00IDAgMiAyIDAgMSAxIDQgMHptMTYuNS00LjVhMiAyIDAgMSAxLTQgMCAyIDIgMCAxIDEgNCAwek00MSAxMmEyIDIgMCAxIDEtNCAwIDIgMiAwIDEgMSA0IDB6TTE2IDguNWEyIDIgMCAxIDEtNCAwIDIgMiAwIDEgMSA0IDB6TTMzIDlhMiAyIDAgMSAxLTQgMCAyIDIgMCAxIDEgNCAweiIvPjxwYXRoIGQ9Ik05IDI2YzguNS0xLjUgMjEtMS41IDI3IDBsMi0xMi03IDExVjExbC01LjUgMTMuNS0zLTE1LTMgMTUtNS41LTE0VjI1TDcgMTRsMiAxMnoiIHN0cm9rZS1saW5lY2FwPSJidXR0Ii8+PHBhdGggZD0iTTkgMjZjMCAyIDEuNSAyIDIuNSA0IDEgMS41IDEgMSAuNSAzLjUtMS41IDEtMS41IDIuNS0xLjUgMi41LTEuNSAxLjUuNSAyLjUuNSAyLjUgNi41IDEgMTYuNSAxIDIzIDAgMCAwIDEuNS0xIDAtMi41IDAgMCAuNS0xLjUtMS0yLjUtLjUtMi41LS41LTIgLjUtMy41IDEtMiAyLjUtMiAyLjUtNC04LjUtMS41LTE4LjUtMS41LTI3IDB6IiBzdHJva2UtbGluZWNhcD0iYnV0dCIvPjxwYXRoIGQ9Ik0xMS41IDMwYzMuNS0xIDE4LjUtMSAyMiAwTTEyIDMzLjVjNi0xIDE1LTEgMjEgMCIgZmlsbD0ibm9uZSIvPjwvZz48L3N2Zz4=", "wK": "data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSI0NSIgaGVpZ2h0PSI0NSI+PGcgZmlsbD0ibm9uZSIgZmlsbC1ydWxlPSJldmVub2RkIiBzdHJva2U9IiMwMDAiIHN0cm9rZS13aWR0aD0iMS41IiBzdHJva2UtbGluZWNhcD0icm91bmQiIHN0cm9rZS1saW5lam9pbj0icm91bmQiPjxwYXRoIGQ9Ik0yMi41IDExLjYzVjZNMjAgOGg1IiBzdHJva2UtbGluZWpvaW49Im1pdGVyIi8+PHBhdGggZD0iTTIyLjUgMjVzNC41LTcuNSAzLTEwLjVjMCAwLTEtMi41LTMtMi41cy0zIDIuNS0zIDIuNWMtMS41IDMgMyAxMC41IDMgMTAuNSIgZmlsbD0iI2ZmZiIgc3Ryb2tlLWxpbmVjYXA9ImJ1dHQiIHN0cm9rZS1saW5lam9pbj0ibWl0ZXIiLz48cGF0aCBkPSJNMTEuNSAzN2M1LjUgMy41IDE1LjUgMy41IDIxIDB2LTdzOS00LjUgNi0xMC41Yy00LTYuNS0xMy41LTMuNS0xNiA0VjI3di0zLjVjLTMuNS03LjUtMTMtMTAuNS0xNi00LTMgNiA1IDEwIDUgMTBWMzd6IiBmaWxsPSIjZmZmIi8+PHBhdGggZD0iTTExLjUgMzBjNS41LTMgMTUuNS0zIDIxIDBtLTIxIDMuNWM1LjUtMyAxNS41LTMgMjEgMG0tMjEgMy41YzUuNS0zIDE1LjUtMyAyMSAwIi8+PC9nPjwvc3ZnPg==", "bP": "data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSI0NSIgaGVpZ2h0PSI0NSI+PHBhdGggZD0iTTIyLjUgOWMtMi4yMSAwLTQgMS43OS00IDQgMCAuODkuMjkgMS43MS43OCAyLjM4QzE3LjMzIDE2LjUgMTYgMTguNTkgMTYgMjFjMCAyLjAzLjk0IDMuODQgMi40MSA1LjAzLTMgMS4wNi03LjQxIDUuNTUtNy40MSAxMy40N2gyM2MwLTcuOTItNC40MS0xMi40MS03LjQxLTEzLjQ3IDEuNDctMS4xOSAyLjQxLTMgMi40MS01LjAzIDAtMi40MS0xLjMzLTQuNS0zLjI4LTUuNjIuNDktLjY3Ljc4LTEuNDkuNzgtMi4zOCAwLTIuMjEtMS43OS00LTQtNHoiIHN0cm9rZT0iIzAwMCIgc3Ryb2tlLXdpZHRoPSIxLjUiIHN0cm9rZS1saW5lY2FwPSJyb3VuZCIvPjwvc3ZnPg==", "bB": "data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSI0NSIgaGVpZ2h0PSI0NSI+PGcgZmlsbD0ibm9uZSIgZmlsbC1ydWxlPSJldmVub2RkIiBzdHJva2U9IiMwMDAiIHN0cm9rZS13aWR0aD0iMS41IiBzdHJva2UtbGluZWNhcD0icm91bmQiIHN0cm9rZS1saW5lam9pbj0icm91bmQiPjxnIGZpbGw9IiMwMDAiIHN0cm9rZS1saW5lY2FwPSJidXR0Ij48cGF0aCBkPSJNOSAzNmMzLjM5LS45NyAxMC4xMS40MyAxMy41LTIgMy4zOSAyLjQzIDEwLjExIDEuMDMgMTMuNSAyIDAgMCAxLjY1LjU0IDMgMi0uNjguOTctMS42NS45OS0zIC41LTMuMzktLjk3LTEwLjExLjQ2LTEzLjUtMS0zLjM5IDEuNDYtMTAuMTEuMDMtMTMuNSAxLTEuMzU0LjQ5LTIuMzIzLjQ3LTMtLjUgMS4zNTQtMS45NCAzLTIgMy0yeiIvPjxwYXRoIGQ9Ik0xNSAzMmMyLjUgMi41IDEyLjUgMi41IDE1IDAgLjUtMS41IDAtMiAwLTIgMC0yLjUtMi41LTQtMi41LTQgNS41LTEuNSA2LTExLjUtNS0xNS41LTExIDQtMTAuNSAxNC01IDE1LjUgMCAwLTIuNSAxLjUtMi41IDQgMCAwLS41LjUgMCAyeiIvPjxwYXRoIGQ9Ik0yNSA4YTIuNSAyLjUgMCAxIDEtNSAwIDIuNSAyLjUgMCAxIDEgNSAweiIvPjwvZz48cGF0aCBkPSJNMTcuNSAyNmgxME0xNSAzMGgxNW0tNy41LTE0LjV2NU0yMCAxOGg1IiBzdHJva2U9IiNlY2VjZWMiIHN0cm9rZS1saW5lam9pbj0ibWl0ZXIiLz48L2c+PC9zdmc+", "bN": "data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSI0NSIgaGVpZ2h0PSI0NSI+PGcgZmlsbD0ibm9uZSIgZmlsbC1ydWxlPSJldmVub2RkIiBzdHJva2U9IiMwMDAiIHN0cm9rZS13aWR0aD0iMS41IiBzdHJva2UtbGluZWNhcD0icm91bmQiIHN0cm9rZS1saW5lam9pbj0icm91bmQiPjxwYXRoIGQ9Ik0yMiAxMGMxMC41IDEgMTYuNSA4IDE2IDI5SDE1YzAtOSAxMC02LjUgOC0yMSIgZmlsbD0iIzAwMCIvPjxwYXRoIGQ9Ik0yNCAxOGMuMzggMi45MS01LjU1IDcuMzctOCA5LTMgMi0yLjgyIDQuMzQtNSA0LTEuMDQyLS45NCAxLjQxLTMuMDQgMC0zLTEgMCAuMTkgMS4yMy0xIDItMSAwLTQuMDAzIDEtNC00IDAtMiA2LTEyIDYtMTJzMS44OS0xLjkgMi0zLjVjLS43My0uOTk0LS41LTItLjUtMyAxLTEgMyAyLjUgMyAyLjVoMnMuNzgtMS45OTIgMi41LTNjMSAwIDEgMyAxIDMiIGZpbGw9IiMwMDAiLz48cGF0aCBkPSJNOS41IDI1LjVhLjUuNSAwIDEgMS0xIDAgLjUuNSAwIDEgMSAxIDB6bTUuNDMzLTkuNzVhLjUgMS41IDMwIDEgMS0uODY2LS41LjUgMS41IDMwIDEgMSAuODY2LjV6IiBmaWxsPSIjZWNlY2VjIiBzdHJva2U9IiNlY2VjZWMiLz48cGF0aCBkPSJNMjQuNTUgMTAuNGwtLjQ1IDEuNDUuNS4xNWMzLjE1IDEgNS42NSAyLjQ5IDcuOSA2Ljc1UzM1Ljc1IDI5LjA2IDM1LjI1IDM5bC0uMDUuNWgyLjI1bC4wNS0uNWMuNS0xMC4wNi0uODgtMTYuODUtMy4yNS0yMS4zNC0yLjM3LTQuNDktNS43OS02LjY0LTkuMTktNy4xNmwtLjUxLS4xeiIgZmlsbD0iI2VjZWNlYyIgc3Ryb2tlPSJub25lIi8+PC9nPjwvc3ZnPg==", "bR": "data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSI0NSIgaGVpZ2h0PSI0NSI+PGcgZmlsbC1ydWxlPSJldmVub2RkIiBzdHJva2U9IiMwMDAiIHN0cm9rZS13aWR0aD0iMS41IiBzdHJva2UtbGluZWNhcD0icm91bmQiIHN0cm9rZS1saW5lam9pbj0icm91bmQiPjxwYXRoIGQ9Ik05IDM5aDI3di0zSDl2M3ptMy41LTdsMS41LTIuNWgxN2wxLjUgMi41aC0yMHptLS41IDR2LTRoMjF2NEgxMnoiIHN0cm9rZS1saW5lY2FwPSJidXR0Ii8+PHBhdGggZD0iTTE0IDI5LjV2LTEzaDE3djEzSDE0eiIgc3Ryb2tlLWxpbmVjYXA9ImJ1dHQiIHN0cm9rZS1saW5lam9pbj0ibWl0ZXIiLz48cGF0aCBkPSJNMTQgMTYuNUwxMSAxNGgyM2wtMyAyLjVIMTR6TTExIDE0VjloNHYyaDVWOWg1djJoNVY5aDR2NUgxMXoiIHN0cm9rZS1saW5lY2FwPSJidXR0Ii8+PHBhdGggZD0iTTEyIDM1LjVoMjFtLTIwLTRoMTltLTE4LTJoMTdtLTE3LTEzaDE3TTExIDE0aDIzIiBmaWxsPSJub25lIiBzdHJva2U9IiNlY2VjZWMiIHN0cm9rZS13aWR0aD0iMSIgc3Ryb2tlLWxpbmVqb2luPSJtaXRlciIvPjwvZz48L3N2Zz4=", "bQ": "data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSI0NSIgaGVpZ2h0PSI0NSI+PGcgZmlsbC1ydWxlPSJldmVub2RkIiBzdHJva2U9IiMwMDAiIHN0cm9rZS13aWR0aD0iMS41IiBzdHJva2UtbGluZWNhcD0icm91bmQiIHN0cm9rZS1saW5lam9pbj0icm91bmQiPjxnIHN0cm9rZT0ibm9uZSI+PGNpcmNsZSBjeD0iNiIgY3k9IjEyIiByPSIyLjc1Ii8+PGNpcmNsZSBjeD0iMTQiIGN5PSI5IiByPSIyLjc1Ii8+PGNpcmNsZSBjeD0iMjIuNSIgY3k9IjgiIHI9IjIuNzUiLz48Y2lyY2xlIGN4PSIzMSIgY3k9IjkiIHI9IjIuNzUiLz48Y2lyY2xlIGN4PSIzOSIgY3k9IjEyIiByPSIyLjc1Ii8+PC9nPjxwYXRoIGQ9Ik05IDI2YzguNS0xLjUgMjEtMS41IDI3IDBsMi41LTEyLjVMMzEgMjVsLS4zLTE0LjEtNS4yIDEzLjYtMy0xNC41LTMgMTQuNS01LjItMTMuNkwxNCAyNSA2LjUgMTMuNSA5IDI2eiIgc3Ryb2tlLWxpbmVjYXA9ImJ1dHQiLz48cGF0aCBkPSJNOSAyNmMwIDIgMS41IDIgMi41IDQgMSAxLjUgMSAxIC41IDMuNS0xLjUgMS0xLjUgMi41LTEuNSAyLjUtMS41IDEuNS41IDIuNS41IDIuNSA2LjUgMSAxNi41IDEgMjMgMCAwIDAgMS41LTEgMC0yLjUgMCAwIC41LTEuNS0xLTIuNS0uNS0yLjUtLjUtMiAuNS0zLjUgMS0yIDIuNS0yIDIuNS00LTguNS0xLjUtMTguNS0xLjUtMjcgMHoiIHN0cm9rZS1saW5lY2FwPSJidXR0Ii8+PHBhdGggZD0iTTExIDM4LjVhMzUgMzUgMSAwIDAgMjMgMCIgZmlsbD0ibm9uZSIgc3Ryb2tlLWxpbmVjYXA9ImJ1dHQiLz48cGF0aCBkPSJNMTEgMjlhMzUgMzUgMSAwIDEgMjMgMG0tMjEuNSAyLjVoMjBtLTIxIDNhMzUgMzUgMSAwIDAgMjIgMG0tMjMgM2EzNSAzNSAxIDAgMCAyNCAwIiBmaWxsPSJub25lIiBzdHJva2U9IiNlY2VjZWMiLz48L2c+PC9zdmc+", "bK": "data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSI0NSIgaGVpZ2h0PSI0NSI+PGcgZmlsbD0ibm9uZSIgZmlsbC1ydWxlPSJldmVub2RkIiBzdHJva2U9IiMwMDAiIHN0cm9rZS13aWR0aD0iMS41IiBzdHJva2UtbGluZWNhcD0icm91bmQiIHN0cm9rZS1saW5lam9pbj0icm91bmQiPjxwYXRoIGQ9Ik0yMi41IDExLjYzVjYiIHN0cm9rZS1saW5lam9pbj0ibWl0ZXIiLz48cGF0aCBkPSJNMjIuNSAyNXM0LjUtNy41IDMtMTAuNWMwIDAtMS0yLjUtMy0yLjVzLTMgMi41LTMgMi41Yy0xLjUgMyAzIDEwLjUgMyAxMC41IiBmaWxsPSIjMDAwIiBzdHJva2UtbGluZWNhcD0iYnV0dCIgc3Ryb2tlLWxpbmVqb2luPSJtaXRlciIvPjxwYXRoIGQ9Ik0xMS41IDM3YzUuNSAzLjUgMTUuNSAzLjUgMjEgMHYtN3M5LTQuNSA2LTEwLjVjLTQtNi41LTEzLjUtMy41LTE2IDRWMjd2LTMuNWMtMy41LTcuNS0xMy0xMC41LTE2LTQtMyA2IDUgMTAgNSAxMFYzN3oiIGZpbGw9IiMwMDAiLz48cGF0aCBkPSJNMjAgOGg1IiBzdHJva2UtbGluZWpvaW49Im1pdGVyIi8+PHBhdGggZD0iTTMyIDI5LjVzOC41LTQgNi4wMy05LjY1QzM0LjE1IDE0IDI1IDE4IDIyLjUgMjQuNWwuMDEgMi4xLS4wMS0yLjFDMjAgMTggOS45MDYgMTQgNi45OTcgMTkuODVjLTIuNDk3IDUuNjUgNC44NTMgOSA0Ljg1MyA5IiBzdHJva2U9IiNlY2VjZWMiLz48cGF0aCBkPSJNMTEuNSAzMGM1LjUtMyAxNS41LTMgMjEgMG0tMjEgMy41YzUuNS0zIDE1LjUtMyAyMSAwbS0yMSAzLjVjNS41LTMgMTUuNS0zIDIxIDAiIHN0cm9rZT0iI2VjZWNlYyIvPjwvZz48L3N2Zz4="};
 // la explicación detallada vive dentro del globo del entrenador, debajo de su mensaje
 // número de versión (lo pone tools/build_web.py en cada actualización)
-const APPVER='1.1.29';
+const APPVER='1.1.30';
 document.body.insertAdjacentHTML('beforeend',`<div id="ver" title="Versión de la app">v${APPVER}</div>`);
 const CUR=document.createElement('div');CUR.id='cur';
 CUR.addEventListener('click',e=>{if(!e.target.closest('.jtog'))return;e.stopPropagation();JERGA=!JERGA;try{localStorage.setItem('jerga',JERGA?'1':'0')}catch(x){}drawAnalysis();if(!view&&an&&idx>0&&!(an.ia&&an.ia[idx-1]))coach()});
@@ -1361,7 +1361,7 @@ function narrate(fen,pv,me){
     else{
       const big=tg.filter(x=>x.t==='k'||val(x.t)>val(m.piece)||(val(x.t)>=3&&!oppDef.has(x.sq)));
       const chk=g.in_check(),direct=tg.some(x=>x.t==='k');
-      if(big.length>=2)M.push(`<b>¡horquilla!</b> ${mine?'tu':'su'} ${NAME[m.piece]} ataca a la vez ${big.map(x=>x.t==='k'?'al rey':own(x.t,'',!mine).replace(/^/,'a ')).join(' y ')}${mine?', y el rival solo puede salvar uno':''}`);
+      if(big.length>=2)M.push(`<b>¡horquilla!</b> ${mine?'tu':'su'} ${NAME[m.piece]} ataca a la vez ${big.length===2&&big[0].t===big[1].t&&big[0].t!=='k'?`a ${mine?'sus':'tus'} dos ${{n:'caballos',b:'alfiles',r:'torres',q:'damas',p:'peones'}[big[0].t]}`:big.map(x=>x.t==='k'?'al rey':own(x.t,'',!mine).replace(/^/,'a ')).join(' y ')}${mine?', y el rival solo puede salvar uno':''}`);
       else if(chk&&!direct)M.push('<b>jaque descubierto</b>: al moverse esta pieza, otra queda dando jaque al rey');
       else if(chk)M.push(mine?'das jaque: el rival tiene que gastar su turno en salvar al rey':'te da jaque y tienes que salvar a tu rey');
       // clavada
@@ -1858,7 +1858,7 @@ const third=t=>t.replace(/\b([Pp]ones|[Ss]acas|[Gg]anas|[Ee]nrocas|[Pp]eleas|[Rr
   .replace(/al rey rival/g,'a tu rey').replace(/una pieza rival/g,'una pieza tuya').replace(/[Tt]e comes/g,m=>m[0]==='T'?'Se come':'se come').replace(/\bTu (\w)/g,'Su $1').replace(/\btu (rey|centro)\b/g,'su $1').replace(/\btus piezas\b/g,'sus piezas').replace(/\btu propio\b/g,'su propio');
 // ===== Qué logra una jugada en ESTA posición, contado en concreto (entrenador de "Jugar") =====
 // who: 'me' = tu jugada (tú hablas en 2ª persona) · 'riv' = jugada del rival (3ª persona, avisándote a ti)
-const XB=fen=>{const g=new Chess(fen),B={};for(const f of 'abcdefgh')for(let r=1;r<=8;r++){const p=g.get(f+r);if(p)B[f+r]=p}return B};
+const XB=fen=>{const g=new Chess(fen),B={};for(const f of 'abcdefgh')for(let r=1;r<=8;r++){const p=g.get(f+r);if(p)B[f+r]=p}Object.defineProperty(B,'_f',{value:fen});return B};
 const XS=(c,r)=>c>=0&&c<8&&r>=1&&r<=8?'abcdefgh'[c]+r:null;
 function xAtt(B,sq){const p=B[sq];if(!p)return [];const c=sq.charCodeAt(0)-97,r=+sq[1],o=[];
   const add=(a,b)=>{const s=XS(c+a,r+b);if(s)o.push(s)},ray=(a,b)=>{for(let k=1;;k++){const s=XS(c+a*k,r+b*k);if(!s)break;o.push(s);if(B[s])break}};
@@ -1869,14 +1869,24 @@ function xAtt(B,sq){const p=B[sq];if(!p)return [];const c=sq.charCodeAt(0)-97,r=
   return o}
 const xBy=(B,sq,col)=>Object.keys(B).filter(s=>B[s].color===col&&xAtt(B,s).includes(sq));
 // ¿esta pieza se puede perder? (atacada y sin defensa, o atacada por algo que vale menos) -> casilla del atacante más barato
-function xDanger(B,sq){const p=B[sq];if(!p||p.type==='k')return null;const o=p.color==='w'?'b':'w',A=xBy(B,sq,o);if(!A.length)return null;
-  A.sort((x,y)=>VAL[B[x].type]-VAL[B[y].type]);const D=xBy(B,sq,p.color);
+// con la posición (B._f) se usan jugadas legales de verdad: una pieza clavada no ataca ni defiende, el rey no recaptura si la casilla sigue atacada
+function xInfo(B,sq){const p=B[sq];if(!p)return {A:[],D:[]};const o=p.color==='w'?'b':'w',F=B._f;
+  const A=F?[...new Set(legalFor(F,o).filter(m=>m.to===sq).map(m=>m.from))]:xBy(B,sq,o);if(!A.length)return {A,D:[]};
+  A.sort((x,y)=>VAL[B[x].type]-VAL[B[y].type]);
+  let D;if(F){const f=F.split(' ');f[1]=o;f[3]='-';const h=new Chess();if(h.load(f.join(' '))&&h.move({from:A[0],to:sq,promotion:'q'}))D=h.moves({verbose:true}).filter(m=>m.to===sq).map(m=>m.from);else D=xBy(B,sq,p.color)}
+  else D=xBy(B,sq,p.color);
+  return {A,D}}
+function xDanger(B,sq){const p=B[sq];if(!p||p.type==='k')return null;const {A,D}=xInfo(B,sq);if(!A.length)return null;
   return !D.length||VAL[B[A[0]].type]<VAL[p.type]?A[0]:null}
+// ¿puede el bando col capturar ya en sq? (jugada legal)
+const xCanTake=(B,sq,col)=>B._f?legalFor(B._f,col).some(m=>m.to===sq&&m.captured):xBy(B,sq,col).length>0;
 const xKing=(B,col)=>Object.keys(B).find(s=>B[s].type==='k'&&B[s].color===col);
 const xDist=(a,b)=>Math.max(Math.abs(a.charCodeAt(0)-b.charCodeAt(0)),Math.abs(a[1]-b[1]));
-function explainMove(fen,u,who,user,next){
+function explainMove(fen,u,who,user,next,prev){
   const g=new Chess(fen),mv=g.move({from:u.slice(0,2),to:u.slice(2,4),promotion:u[4]||'q'});if(!mv)return '';
-  const me=mv.color,op=me==='w'?'b':'w',Bb=XB(fen),Ba=XB(g.fen()),M=who==='me';
+  const me=mv.color,op=me==='w'?'b':'w',inChk=new Chess(fen).in_check(),Ba=XB(g.fen()),M=who==='me';
+  // si estaba en jaque, las jugadas legales de "antes" solo son salidas del jaque: ahí se cuenta con ataques simples
+  const Bb=inChk?(()=>{const B=XB(fen),C={};for(const k of Object.keys(B))C[k]=B[k];return C})():XB(fen);
   const V=(a,b)=>M?a:b,fem=t=>t==='q'||t==='r';
   // nombres: tus piezas siempre "tu X"; las del rival, "el X rival" en tu jugada y "su X" en la suya
   const nm=(col,t,sq)=>(col===user?`tu ${NAME[t]}`:M?`${fem(t)?'la':'el'} ${NAME[t]} rival`:`su ${NAME[t]}`)+(sq?` de ${sq}`:'');
@@ -1885,22 +1895,31 @@ function explainMove(fen,u,who,user,next){
   if(mv.flags.includes('k')||mv.flags.includes('q'))add(9,V(`Enrocas: tu rey se va a ${mv.to}, lejos del centro, que es por donde suelen llegar los ataques, y tu torre sale de la esquina para entrar en juego.`,`Enroca: pone su rey a salvo en ${mv.to} y saca su torre de la esquina.`));
   if(g.in_checkmate())return V('¡Es jaque mate!','Es jaque mate.');
   if(g.in_check()){const n=g.moves().length;add(10,V(`Das jaque: el rival está obligado a ocuparse de su rey${n<=3?` y solo tiene ${n===1?'una jugada posible':n+' jugadas posibles'}`:''}, así que no puede seguir con sus planes.`,`Te da jaque: tienes que ocuparte de tu rey antes que de nada.`))}
+  if(inChk){const chk=xBy(Bb,xKing(Bb,me),op);add(10,mv.piece==='k'?V(`Sacas a tu rey del jaque moviéndolo a ${mv.to}.`,`Saca a su rey del jaque moviéndolo a ${mv.to}.`)
+      :chk.includes(mv.to)&&mv.captured?V(`Sales del jaque comiéndote la pieza que te lo daba.`,`Sale del jaque comiéndose la pieza que le daba jaque.`)
+      :V(`Sales del jaque tapándolo con ${nm(me,mv.piece)}.`,`Sale del jaque tapándolo con ${nm(me,mv.piece)}.`))}
   // capturas: ¿gratis, cambio o se pierde algo?
-  if(mv.captured){const cap=nm(op,mv.captured,mv.to),rec=xBy(Ba,mv.to,op);
+  // recaptura: la jugada anterior comió justo en esta casilla
+  const reK=prev&&prev.captured&&prev.to===mv.to&&mv.captured;
+  if(reK){const d=VAL[mv.captured]-VAL[prev.captured],a=nm(op,mv.captured),b=nm(me,prev.captured);
+    add(9,V(`Recuperas la pieza: te comes ${a}, que acababa de comerse ${b}. ${d===0?'Así el cambio queda igualado.':d>0?'Y sales ganando, porque lo que te comes vale más.':'Pero en el cambio pierdes algo, porque lo que te comiste vale menos.'}`,
+      `Recupera la pieza: se come ${a}, que acababa de comerse ${b}. ${d===0?'Así el cambio queda igualado.':d>0?'Y sale ganando en el cambio.':'Pero en el cambio sales ganando tú.'}`))}
+  if(mv.captured&&!reK){const cap=nm(op,mv.captured,mv.to),rec=g.moves({verbose:true}).filter(m=>m.to===mv.to);
     const rep=pv[0]&&pv[0].slice(2,4)===mv.to?new Chess(g.fen()).move({from:pv[0].slice(0,2),to:pv[0].slice(2,4),promotion:'q'}):null;
     if(!rec.length)add(9,V(`Te comes ${cap} gratis: ninguna pieza rival puede recuperar${fem(mv.captured)?'la':'lo'}.`,`Se come ${cap} y no le puedes devolver el golpe en ${mv.to}.`));
     else if(VAL[mv.captured]>VAL[mv.piece])add(9,V(`Te comes ${cap} con ${nm(me,mv.piece)}: aunque te lo recuperen, ganas porque ${cap.replace(/ de \w\d$/,'')} vale más.`,`Se come ${cap} con ${nm(me,mv.piece)}, que vale menos: aunque lo recuperes, gana material.`));
-    else if(VAL[mv.captured]===VAL[mv.piece]||mv.captured==='p'&&mv.piece==='p')add(8,V(`Cambias piezas: te comes ${cap} y, si te lo recuperan${rep?` (con ${es(rep.san)})`:''}, quedáis igual.`,`Cambia piezas: se come ${cap}; puedes recuperar en ${mv.to} y quedáis igual.`));
+    else if(VAL[mv.captured]===VAL[mv.piece]||mv.captured==='p'&&mv.piece==='p')add(8,V(`Cambias piezas: te comes ${cap} y, si te ${fem(mv.piece)?'la':'lo'} recuperan${rep?` (con ${es(rep.san)})`:''}, quedáis igual.`,`Cambia piezas: se come ${cap}; puedes recuperar en ${mv.to} y quedáis igual.`));
     else add(8,V(`Te comes ${cap}.`,`Se come ${cap}.`))}
   // salvar la pieza que movías
-  {const a=xDanger(Bb,mv.from);if(a&&!mv.captured&&!xDanger(Ba,mv.to))add(9,V(`Salvas ${nm(me,mv.piece)}: en ${mv.from} ${fem(mv.piece)?'estaba atacada':'estaba atacado'} por ${nm(op,Bb[a].type,a)} y te ${fem(mv.piece)?'la':'lo'} iban a comer.`,`Salva ${nm(me,mv.piece)}, que tenías ${fem(mv.piece)?'atacada':'atacado'} en ${mv.from}.`))}
+  if(!inChk){const a=xDanger(Bb,mv.from);if(a&&!mv.captured&&!xDanger(Ba,mv.to))add(9,V(`Salvas ${nm(me,mv.piece)}: en ${mv.from} ${fem(mv.piece)?'estaba atacada':'estaba atacado'} por ${nm(op,Bb[a].type,a)} y te ${fem(mv.piece)?'la':'lo'} iban a comer.`,`Salva ${nm(me,mv.piece)}, que tenías ${fem(mv.piece)?'atacada':'atacado'} en ${mv.from}.`))}
   // proteger otras piezas que estaban en peligro
-  for(const s of Object.keys(Bb)){if(s===mv.from||Bb[s].color!==me)continue;const a=xDanger(Bb,s);if(a&&Ba[s]&&Ba[s].color===me&&Ba[s].type===Bb[s].type&&!xDanger(Ba,s)){
-      add(8,V(`Proteges ${nm(me,Bb[s].type,s)}, que estaba ${fem(Bb[s].type)?'atacada':'atacado'} por ${nm(op,Bb[a].type,a)}: ahora, si te ${fem(Bb[s].type)?'la':'lo'} comen, lo recuperas.`,`Protege ${nm(me,Bb[s].type,s)}, que estabas atacando con ${nm(op,Bb[a].type,a)}: ya no te ${fem(Bb[s].type)?'la':'lo'} puedes comer gratis.`));break}}
+  const said=new Set();if(!inChk)for(const s of Object.keys(Bb)){if(s===mv.from||Bb[s].color!==me)continue;const a=xDanger(Bb,s);if(a&&Ba[s]&&Ba[s].color===me&&Ba[s].type===Bb[s].type&&!xDanger(Ba,s)){said.add(s);
+      add(8,a===mv.to?V(`De paso salvas ${nm(me,Bb[s].type,s)}: la pieza que te comes era justo la que ${fem(Bb[s].type)?'la':'lo'} atacaba.`,`De paso salva ${nm(me,Bb[s].type,s)}: la pieza que se come era justo la tuya que ${fem(Bb[s].type)?'la':'lo'} atacaba.`):(xInfo(Ba,s).A.length?V(`Proteges ${nm(me,Bb[s].type,s)}, que estaba ${fem(Bb[s].type)?'atacada':'atacado'} por ${nm(op,Bb[a].type,a)}: ahora, si te ${fem(Bb[s].type)?'la':'lo'} comen, ${fem(Bb[s].type)?'la':'lo'} recuperas.`,`Protege ${nm(me,Bb[s].type,s)}, que estabas atacando con ${nm(op,Bb[a].type,a)}: ya no te ${fem(Bb[s].type)?'la':'lo'} puedes comer gratis.`)
+        :V(`Pones a salvo ${nm(me,Bb[s].type,s)}: estaba ${fem(Bb[s].type)?'atacada':'atacado'} por ${nm(op,Bb[a].type,a)} y ahora ya no te ${fem(Bb[s].type)?'la':'lo'} puede comer${Ba[a]&&Ba[a].color===op&&xAtt(Ba,a).includes(s)?`, porque esa pieza queda clavada: si se mueve, deja a su rey en jaque`:''}.`,`Pone a salvo ${nm(me,Bb[s].type,s)}: ya no te ${fem(Bb[s].type)?'la':'lo'} puedes comer con ${nm(op,Bb[a].type,a)}.`)));break}}
   // amenazas nuevas
   {const T=Object.keys(Ba).filter(s=>Ba[s].color===op&&Ba[s].type!=='k'&&xDanger(Ba,s)&&!xDanger(Bb,s)&&!(mv.captured&&s===mv.to));
     T.sort((x,y)=>VAL[Ba[y].type]-VAL[Ba[x].type]);
-    const why=s=>!xBy(Ba,s,op).length?(l=>V(`no tiene quién ${l} defienda`,`nadie ${l} defiende`))(fem(Ba[s].type)?'la':'lo'):V('vale más que la pieza con la que atacas','vale más que la pieza que la ataca');
+    const why=s=>{const l=fem(Ba[s].type)?'la':'lo';return !xInfo(Ba,s).D.length?V(`nadie podría recuperar${l}`,`no podrías recuperar${l}`):V('vale más que la pieza con la que atacas',`vale más que la pieza que ${l} ataca`)};
     if(T.length>=2)add(9,V(`Atacas a la vez ${nm(op,Ba[T[0]].type,T[0])} y ${nm(op,Ba[T[1]].type,T[1])}: el rival no puede salvar las dos cosas en una sola jugada (esto es un doble ataque).`,`Ojo: ataca a la vez ${nm(op,Ba[T[0]].type,T[0])} y ${nm(op,Ba[T[1]].type,T[1])}. Busca una jugada que salve las dos, o la que más vale.`));
     else if(T.length)add(8,V(`Amenazas comerte ${nm(op,Ba[T[0]].type,T[0])}, porque ${why(T[0])}: el rival tendrá que gastar su turno en salvarla.`,`Ojo: amenaza comerse ${nm(op,Ba[T[0]].type,T[0])}, porque ${why(T[0])}. Muévela o protégela.`).replace(/(salvarla|Muévela o protégela)/,m=>fem(Ba[T[0]].type)?m:m.replace(/la\b/g,'lo')))}
   // peones
@@ -1911,7 +1930,7 @@ function explainMove(fen,u,who,user,next){
     // ¿pasado?
     let free=true;for(let f=c-1;f<=c+1;f++)for(let rr=r+dir;rr>=1&&rr<=8;rr+=dir){const s=XS(f,rr);if(s&&Ba[s]&&Ba[s].type==='p'&&Ba[s].color===op)free=false}
     const left=me==='w'?8-r:r-1;
-    if(free&&left<=4)add(7,V(`Tu peón ya no tiene peones rivales que lo paren (es un peón pasado) y le faltan ${left} ${left===1?'paso':'pasos'} para coronar y convertirse en dama: el rival tendrá que usar piezas para frenarlo.`,`Su peón ya no tiene peones tuyos que lo paren y le faltan ${left} ${left===1?'paso':'pasos'} para coronar: vigílalo con una pieza.`));
+    if(free&&left<=4)add(7,V(`Tu peón ya no tiene peones rivales que lo paren (es un peón pasado) y ${left===1?'le falta 1 paso':`le faltan ${left} pasos`} para coronar y convertirse en dama: el rival tendrá que usar piezas para frenarlo.`,`Su peón ya no tiene peones tuyos que lo paren y ${left===1?'le falta 1 paso':`le faltan ${left} pasos`} para coronar: vigílalo con una pieza.`));
     // casillas que pasa a vigilar
     const cs=xAtt(Ba,mv.to).filter(s=>!Ba[s]||Ba[s].color===op);
     const useful=cs.filter(s=>Object.keys(Ba).some(o=>Ba[o].color===op&&Ba[o].type!=='p'&&Ba[o].type!=='k'&&xAtt(Ba,o).includes(s)));
@@ -1928,6 +1947,8 @@ function explainMove(fen,u,who,user,next){
   if(mv.piece!=='p'&&!mv.flags.includes('k')&&!mv.flags.includes('q')){const n0=xAtt(Bb,mv.from).length,n1=xAtt(Ba,mv.to).length,P=nm(me,mv.piece);
     if(mv.from[1]===(me==='w'?'1':'8')&&'nb'.includes(mv.piece)&&S.length<2)add(5,V(`Sacas ${P} de su casilla de inicio: ahí no hacía nada y ahora ya puede participar.`,`Saca ${P} de su casilla de inicio.`));
     if(mv.piece==='r'){const f=mv.to[0];let mine=false,their=false;for(let r=1;r<=8;r++){const p=Ba[f+r];if(p&&p.type==='p'){if(p.color===me)mine=true;else their=true}}
+      const dbl=Object.keys(Ba).find(x=>x!==mv.to&&x[0]===f&&Ba[x].color===me&&'rq'.includes(Ba[x].type));
+      if(dbl)add(5,V(`Juntas la torre con ${nm(me,Ba[dbl].type,dbl)} en la columna ${f}: dos piezas en la misma columna empujan juntas y pegan más fuerte por ahí.`,`Junta su torre con ${nm(me,Ba[dbl].type,dbl)} en la columna ${f}, para presionar por ahí.`));
       if(!mine)add(6,V(`Pones la torre en la columna ${f}, donde no tiene peones tuyos delante${their?'':' ni del rival'}: así puede avanzar por ella y meterse en el campo del rival.`,`Pone su torre en la columna ${f}, que está ${their?'medio ':''}abierta, para atacar por ahí.`))}
     if(kOp){const z=xAtt(Ba,mv.to).filter(s=>xDist(s,kOp)<=1).length,z0=xAtt(Bb,mv.from).filter(s=>xDist(s,kOp)<=1).length;
       if(z>=2&&z>z0)add(6,V(`Desde ${mv.to} ${P} apunta a las casillas de alrededor del rey rival (en ${kOp}): empieza a meterle presión.`,`Desde ${mv.to} ${P} apunta a las casillas de alrededor de tu rey (en ${kOp}): ten cuidado con un ataque.`))}
@@ -1935,7 +1956,7 @@ function explainMove(fen,u,who,user,next){
     const tg=xAtt(Ba,mv.to).filter(s=>Ba[s]&&Ba[s].color===op&&Ba[s].type!=='k'&&!xAtt(Bb,mv.from).includes(s));
     if(tg.length&&!S.some(x=>x[0]>=8))add(5,V(`Ahora ${P} presiona ${tg.slice(0,2).map(s=>nm(op,Ba[s].type,s)).join(' y ')}.`,`Ahora ${P} presiona ${tg.slice(0,2).map(s=>nm(op,Ba[s].type,s)).join(' y ')}.`));
     if(n1-n0>=2&&S.length<3)add(4,V(`En ${mv.to} ${P} controla ${n1} casillas, ${n1-n0} más que en ${mv.from}: tiene más opciones para moverse y ayudar.`,`En ${mv.to} ${P} controla ${n1} casillas (antes ${n0}).`));
-    {const df=xAtt(Ba,mv.to).filter(s=>Ba[s]&&Ba[s].color===me&&s!==mv.to&&Ba[s].type!=='k'&&!xAtt(Bb,mv.from).includes(s)&&xBy(Ba,s,op).length);
+    {const df=xAtt(Ba,mv.to).filter(s=>Ba[s]&&Ba[s].color===me&&s!==mv.to&&Ba[s].type!=='k'&&!xAtt(Bb,mv.from).includes(s)&&xBy(Ba,s,op).length&&!said.has(s));
       if(df.length)add(4,V(`Desde ${mv.to} ${P} protege ${df.slice(0,2).map(s=>nm(me,Ba[s].type,s)).join(' y ')}, que ${df.length>1?'estaban':'estaba'} bajo ataque.`,`Desde ${mv.to} ${P} protege ${df.slice(0,2).map(s=>nm(me,Ba[s].type,s)).join(' y ')}, ${df.length>1?'que tú atacabas':'que tú atacabas'}.`))}
     if(!S.length)add(2,V(`Recolocas ${P} en ${mv.to}, desde donde vigila ${xAtt(Ba,mv.to).filter(s=>!Ba[s]).slice(0,4).join(', ')}.`,`Recoloca ${P} en ${mv.to}, desde donde vigila ${xAtt(Ba,mv.to).filter(s=>!Ba[s]).slice(0,4).join(', ')}.`))}
   S.sort((a,b)=>b[0]-a[0]);let out=S.slice(0,3).map(x=>x[1]).join(' ');
@@ -1943,6 +1964,13 @@ function explainMove(fen,u,who,user,next){
   if(M&&pv.length>=2){try{const h=new Chess(g.fen()),a=h.move({from:pv[0].slice(0,2),to:pv[0].slice(2,4),promotion:pv[0][4]||'q'}),b=a&&h.move({from:pv[1].slice(0,2),to:pv[1].slice(2,4),promotion:pv[1][4]||'q'});
     if(a&&b)out+=` <span class="line">Cómo puede seguir: si el rival juega <b>${esc(es(a.san))}</b>, lo bueno para ti es <b>${esc(es(b.san))}</b>.</span>`}catch(e){}}
   return out}
+// 🍀 el rival dejó pasar una captura buena (solo si de verdad la dejó pasar y no era un simple cambio)
+function luckyNote(fenR,mv,pre,color){const u=mv.from+mv.to;if(!pre||!pre.best||pre.best.slice(0,4)===u)return '';
+    const r=new Chess(fenR).move({from:pre.best.slice(0,2),to:pre.best.slice(2,4),promotion:pre.best[4]||'q'});
+    if(!r||!r.captured||r.captured==='p')return '';
+    if(mv.captured&&(mv.to===r.to||VAL[mv.captured]>=VAL[r.captured]))return '';
+    {const h=new Chess(fenR);h.move({from:r.from,to:r.to,promotion:r.promotion||'q'});if(h.moves({verbose:true}).some(m=>m.to===r.to)&&VAL[r.piece]>=VAL[r.captured])return ''}
+    return ` <span class="line">🍀 El rival no vio <b>${esc(es(r.san))}</b>: podía comerte ${pz(r.captured,r.to)}. ¡Tuviste suerte!</span>`}
 const pzA=(t,sq)=>`${t==='q'||t==='r'?'la':'el'} ${NAME[t]} a ${sq}`;
 // modo práctica: tú juegas tu lado, el entrenador responde con jugadas de la teoría
 let prac=null;
@@ -2269,7 +2297,8 @@ function liveWhy(fenB,fenA,after,me){
   const r=new Chess(fenA).move({from:after.best.slice(0,2),to:after.best.slice(2,4),promotion:after.best[4]||'q'});
   if(r&&r.captured)return `Dejas ${pz(r.captured,r.to)} sin proteger: el rival se lo come con <b>${esc(es(r.san))}</b>.`;
   if(N){const d=s*(matNow(N.end)-matNow(fenA));if(d<=-1)return `El rival responde <b>${esc(es(r?r.san:''))}</b> y al final pierdes ${matWord(-d)}.`}
-  return r?`El rival responde <b>${esc(es(r.san))}</b> y su posición mejora.`:'';
+  if(!r)return '';let x='';try{x=explainMove(fenA,after.best,'riv',me)}catch(e){}
+  return x?`El rival responde <b>${esc(es(r.san))}</b>. ${x}`:`El rival responde <b>${esc(es(r.san))}</b> y su posición mejora.`;
 }
 function matOf(fen,c){return fen.split(' ')[0].split('').filter(x=>c==='w'?/[PNBRQ]/.test(x):/[pnbrq]/.test(x))}
 // tarjeta de fin de partida en el entrenador: resultado, contra quién, buenas/errores/pistas/tiempo
@@ -2342,7 +2371,7 @@ async function gameMove(from,to){
       const kind=X.notes.length?X.notes[0].k:/mate/.test(W)?'mateAllow':/sin proteger|se come tu (caballo|alfil|torre|dama)/.test(W)?'hang':/pierdes/.test(W)?'matLoss':cat==='inac'?'slow':'worse';
       const rp=cat!=='inac'?repeatNote(kind):'';if(['mist','blun'].includes(cat))noteKind(kind);
       msg=`Tu jugada <b>${esc(es(mv.san))}</b>: <b class="cw-${cat}">${head}</b> ${missed?`<b class="cw-mist">✗ Oportunidad perdida:</b> tu rival acababa de equivocarse con <b>${esc(es(G.sans[G.sans.length-2]||''))}</b> y no lo aprovechas. `:''}${(X.line&&cat!=='inac'?W.replace(/ Al final pierdes[^.]*\./,''):W)||(cat==='inac'?'Tu jugada es un poco lenta.':'Tu posición empeora bastante.')}${xs?' '+xs:''}${bs?` Era mejor ${bs}.`:''}${cat!=='inac'&&X.line?X.line:''}${rp}`;
-    }else{let I='';if(!G.lesson){try{I=explainMove(fenB,mv.from+mv.to+(mv.promotion||''),'me',G.color,after.pv)}catch(e){}if(!I){const t=moveIdea(fenB,mv.from+mv.to+(mv.promotion||'')).txt;I=t?t[0].toUpperCase()+t.slice(1)+'.':''}}
+    }else{let I='';if(!G.lesson){try{I=explainMove(fenB,mv.from+mv.to+(mv.promotion||''),'me',G.color,after.pv,G.lastR&&G.lastR.fen&&G.lastR.n===G.sans.length-1?(()=>{try{return new Chess(G.lastR.fen).move(G.lastR.san)}catch(e){return null}})():null)}catch(e){}if(!I){const t=moveIdea(fenB,mv.from+mv.to+(mv.promotion||'')).txt;I=t?t[0].toUpperCase()+t.slice(1)+'.':''}}
       msg=`Tu jugada <b>${esc(es(mv.san))}</b>: <b class="cw-ok">${CO().s[cat]}</b>${I?` ${I}`:''}`}
     if(G.retry&&G.retry.san&&G.sans.length===1)msg=retryNote(G.retry,mv,cat)+msg;
     if(['mist','blun'].includes(cat))G.errs++;
@@ -2374,7 +2403,7 @@ async function engineMove(pre){if(game)game.preRival=pre||null;
   if(!u){const m=legal[0];u=m.from+m.to}
   u=variantGuard(G,legal,u);
   const fenR=G.fen,mv=g.move({from:u.slice(0,2),to:u.slice(2,4),promotion:u[4]||'q'});
-  G.pk=null;G.liveV=G.liveT=null;G.fen=g.fen();G.sans.push(mv.san);trySt={fen:G.fen,best:'',sel:null,fails:0,game:true};
+  G.pk=null;G.liveV=G.liveT=null;G.fen=g.fen();G.sans.push(mv.san);G.lastR={fen:fenR,san:mv.san,n:G.sans.length};trySt={fen:G.fen,best:'',sel:null,fails:0,game:true};
   view={fen:G.fen,hl:mv,trying:true,marks:{},arrows:'',badge:view&&view.badge};draw();animate(mv.from,mv.to,mv);
   G.busy=false;
   if(gameOver()){PRE=null;drawUser();return}
@@ -2382,10 +2411,12 @@ async function engineMove(pre){if(game)game.preRival=pre||null;
   const say=$('coach').querySelector('.say p');const prev=say?say.innerHTML.replace(/<div class="aidl">[\s\S]*$/,'').replace(' Ahora mueve el rival…',''):'';
   const tip=G.lesson&&G.lesson.tips?` <span class="line">${G.lesson.tips[(G.sans.length>>1)%G.lesson.tips.length]}</span>`:'';
   const L=refreshAid();userTurn('');
-  gameSay(`${prev&&!/mirando qué tal fue/.test(prev)?prev.replace(/<div class="aidl">[\s\S]*$/,''):''}<span class="rivl">♟ El rival juega <b>${esc(es(mv.san))}</b>${(()=>{if(G.lesson)return '.';let t='';try{t=explainMove(fenR,u,'riv',G.color)}catch(e){}if(t)return '. '+t;const g2=new Chess(G.fen);t=third(moveIdea(fenR,u).txt||'');t=t?`: ${t}.`:'.';if(g2.in_check())return t+' Te da jaque: protege a tu rey.';
-    const at=legalFor(G.fen,G.color==='w'?'b':'w').filter(m=>m.from===mv.to&&m.captured&&m.captured!=='p');return at.length?t+` Ojo: ataca ${pz(at[0].captured,at[0].to)}.`:t})()}${(()=>{if(G.lesson||!pre||!pre.best||pre.best.slice(0,4)===u.slice(0,4))return '';
-    const r=new Chess(fenR).move({from:pre.best.slice(0,2),to:pre.best.slice(2,4),promotion:pre.best[4]||'q'});
-    return r&&r.captured&&r.captured!=='p'?` <span class="line">🍀 El rival no vio <b>${esc(es(r.san))}</b>: podía comerte ${pz(r.captured,r.to)}. ¡Tuviste suerte!</span>`:''})()} Te toca.</span>${G.lesson?'':riskWarn(G)}${variantStatus(G)}${tip}${L}`,gameBtns());
+  gameSay(`${prev&&!/mirando qué tal fue/.test(prev)?prev.replace(/<div class="aidl">[\s\S]*$/,''):''}<span class="rivl">♟ El rival juega <b>${esc(es(mv.san))}</b>${(()=>{if(G.lesson)return '.';let t='';try{t=explainMove(fenR,u,'riv',G.color,'',G.last&&G.last.fenB&&G.last.n===G.sans.length-1?(()=>{try{return new Chess(G.last.fenB).move(G.last.san)}catch(e){return null}})():null)}catch(e){}if(t)return '. '+t;const g2=new Chess(G.fen);t=third(moveIdea(fenR,u).txt||'');t=t?`: ${t}.`:'.';if(g2.in_check())return t+' Te da jaque: protege a tu rey.';
+    const at=legalFor(G.fen,G.color==='w'?'b':'w').filter(m=>m.from===mv.to&&m.captured&&m.captured!=='p');return at.length?t+` Ojo: ataca ${pz(at[0].captured,at[0].to)}.`:t})()} Te toca.</span>${G.lesson?'':riskWarn(G)}${variantStatus(G)}${tip}${L}`,gameBtns());
+  // 🍀 solo cuando el motor confirma que la jugada del rival fue claramente peor que la captura que dejó pasar
+  const ln=G.lesson?'':luckyNote(fenR,mv,pre,G.color),fenN=G.fen;
+  if(ln&&G.evP)G.evP.then(ev=>{if(game!==G||G.fen!==fenN||!ev||ev.cp==null||pre.cp==null)return;const s=G.color==='w'?1:-1;
+    if(winPct(s*ev.cp)-winPct(s*pre.cp)<8)return;const el=$('coach').querySelector('.say .rivl');if(el)el.insertAdjacentHTML('beforeend',ln)}).catch(()=>{});
 }
 function gameUndo(){const G=game;if(!G||!G.stack.length)return;
   // funciona al instante: cancela lo que estuviera pendiente (la revisión de tu jugada o la jugada del rival)
