@@ -689,6 +689,19 @@ body.home-on #home{display:block}
 .gres-i.lose{color:#e5534b;border-color:#e5534b;background:color-mix(in srgb,#e5534b 15%,transparent)}
 .gres-i.draw{color:var(--mute);border-color:var(--mute);background:color-mix(in srgb,var(--mute) 14%,transparent)}
 .gres-i .gico{width:24px;height:24px}
+/* 📜 historial de partidas con el entrenador */
+.bh-l{display:flex;flex-direction:column;gap:6px;margin-top:8px}
+#coach .bh-l .bh-r{display:flex;align-items:center;gap:10px;width:100%;margin:0;padding:8px 10px;text-align:left;border:1px solid var(--line);border-radius:var(--rb,10px);background:color-mix(in srgb,var(--ink) 4%,transparent);color:var(--ink);font:inherit;font-size:14px;line-height:1.3;cursor:pointer;min-height:0;height:auto}
+#coach .bh-l .bh-r:hover,#coach .bh-l .bh-r:focus-visible{border-color:var(--acc);background:color-mix(in srgb,var(--acc) 10%,transparent)}
+.bh-r .gres-i{width:34px;height:34px;font-size:15px;border-width:2px}
+.bh-r .gres-i .gico{width:17px;height:17px}
+.bh-m{flex:1;min-width:0}
+.bh-m b{font-size:15px}
+.bh-v{color:var(--mute)}
+.bh-m small{display:block;color:var(--mute);font-size:12.5px;margin-top:2px}
+.bh-a{flex:none;font-weight:800;font-size:14px;padding:3px 7px;border-radius:8px;border:1px solid var(--line)}
+.bh-go{flex:none;color:var(--acc);font-weight:700;font-size:13px;white-space:nowrap}
+@media (max-width:520px){.bh-go{display:none}}
 .gres-t{display:block;font:700 23px/1.15 var(--hfont);color:var(--ink)}
 .gres-s{display:block;font-size:14px;color:var(--mute);margin-top:3px}
 .gres-c{display:flex;gap:7px;flex-wrap:wrap}
@@ -1594,6 +1607,8 @@ function showBest(fenIdx,bestUci,pv){
 $('coach').onclick=e=>{const b=e.target.closest('button');if(!b)return;if(b.dataset.c==='gsinp'){e.stopImmediatePropagation();sinpToggle();return}const c=b.dataset.c,i=idx-1,m=an&&an.moves[i];
   if(c==='pback'){PZN='';prac=null;trySt=null;view=null;game=null;gs=null;draw();return}
   if(c==='gresume'){const S=liveSaved();if(S)restoreGame(S);return}
+  if(c==='bhist'){showBotHistory();return}
+  if(c==='bhnew'){showPlaySetup();return}
   if((c==='gnew'||c==='ghere')&&$('glevel')){const elo=+$('glevel').value,c0=$('gcolor').value;try{localStorage.setItem('elo',elo)}catch(e){}LS.set('gcol',c0);
     const fen=c==='ghere'&&view&&view.here?view.here:new Chess().fen(),col=c==='ghere'?new Chess(fen).turn():c0==='r'?(Math.random()<.5?'w':'b'):c0;startGame(Object.assign({fen,color:col,elo},playExtras(c)));return}
   if(c==='gundo'){gameUndo();return}
@@ -1811,7 +1826,7 @@ function olArrow(){const old=document.getElementById('olarr');if(old)old.remove(
   $('arrows').insertAdjacentHTML('beforeend',`<g id="olarr">${arrow(now.u,'#3fae49')}</g>`)}
 ['mouseenter','mouseleave','transitionend','click'].forEach(ev=>$('odrawer').addEventListener(ev,()=>setTimeout(()=>{try{olArrow()}catch(e){}},30)));
 // partida contra el rival: volver a ella sin perderla, y guardarla por si se recarga la página
-function saveLive(){const G=game;if(!G||G.lesson||!G.opts||G.over)return;try{LS.set('partidaViva',{o:G.opts,sans:G.sans,tried:G.tried||[],cnt:G.cnt,errs:G.errs,hints:G.hints,t:Date.now()})}catch(e){}}
+function saveLive(){const G=game;if(!G||G.lesson||!G.opts||G.over)return;try{LS.set('partidaViva',{o:G.opts,t0:G.t0||0,sans:G.sans,tried:G.tried||[],cnt:G.cnt,errs:G.errs,hints:G.hints,t:Date.now()})}catch(e){}}
 function resumeGame(){const G=game;if(!G)return;{const n=document.getElementById('livenote');if(n)n.remove()}olTok++;PRE=null;prac=null;idea=null;
   for(const d of ['drawer','odrawer']){const e=$(d);if(e&&!e.classList.contains('pinned'))e.classList.remove('open')}
   const g=new Chess(G.fen0);let hl=null;for(const x of G.sans)hl=g.move(x)||hl;
@@ -1823,7 +1838,7 @@ function resumeGame(){const G=game;if(!G)return;{const n=document.getElementById
   else if(!G.ev||G.evFen!==G.fen){G.busy=false;userTurn('')}}
 function restoreGame(S){if(!S||!S.o)return;PRE=null;prac=null;exStack=[];const o=S.o,g=new Chess(o.fen),stack=[];
   for(const x of S.sans){if(g.turn()===o.color)stack.push(g.fen());if(!g.move(x))break}
-  game={opts:o,style:o.style||'',fav:o.fav||'',variant:o.variant||'',fen0:o.fen,fen:g.fen(),color:o.color,level:o.level||8,elo:o.elo||0,lesson:null,sans:g.history(),stack,ev:null,busy:false,hints:S.hints||0,errs:S.errs||0,cnt:S.cnt||{inac:0,mist:0,blun:0},tried:S.tried||[],say:[`Recuperé tu partida contra el rival (${game0Txt(o)}), jugada ${Math.ceil(S.sans.length/2)||1}. Seguimos.`,'']};
+  game={t0:S.t0||0,opts:o,style:o.style||'',fav:o.fav||'',variant:o.variant||'',fen0:o.fen,fen:g.fen(),color:o.color,level:o.level||8,elo:o.elo||0,lesson:null,sans:g.history(),stack,ev:null,busy:false,hints:S.hints||0,errs:S.errs||0,cnt:S.cnt||{inac:0,mist:0,blun:0},tried:S.tried||[],say:[`Recuperé tu partida contra el rival (${game0Txt(o)}), jugada ${Math.ceil(S.sans.length/2)||1}. Seguimos.`,'']};
   resumeGame()}
 function game0Txt(o){return o.elo?eloTxt(o.elo):'nivel '+LVN[(o.level||8)-1]}
 function liveSaved(){const S=LS.get('partidaViva',null);return S&&S.o&&S.sans&&S.sans.length&&Date.now()-(S.t||0)<14*864e5?S:null}
@@ -2163,7 +2178,7 @@ function showPlaySetup(){
     <span class="gl gx">Estilo</span><span class="gtw gx">${optSel('gstyle',STY,sty).replace('<select','<select aria-label="Estilo del rival"')}</span>
     <span class="gl gx">Apertura</span><span class="gtw gx">${optSel('gfav',FAVS,fav).replace('<select','<select aria-label="Apertura favorita del rival"')}</span>
     <span class="gl gx">Modalidad</span><span class="gtw gx">${optSel('gvar',VARS,vr).replace('<select','<select aria-label="Modalidad"')}</span></span></span>`,
-    `<div class="gch">${liveSaved()?`<button class="pri big" data-c="gresume" title="Sigue la partida que dejaste a medias">${GI.play} Seguir mi partida (${esc(game0Txt(liveSaved().o))}, jugada ${Math.ceil(liveSaved().sans.length/2)})</button>`:''}<button class="pri big" data-c="gnew">${GI.play} Empezar partida</button>${here?'<button data-c="ghere" title="Seguir jugando desde la posición que tenías en el tablero">Desde la posición anterior</button>':''}<span class="sp"></span><button type="button" class="gh gmore">${sty||fav||vr?'Menos opciones':'Más opciones'}</button><button class="gh" data-c="pback">Cancelar</button></div>`);
+    `<div class="gch">${liveSaved()?`<button class="pri big" data-c="gresume" title="Sigue la partida que dejaste a medias">${GI.play} Seguir mi partida (${esc(game0Txt(liveSaved().o))}, jugada ${Math.ceil(liveSaved().sans.length/2)})</button>`:''}<button class="pri big" data-c="gnew">${GI.play} Empezar partida</button>${here?'<button data-c="ghere" title="Seguir jugando desde la posición que tenías en el tablero">Desde la posición anterior</button>':''}<span class="sp"></span><button type="button" class="gh gmore">${sty||fav||vr?'Menos opciones':'Más opciones'}</button>${botHistBtn()}<button class="gh" data-c="pback">Cancelar</button></div>`);
   {const su=$('coach').querySelector('.gsu'),mb=$('coach').querySelector('.gmore');if(mb)mb.onclick=e=>{e.stopPropagation();const m=su.classList.toggle('more');mb.textContent=m?'Menos opciones':'Más opciones';if(m){const sy=su.closest('.say');if(sy)sy.scrollTo({top:sy.scrollHeight,behavior:'smooth'})}}}
   $('coach').querySelectorAll('#gvseg button').forEach(bt=>bt.onclick=e=>{e.stopPropagation();$('gvel').value=bt.dataset.v;LS.set('gvel',bt.dataset.v);
     $('coach').querySelectorAll('#gvseg button').forEach(x=>{x.classList.toggle('on',x===bt);x.setAttribute('aria-pressed',x===bt)})});
@@ -2188,7 +2203,7 @@ function startGame(o){PRE=null;PZN='';{const n=document.getElementById('livenote
   if(g.turn()!==o.color)setTimeout(engineMove,600);else userTurn('');
 }
 function gameBtns(end){const G=game,L=G&&G.lesson;
-  if(end)return `<div class="gch"><button class="pri big" data-c="gagain">${GI.again} ${L?'Otra vez':'Volver a jugar'}</button>${G&&G.retry&&G.retry.back!=null?`<button class="big" data-c="rback">⟵ Volver a mi partida</button>`:G&&!L&&G.sans.length>1?`<button class="big" data-c="gana">${GI.search} Analizar juntos</button>`:''}${L?'<button class="big" data-c="lessons">Otros finales</button>':''}<span class="sp"></span><button class="gh" data-c="cpgn" title="Copia la partida en formato PGN">📋 PGN</button><button class="gh" data-c="pback">${GI.exit} Salir</button></div>`;
+  if(end)return `<div class="gch"><button class="pri big" data-c="gagain">${GI.again} ${L?'Otra vez':'Volver a jugar'}</button>${G&&G.retry&&G.retry.back!=null?`<button class="big" data-c="rback">⟵ Volver a mi partida</button>`:G&&!L&&G.sans.length>1?`<button class="big" data-c="gana">${GI.search} Analizar juntos</button>`:''}${L?'<button class="big" data-c="lessons">Otros finales</button>':''}<span class="sp"></span>${L?'':botHistBtn()}<button class="gh" data-c="cpgn" title="Copia la partida en formato PGN">📋 PGN</button><button class="gh" data-c="pback">${GI.exit} Salir</button></div>`;
   return `<div class="gtiles">${L&&L.aid?`<button data-c="gaid" title="Dibuja sobre el tablero lo que hay que ver">${GI.eye}<span>${aidOn?'Ocultar ayuda':'Ver ayuda'}</span></button>`:''}<button data-c="ghint" title="Te marco la mejor jugada con una flecha">${GI.bulb}<span>Pista</span></button><button data-c="gundo" title="Vuelve atrás tu última jugada para probar otra">${GI.rew}<span>Rebobinar</span></button>${G&&!L?velBtn():''}${G&&!L&&G.sans.length>=8?`<button data-c="gana" title="Termina aquí y analizamos juntos la partida">${GI.search}<span>Analizar</span></button>`:''}${G&&!L&&G.sans.length>=2?`<button class="warn" data-c="gresign" title="Rendirse">${GI.flag}<span>Rendirse</span></button>`:''}</div><div class="gfoot">${G&&!L?sinpBtn('Seguir sin parar en los errores'):'<span></span>'}<span style="display:flex;gap:6px"><button class="gh" data-c="cpgn" title="Copia la partida tal como va, en formato PGN">📋 PGN</button><button class="gh" data-c="pback" title="Salir de la partida">${GI.exit} Salir</button></span></div>`}
 async function evalPos(fen,depth,ms){const es_=await getEngines();const x=await es_[0].eval(fen,depth,ms);const wtm=new Chess(fen).turn()==='w';
   return {cp:toCp(x.sc,wtm),sc:x.sc&&{t:x.sc.t,v:wtm?x.sc.v:-x.sc.v},best:x.best&&x.best!=='(none)'?x.best:null,pv:x.pv}}
@@ -2324,7 +2339,7 @@ function gameOver(){
   else if(G.resigned)t='Te rendiste. ¡La próxima será!';
   if(!t&&G.variant){const wv=variantWinner(G,g,G.sans);if(wv){win=wv===G.color;t=(win?'¡Ganaste! ':'Perdiste: ')+(G.variant==='koth'?(win?'tu rey llegó al centro. 👑':'el rey rival llegó al centro.'):(win?'diste tres jaques. ⚡':'te dieron tres jaques.'))}}
   if(!t)return false;
-  G.over=true;try{localStorage.removeItem('partidaViva')}catch(e){}if(!G.lesson&&G.opts)LASTG=G.opts;
+  G.over=true;try{localStorage.removeItem('partidaViva')}catch(e){}saveBotGame(G,win?'win':g.in_draw()||g.in_stalemate()?'draw':'lose');if(!G.lesson&&G.opts)LASTG=G.opts;
   trySt=null;view.trying=false;view.arrows='';if(G.resigned)view.endres={kind:'resign',lose:G.color};if(g.in_draw())view.enddraw=1;draw();setTimeout(()=>play(win?'win':g.in_checkmate()||G.resigned?'lose':'draw'),250);
   if(!G.lesson&&G.sans.length>=10)dg('game');
   if(!G.lesson&&!G.retry&&win&&G.elo){const B=LS.get('bots',{best:0,n:0});B.n++;B.best=Math.max(B.best,G.elo);LS.set('bots',B)}
@@ -2437,7 +2452,7 @@ function gameUndo(){const G=game;if(!G||!G.stack.length)return;
   trySt={fen:G.fen,best:'',sel:null,fails:0,game:true};view={fen:G.fen,hl:null,trying:true,marks:{},arrows:''};draw();
   const A=refreshAid();userTurn('');gameSay('⏪ Rebobinado. Prueba otra jugada.'+note+A,gameBtns())}
 // al terminar una partida con el entrenador: la cargamos y la analizamos juntos, sin pasos extra
-var LIVEREV=false;function reviewGame(){const G=game;if(!G)return;const pg=gamePgn(),col=G.color;if(!G.over&&!G.lesson){saveLive();LIVEREV=true}else LIVEREV=false;clearTimeout(reviewT);game=null;trySt=null;view=null;
+var LIVEREV=false;function reviewGame(){const G=game;if(!G)return;if(!G.over)saveBotGame(G,'aband');const pg=gamePgn(),col=G.color;if(!G.over&&!G.lesson){saveLive();LIVEREV=true}else LIVEREV=false;clearTimeout(reviewT);game=null;trySt=null;view=null;
   const keepG=G.over&&!G.lesson?G.opts:null;if(!load(pg))return;
   try{if(G.tried&&G.tried.length){const R=LS.get('rebobinados',{});R[gameKey()]=G.tried;const ks=Object.keys(R);if(ks.length>40)delete R[ks[0]];LS.set('rebobinados',R)}}catch(e){}LASTG=keepG;flipped=col==='b';draw();
   $('coach').className='';$('coach').innerHTML=`<div class="av">${AV}</div><div class="tx"><div class="say"><p>🔍 ¡Analicemos juntos tu partida! Dame unos segundos mientras Stockfish la revisa…${LIVEREV?' Tu partida sigue guardada: cuando quieras, pulsa <b>⏯ Seguir tu partida</b> arriba del tablero.':''}</p></div><div class="row"></div></div>`;
@@ -2459,6 +2474,53 @@ function gamePgn(){const G=game,init=G.fen0===new Chess().fen();
   g.header('Event','Partida contra el entrenador','Site','Jaque y Mate','White',G.color==='w'?me:sf,'Black',G.color==='b'?me:sf,'Result',res,'Date',new Date().toLocaleDateString('sv').replace(/-/g,'.'));
   if(!init)g.header('SetUp','1','FEN',G.fen0);
   return g.pgn()}
+// 📜 Historial de partidas contra el entrenador (LS 'partidasBot': la más nueva primero, máx. 60)
+const BOTH_MAX=60;
+function botGames(){const L=LS.get('partidasBot',[]);return Array.isArray(L)?L:[]}
+function saveBotGame(G,res){try{if(!G||G.lesson||G.retry||!G.opts||!G.sans||G.sans.length<2)return;
+  const g=new Chess(G.fen0);for(const x of G.sans)g.move(x);const mate=g.in_checkmate();
+  const fin=res==='win'?(mate?'Ganaste por jaque mate':'Ganaste'):res==='lose'?(G.resigned?'Te rendiste':mate?'Te dieron jaque mate':'Perdiste'):res==='draw'?(g.in_stalemate()?'Tablas por ahogado':g.in_threefold_repetition()?'Tablas por repetición':'Tablas'):'Sin terminar';
+  const t=Date.now(),id=G.t0||t,R={id,t,o:G.opts,fen0:G.fen0,sans:G.sans.slice(),color:G.color,elo:G.elo||0,level:G.level||8,res,fin,cnt:Object.assign({inac:0,mist:0,blun:0},G.cnt),hints:G.hints||0,dur:G.t0?Math.round((t-G.t0)/1000):0,tried:(G.tried||[]).slice(-30)};
+  // la misma partida (o la versión a medias que guardaste antes) se reemplaza, no se repite
+  const L=botGames().filter(x=>x.id!==id&&!(x.res==='aband'&&x.fen0===R.fen0&&x.color===R.color&&x.sans.length<=R.sans.length&&x.sans.every((m,i)=>m===R.sans[i])));
+  L.unshift(R);LS.set('partidasBot',L.slice(0,BOTH_MAX))}catch(e){}}
+function botPgn(r){const g=new Chess(r.fen0),init=r.fen0===new Chess().fen();for(const x of r.sans)g.move(x);
+  const me='Yo',sf=r.elo?`Rival ${eloTxt(r.elo)}`:`Stockfish (nivel ${r.level})`,W=r.color==='w';
+  const res=r.res==='win'?(W?'1-0':'0-1'):r.res==='lose'?(W?'0-1':'1-0'):r.res==='draw'?'1/2-1/2':'*';
+  g.header('Event','Partida contra el entrenador','Site','Jaque y Mate','White',W?me:sf,'Black',W?sf:me,'Result',res,'Date',new Date(r.t).toLocaleDateString('sv').replace(/-/g,'.'));
+  if(!init)g.header('SetUp','1','FEN',r.fen0);
+  return g.pgn()}
+// clave con la que el análisis guarda la partida en 'historial' (para mostrar la precisión si ya la analizaste)
+function botKey(r){try{const g=new Chess(r.fen0);let k='';for(const x of r.sans){const m=g.move(x);if(!m)break;k+=m.from+m.to}
+  const sf=r.elo?`Rival ${eloTxt(r.elo)}`:`Stockfish (nivel ${r.level})`;return k.slice(0,400)+(r.color==='w'?'Yo'+sf:sf+'Yo')}catch(e){return ''}}
+function botWhen(t){const d=new Date(t),now=new Date(),hm=d.toLocaleTimeString('es',{hour:'2-digit',minute:'2-digit'}),
+    day=x=>x.toLocaleDateString('sv'),yd=new Date(now-864e5);
+  return day(d)===day(now)?`hoy, ${hm}`:day(d)===day(yd)?`ayer, ${hm}`:d.toLocaleDateString('es',{day:'numeric',month:'short',year:d.getFullYear()===now.getFullYear()?undefined:'numeric'})+`, ${hm}`}
+function botHistBtn(){const n=botGames().length;return n?`<button class="gh" data-c="bhist" title="Revisa las partidas que jugaste con el entrenador">📜 Mis partidas (${n})</button>`:''}
+function showBotHistory(){const L=botGames();if(typeof hideHome==='function')hideHome();
+  if(game&&!game.over&&!game.lesson)saveLive();
+  PRE=null;game=null;gs=null;prac=null;trySt=null;clearTimeout(reviewT);
+  {const ec=$('ecard');if(ec)ec.classList.add('hid')}if(hist.length&&window.uxClearGame)window.uxClearGame(); // la lista empieza con el tablero limpio
+  const prevFen=r=>{try{const g=new Chess(r.fen0);for(const x of r.sans)g.move(x);return g.fen()}catch(e){return new Chess().fen()}};
+  view={fen:L.length?prevFen(L[0]):new Chess().fen(),hl:null,marks:{},arrows:'',preview:true};if(L.length)flipped=L[0].color==='b';draw();
+  const H=LS.get('historial',{}),ic={win:GI.crown,lose:GI.flag,draw:'½',aband:'…'};
+  const rows=L.map(r=>{const c=r.cnt||{},err=(c.mist||0)+(c.blun||0),n=Math.ceil(r.sans.length/2),h=H[botKey(r)],
+      dur=r.dur?`${Math.floor(r.dur/60)}:${String(r.dur%60).padStart(2,'0')}`:'',
+      bits=[r.color==='w'?'con blancas':'con negras',`${n} jugada${n===1?'':'s'}`,err?`${err} error${err===1?'':'es'}`:'sin errores',c.inac?`${c.inac} imprecisi${c.inac===1?'ón':'ones'}`:'',r.hints?`${r.hints} pista${r.hints===1?'':'s'}`:'',dur?'⏱ '+dur:''].filter(Boolean).join(' · ');
+    return `<button type="button" class="bh-r" data-bh="${r.id}"><span class="gres-i ${r.res==='aband'?'draw':r.res}">${ic[r.res]||'…'}</span><span class="bh-m"><b>${esc(r.fin)}</b> <span class="bh-v">contra ${esc(r.elo?eloTxt(r.elo)+(r.elo<3200?' · '+eloName(r.elo):''):'nivel '+LVN[(r.level||8)-1])}</span><small>${esc(botWhen(r.t))} · ${esc(bits)}</small></span>${h&&h.acc!=null?`<span class="bh-a" title="Tu precisión cuando la analizamos">${String(Math.round(h.acc))}%</span>`:''}<span class="bh-go">Revisar ›</span></button>`}).join('');
+  $('coach').className='';
+  $('coach').innerHTML=`<div class="av">${AV}</div><div class="tx"><div class="say"><p><b>Tus partidas con el entrenador</b><br>${L.length?'Toca una para repasarla jugada por jugada: te explico qué estuvo bien, qué estuvo mal y dónde rebobinaste.':'Todavía no hay ninguna. Cuando termines una partida con el entrenador, aparecerá aquí para que la revises cuando quieras.'}</p>${L.length?`<div class="bh-l">${rows}</div>`:''}</div><div class="row"><button class="pri" data-c="bhnew">${GI.play} Jugar otra</button><span class="sp"></span><button data-c="pback">${GI.exit} Salir</button></div></div>`;
+  $('top').innerHTML='<span>Rival</span><span></span>';$('bot').innerHTML='<span>Tú</span><span></span>';
+  $('coach').querySelectorAll('[data-bh]').forEach(b=>{b.onclick=e=>{e.stopPropagation();openBotGame(+b.dataset.bh)};
+    b.onmouseenter=b.onfocus=()=>{const r=botGames().find(x=>x.id===+b.dataset.bh);if(!r||game||!view||!view.preview)return;flipped=r.color==='b';view.fen=prevFen(r);draw()}})}
+window.showBotHistory=showBotHistory;window.botGames=botGames;
+function openBotGame(id){const r=botGames().find(x=>x.id===id);if(!r)return;
+  LIVEREV=!!liveSaved();clearTimeout(reviewT);game=null;trySt=null;view=null;
+  if(!load(botPgn(r)))return;
+  try{if(r.tried&&r.tried.length){const R=LS.get('rebobinados',{});R[gameKey()]=r.tried;const ks=Object.keys(R);if(ks.length>40)delete R[ks[0]];LS.set('rebobinados',R)}}catch(e){}
+  LASTG=r.o;flipped=r.color==='b';draw();
+  $('coach').className='';$('coach').innerHTML=`<div class="av">${AV}</div><div class="tx"><div class="say"><p>📜 Repasemos tu partida de ${esc(botWhen(r.t))} contra ${esc(r.elo?eloTxt(r.elo):'nivel '+LVN[(r.level||8)-1])}. Dame unos segundos mientras Stockfish la revisa…</p></div><div class="row"></div></div>`;
+  $('analyze').click()}
 // ---------- Ayudas visuales sobre el tablero (finales) ----------
 let aidOn=true;try{aidOn=localStorage.getItem('ayuda')!=='0'}catch(e){}
 const SQN=(r,c)=>'abcdefgh'[c]+(8-r),onB=(r,c)=>r>=0&&r<8&&c>=0&&c<8;
@@ -3177,7 +3239,7 @@ function weekly(H){
   return h+'</div>';
 }
 // exportar / importar los datos guardados en este navegador
-const SAVE_KEYS=['historial','puzzles','miPerfil','perfiles','site','tema','tabColor','piezas','jerga','mute','tablero','pinL','pinR','repertorio','finales'];
+const SAVE_KEYS=['historial','puzzles','miPerfil','perfiles','site','tema','tabColor','piezas','jerga','mute','tablero','pinL','pinR','repertorio','finales','partidasBot'];
 function exportData(){const o={app:'analizador-ajedrez',v:1,fecha:new Date().toISOString(),datos:{}};
   for(const k of SAVE_KEYS){const v=localStorage.getItem(k);if(v!=null)o.datos[k]=v}
   const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([JSON.stringify(o)],{type:'application/json'}));
@@ -3189,7 +3251,8 @@ function importData(file){const fr=new FileReader();fr.onload=()=>{try{
   const merge=(k,f)=>{if(!D[k])return 0;const cur=LS.get(k,{}),inc=JSON.parse(D[k]);let n=0;for(const id in inc){if(!cur[id]){cur[id]=inc[id];n++}else if(f)cur[id]=f(cur[id],inc[id])}LS.set(k,cur);return n};
   const nh=merge('historial'),np=merge('puzzles',(a,b)=>(b.tries||0)>(a.tries||0)?b:a);
   if(D.repertorio){const cur=LS.get('repertorio',{w:[],b:[]}),inc=JSON.parse(D.repertorio);for(const c of ['w','b'])for(const r of inc[c]||[])if(!cur[c].some(x=>x.line.join()===r.line.join()))cur[c].push(r);LS.set('repertorio',cur)}
-  for(const k of SAVE_KEYS)if(!['historial','puzzles','repertorio'].includes(k)&&D[k]!=null)localStorage.setItem(k,D[k]);
+  if(D.partidasBot){const cur=botGames(),inc=JSON.parse(D.partidasBot)||[];for(const r of inc)if(r&&r.id&&!cur.some(x=>x.id===r.id))cur.push(r);cur.sort((a,b)=>b.t-a.t);LS.set('partidasBot',cur.slice(0,BOTH_MAX))}
+  for(const k of SAVE_KEYS)if(!['historial','puzzles','repertorio','partidasBot'].includes(k)&&D[k]!=null)localStorage.setItem(k,D[k]);
   updPuzBtn();showStats();$('iomsg').textContent=`Importado: ${nh} partidas y ${np} puzzles nuevos. Recarga la página para aplicar los ajustes.`}
   catch(e){$('iomsg').textContent='Ese archivo no parece una exportación del analizador.'}};fr.readAsText(file)}
 {const fi=document.createElement('input');fi.type='file';fi.accept='.json,application/json';fi.style.display='none';document.body.append(fi);
@@ -4947,11 +5010,11 @@ function fillHome(){
   const gInfo=g0?`<div class="g2">${mini}<div class="gm">${g0.innerHTML.replace(/<span class="nb">[^<]*<\/span>\s*/,'<span class="nw">Nueva</span><br>')}</div></div>`:'';
   const revBody=g0?gInfo:loaded?`<div class="gm"><small>Tu última partida</small><br><b>${esc(loaded)}</b></div>`:`<p>Te explico cada jugada: qué estuvo bien, qué estuvo mal y qué era mejor.</p>${me?`<div class="gm"><small>${esc(($('ccmsg')||{}).textContent||'Buscando tus partidas…')}</small></div>`:'<ol class="how"><li>Agrega tu cuenta de Chess.com o Lichess (o pega el PGN).</li><li>Elige una partida y pulsa Analizar.</li><li>Te muestro con flechas y símbolos qué estuvo bien, qué estuvo mal y qué era mejor.</li></ol>'}`;
   const revBt=g0?'<button type="button" class="pri" data-h="rev">Revisar esta partida</button><button type="button" class="lnk" data-h="otra">Elegir otra partida</button>':loaded?'<button type="button" class="pri" data-h="rev2">Revisar esta partida</button><button type="button" class="lnk" data-h="otra">Elegir otra partida</button>':'<button type="button" class="pri" data-h="empezar">Empezar</button>';
-  const due=dueN();
+  const due=dueN(),nBot=(J('partidasBot',[])||[]).length||0;
   HM.innerHTML=`<div class="hero"><button type="button" class="x" data-h="close" title="Tablero vacío, sin ninguna partida cargada"><span class="xt">Ir al tablero vacío</span>${sv(IC.x)}</button>${crown}<h1>Jaque y Mate</h1><p>${me?'Hola, '+esc(me)+'. ':'¡Hola! '}¿Qué hacemos hoy?</p></div>
   <div class="wrap"><div class="tri">
    <div class="t on"><span class="i">${sv(IC.rev)}</span><h3>Revisar mi partida</h3>${revBody}<span class="sp"></span>${revBt}</div>
-   <div class="t"><span class="i">${sv(IC.play)}</span><h3>Jugar con entrenador</h3><p>Contra la máquina a tu nivel. Te aviso al momento si una jugada es mala.</p><span class="sp"></span>${live?'<button type="button" class="pri" data-h="seguir">Seguir mi partida a medias</button><button type="button" class="lnk" data-h="jugar">Empezar una nueva</button>':'<button type="button" class="pri2" data-h="jugar">Jugar</button>'}</div>
+   <div class="t"><span class="i">${sv(IC.play)}</span><h3>Jugar con entrenador</h3><p>Contra la máquina a tu nivel. Te aviso al momento si una jugada es mala.</p><span class="sp"></span>${live?'<button type="button" class="pri" data-h="seguir">Seguir mi partida a medias</button><button type="button" class="lnk" data-h="jugar">Empezar una nueva</button>':'<button type="button" class="pri2" data-h="jugar">Jugar</button>'}${nBot?`<button type="button" class="lnk" data-h="bhist">📜 Mis partidas anteriores (${nBot})</button>`:''}</div>
    <div class="t"><span class="i">${sv(IC.puz)}</span><h3>Practicar</h3><p>Ejercicios hechos con tus propios errores.</p><div class="lk"><button type="button" data-h="puzzles">Puzzles${due?` <small>· ${due} para hoy</small>`:''}</button><button type="button" data-h="entrenar">Entrenamiento diario</button><button type="button" data-h="finales">Finales</button><button type="button" data-h="aperturas">Aperturas</button><button type="button" data-h="maestros">Maestros</button></div></div>
   </div>
   <div class="strip">${window.acctBox?window.acctBox():''}<div class="st"><div><small>Racha</small><b>${sk} ${sk===1?'día':'días'}</b></div><div><small>Hoy</small><b>${Math.min(dd.puz||0,5)}/5 puzzles · ${Math.min(dd.game||0,1)}/1 partida</b></div><button type="button" class="lnk" data-h="progreso">Mi progreso ${sv(IC.chev)}</button><button type="button" class="lnk" data-h="guia">Ver la guía ${sv(IC.chev)}</button><label><input type="checkbox" data-h="show"${get('inicio','si')!=='no'?' checked':''}> Mostrar esta pantalla al abrir</label></div></div></div>`}
@@ -4962,6 +5025,7 @@ HM.addEventListener('click',e=>{const b=e.target.closest('[data-h]');if(!b)retur
   if(k==='rev'){pick('0');return}
   if(k==='otra')return openGames();
   if(k==='empezar'){hideHome();exited=false;state();return}
+  if(k==='bhist'){hideHome();exitEmpty();window.showBotHistory&&window.showBotHistory();return}
   if(k==='seguir'){hideHome();exitEmpty();const n=document.querySelector('[data-ln="go"]');if(n)n.click();else{const g=document.querySelector('#top .backg[data-live]');if(g)g.click();else click('playbtn')}return}
   if(A[k])A[k]()});
 function showHome(){closeMenu();['drawer','odrawer'].forEach(id=>{const d=$(id);if(d&&!d.classList.contains('pinned'))d.classList.remove('open')});fillHome();B.classList.add('home-on');badges();guide()}
