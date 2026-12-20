@@ -894,7 +894,7 @@ function draw(){
     if(p)h+=`<img class="pc${tip}" draggable="false" alt="${p}" src="${PIECES[(p===p.toUpperCase()?'w':'b')+p.toUpperCase()]}">`;
     h+='</div>';
   }
-  $('board').innerHTML=h;if(endB&&endB.lose)tipped=endB.key;
+  $('board').innerHTML=h;if(SLIDES.length)resumeSlides();if(endB&&endB.lose)tipped=endB.key;
   if(bdg&&bKey!==shownBadge&&(bdg.cat==='brill'||bdg.cat==='great'))brillFx(bdg.sq,bdg.cat);
   shownBadge=bKey;shownEnd=endB?endB.key:'';
   $('board').classList.toggle('try',!!(view&&view.trying));
@@ -2897,7 +2897,7 @@ $('snd').textContent=muted?'🔇':'🔊';
 $('snd').onclick=()=>{muted=!muted;$('snd').textContent=muted?'🔇':'🔊';try{localStorage.setItem('mute',muted?'1':'0')}catch(e){}};
 const SEV=[['move','Tu jugada','Move'],['opp','Jugada del rival','Move'],['capture','Captura','Capture'],['castle','Enroque','Castles|Move'],['check','Jaque','Check|Move'],['promote','Coronación','Confirmation|Move'],['illegal','Jugada ilegal','Error'],['premove','Premovimiento','Select|Move'],['start','Empieza la partida','GenericNotify'],['win','Ganas la partida','Victory'],['lose','Pierdes la partida','Defeat'],['draw','Tablas','Draw'],['lowtime','Poco tiempo','LowTime'],['correct','Puzzle resuelto / acierto','Confirmation|Victory'],['wrong','Puzzle fallado','Error'],['brill','Brillante / Genial','Confirmation|GenericNotify'],['blun','Error / Error grave','Error'],['logro','Logro y metas','GenericNotify']];
 const SPACKS=[['madera','🪵 Madera (propio)'],['suave','☁️ Suave (propio)'],['bits','👾 8 bits (propio)'],['standard','Lichess estándar'],['piano','🎹 Piano'],['nes','🎮 Retro NES'],['sfx','💥 Efectos'],['woodland','🌲 Bosque'],['robot','🤖 Robot'],['futuristic','🚀 Futurista'],['lisp','🗣 Voces (inglés)']];
-function ctx(){actx=actx||new AudioContext();if(actx.state!=='running'&&actx.state!=='closed'){const r=actx.resume();if(r&&r.catch)r.catch(()=>{})}if(!OUTG){OUTG=actx.createGain();OUTG.connect(actx.destination)}OUTG.gain.value=LS.get('vol',60)/100;return actx}
+function ctx(){if(actx&&actx.state==='closed'){actx=null;OUTG=null;NBUF=null}actx=actx||new AudioContext();if(actx.state!=='running'&&actx.state!=='closed'){const r=actx.resume();if(r&&r.catch)r.catch(()=>{})}if(!OUTG){OUTG=actx.createGain();OUTG.connect(actx.destination)}OUTG.gain.value=LS.get('vol',60)/100;return actx}
 function tone(f,t0,d,type,vol){const c=ctx(),o=c.createOscillator(),g=c.createGain();o.type=type;o.frequency.value=f;
   g.gain.setValueAtTime(vol,c.currentTime+t0);g.gain.exponentialRampToValueAtTime(.001,c.currentTime+t0+d);o.connect(g).connect(OUTG);o.start(c.currentTime+t0);o.stop(c.currentTime+t0+d)}
 let NBUF=null;function nz(t0,f,d,v,q){const c=ctx();if(!NBUF){NBUF=c.createBuffer(1,c.sampleRate*.3,c.sampleRate);const a=NBUF.getChannelData(0);for(let i=0;i<a.length;i++)a[i]=Math.random()*2-1}
@@ -2943,7 +2943,12 @@ async function sPut(k,v){const d=await sdb();return new Promise(ok=>{const t=d.t
 function evPack(ev){const o=LS.get('sndEv',{});return o[ev]||LS.get('sndPack','madera')}
 function srcBuf(b,rate,vol){const c=ctx(),s=c.createBufferSource();s.buffer=b;s.playbackRate.value=rate||1;const g=c.createGain();g.gain.value=vol==null?1:vol;s.connect(g).connect(OUTG);s.start()}
 async function playBuf(p,rate,vol){try{srcBuf(await p,rate,vol)}catch(e){}}
-function play(ev,force){if(muted&&!force)return;try{const pk=evPack(ev);if(pk==='none')return;ctx();
+// si el audio está en pausa (el navegador lo suspendió), no dejamos sonidos en cola: al reactivarse sonarían todos de golpe.
+// Intentamos despertarlo y el sonido solo suena si llega a tiempo; si no, se salta.
+function play(ev,force){if(muted&&!force)return;try{if(evPack(ev)==='none')return;const c=ctx();
+  if(c.state!=='running'){const t=performance.now(),r=c.resume();if(r&&r.then)r.then(()=>{if(c.state==='running'&&performance.now()-t<150)playNow(ev,force)},()=>{});return}
+  playNow(ev,force)}catch(e){}}
+function playNow(ev,force){try{const pk=evPack(ev);
   if(pk==='mine'){if(MINE[ev])return playBuf(MINE[ev]);if(!force)return;return}
   if(pk.startsWith('v:')){const v=SYNV[pk.slice(2)];return v&&v[1](SYNI.madera)}
   if(SYNI[pk])return SYN[ev]&&SYN[ev](SYNI[pk]);
@@ -3337,15 +3342,25 @@ const gLast=()=>game.sans.length,gIdx=()=>game.pk==null?gLast():game.pk;
 function go(i){if(game){gameNav(i);return}if(inSetup())return;PZN='';view=null;prac=null;idea=null;gs=null;if(game){game=null;trySt=null}const old=idx;idx=Math.max(0,Math.min(fens.length-1,i));draw();
   if(idx-old===1)animate(hist[old].from,hist[old].to,hist[old]);
   else if(old-idx===1)animate(hist[idx].to,hist[idx].from,null)}
+// piezas que se están deslizando ahora: si el tablero se redibuja a mitad del viaje (revisión de tu jugada, fin de la partida,
+// premovimiento, tocar otra pieza…), la animación sigue en la pieza nueva desde donde iba en vez de cortarse
+var SLIDES=[],SLIDE_MS=220;
+function runSlide(S,img){const size=$('board').clientWidth/8,[x1,y1]=sqXY(S.f),[x2,y2]=sqXY(S.t);
+  // la casilla de destino se pone por encima de todas las demás mientras la pieza viaja
+  const cell=img.closest('.sq');cell.style.zIndex=10;img.style.zIndex=10;
+  const a=img.animate([{translate:`${(x1-x2)*size}px ${(y1-y2)*size}px`},{translate:'0px 0px'}],{duration:SLIDE_MS,easing:'ease-out'});
+  a.currentTime=Math.min(SLIDE_MS,performance.now()-S.t0);
+  a.onfinish=()=>{cell.style.zIndex='';const i=SLIDES.indexOf(S);if(i>=0)SLIDES.splice(i,1);if(img.isConnected)settle(img)}}
+function resumeSlides(){const now=performance.now();
+  for(let i=SLIDES.length-1;i>=0;i--){const S=SLIDES[i],img=now-S.t0<SLIDE_MS-15&&document.querySelector(`[data-sq="${S.t}"] .pc`);
+    if(!img||img.alt!==S.alt){SLIDES.splice(i,1);continue}runSlide(S,img)}}
 // desliza la pieza desde la casilla de origen hasta la de destino
 function animate(from,to,m){
   sound(m);
   if(matchMedia('(prefers-reduced-motion: reduce)').matches)return;
+  SLIDES.length=0;
   const slide=(f,t)=>{const img=document.querySelector(`[data-sq="${t}"] .pc`);if(!img)return;
-    const size=$('board').clientWidth/8,[x1,y1]=sqXY(f),[x2,y2]=sqXY(t);
-    // la casilla de destino se pone por encima de todas las demás mientras la pieza viaja
-    const cell=img.closest('.sq');cell.style.zIndex=10;img.style.zIndex=10;
-    img.animate([{translate:`${(x1-x2)*size}px ${(y1-y2)*size}px`},{translate:'0px 0px'}],{duration:220,easing:'ease-out'}).onfinish=()=>{cell.style.zIndex='';settle(img)}};
+    const S={f,t,alt:img.alt,t0:performance.now()};SLIDES.push(S);runSlide(S,img)};
   slide(from,to);
   if(m&&m.flags.includes('k'))slide('h'+m.from[1],'f'+m.from[1]);
   if(m&&m.flags.includes('q'))slide('a'+m.from[1],'d'+m.from[1]);
