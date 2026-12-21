@@ -902,7 +902,7 @@ function draw(){
   if(!view&&!game)flippedGame=flipped;
   try{if(LASTBAR)setBar(...LASTBAR);else{$('efill').style.top=flipped?'0':'auto';$('efill').style.bottom=flipped?'auto':'0'}}catch(e){}
   try{drawUser()}catch(e){}
-  const b=parseFen(view?view.fen:(fens[idx]||new Chess().fen()));
+  const b=parseFen((view&&game&&view.fen===game.fen&&preFen())||(view?view.fen:(fens[idx]||new Chess().fen())));
   const mv=view?view.hl:(idx>0?hist[idx-1]:null);
   const files='abcdefgh';let h='';
   // ícono de la clasificación sobre la casilla de destino
@@ -1877,7 +1877,7 @@ function olArrow(){const old=document.getElementById('olarr');if(old)old.remove(
 ['mouseenter','mouseleave','transitionend','click'].forEach(ev=>$('odrawer').addEventListener(ev,()=>setTimeout(()=>{try{olArrow()}catch(e){}},30)));
 // partida contra el rival: volver a ella sin perderla, y guardarla por si se recarga la página
 function saveLive(){const G=game;if(!G||G.lesson||!G.opts||G.over)return;try{LS.set('partidaViva',{o:G.opts,t0:G.t0||0,sans:G.sans,tried:G.tried||[],cnt:G.cnt,cpl:G.cpl||{},errs:G.errs,hints:G.hints,t:Date.now()})}catch(e){}}
-function resumeGame(){const G=game;if(!G)return;{const n=document.getElementById('livenote');if(n)n.remove()}olTok++;PRE=null;prac=null;idea=null;
+function resumeGame(){const G=game;if(!G)return;{const n=document.getElementById('livenote');if(n)n.remove()}olTok++;PRE=null;PREQ=[];prac=null;idea=null;
   for(const d of ['drawer','odrawer']){const e=$(d);if(e&&!e.classList.contains('pinned'))e.classList.remove('open')}
   const g=new Chess(G.fen0);let hl=null;for(const x of G.sans)hl=g.move(x)||hl;
   flipped=G.color==='b';trySt={fen:G.fen,best:'',sel:null,fails:0,game:true};
@@ -1886,7 +1886,7 @@ function resumeGame(){const G=game;if(!G)return;{const n=document.getElementById
   if(new Chess(G.fen).game_over()){gameOver();return}
   if(new Chess(G.fen).turn()!==G.color){G.busy=false;G.wait=null;setTimeout(()=>{if(game===G)engineMove()},400)}
   else if(!G.ev||G.evFen!==G.fen){G.busy=false;userTurn('')}}
-function restoreGame(S){if(!S||!S.o)return;PRE=null;prac=null;exStack=[];const o=S.o,g=new Chess(o.fen),stack=[];
+function restoreGame(S){if(!S||!S.o)return;PRE=null;PREQ=[];prac=null;exStack=[];const o=S.o,g=new Chess(o.fen),stack=[];
   for(const x of S.sans){if(g.turn()===o.color)stack.push(g.fen());if(!g.move(x))break}
   game={t0:S.t0||0,opts:o,style:o.style||'',fav:o.fav||'',variant:o.variant||'',fen0:o.fen,fen:g.fen(),color:o.color,level:o.level||8,elo:o.elo||0,lesson:null,sans:g.history(),stack,ev:null,busy:false,hints:S.hints||0,errs:S.errs||0,cnt:S.cnt||{inac:0,mist:0,blun:0},cpl:S.cpl||{},tried:S.tried||[],say:[`Recuperé tu partida contra el rival (${game0Txt(o)}), jugada ${Math.ceil(S.sans.length/2)||1}. Seguimos.`,'']};
   resumeGame()}
@@ -2289,7 +2289,7 @@ function showPlaySetup(){
   syncGamePanel();$('top').innerHTML='<span>Rival</span><span></span>';$('bot').innerHTML='<span>Tú</span><span></span>';
 }
 $('playbtn').onclick=showPlaySetup;
-function startGame(o){PRE=null;PZN='';{const n=document.getElementById('livenote');if(n)n.remove()}
+function startGame(o){PRE=null;PREQ=[];PZN='';{const n=document.getElementById('livenote');if(n)n.remove()}
   prac=null;exStack=[];
   game={t0:Date.now(),opts:o,style:o.style||'',fav:o.fav||'',variant:o.variant||'',fen0:o.fen,fen:o.fen,color:o.color,level:o.level||8,elo:o.elo||0,lesson:o.lesson||null,retry:o.retry||null,sans:[],stack:[],ev:null,busy:false,hints:0,errs:0,cnt:{inac:0,mist:0,blun:0}};
   flipped=o.color==='b';
@@ -2523,7 +2523,7 @@ async function engineMove(pre){if(game)game.preRival=pre||null;
   G.pk=null;G.liveV=G.liveT=null;G.fen=g.fen();G.sans.push(mv.san);G.lastR={fen:fenR,san:mv.san,n:G.sans.length};trySt={fen:G.fen,best:'',sel:null,fails:0,game:true};
   view={fen:G.fen,hl:mv,trying:true,marks:{},arrows:'',badge:view&&view.badge};draw();animate(mv.from,mv.to,mv);
   G.busy=false;
-  if(gameOver()){PRE=null;drawUser();return}
+  if(gameOver()){PRE=null;PREQ=[];drawUser();return}
   runPremove(G);
   const say=$('coach').querySelector('.say p');const prev=say?say.innerHTML.replace(/<div class="aidl">[\s\S]*$/,'').replace(' Ahora mueve el rival…',''):'';
   const tip=G.lesson&&G.lesson.tips?` <span class="line">${G.lesson.tips[(G.sans.length>>1)%G.lesson.tips.length]}</span>`:'';
@@ -2537,7 +2537,7 @@ async function engineMove(pre){if(game)game.preRival=pre||null;
 }
 function gameUndo(){const G=game;if(!G||!G.stack.length)return;
   // funciona al instante: cancela lo que estuviera pendiente (la revisión de tu jugada o la jugada del rival)
-  G.gen=(G.gen||0)+1;clearTimeout(G.engT);G.busy=false;PRE=null;G.wait=null;G.preRival=null;G.over=false;clearTimeout(reviewT);
+  G.gen=(G.gen||0)+1;clearTimeout(G.engT);G.busy=false;PRE=null;PREQ=[];G.wait=null;G.preRival=null;G.over=false;clearTimeout(reviewT);
   const to=G.stack.pop(),g=new Chess(G.fen0),key=f=>f.split(' ').slice(0,4).join(' ');let n=0;
   if(key(g.fen())!==key(to))for(const x of G.sans){if(!g.move(x,{sloppy:true}))break;n++;if(key(g.fen())===key(to))break}
   // guarda la jugada que deshiciste (si era mala): se ve en la lista y, si fue un error, queda como puzzle
@@ -2654,7 +2654,7 @@ function sugBtn(cls,elo){const N=nivelJugador();if(N.need||!elo||N.sug===elo)ret
   return `<button type="button" class="${cls}" data-c="gsug" data-e="${N.sug}" title="Tu nivel estimado es ~${N.est}: este rival te ayuda a seguir mejorando">${nivelIco(N)} <span class="sgv">${N.dir==='up'?'Subir':'Bajar'} a </span>Elo ${N.sug}</button>`}
 function showBotHistory(){const L=botGames();if(typeof hideHome==='function')hideHome();
   if(game&&!game.over&&!game.lesson)saveLive();
-  PRE=null;game=null;gs=null;prac=null;trySt=null;clearTimeout(reviewT);
+  PRE=null;PREQ=[];game=null;gs=null;prac=null;trySt=null;clearTimeout(reviewT);
   {const ec=$('ecard');if(ec)ec.classList.add('hid')}if(hist.length&&window.uxClearGame)window.uxClearGame(); // la lista empieza con el tablero limpio
   const prevFen=r=>{try{const g=new Chess(r.fen0);for(const x of r.sans)g.move(x);return g.fen()}catch(e){return new Chess().fen()}};
   view={fen:L.length?prevFen(L[0]):new Chess().fen(),hl:null,marks:{},arrows:'',preview:true};if(L.length)flipped=L[0].color==='b';draw();
@@ -4159,7 +4159,7 @@ $('coach').addEventListener('click',e=>{const b=e.target.closest('button');if(!b
 // --- flechas y casillas marcadas con el botón derecho (se borran al cambiar de posición o con un clic izquierdo)
 var UA={key:'',a:{},s:{}},uaFrom=null;
 const curFen=()=>view&&view.fen?view.fen:(fens[idx]||'');
-function drawUser(){const svg=$('uarrows');if(!svg)return;const pre=typeof PRE!=='undefined'&&PRE&&game&&trySt&&trySt.game?[PRE.from,PRE.to].filter(Boolean).map(q=>shade(q,'#c0392b',.45)).join('')+(PRE.to?arrow(PRE.from+PRE.to,'rgba(192,57,43,.85)'):preTargets(PRE.from).map(q=>{const [x,y]=dXY(q),cap=new Chess(game.fen).get(q);return cap?`<circle cx="${x+.5}" cy="${y+.5}" r=".42" fill="none" stroke="rgba(192,57,43,.55)" stroke-width=".08"/>`:`<circle cx="${x+.5}" cy="${y+.5}" r=".15" fill="rgba(192,57,43,.55)"/>`}).join('')):'';const k=curFen().split(' ')[0];
+function drawUser(){const svg=$('uarrows');if(!svg)return;const pon=typeof PRE!=='undefined'&&game&&trySt&&trySt.game,QQ=pon?PREQ:[],pre=pon?QQ.map((m,i)=>shade(m.from,'#c0392b',.35)+shade(m.to,'#c0392b',.45)).join('')+QQ.map(m=>arrow(m.from+m.to,'rgba(192,57,43,.8)')).join('')+(QQ.length>1?QQ.map((m,i)=>{const [x,y]=dXY(m.to);return `<circle cx="${x+.82}" cy="${y+.18}" r=".15" fill="#c0392b"/><text x="${x+.82}" y="${y+.235}" font-size=".19" text-anchor="middle" fill="#fff" font-weight="700" font-family="sans-serif">${i+1}</text>`}).join(''):'')+(PRE&&PRE.from?shade(PRE.from,'#c0392b',.45)+(()=>{const B=preBoard();return preTargets(PRE.from).map(q=>{const [x,y]=dXY(q);return B[q]?`<circle cx="${x+.5}" cy="${y+.5}" r=".42" fill="none" stroke="rgba(192,57,43,.55)" stroke-width=".08"/>`:`<circle cx="${x+.5}" cy="${y+.5}" r=".15" fill="rgba(192,57,43,.55)"/>`}).join('')})():''):'';const k=curFen().split(' ')[0];
   if(k!==UA.key){UA={key:k,a:{},s:{}}}
   svg.innerHTML=pre+Object.entries(UA.s).map(([sq,c])=>ring(sq,c).replace('r=".3"','r=".42"').replace('stroke-width=".08"','stroke-width=".09"')).join('')+Object.entries(UA.a).map(([u,c])=>arrow(u,c)).join('')}
 const uaCol=e=>e.shiftKey?'#4caf50':e.altKey?'#d0473c':e.ctrlKey||e.metaKey?'#3b82c4':'#e8912d';
@@ -4718,7 +4718,7 @@ function variantStatus(G){if(G.variant!=='3check')return '';const first=G.fen0.s
   return ` <span class="line">Jaques: tú ${n[G.color]} · rival ${n[G.color==='w'?'b':'w']} (gana el primero que llegue a 3)</span>`}
 
 // --- ajustes de juego: solo clics, confirmar jugada, auto-dama y premovimientos
-var PROMO='q',PRE=null,PEND=null;
+var PROMO='q',PRE=null,PREQ=[],PEND=null;
 function bover(h){let o=$('bover');if(!o){o=document.createElement('div');o.id='bover';$('bwrap').append(o)}o.innerHTML=h;o.classList.toggle('hid',!h)}
 function attempt(from,to,dragged){
   if(!trySt){return}
@@ -4735,14 +4735,15 @@ $('bwrap').addEventListener('click',e=>{const b=e.target.closest('[data-bo]');if
   if(k==='pr'){if(LS.get('confirmar',false)&&trySt&&trySt.game){PEND=null;P.go_(b.dataset.p);return}PROMO=b.dataset.p;try{attempt0(P.from,P.to,P.dragged)}finally{PROMO='q'}return}
   if(k==='ok'){PROMO=P.pr||'q';try{attempt0(P.from,P.to,P.dragged)}finally{PROMO='q'}}});
 $('bwrap').addEventListener('pointerdown',e=>{if(e.target.closest('#bover'))return e.stopPropagation();
-  // premovimiento: mientras piensa el rival, eliges tu siguiente jugada
+  // premovimientos en cola: mientras piensa el rival, eliges una o varias jugadas seguidas.
+  // Clic izquierdo solo elige/suelta la pieza (nunca borra la cola); clic derecho borra toda la cola.
   if(!(game&&trySt&&trySt.game&&LS.get('premove',true)))return;const g=new Chess(game.fen);if(g.turn()===game.color&&!game.busy){if(PRE){PRE=null;drawUser()}return}
-  const s=sqAt(e.clientX,e.clientY);if(!s)return;e.stopPropagation();e.preventDefault();if(e.button===2){PRE=null;drawUser();return}
-  const pc=new Chess(game.fen).get(s);
-  if(PRE&&PRE.from&&!PRE.to&&s!==PRE.from&&!(pc&&pc.color===game.color)){if(!preTargets(PRE.from).includes(s)){PRE=null;drawUser();return}PRE.to=s;drawUser();play('premove');return}
-  if(PRE&&PRE.from===s&&!PRE.to){PRE=null;drawUser();return}
-  if(pc&&pc.color===game.color){PRE={from:s};drawUser();return}PRE=null;drawUser()},true);
-document.addEventListener('pointerdown',e=>{if(PRE&&!PRE.to&&!e.target.closest('#bwrap')){PRE=null;drawUser()}});
+  const s=sqAt(e.clientX,e.clientY);if(!s)return;e.stopPropagation();e.preventDefault();if(e.button===2){if(PRE||PREQ.length){PRE=null;PREQ=[];draw()}return}
+  const B=preBoard(),q=B[s],mine=!!q&&(q===q.toUpperCase())===(game.color==='w');
+  if(PRE&&PRE.from===s){PRE=null;drawUser();return}
+  if(PRE&&!mine){if(preTargets(PRE.from).includes(s)){PREQ.push({from:PRE.from,to:s});PRE=null;draw();play('premove')}else{PRE=null;drawUser()}return}
+  if(mine){PRE={from:s};drawUser();return}PRE=null;drawUser()},true);
+document.addEventListener('pointerdown',e=>{if(PRE&&!e.target.closest('#bwrap')){PRE=null;drawUser()}});
 SETTINGS.push(()=>{const ov=LS.get('sndEv',{}),P=LS.get('sndPack','madera');const opt=(v,sel)=>SPACKS.map(([k,n])=>`<option value="${k}"${sel===k?' selected':''}>${n}</option>`).join('');
   return `<h4>🔊 Sonidos</h4><label>Paquete: <select data-s="spack">${opt(0,P)}</select></label> <label>Volumen <input type="range" min="0" max="100" step="5" value="${LS.get('vol',60)}" data-s="svol" style="vertical-align:middle;width:110px"></label>
   <p class="line">Cada sonido se puede cambiar por separado: elige otro paquete o uno de los "Sonidos sueltos" (✨ Destello, 🔔 Campanita, 🎼 Arpa…). ▶ lo prueba. 📁 carga un archivo tuyo (mp3, ogg o wav), que se guarda en este navegador.</p>
@@ -4759,12 +4760,29 @@ function pickSnd(ev){const i=document.createElement('input');i.type='file';i.acc
   const s=document.querySelector(`[data-s="sev"][data-ev="${ev}"]`);if(s)s.value='mine';play(ev,true)};i.click()}
 document.addEventListener('click',e=>{const p=e.target.closest('[data-sndp]'),f=e.target.closest('[data-sndf]');if(p)play(p.dataset.sndp,true);if(f)pickSnd(f.dataset.sndf)});
 document.addEventListener('input',e=>{if(e.target.matches&&e.target.matches('[data-s="svol"]')){LS.set('vol',+e.target.value);if(OUTG)OUTG.gain.value=+e.target.value/100}});
-// casillas a las que podría ir la pieza en un premovimiento (como si ya te tocara; los peones también pueden capturar en diagonal)
-function preTargets(from){try{const f=game.fen.split(' ');f[1]=game.color;f[3]='-';const g=new Chess();if(!g.load(f.join(' ')))return [];
-  const out=new Set(g.moves({square:from,verbose:true}).map(m=>m.to));const p=g.get(from);
-  if(p&&p.type==='p'){const d=p.color==='w'?1:-1,r=+from[1]+d,c=from.charCodeAt(0);for(const dc of [-1,1]){const fc=String.fromCharCode(c+dc);if(fc>='a'&&fc<='h'&&r>=1&&r<=8){const q=g.get(fc+r);if(!q||q.color!==p.color)out.add(fc+r)}}}
-  return [...out]}catch(e){return []}}
-function runPremove(G){if(game!==G)return;if(!PRE||!PRE.to){if(PRE){PRE=null;drawUser()}return}const p=PRE;PRE=null;drawUser();setTimeout(()=>{if(game===G&&trySt&&trySt.game)attempt(p.from,p.to,false)},200)}
+// tablero "como quedará" si se cumplen los premovimientos en cola (las piezas se ven ya movidas, como en Lichess)
+function preBoard(){const B={};if(!game)return B;game.fen.split(' ')[0].split('/').forEach((r,i)=>{let f=0;for(const c of r){if(/\d/.test(c))f+=+c;else{B['abcdefgh'[f]+(8-i)]=c;f++}}});
+  for(const m of PREQ){const p=B[m.from];if(!p)continue;delete B[m.from];B[m.to]=/p/i.test(p)&&/[18]/.test(m.to[1])?(p==='P'?'Q':'q'):p;
+    if(/k/i.test(p)&&m.from[0]==='e'&&/[gc]/.test(m.to[0])&&m.from[1]===m.to[1]){const ks=m.to[0]==='g',rf=(ks?'h':'a')+m.to[1],rt=(ks?'f':'d')+m.to[1];if(B[rf]){B[rt]=B[rf];delete B[rf]}}}
+  return B}
+function preFen(){if(!(PREQ.length&&game&&trySt&&trySt.game))return null;const B=preBoard();let s='';
+  for(let r=8;r>=1;r--){let e=0;for(const f of 'abcdefgh'){const p=B[f+r];if(p){if(e){s+=e;e=0}s+=p}else e++}if(e)s+=e;if(r>1)s+='/'}return s+' '+game.fen.split(' ').slice(1).join(' ')}
+// casillas a las que podría ir la pieza en un premovimiento, sobre el tablero "como quedará": movimientos de la pieza
+// sin mirar si las del rival estorban (pueden moverse antes); si al llegar el turno no es legal, se borra la cola
+function preTargets(from){const B=preBoard(),p=B[from];if(!p)return [];const w=p===p.toUpperCase(),t=p.toLowerCase(),fx=from.charCodeAt(0)-97,fy=+from[1]-1,out=[];
+  const sq=(x,y)=>String.fromCharCode(97+x)+(y+1),own=(x,y)=>{const q=B[sq(x,y)];return !!q&&(q===q.toUpperCase())===w},on=(x,y)=>x>=0&&x<8&&y>=0&&y<8;
+  const add=(x,y)=>{if(on(x,y)&&!own(x,y))out.push(sq(x,y))};
+  if(t==='n')[[1,2],[2,1],[-1,2],[-2,1],[1,-2],[2,-1],[-1,-2],[-2,-1]].forEach(([a,b])=>add(fx+a,fy+b));
+  else if(t==='k'){for(let a=-1;a<=1;a++)for(let b=-1;b<=1;b++)if(a||b)add(fx+a,fy+b);const hr=w?0:7,R=w?'R':'r';
+    if(fx===4&&fy===hr){if(B[sq(7,hr)]===R)add(6,hr);if(B[sq(0,hr)]===R)add(2,hr)}}
+  else if(t==='p'){const d=w?1:-1;add(fx,fy+d);if(fy===(w?1:6)&&!own(fx,fy+d))add(fx,fy+2*d);add(fx-1,fy+d);add(fx+1,fy+d)}
+  else{const D=(t==='r'?[]:[[1,1],[1,-1],[-1,1],[-1,-1]]).concat(t==='b'?[]:[[1,0],[-1,0],[0,1],[0,-1]]);
+    for(const [a,b] of D)for(let k=1;k<8;k++){const x=fx+a*k,y=fy+b*k;if(!on(x,y)||own(x,y))break;out.push(sq(x,y))}}
+  return out}
+// le toca a él: se juega el primer premovimiento de la cola si es legal; si no, se borra toda la cola
+function runPremove(G){if(game!==G)return;if(PRE){PRE=null;drawUser()}if(!PREQ.length)return;const p=PREQ[0];
+  const ok=new Chess(G.fen).moves({verbose:true}).some(m=>m.from===p.from&&m.to===p.to);if(!ok){PREQ=[];draw();return}
+  setTimeout(()=>{if(game!==G||PREQ[0]!==p)return;PREQ.shift();if(trySt&&trySt.game&&new Chess(G.fen).turn()===G.color)attempt(p.from,p.to,false);else{PREQ=[];draw()}},200)}
 SETTINGS.push(()=>`<h4>♟ Al jugar</h4><div class="ajck">${[['soloClic','Mover solo con clics (sin arrastrar)',false],['confirmar','Confirmar cada jugada en las partidas',false],['autoDama','Coronar siempre en dama (si lo quitas, eliges la pieza)',true],['premove','Premovimientos: elige tu jugada mientras piensa el rival',true]].map(([k,n,d])=>`<label><input type="checkbox" data-s="bool" data-k="${k}"${LS.get(k,d)?' checked':''}> ${n}</label>`).join('')}</div>`);
 SETCH.bool=t=>LS.set(t.dataset.k,t.checked);
 
