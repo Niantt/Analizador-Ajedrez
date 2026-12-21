@@ -3333,6 +3333,30 @@ function sndWake(){if(muted)return;try{const c=ctx();if(!sndWake.ok){sndWake.ok=
   const P=new Set(SEV.map(([e])=>evPack(e)));P.forEach(pk=>{const S=SNDS[pk];if(S)Object.values(S).forEach(i=>{if(!SBUF[i])sbuf(i).catch(()=>{})})})}catch(e){}}
 ['pointerdown','pointerup','touchend','keydown','click'].forEach(e=>addEventListener(e,sndWake,true));
 document.addEventListener('visibilitychange',()=>{if(!document.hidden&&actx&&actx.state!=='running'){const r=actx.resume();if(r&&r.catch)r.catch(()=>{})}});
+const MIS_SONIDOS={
+  move:'sounds/movmismo.mp3',
+  opp:'sounds/movoponente.mp3',
+  capture:'sounds/captura.mp3',
+  castle:'sounds/enroque.mp3',
+  check:'sounds/jaque.mp3',
+  promote:'sounds/promote.mp3',
+  illegal:'sounds/movilegal.mp3',
+  premove:'sounds/premove.mp3',
+  start:'sounds/juegoempieza.mp3',
+  win:'sounds/juegotermina.mp3',
+  lose:'sounds/juegotermina.mp3',
+  draw:'sounds/juegotermina.mp3',
+  lowtime:'sounds/pocotiempo.mp3',
+  logro:'sounds/notificacion.mp3'
+};
+const evPack0=evPack,MIOS={};
+evPack=ev=>MIOS[ev]?'mine':evPack0(ev);
+for(const ev in MIS_SONIDOS)fetch(MIS_SONIDOS[ev])
+  .then(r=>{if(!r.ok)throw 0;return r.arrayBuffer()})
+  .then(b=>ctx().decodeAudioData(b))
+    .then(a=>{const F=2;for(let c=0;c<a.numberOfChannels;c++){const d=a.getChannelData(c);for(let i=0;i<d.length;i++)d[i]=Math.max(-1,Math.min(1,d[i]*F))}MINE[ev]=Promise.resolve(a);MIOS[ev]=1})
+  .catch(()=>console.warn('No pude cargar '+MIS_SONIDOS[ev]));
+
 // ---------- Modo explorar ----------
 let exStack=[];
 function startExplore0(){
