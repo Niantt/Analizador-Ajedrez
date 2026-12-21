@@ -1,0 +1,194 @@
+// Cuentas de Jaque y Mate: Cloudflare Pages Functions + base de datos D1 (binding "DB").
+// No se piden correos ni nombres. La contraseña nunca llega aquí: el navegador la convierte antes
+// en una clave derivada (PBKDF2, 300 000 vueltas) y de esa clave solo se guarda un hash con sal.
+// El progreso es un texto opaco (JSON comprimido en base64) con un número de versión.
+
+const MAX_DATOS = 1_900_000;   // D1 admite hasta 2 MB por valor
+const MAX_CUENTAS = 500;       // el sitio es público: así nadie llena la base gratis
+const DIAS_SESION = 180;
+const MIN = 60_000, DIA = 86_400_000;
+
+const CORS = {
+  'Access-Control-Allow-Origin': '*', // sin cookies: cada petición lleva su propio token
+  'Access-Control-Allow-Methods': 'POST, OPTIONS',
+  'Access-Control-Allow-Headers': 'Authorization, Content-Type',
+  'Access-Control-Max-Age': '86400',
+};
+const json = (o, status = 200) =>
+  new Response(JSON.stringify(o), { status, headers: { ...CORS, 'Content-Type': 'application/json', 'Cache-Control': 'no-store' } });
+class Falla extends Error {
+  constructor(status, error) { super(error); this.status = status; }
+}
+
+const hex = b => [...new Uint8Array(b)].map(x => x.toString(16).padStart(2, '0')).join('');
+const azar = n => hex(crypto.getRandomValues(new Uint8Array(n)));
+const sha = async t => hex(await crypto.subtle.digest('SHA-256', new TextEncoder().encode(t)));
+function igual(a, b) {
+  if (a.length !== b.length) return false;
+  let d = 0;
+  for (let i = 0; i < a.length; i++) d |= a.charCodeAt(i) ^ b.charCodeAt(i);
+  return d === 0;
+}
+
+let tablas = null;
+function preparar(db) {
+  tablas ??= db.batch([
+    db.prepare(`CREATE TABLE IF NOT EXISTS cuentas (id INTEGER PRIMARY KEY AUTOINCREMENT, usuario TEXT NOT NULL UNIQUE, nombre TEXT NOT NULL,
+      sal TEXT NOT NULL, clave TEXT NOT NULL, recup TEXT NOT NULL, creada INTEGER NOT NULL)`),
+    db.prepare('CREATE TABLE IF NOT EXISTS sesiones (token TEXT PRIMARY KEY, cuenta INTEGER NOT NULL, vence INTEGER NOT NULL)'),
+    db.prepare('CREATE INDEX IF NOT EXISTS sesiones_cuenta ON sesiones (cuenta)'),
+    db.prepare('CREATE TABLE IF NOT EXISTS progreso (cuenta INTEGER PRIMARY KEY, rev INTEGER NOT NULL, datos TEXT NOT NULL, fecha INTEGER NOT NULL)'),
+    db.prepare('CREATE TABLE IF NOT EXISTS intentos (quien TEXT PRIMARY KEY, n INTEGER NOT NULL, vence INTEGER NOT NULL)'),
+  ]).catch(e => { tablas = null; throw e; });
+  return tablas;
+}
+
+// Suma un intento y corta si se pasó del límite. Se cuenta antes de comprobar la clave,
+// así varias peticiones a la vez no se saltan el límite.
+async function limite(db, quien, max, ventana) {
+  const ahora = Date.now();
+  const r = await db.prepare(`INSERT INTO intentos (quien, n, vence) VALUES (?1, 1, ?2)
+    ON CONFLICT (quien) DO UPDATE SET n = CASE WHEN vence < ?3 THEN 1 ELSE n + 1 END, vence = CASE WHEN vence < ?3 THEN ?2 ELSE vence END
+    RETURNING n`).bind(quien, ahora + ventana, ahora).first();
+  if (r.n > max) throw new Falla(429, 'muchos-intentos');
+}
+
+function leerUsuario(v) {
+  const nombre = String(v ?? '').normalize('NFC').trim();
+  if (!/^[\p{L}\p{N}_.-]{3,20}$/u.test(nombre)) throw new Falla(400, 'usuario-invalido');
+  return { nombre, usuario: nombre.toLowerCase() };
+}
+function leerClave(v) {
+  if (typeof v !== 'string' || !/^[0-9a-f]{64}$/.test(v)) throw new Falla(400, 'datos-invalidos');
+  return v;
+}
+async function cuerpo(request) {
+  const t = await request.text();
+  if (t.length > 2000) throw new Falla(413, 'datos-invalidos');
+  try {
+    const o = JSON.parse(t);
+    if (o && typeof o === 'object') return o;
+  } catch { /* cae abajo */ }
+  throw new Falla(400, 'datos-invalidos');
+}
+
+async function abrirSesion(db, cuenta) {
+  const token = azar(32), ahora = Date.now();
+  await db.batch([
+    db.prepare('DELETE FROM sesiones WHERE vence < ?').bind(ahora),
+    db.prepare('DELETE FROM intentos WHERE vence < ?').bind(ahora),
+    db.prepare('INSERT INTO sesiones (token, cuenta, vence) VALUES (?, ?, ?)').bind(await sha(token), cuenta, ahora + DIAS_SESION * DIA),
+  ]);
+  return token;
+}
+async function sesion(db, request) {
+  const m = /^Bearer ([0-9a-f]{64})$/.exec(request.headers.get('Authorization') || '');
+  const token = m && await sha(m[1]);
+  const s = token && await db.prepare('SELECT cuenta, vence FROM sesiones WHERE token = ? AND vence > ?').bind(token, Date.now()).first();
+  if (!s) throw new Falla(401, 'sin-sesion');
+  // se renueva sola mientras se use, como mucho una vez por semana
+  if (s.vence < Date.now() + (DIAS_SESION - 7) * DIA)
+    await db.prepare('UPDATE sesiones SET vence = ? WHERE token = ?').bind(Date.now() + DIAS_SESION * DIA, token).run();
+  return { cuenta: s.cuenta, token };
+}
+// Comprueba usuario + clave (o código de recuperación) con límite de intentos
+async function comprobar(db, ip, usuario, valor, campo) {
+  await limite(db, `u:${campo}:${usuario}:${ip}`, 10, 15 * MIN);
+  await limite(db, `t:${campo}:${usuario}`, 100, 15 * MIN);
+  await limite(db, `i:${ip}`, 60, 15 * MIN);
+  const c = await db.prepare('SELECT id, nombre, sal, clave, recup FROM cuentas WHERE usuario = ?').bind(usuario).first();
+  const h = await sha((c ? c.sal : 'x') + valor);
+  if (!c || !igual(h, c[campo])) throw new Falla(401, campo === 'recup' ? 'codigo-incorrecto' : 'clave-incorrecta');
+  return c;
+}
+
+const ACCIONES = {
+  async crear({ db, request, ip }) {
+    const o = await cuerpo(request), { nombre, usuario } = leerUsuario(o.usuario), clave = leerClave(o.clave), recup = leerClave(o.recup);
+    await limite(db, `c:${ip}`, 10, DIA);
+    const { n } = await db.prepare('SELECT COUNT(*) AS n FROM cuentas').first();
+    if (n >= MAX_CUENTAS) throw new Falla(403, 'cupo-lleno');
+    const sal = azar(16);
+    const r = await db.prepare(`INSERT INTO cuentas (usuario, nombre, sal, clave, recup, creada) VALUES (?, ?, ?, ?, ?, ?)
+      ON CONFLICT (usuario) DO NOTHING RETURNING id`).bind(usuario, nombre, sal, await sha(sal + clave), await sha(sal + recup), Date.now()).first();
+    if (!r) throw new Falla(409, 'usuario-ocupado');
+    return json({ nombre, token: await abrirSesion(db, r.id) });
+  },
+
+  async entrar({ db, request, ip }) {
+    const o = await cuerpo(request), { usuario } = leerUsuario(o.usuario);
+    const c = await comprobar(db, ip, usuario, leerClave(o.clave), 'clave');
+    return json({ nombre: c.nombre, token: await abrirSesion(db, c.id) });
+  },
+
+  // Olvidó la contraseña: con el código pone una nueva, recibe otro código y se cierran las demás sesiones
+  async recuperar({ db, request, ip }) {
+    const o = await cuerpo(request), { usuario } = leerUsuario(o.usuario), clave = leerClave(o.clave), nuevo = leerClave(o.recupNuevo);
+    const c = await comprobar(db, ip, usuario, leerClave(o.recup), 'recup');
+    const sal = azar(16);
+    await db.batch([
+      db.prepare('UPDATE cuentas SET sal = ?, clave = ?, recup = ? WHERE id = ?').bind(sal, await sha(sal + clave), await sha(sal + nuevo), c.id),
+      db.prepare('DELETE FROM sesiones WHERE cuenta = ?').bind(c.id),
+    ]);
+    return json({ nombre: c.nombre, token: await abrirSesion(db, c.id) });
+  },
+
+  async salir({ db, request }) {
+    const s = await sesion(db, request);
+    await db.prepare('DELETE FROM sesiones WHERE token = ?').bind(s.token).run();
+    return json({ ok: true });
+  },
+
+  // Borra la cuenta y todo su progreso del servidor (pide la contraseña otra vez)
+  async borrar({ db, request, ip }) {
+    const s = await sesion(db, request), o = await cuerpo(request), { usuario } = leerUsuario(o.usuario);
+    const c = await comprobar(db, ip, usuario, leerClave(o.clave), 'clave');
+    if (c.id !== s.cuenta) throw new Falla(403, 'datos-invalidos');
+    await db.batch(['DELETE FROM progreso WHERE cuenta = ?', 'DELETE FROM sesiones WHERE cuenta = ?', 'DELETE FROM cuentas WHERE id = ?']
+      .map(q => db.prepare(q).bind(c.id)));
+    return json({ ok: true });
+  },
+
+  // Devuelve el progreso, o solo {rev} si el equipo ya tiene esa versión
+  async leer({ db, request, url }) {
+    const s = await sesion(db, request), tengo = Number(url.searchParams.get('rev')) || 0;
+    const p = await db.prepare('SELECT rev, CASE WHEN rev = ?2 THEN NULL ELSE datos END AS datos FROM progreso WHERE cuenta = ?1').bind(s.cuenta, tengo).first();
+    return json(p ? { rev: p.rev, datos: p.datos } : { rev: 0, datos: null });
+  },
+
+  // Guarda solo si nadie guardó antes desde otro equipo; si no, 409 y el navegador junta los dos y reintenta
+  async guardar({ db, request, url }) {
+    if (Number(request.headers.get('Content-Length')) > MAX_DATOS) throw new Falla(413, 'muy-grande');
+    const s = await sesion(db, request), base = Number(url.searchParams.get('rev')) || 0;
+    const datos = await request.text();
+    if (!datos || datos.length > MAX_DATOS) throw new Falla(413, 'muy-grande');
+    await limite(db, `g:${s.cuenta}`, 300, 60 * MIN);
+    const r = base === 0
+      ? await db.prepare('INSERT INTO progreso (cuenta, rev, datos, fecha) VALUES (?, 1, ?, ?) ON CONFLICT (cuenta) DO NOTHING RETURNING rev')
+        .bind(s.cuenta, datos, Date.now()).first()
+      : await db.prepare('UPDATE progreso SET rev = rev + 1, datos = ?, fecha = ? WHERE cuenta = ? AND rev = ? RETURNING rev')
+        .bind(datos, Date.now(), s.cuenta, base).first();
+    if (!r) throw new Falla(409, 'hay-cambios');
+    return json({ rev: r.rev });
+  },
+};
+
+export async function onRequest({ request, env, params }) {
+  if (request.method === 'OPTIONS') return new Response(null, { status: 204, headers: CORS });
+  // GET /api/estado: para comprobar desde el navegador que la base de datos está conectada
+  if (request.method === 'GET' && params.accion === 'estado') {
+    try { await preparar(env.DB); return json({ cuentas: 'activadas' }); } catch { return json({ cuentas: env.DB ? 'error' : 'sin-configurar' }, 503); }
+  }
+  const f = Object.hasOwn(ACCIONES, params.accion) ? ACCIONES[params.accion] : null;
+  if (!f) return json({ error: 'no-existe' }, 404);
+  if (request.method !== 'POST') return json({ error: 'usa-post' }, 405);
+  if (!env.DB) return json({ error: 'sin-configurar' }, 503);
+  try {
+    await preparar(env.DB);
+    return await f({ db: env.DB, request, url: new URL(request.url), ip: request.headers.get('CF-Connecting-IP') || 'local' });
+  } catch (e) {
+    if (e instanceof Falla) return json({ error: e.message }, e.status);
+    console.error(e);
+    return json({ error: 'servidor' }, 500);
+  }
+}
