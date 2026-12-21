@@ -483,6 +483,10 @@ button.pri,#moves button.on,.tabs button[aria-selected=true],.nb,#opan .eco{colo
 #opan .ocit>div{min-width:0}#opan .ocit b{display:block;font-size:15px;line-height:1.25}#opan .ocit small{color:var(--mute);font-size:12.5px}
 #opan .ocit>span{display:flex;gap:6px;flex:none}#opan .ocit button{min-height:32px;padding:0 10px;font-size:13.5px}
 #opan .ocs{display:flex;gap:8px;align-items:center}#opan .ocs input{flex:1;min-width:0;min-height:40px;font-size:15px}
+#opan .ocit{justify-content:flex-start}#opan .ocit>div{flex:1}
+#opan .ocst,#opan .ostar{flex:none;background:none;border:0;box-shadow:none;min-height:32px;min-width:32px;padding:0;font-size:21px;line-height:1;color:var(--mute);cursor:pointer}#opan .ocit .ocst{min-height:32px;padding:0;font-size:21px}
+#opan .ocst.on,#opan .ostar.on{color:#f5b301}#opan .ocst:hover,#opan .ostar:hover{transform:scale(1.15)}
+#opan .ostar{vertical-align:middle;margin-left:4px}#opan .ocfh{margin-top:12px}#opan .ocmore{font-size:12.5px;margin:6px 0 0}
 #opan .ocsw{display:flex;gap:4px}#opan .ocsw button{min-height:36px;padding:0 8px;opacity:.5}#opan .ocsw button.on{opacity:1;outline:2px solid var(--acc)}
 #opan #ocr:not(:empty){margin-top:6px}
 #opan #ocsub{border:1px solid var(--line);border-radius:10px;padding:4px 10px 8px;margin:0 0 12px}
@@ -1805,7 +1809,7 @@ function renderOpenings0(){
   if(!S.h.length&&!S.live){P.innerHTML='<h2>Aperturas</h2><p class="msg">Carga una partida para ver qué apertura se jugó.</p>';return}
   const d=detectOpening(S),myC=S.my;
   if(!d.named&&!(S.live&&d.dev<0)){P.innerHTML='<h2>Aperturas</h2><p>No reconocí una apertura con nombre en esta partida.</p>';return}
-  let h=d.named?`<h2>Aperturas</h2><div><span class="eco">${esc(d.named.eco)}</span><span class="oname">${esc(esName(d.named.name))}</span></div><p class="msg" style="margin-top:4px">${esc(d.named.name)}</p>`:'<h2>Aperturas</h2><p class="msg">Todavía no tiene nombre: juega unas jugadas más.</p>';
+  let h=d.named?`<h2>Aperturas</h2><div><span class="eco">${esc(d.named.eco)}</span><span class="oname">${esc(esName(d.named.name))}</span>${ocFind(d.named.name)?favBtn(d.named.name,myC,'ostar'):''}</div><p class="msg" style="margin-top:4px">${esc(d.named.name)}</p>`:'<h2>Aperturas</h2><p class="msg">Todavía no tiene nombre: juega unas jugadas más.</p>';
   // dónde se salió de la teoría
   if(d.dev>=0){const hd=S.h[d.dev],who=hd.color===myC?'Tú te saliste':'Tu rival se salió';
     const ks=kids(d.node).slice(0,3).map(([u])=>es(sanOf(S.f[d.dev],u)[0]));
@@ -3382,7 +3386,7 @@ function weekly(H){
   return h+'</div>';
 }
 // exportar / importar los datos guardados en este navegador
-const SAVE_KEYS=['historial','puzzles','miPerfil','perfiles','site','tema','tabColor','piezas','jerga','mute','tablero','pinL','pinR','repertorio','finales','partidasBot'];
+const SAVE_KEYS=['historial','puzzles','miPerfil','perfiles','site','tema','tabColor','piezas','jerga','mute','tablero','pinL','pinR','repertorio','finales','partidasBot','apFav'];
 function exportData(){const o={app:'analizador-ajedrez',v:1,fecha:new Date().toISOString(),datos:{}};
   for(const k of SAVE_KEYS){const v=localStorage.getItem(k);if(v!=null)o.datos[k]=v}
   const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([JSON.stringify(o)],{type:'application/json'}));
@@ -4888,30 +4892,45 @@ const OCAT=[['⚪ Para jugar con blancas','w',["Italian Game","Ruy Lopez","Scotc
   ['⚫ Para negras contra 1.e4','b',["Sicilian Defense","Sicilian Defense: Najdorf Variation","Sicilian Defense: Dragon Variation","French Defense","Caro-Kann Defense","Scandinavian Defense","Pirc Defense","Alekhine Defense","Russian Game","Italian Game: Two Knights Defense","Ruy Lopez: Berlin Defense","Philidor Defense","Elephant Gambit","Latvian Gambit"]],
   ['⚫ Para negras contra 1.d4','b',["Queen's Gambit Declined","Queen's Gambit Accepted","Slav Defense","Semi-Slav Defense","King's Indian Defense","Nimzo-Indian Defense","Grünfeld Defense","Dutch Defense","Benoni Defense","Benko Gambit","Queen's Indian Defense","Bogo-Indian Defense","Modern Defense","Englund Gambit"]]];
 let ocQ='',ocC='w';
+// aperturas favoritas (estrellita): {nombre: color con el que se practica}
+const FAV=()=>LS.get('apFav',{});
+function favBtn(n,c,cls){const on=n in FAV();return `<button type="button" class="${cls||'ocst'}${on?' on':''}" data-fav="${esc(n)}" data-col="${c||'w'}" aria-pressed="${on}" title="${on?'Quitar de favoritas':'Marcar como favorita'}">${on?'★':'☆'}</button>`}
+function favToggle(n,c){const F=FAV();if(n in F)delete F[n];else F[n]=c==='b'?'b':'w';LS.set('apFav',F);return n in F}
+function favHtml(){const F=FAV(),L=Object.keys(F).map(n=>[ocFind(n),F[n]]).filter(x=>x[0]).sort((a,b)=>esName(a[0][1]).localeCompare(esName(b[0][1]),'es'));
+  return `<div id="ocfav"><h3 class="ocfh">⭐ Mis favoritas</h3>${L.length?L.map(([o,c])=>ocItem(o,c)).join(''):'<p class="msg" style="margin:0;font-size:13px">Toca la ☆ de cualquier apertura para guardarla aquí.</p>'}</div>`}
+const ocNorm=t=>String(t).normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase().replace(/[’'`´]/g,"'").replace(/[-:,.()·]/g,' ');
 function ocItem(o,color){if(!o)return '';const path=o[2].split(' ');let t=OT;for(const u of path){t=t&&t.ch[u]}if(!t)return '';
   let f=new Chess().fen();const pv=[];for(const [k,u] of path.slice(0,6).entries()){const [san,nf]=sanOf(f,u);if(!san)break;pv.push((k%2?'':(k/2+1)+'.')+es(san));f=nf}
-  return `<div class="ocit"><div><b>${esc(esName(o[1]))}</b><small>${esc(pv.join(' '))}${path.length>6?' …':''}</small></div><span><button type="button" class="small pri" data-oc="l" data-n="${esc(o[1])}" data-col="${color}" title="Te enseño cada jugada con una flecha">Aprender</button><button type="button" class="small" data-oc="t" data-n="${esc(o[1])}" data-col="${color}" title="Juegas tú, sin flechas">Probar</button></span></div>`}
+  return `<div class="ocit">${favBtn(o[1],color)}<div><b>${esc(esName(o[1]))}</b><small>${esc(pv.join(' '))}${path.length>6?' …':''}</small></div><span><button type="button" class="small pri" data-oc="l" data-n="${esc(o[1])}" data-col="${color}" title="Te enseño cada jugada con una flecha">Aprender</button><button type="button" class="small" data-oc="t" data-n="${esc(o[1])}" data-col="${color}" title="Juegas tú, sin flechas">Probar</button></span></div>`}
 const ocFind=n=>OPENINGS.find(o=>o[1]===n);
-function ocResults(){const q=ocQ.trim().toLowerCase();if(q.length<2)return '';
-  const seen=new Set(),out=[];for(const o of OPENINGS){if(out.length>=40)break;if(seen.has(o[1]))continue;
-    if((o[1]+' '+esName(o[1])+' '+o[0]).toLowerCase().includes(q)){seen.add(o[1]);out.push(o)}}
-  return out.length?out.map(o=>ocItem(o,ocC)).join(''):'<p class="msg">No encontré aperturas con ese nombre.</p>'}
+// buscador: sin importar tildes ni mayúsculas, todas las palabras en cualquier orden; primero las favoritas y los nombres más cortos (la apertura principal)
+function ocResults(){const q=ocNorm(ocQ).split(/\s+/).filter(Boolean);if(q.join('').length<2)return '';
+  const F=FAV(),seen=new Set(),out=[];
+  for(const o of OPENINGS){if(seen.has(o[1]))continue;seen.add(o[1]);const es1=ocNorm(esName(o[1])),en=ocNorm(o[1]),txt=es1+' '+en+' '+o[0].toLowerCase();
+    if(!q.every(w=>txt.includes(w)))continue;
+    const fam=ocNorm(esName(o[1]).split(' · ')[0]+' '+o[1].split(':')[0]),r=(o[1] in F?0:4)+(q.every(w=>fam.includes(w))?0:2)+(o[1].includes(':')?1:0);out.push([r,o[1].length,o])}
+  out.sort((a,b)=>a[0]-b[0]||a[1]-b[1]);const n=out.length;
+  return n?out.slice(0,40).map(x=>ocItem(x[2],F[x[2][1]]||ocC)).join('')+(n>40?`<p class="msg ocmore">Muestro 40 de ${n.toLocaleString('es')}. Escribe más palabras para afinar (por ejemplo "siciliana dragon").</p>`:''):'<p class="msg">No encontré aperturas con ese nombre. Prueba con otra palabra, en español o en inglés.</p>'}
 function ocHtml(){const tok=!!LS.get('liToken','');return `<div class="ocat"><p style="margin:4px 0 6px">Elige una apertura y practícala: con <b>Aprender</b> te guío jugada a jugada; con <b>Probar</b> juegas tú solo.</p>
   <p class="msg" style="margin:0 0 10px;font-size:13px">${tok?'📊 Tu token de Lichess está activo: al aprender te muestro qué se juega más en cada jugada (y lo guardo para cuando no tengas internet).':'Todas estas aperturas vienen guardadas en la app y funcionan sin internet. Con tu token de Lichess (🎨 → ⚙ Ajustes) además te muestro qué se juega más en cada jugada.'}</p>
   <div class="ocs"><input id="ocq" placeholder="Buscar entre ${new Set(OPENINGS.map(o=>o[1])).size.toLocaleString('es')} aperturas…" value="${esc(ocQ)}" autocomplete="off"><span class="ocsw" role="group" aria-label="Color para la búsqueda"><button type="button" data-occ="w" class="${ocC==='w'?'on':''}" title="Practicar con blancas">⚪</button><button type="button" data-occ="b" class="${ocC==='b'?'on':''}" title="Practicar con negras">⚫</button></span></div>
   <div id="ocr">${ocResults()}</div>
+  ${favHtml()}
   ${OCAT.map(([t,c,L])=>`<h3>${t}</h3>${L.map(n=>ocItem(ocFind(n),c)).join('')}`).join('')}</div>`}
 function ocTrain(){return !game&&!!(prac||(trySt&&(trySt.puzzle||trySt.lp||trySt.thr||trySt.vis||trySt.practice)))}
 function openCat(){const P=$('opan');if(!P)return;const S=OSRC(),has=S.h.length>0&&!ocTrain();
   if(has){if(!$('opnew')){const h=P.querySelector('h2');if(h)h.insertAdjacentHTML('afterend','<div class="row" style="margin:6px 0 10px"><button type="button" class="small pri" id="opnew" aria-expanded="false" title="Elige una apertura; se abre en otra pestaña para no perder esta partida">🎯 Practicar aperturas ▾</button></div><div id="ocsub" class="hid"></div>')}return}
   if(S.odd&&S.h.length)return;
   const rb=P.querySelector('.repbox');[...P.children].forEach(c=>{if(c.tagName!=='H2'&&c.id!=='oexb')c.remove()});
-  if(prac&&prac.name)P.insertAdjacentHTML('beforeend',`<div class="dev">🎯 Estás practicando: <b>${esc(esName(prac.name))}</b> con ${prac.myC==='b'?'negras':'blancas'}.</div>`);
+  if(prac&&prac.name)P.insertAdjacentHTML('beforeend',`<div class="dev">🎯 Estás practicando: <b>${esc(esName(prac.name))}</b> con ${prac.myC==='b'?'negras':'blancas'}.${ocFind(prac.name)?' '+favBtn(prac.name,prac.myC,'ostar'):''}</div>`);
   P.insertAdjacentHTML('beforeend',ocHtml());if(rb)P.append(rb)}
 window.uxClearGame=function(){try{game=null;trySt=null;prac=null;view=null;an=null;meta={};hist=[];fens=[new Chess().fen()];idx=0;$('sum').innerHTML='';$('movc').classList.remove('done');drawGraph();$('amsg').textContent='Carga una partida y pulsa "Analizar partida".';list();draw();renderOpenings()}catch(e){console.error(e)}};
 $('opan').addEventListener('click',e=>{
   const nb=e.target.closest('#opnew');if(nb){const sb=$('ocsub'),op=sb.classList.contains('hid');if(op){sb.innerHTML=ocHtml().replace('Elige una apertura y practícala: con','Elige una apertura: se abre en <b>otra pestaña</b>, así no pierdes esta partida. Con')}else sb.innerHTML='';
     sb.classList.toggle('hid',!op);nb.setAttribute('aria-expanded',op);nb.textContent='🎯 Practicar aperturas '+(op?'▴':'▾');return}
+  const fv=e.target.closest('[data-fav]');if(fv){const n=fv.dataset.fav,on=favToggle(n,fv.dataset.col);
+    $('opan').querySelectorAll('[data-fav]').forEach(x=>{if(x.dataset.fav!==n)return;x.classList.toggle('on',on);x.textContent=on?'★':'☆';x.setAttribute('aria-pressed',on);x.title=on?'Quitar de favoritas':'Marcar como favorita'});
+    const fb=$('ocfav');if(fb)fb.outerHTML=favHtml();toast(on?'⭐ Guardada en tus favoritas':'Quitada de tus favoritas');return}
   const c=e.target.closest('[data-occ]');if(c){ocC=c.dataset.occ;$('opan').querySelectorAll('[data-occ]').forEach(x=>x.classList.toggle('on',x===c));$('ocr').innerHTML=ocResults();return}
   const b=e.target.closest('[data-oc]');if(!b)return;const o=ocFind(b.dataset.n);if(!o)return;
   const path=o[2].split(' ');let t=OT;for(const u of path)t=t&&t.ch[u];if(!t)return;
