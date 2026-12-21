@@ -2818,7 +2818,7 @@ function clkPaint(){const G=game,tc=G?(G.clk&&G.opts.tc):inSetup()?tcGet():null,
 setInterval(clkTick,100);
 addEventListener('visibilitychange',()=>{clkTick();if(document.hidden&&game&&game.clk)saveLive()});addEventListener('pagehide',()=>{if(game&&game.clk){clkTick();saveLive()}});
 // al terminar una partida con el entrenador: la cargamos y la analizamos juntos, sin pasos extra
-var LIVEREV=false;function reviewGame(){const G=game;if(!G)return;if(!G.over)saveBotGame(G,'aband');const pg=gamePgn(),col=G.color;if(!G.over&&!G.lesson){saveLive();LIVEREV=true}else LIVEREV=false;clearTimeout(reviewT);game=null;trySt=null;view=null;
+var LIVEREV=false;function reviewGame(){const G=game;if(!G)return;const pg=gamePgn(),col=G.color;if(!G.over&&!G.lesson){saveLive();LIVEREV=true}else LIVEREV=false;clearTimeout(reviewT);game=null;trySt=null;view=null;
   const keepG=G.over&&!G.lesson?G.opts:null;if(!load(pg))return;
   try{if(G.tried&&G.tried.length){const R=LS.get('rebobinados',{});R[gameKey()]=G.tried;const ks=Object.keys(R);if(ks.length>40)delete R[ks[0]];LS.set('rebobinados',R)}}catch(e){}LASTG=keepG;flipped=col==='b';draw();
   $('coach').className='';$('coach').innerHTML=`<div class="av">${AV}</div><div class="tx"><div class="say"><p>🔍 ¡Analicemos juntos tu partida! Dame unos segundos mientras Stockfish la revisa…${LIVEREV?' Tu partida sigue guardada: cuando quieras, pulsa <b>⏯ Seguir tu partida</b> arriba del tablero.':''}</p></div><div class="row"></div></div>`;
@@ -2841,9 +2841,10 @@ function gamePgn(){const G=game,init=G.fen0===new Chess().fen();
   if(!init)g.header('SetUp','1','FEN',G.fen0);
   return clkPgn(g,G.clk&&G.opts.tc,clkList(G))}
 // 📜 Historial de partidas contra el entrenador (LS 'partidasBot': la más nueva primero, máx. 60)
+// Solo partidas terminadas (mate, tablas, rendirse…): las que quedaron a medias no se guardan, y las viejas 'aband' se borran
 const BOTH_MAX=60;
-function botGames(){const L=LS.get('partidasBot',[]);return Array.isArray(L)?L:[]}
-function saveBotGame(G,res){try{if(!G||G.lesson||G.retry||!G.opts||!G.sans||G.sans.length<2)return;
+function botGames(){const L=LS.get('partidasBot',[]);if(!Array.isArray(L))return [];const F=L.filter(x=>x&&x.res!=='aband');if(F.length<L.length)LS.set('partidasBot',F);return F}
+function saveBotGame(G,res){try{if(!G||G.lesson||G.retry||!G.opts||!G.sans||G.sans.length<2||!['win','lose','draw'].includes(res))return;
   const g=new Chess(G.fen0);for(const x of G.sans)g.move(x);const mate=g.in_checkmate();
   const fin=res==='win'?(mate?'Ganaste por jaque mate':G.flag?'Ganaste por tiempo':'Ganaste'):res==='lose'?(G.resigned?'Te rendiste':mate?'Te dieron jaque mate':G.flag?'Perdiste por tiempo':'Perdiste'):res==='draw'?(g.in_stalemate()?'Tablas por ahogado':g.in_threefold_repetition()?'Tablas por repetición':G.tdraw?'Tablas por tiempo':'Tablas'):'Sin terminar';
   const t=Date.now(),id=G.t0||t,R={id,t,o:G.opts,fen0:G.fen0,sans:G.sans.slice(),color:G.color,elo:G.elo||0,level:G.level||8,res,fin,cnt:Object.assign({inac:0,mist:0,blun:0},G.cnt),hints:G.hints||0,dur:G.t0?Math.round((t-G.t0)/1000):0,tried:(G.tried||[]).slice(-30)};
@@ -3786,7 +3787,7 @@ function importData(file){const fr=new FileReader();fr.onload=()=>{try{
   const merge=(k,f)=>{if(!D[k])return 0;const cur=LS.get(k,{}),inc=JSON.parse(D[k]);let n=0;for(const id in inc){if(!cur[id]){cur[id]=inc[id];n++}else if(f)cur[id]=f(cur[id],inc[id])}LS.set(k,cur);return n};
   const nh=merge('historial'),np=merge('puzzles',(a,b)=>(b.tries||0)>(a.tries||0)?b:a);
   if(D.repertorio){const cur=LS.get('repertorio',{w:[],b:[]}),inc=JSON.parse(D.repertorio);for(const c of ['w','b'])for(const r of inc[c]||[])if(!cur[c].some(x=>x.line.join()===r.line.join()))cur[c].push(r);LS.set('repertorio',cur)}
-  if(D.partidasBot){const cur=botGames(),inc=JSON.parse(D.partidasBot)||[];for(const r of inc)if(r&&r.id&&!cur.some(x=>x.id===r.id))cur.push(r);cur.sort((a,b)=>b.t-a.t);LS.set('partidasBot',cur.slice(0,BOTH_MAX))}
+  if(D.partidasBot){const cur=botGames(),inc=JSON.parse(D.partidasBot)||[];for(const r of inc)if(r&&r.id&&r.res!=='aband'&&!cur.some(x=>x.id===r.id))cur.push(r);cur.sort((a,b)=>b.t-a.t);LS.set('partidasBot',cur.slice(0,BOTH_MAX))}
   for(const k of PROG_KEYS){if(!D[k])continue;const cur=LS.get(k,null),inc=JSON.parse(D[k]);let m=mergeBest(cur,inc);
     if(k==='racha'&&cur&&inc){const [o,n]=(cur.last||'')<(inc.last||'')?[cur,inc]:[inc,cur];m={...n,best:Math.max(o.best||0,n.best||0,o.n||0,n.n||0)}}LS.set(k,m)}
   if(D.logros){const cur=LS.get('logros',{}),inc=JSON.parse(D.logros);for(const k in inc)if(!cur[k]||inc[k]<cur[k])cur[k]=inc[k];LS.set('logros',cur)}
@@ -5823,7 +5824,7 @@ function fillHome(){
   const gInfo=g0?`<div class="g2">${mini}<div class="gm">${g0.innerHTML.replace(/<span class="nb">[^<]*<\/span>\s*/,'<span class="nw">Nueva</span><br>')}</div></div>`:'';
   const revBody=g0?gInfo:loaded?`<div class="gm"><small>Tu última partida</small><br><b>${esc(loaded)}</b></div>`:`<p>Te explico cada jugada: qué estuvo bien, qué estuvo mal y qué era mejor.</p>${me?`<div class="gm"><small>${esc(($('ccmsg')||{}).textContent||'Buscando tus partidas…')}</small></div>`:'<ol class="how"><li>Agrega tu cuenta de Chess.com o Lichess (o pega el PGN).</li><li>Elige una partida y pulsa Analizar.</li><li>Te muestro con flechas y símbolos qué estuvo bien, qué estuvo mal y qué era mejor.</li></ol>'}`;
   const revBt=g0?'<button type="button" class="pri" data-h="rev">Revisar esta partida</button><button type="button" class="lnk" data-h="otra">Elegir otra partida</button>':loaded?'<button type="button" class="pri" data-h="rev2">Revisar esta partida</button><button type="button" class="lnk" data-h="otra">Elegir otra partida</button>':'<button type="button" class="pri" data-h="empezar">Empezar</button>';
-  const due=dueN(),nBot=(J('partidasBot',[])||[]).length||0;
+  const due=dueN(),nBot=(J('partidasBot',[])||[]).filter(x=>x&&x.res!=='aband').length||0;
   HM.innerHTML=`<div class="hero"><button type="button" class="x" data-h="close" title="Tablero vacío, sin ninguna partida cargada"><span class="xt">Ir al tablero vacío</span>${sv(IC.x)}</button>${crown}<h1>Jaque y Mate</h1><p>${me?'Hola, '+esc(me)+'. ':'¡Hola! '}¿Qué hacemos hoy?</p><span class="hver" title="Versión de la app">${esc((document.getElementById('ver')||{}).textContent||'')}</span></div>
   <div class="wrap"><div class="tri">
    <div class="t on"><span class="i">${sv(IC.rev)}</span><h3>Revisar mi partida</h3>${revBody}<span class="sp"></span>${revBt}</div>
