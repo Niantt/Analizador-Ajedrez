@@ -49,6 +49,7 @@ button:focus-visible,input:focus-visible,textarea:focus-visible{outline:3px soli
 .sq.l{background:var(--lt)}.sq.d{background:var(--dk)}
 .sq.hl::after{content:"";position:absolute;inset:0;background:var(--hl)}
 .pc{position:relative;z-index:1;width:92%;height:92%;pointer-events:none}
+.pcg{position:absolute;left:4%;top:4%;width:92%;height:92%;pointer-events:none}
 .co{position:absolute;font-size:11px;font-weight:600;z-index:1}
 .co.f{right:3px;bottom:1px}.co.r{left:3px;top:1px}
 .sq.l .co{color:var(--dk)}.sq.d .co{color:var(--lt)}
@@ -3326,9 +3327,10 @@ function packPlay(pk,ev){try{
   playBuf(sbuf(S[n]),rt,vl)}catch(e){}}
 async function loadMine(){try{for(const [ev] of SEV){const f=await sGet(ev);if(f)MINE[ev]=f.arrayBuffer().then(b=>ctx().decodeAudioData(b))}}catch(e){}}
 // compatibilidad con el resto del código
-function sound(m){if(!m)return play('opp');
+// qué sonido le toca a una jugada (null = retroceder)
+function sndOf(m){if(!m)return 'opp';
   const mine=game?m.color===game.color:m.color===(flipped?'b':'w');
-  play(/[+#]/.test(m.san||'')?'check':m.flags&&m.flags.includes('p')?'promote':m.flags&&/[kq]/.test(m.flags)?'castle':m.captured?'capture':mine?'move':'opp')}
+  return /[+#]/.test(m.san||'')?'check':m.flags&&m.flags.includes('p')?'promote':m.flags&&/[kq]/.test(m.flags)?'castle':m.captured?'capture':mine?'move':'opp'}
 function sfx(kind){play(kind==='ok'?'correct':kind==='bad'?'wrong':kind)}
 ['pointerdown','keydown'].forEach(e=>addEventListener(e,function f(){removeEventListener(e,f,true);if(Object.values(LS.get('sndEv',{})).includes('mine'))loadMine()},true));
 // El audio se puede quedar en pausa (el navegador lo suspende, otra app usó el audio, el celular se bloqueó…).
@@ -3751,33 +3753,47 @@ var SLIDES=[];
 function runSlide(S,img){const size=$('board').clientWidth/8,[x1,y1]=sqXY(S.f),[x2,y2]=sqXY(S.t);
   // la casilla de destino se pone por encima de todas las demás mientras la pieza viaja
   const cell=img.closest('.sq');cell.style.zIndex=10;img.style.zIndex=10;
-  const a=img.animate([{translate:`${(x1-x2)*size}px ${(y1-y2)*size}px`},{translate:'0px 0px'}],{duration:S.ms,easing:'ease-out'});
+  // la pieza comida se queda en su casilla hasta que la otra le llega encima (el tablero ya se dibujó sin ella)
+  if(S.cap){const left=S.ms*TOQUE-(performance.now()-S.t0),cc=left>0&&document.querySelector(`[data-sq="${S.cap.sq}"]`);
+    if(cc){const g=document.createElement('img');g.className='pcg';g.alt='';g.src=S.cap.src;cc.appendChild(g);setTimeout(()=>g.remove(),left)}}
+  const a=img.animate([{translate:`${(x1-x2)*size}px ${(y1-y2)*size}px`},{translate:'0px 0px'}],{duration:S.ms,easing:S.suave?'cubic-bezier(.4,0,.2,1)':'ease-out'});
   a.currentTime=Math.min(S.ms,performance.now()-S.t0);
-  a.onfinish=()=>{cell.style.zIndex='';const i=SLIDES.indexOf(S);if(i>=0)SLIDES.splice(i,1);if(img.isConnected)settle(img)}}
+  a.onfinish=()=>{cell.style.zIndex='';const i=SLIDES.indexOf(S);if(i>=0)SLIDES.splice(i,1);if(img.isConnected&&!S.suave)settle(img)}}
 function resumeSlides(){const now=performance.now();
   for(let i=SLIDES.length-1;i>=0;i--){const S=SLIDES[i],img=now-S.t0<S.ms-15&&document.querySelector(`[data-sq="${S.t}"] .pc`);
     if(!img||img.alt!==S.alt){SLIDES.splice(i,1);continue}runSlide(S,img)}}
-// velocidad con la que se mueven las piezas (Ajustes): [tus jugadas en ms, las del rival en ms, nombre].
-// La del rival va un poco más lenta, para que se vea bien de dónde viene
-const VMOV={instantanea:[0,0,'Instantánea'],rapida:[120,170,'Rápida'],normal:[220,320,'Normal'],lenta:[440,640,'Lenta']};
+// velocidad con la que se mueven las piezas (Ajustes): nombre y duración en ms según el estilo.
+// Suave: igual para los dos lados. Clásico: [tus jugadas, las del rival], el rival un poco más lento
+const VMOV={instantanea:{n:'Instantánea',suave:[0,0],clasico:[0,0]},rapida:{n:'Rápida',suave:[110,110],clasico:[120,170]},
+  normal:{n:'Normal',suave:[190,190],clasico:[220,320]},lenta:{n:'Lenta',suave:[400,400],clasico:[440,640]}};
 // quien había apagado el deslizamiento con la casilla de antes (animMov) sigue en instantánea
 const vmovKey=()=>{const k=LS.get('velMov',LS.get('animMov',true)?'normal':'instantanea');return VMOV[k]?k:'normal'};
-// el tablero 3D multiplica sus tiempos por esto (0 = sin animación)
-window.vmovK=()=>VMOV[vmovKey()][0]/VMOV.normal[0];
+// Suave: acelera y frena sin rebote; la captura y el sonido ocurren cuando la pieza llega. Clásico: como era antes
+const EMOV={suave:'Suave',clasico:'Clásico'};
+const emovKey=()=>{const k=LS.get('estMov','suave');return EMOV[k]?k:'suave'};
+// parte del recorrido en la que la pieza ya se ve encima de su destino (estilo Suave)
+const TOQUE=.75;
+// en 3D la pieza además salta, así que necesita un poco más de tiempo
+const B3EXTRA=1.3;
+// lo que lee el tablero 3D: k multiplica sus tiempos clásicos (0 = sin animación), dur es la duración en segundos del Suave
+window.movCfg=()=>{const v=VMOV[vmovKey()];return{k:v.clasico[0]/VMOV.normal.clasico[0],suave:emovKey()==='suave',dur:v.suave[0]*B3EXTRA/1000,toque:TOQUE}};
 // jugada que acabas de soltar con el arrastre: la pieza ya está en su sitio, no se desliza otra vez desde el origen
 var DROP=null;
 // desliza la pieza desde la casilla de origen hasta la de destino
 function animate(from,to,m){
-  sound(m);
   const drop=DROP&&m&&DROP.from===from&&DROP.to===to;DROP=null;
   // no depende de "reducir animaciones" del sistema: el ahorro de batería del celular lo activa solo y entonces las jugadas
   // del rival aparecían de golpe. Se cambia en Ajustes (Movimiento de las piezas).
   SLIDES.length=0;
-  const ms=VMOV[vmovKey()][game&&m&&m.color&&m.color!==game.color?1:0];
+  const suave=emovKey()==='suave',b3=document.body.classList.contains('b3d'),ev=sndOf(m);
+  const ms=VMOV[vmovKey()][suave?'suave':'clasico'][game&&m&&m.color&&m.color!==game.color?1:0];
+  if(suave&&ms&&!drop)setTimeout(()=>play(ev),ms*(b3?B3EXTRA:1)*TOQUE);else play(ev);
   if(!ms)return;
-  const slide=(f,t)=>{const img=document.querySelector(`[data-sq="${t}"] .pc`);if(!img)return;
-    const S={f,t,ms,alt:img.alt,t0:performance.now()};SLIDES.push(S);runSlide(S,img)};
-  if(drop){const img=document.querySelector(`[data-sq="${to}"] .pc`);if(img)settle(img)}else slide(from,to);
+  const slide=(f,t,cap)=>{const img=document.querySelector(`[data-sq="${t}"] .pc`);if(!img)return;
+    const S={f,t,ms,suave,cap,alt:img.alt,t0:performance.now()};SLIDES.push(S);runSlide(S,img)};
+  // en 3D las capturas las anima el propio tablero 3D
+  const cap=suave&&!b3&&m&&m.captured?{sq:m.flags.includes('e')?to[0]+from[1]:to,src:PIECES[(m.color==='w'?'b':'w')+m.captured.toUpperCase()]}:null;
+  if(drop){const img=document.querySelector(`[data-sq="${to}"] .pc`);if(img)settle(img)}else slide(from,to,cap);
   if(m&&m.flags.includes('k'))slide('h'+m.from[1],'f'+m.from[1]);
   if(m&&m.flags.includes('q'))slide('a'+m.from[1],'d'+m.from[1]);
 }
@@ -4512,8 +4528,8 @@ function brillFx(sq,cat){setTimeout(()=>play('brill'),200);if(!LS.get('asentar',
   cell.appendChild(sp);setTimeout(()=>sp.remove(),1200)}
 function settle(img){if(LS.get('asentar',true))img.animate(document.body.classList.contains('pz-oj')?[{transform:'scale(1.18,.78)'},{transform:'scale(.9,1.12)'},{transform:'scale(1.04,.97)'},{transform:'none'}]:[{transform:'scale(1.03)'},{transform:'scale(.992)'},{transform:'none'}],{duration:document.body.classList.contains('pz-oj')?380:150,easing:'ease-out'});
   if(LS.get('vibrar',true)&&navigator.vibrate&&matchMedia('(pointer:coarse)').matches)try{navigator.vibrate(8)}catch(e){}}
-SETTINGS.push(()=>`<h4>✨ Movimiento de las piezas</h4><label>Velocidad: <select data-s="velmov">${Object.keys(VMOV).map(k=>`<option value="${k}"${vmovKey()===k?' selected':''}>${VMOV[k][2]}</option>`).join('')}</select></label><div class="ajck"><label><input type="checkbox" data-s="asent"${LS.get('asentar',true)?' checked':''}> Física suave: la pieza se inclina al arrastrarla y rebota al caer</label><label><input type="checkbox" data-s="vibr"${LS.get('vibrar',true)?' checked':''}> Vibración suave en el celular</label></div>`);
-SETCH.asent=t=>LS.set('asentar',t.checked);SETCH.velmov=t=>LS.set('velMov',t.value);SETCH.vibr=t=>LS.set('vibrar',t.checked);
+SETTINGS.push(()=>`<h4>✨ Movimiento de las piezas</h4><label>Velocidad: <select data-s="velmov">${Object.keys(VMOV).map(k=>`<option value="${k}"${vmovKey()===k?' selected':''}>${VMOV[k].n}</option>`).join('')}</select></label><label>Estilo: <select data-s="estmov">${Object.keys(EMOV).map(k=>`<option value="${k}"${emovKey()===k?' selected':''}>${EMOV[k]}</option>`).join('')}</select></label><div class="ajck"><label><input type="checkbox" data-s="asent"${LS.get('asentar',true)?' checked':''}> Física suave: la pieza se inclina al arrastrarla y rebota al caer</label><label><input type="checkbox" data-s="vibr"${LS.get('vibrar',true)?' checked':''}> Vibración suave en el celular</label></div>`);
+SETCH.asent=t=>LS.set('asentar',t.checked);SETCH.velmov=t=>LS.set('velMov',t.value);SETCH.estmov=t=>LS.set('estMov',t.value);SETCH.vibr=t=>LS.set('vibrar',t.checked);
 
 // ================= Puzzles: del día, camino por mundos, duelo y lecciones de táctica =================
 var LPH={};   // ganchos por modo de puzzle: ok(st,mv), fail(st,mv,g) -> true si lo maneja, say(t,b)
@@ -5684,15 +5700,16 @@ function sync(){if(!active)return;const d=readDom();if(!d)return;layout();
   for(const [sq,o] of old){if(big||!velK()){G.remove(o.root);continue}
     const mv=moves.find(m=>m[1]===sq);let dir=mv?new THREE.Vector2(...['x','y'].map((c,i)=>home(mv[1])[c]-home(mv[0])[c])):new THREE.Vector2(o.pos.x,o.pos.y);
     if(dir.length()<.01)dir.set(0,-1);dir.normalize();if(popped&&o.k[1]==='P'&&!mv){G.remove(o.root);continue}
-    flying.push({o,v:new THREE.Vector3(dir.x*3,dir.y*3,6.5),w:new THREE.Vector3(Math.random()*8-4,Math.random()*8-4,Math.random()*6-3),t:0,delay:mv?.16*velK():0})}
+    flying.push({o,v:new THREE.Vector3(dir.x*3,dir.y*3,6.5),w:new THREE.Vector3(Math.random()*8-4,Math.random()*8-4,Math.random()*6-3),t:0,delay:!mv?0:movCfg().suave?movCfg().dur*movCfg().toque:.16*velK()})}
   if(big)for(const o of next.values()){const h=home(o.sq);o.anim=null;o.pos.set(h.x,h.y,0)}
   P=next;for(const [sq,o] of P){o.sq=sq;o.tip=nw[sq].tip;o.isSel=d.sel===sq}
   kick()}
-// velocidad elegida en Ajustes: 0 = instantánea, 1 = normal
-const velK=()=>window.vmovK?window.vmovK():1;
-function goTo(o,hop){const h=home(o.sq),k=velK();
+// velocidad y estilo elegidos en Ajustes (k: 0 = instantánea, 1 = normal)
+const movCfg=()=>window.movCfg?window.movCfg():{k:1,suave:false};
+const velK=()=>movCfg().k;
+function goTo(o,hop){const h=home(o.sq),c=movCfg(),k=c.k,big=hop>.3;
   if(!k){o.anim=null;o.pos.set(h.x,h.y,0);o.vel.set(0,0,0);return}
-  o.anim={from:o.pos.clone(),to:new THREE.Vector3(h.x,h.y,0),t:0,dur:hop>.3?.32*k:.2,hop}}
+  o.anim={from:o.pos.clone(),to:new THREE.Vector3(h.x,h.y,0),t:0,dur:!big?.2:c.suave?c.dur:.32*k,hop:big&&c.suave?.3:hop,suave:c.suave}}
 // ---- agarrar con física ----
 function pointerLocal(z){const r=cv.getBoundingClientRect();const v=new THREE.Vector2((ptr.x-r.left)/r.width*2-1,-(ptr.y-r.top)/r.height*2+1);
   const rc=new THREE.Raycaster();rc.setFromCamera(v,cam);G.updateMatrixWorld();
@@ -5709,7 +5726,7 @@ function step(now){raf=0;if(!active)return;const dt=Math.min(.05,(now-(lastT||no
     if(o===held){const p=pointerLocal(.55);if(p){const k=60,dmp=.82;o.vel.x=(o.vel.x+(p.x-o.pos.x)*k*dt)*dmp;o.vel.y=(o.vel.y+(p.y-o.pos.y)*k*dt)*dmp;o.pos.x+=o.vel.x;o.pos.y+=o.vel.y}o.pos.z+=(.55-o.pos.z)*.25}
     else if(o.anim){const a=o.anim;a.t+=dt/a.dur;const u=Math.min(1,a.t),e=u<.5?2*u*u:1-Math.pow(-2*u+2,2)/2;
       o.pos.lerpVectors(a.from,a.to,e);o.pos.z=a.from.z*(1-e)+a.hop*Math.sin(Math.PI*u)*(a.from.z>.05?.3:1);
-      o.vel.set((a.to.x-a.from.x)/a.dur*dt*.5,(a.to.y-a.from.y)/a.dur*dt*.5,0);if(u>=1){o.anim=null;o.pos.copy(a.to);o.vel.set(0,0,0);o.squash=0}busy=true}
+      o.vel.set((a.to.x-a.from.x)/a.dur*dt*.5,(a.to.y-a.from.y)/a.dur*dt*.5,0);if(u>=1){o.anim=null;o.pos.copy(a.to);o.vel.set(0,0,0);if(!a.suave)o.squash=0}busy=true}
     // inclinación tipo péndulo según la velocidad (resorte que se balancea)
     const tx=Math.max(-.6,Math.min(.6,o.vel.y*9)),ty=Math.max(-.6,Math.min(.6,-o.vel.x*9));const T0=o.tilt;
     T0.vx+=(tx-T0.x)*.25;T0.vy+=(ty-T0.y)*.25;T0.vx*=.78;T0.vy*=.78;T0.x+=T0.vx;T0.y+=T0.vy;if(Math.abs(T0.x)+Math.abs(T0.y)+Math.abs(T0.vx)+Math.abs(T0.vy)>.002)busy=true;
