@@ -81,15 +81,18 @@ async function abrirSesion(db, cuenta) {
   ]);
   return token;
 }
-async function sesion(db, request) {
+async function sesion(db, request, env = {}) {
   const m = /^Bearer ([0-9a-f]{64})$/.exec(request.headers.get('Authorization') || '');
   const token = m && await sha(m[1]);
-  const s = token && await db.prepare('SELECT cuenta, vence FROM sesiones WHERE token = ? AND vence > ?').bind(token, Date.now()).first();
+  const s = token && await db.prepare(`SELECT s.cuenta, s.vence, c.usuario FROM sesiones s JOIN cuentas c ON c.id = s.cuenta
+    WHERE s.token = ? AND s.vence > ?`).bind(token, Date.now()).first();
   if (!s) throw new Falla(401, 'sin-sesion');
   // se renueva sola mientras se use, como mucho una vez por semana
   if (s.vence < Date.now() + (DIAS_SESION - 7) * DIA)
     await db.prepare('UPDATE sesiones SET vence = ? WHERE token = ?').bind(Date.now() + DIAS_SESION * DIA, token).run();
-  return { cuenta: s.cuenta, token };
+  // El dueño es la cuenta escrita en la variable DUENO del proyecto en Cloudflare. Sin esa variable, nadie lo es.
+  const jefe = String(env.DUENO || '').normalize('NFC').trim().toLowerCase();
+  return { cuenta: s.cuenta, token, dueno: jefe !== '' && s.usuario === jefe };
 }
 // Comprueba usuario + clave (o código de recuperación) con límite de intentos
 async function comprobar(db, ip, usuario, valor, campo) {
@@ -149,11 +152,26 @@ const ACCIONES = {
     return json({ ok: true });
   },
 
+  // Solo el dueño: pone un código de recuperación nuevo a quien olvidó su contraseña. Pide otra vez la clave del dueño.
+  // No cambia la contraseña ni cierra sesiones: eso pasa cuando la persona usa el código.
+  async codigo({ db, request, ip, env }) {
+    const s = await sesion(db, request, env);
+    if (!s.dueno) throw new Falla(403, 'no-eres-dueno');
+    const o = await cuerpo(request), recup = leerClave(o.recup), amigo = leerUsuario(o.amigo).usuario;
+    const yo = await comprobar(db, ip, leerUsuario(o.usuario).usuario, leerClave(o.clave), 'clave');
+    if (yo.id !== s.cuenta) throw new Falla(403, 'no-eres-dueno');
+    const c = await db.prepare('SELECT id, nombre, sal FROM cuentas WHERE usuario = ?').bind(amigo).first();
+    if (!c) throw new Falla(404, 'usuario-no-existe');
+    const r = await db.prepare('UPDATE cuentas SET recup = ? WHERE id = ? AND sal = ? RETURNING id').bind(await sha(c.sal + recup), c.id, c.sal).first();
+    if (!r) throw new Falla(409, 'servidor'); // justo cambió su contraseña
+    return json({ nombre: c.nombre });
+  },
+
   // Devuelve el progreso, o solo {rev} si el equipo ya tiene esa versión
-  async leer({ db, request, url }) {
-    const s = await sesion(db, request), tengo = Number(url.searchParams.get('rev')) || 0;
+  async leer({ db, request, url, env }) {
+    const s = await sesion(db, request, env), tengo = Number(url.searchParams.get('rev')) || 0;
     const p = await db.prepare('SELECT rev, CASE WHEN rev = ?2 THEN NULL ELSE datos END AS datos FROM progreso WHERE cuenta = ?1').bind(s.cuenta, tengo).first();
-    return json(p ? { rev: p.rev, datos: p.datos } : { rev: 0, datos: null });
+    return json({ rev: p ? p.rev : 0, datos: p ? p.datos : null, ...(s.dueno && { dueno: true }) });
   },
 
   // Guarda solo si nadie guardó antes desde otro equipo; si no, 409 y el navegador junta los dos y reintenta
@@ -185,7 +203,7 @@ export async function onRequest({ request, env, params }) {
   if (!env.DB) return json({ error: 'sin-configurar' }, 503);
   try {
     await preparar(env.DB);
-    return await f({ db: env.DB, request, url: new URL(request.url), ip: request.headers.get('CF-Connecting-IP') || 'local' });
+    return await f({ db: env.DB, env, request, url: new URL(request.url), ip: request.headers.get('CF-Connecting-IP') || 'local' });
   } catch (e) {
     if (e instanceof Falla) return json({ error: e.message }, e.status);
     console.error(e);
