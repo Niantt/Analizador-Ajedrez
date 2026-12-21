@@ -175,6 +175,10 @@ const ACCIONES = {
 
 export async function onRequest({ request, env, params }) {
   if (request.method === 'OPTIONS') return new Response(null, { status: 204, headers: CORS });
+  // GET /api/estado: para comprobar desde el navegador que la base de datos está conectada
+  if (request.method === 'GET' && params.accion === 'estado') {
+    try { await preparar(env.DB); return json({ cuentas: 'activadas' }); } catch { return json({ cuentas: env.DB ? 'error' : 'sin-configurar' }, 503); }
+  }
   const f = Object.hasOwn(ACCIONES, params.accion) ? ACCIONES[params.accion] : null;
   if (!f) return json({ error: 'no-existe' }, 404);
   if (request.method !== 'POST') return json({ error: 'usa-post' }, 405);
