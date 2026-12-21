@@ -579,9 +579,12 @@ body.home-on #home{display:block}
  body.rail main{height:100vh;padding-left:16px;padding-right:52px}
  body.rail main{--bs:clamp(280px,min(calc(100vh - 180px),calc(100vw - 840px)),600px)}
  body.rail.lay-E main{--bs:clamp(300px,min(calc(100vh - 115px),calc(100vw - 660px)),880px);max-width:1600px}
- body.rail.pinL main,body.rail.pinR main{--bs:clamp(240px,min(calc(100vh - 180px),calc(100vw - 1010px)),600px)!important}
- body.rail.pinL.pinR main{--bs:clamp(240px,min(calc(100vh - 180px),calc(100vw - 1400px)),600px)!important}
- body.rail.pinL main{padding-left:calc(min(400px,92vw) + 12px)}
+ /* paneles fijados: el tablero conserva su tamaño normal; lo que se achica es el panel del entrenador (mín. 320px) */
+ body.rail.pinL main{--pl:412px}body.rail.pinR main{--pr:432px}
+ body.rail.pinL.pinR main{--pl:352px;--pr:372px}
+ body.rail.pinL.pinR #drawer{width:340px}body.rail.pinL.pinR #odrawer{width:360px}
+ body.rail.pinL main,body.rail.pinR main{max-width:none;margin:0;padding-left:calc(16px + var(--pl,0px));padding-right:calc(16px + var(--pr,40px));--bs:clamp(240px,min(calc(100vh - 180px),calc(100vw - 840px),calc(100vw - 76px - 32px - var(--pl,0px) - var(--pr,40px) - 40px - 320px)),600px)!important}
+ body.rail.lay-E.pinL main,body.rail.lay-E.pinR main{--bs:clamp(240px,min(calc(100vh - 115px),calc(100vw - 660px),calc(100vw - 76px - 32px - var(--pl,0px) - var(--pr,40px) - 40px - 320px)),880px)!important}
  body.rail #dtab{display:none!important}
  body.rail #drawer{left:76px;transform:translateX(calc(-100% - 80px))}
  body.rail #drawer.open,body.rail #drawer.pinned{transform:none}
