@@ -744,6 +744,11 @@ body[data-ico=pixel] .ti{width:24px;height:24px}body[data-ico=pixel] .ti .tv{dis
 .pl .rlj svg{width:18px;height:18px;flex:none;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round;overflow:visible}
 .pl .rlj svg .fl{fill:currentColor;stroke:none}.pl .rlj svg .mv{transform-box:view-box;transition:transform .3s linear}
 .pl:has(.rlj){padding-right:138px}#top:has(.backg) .rlj{display:none}#top:has(.backg){padding-right:2px}
+.pl .rlj .rljp{all:unset;box-sizing:border-box;position:relative;display:inline-flex;align-items:center;justify-content:center;width:26px;height:24px;margin-left:-4px;cursor:pointer;border-right:1px solid color-mix(in srgb,currentColor 35%,transparent);padding-right:5px}
+.pl .rlj .rljp::after{content:"";position:absolute;inset:-9px -3px -9px -10px}.pl .rlj .rljp svg{width:16px;height:16px}.pl .rlj .rljp:hover{opacity:.7}.pl .rlj .rljp:focus-visible{outline:2px solid currentColor;outline-offset:1px}
+#bot.pl:has(.rljp){padding-right:172px}@media(max-width:600px){#bot.pl:has(.rljp){padding-right:158px}}
+#pausa{position:absolute;inset:0;z-index:30;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:12px;padding:16px;text-align:center;background:color-mix(in srgb,var(--bg) 78%,transparent);backdrop-filter:blur(9px);-webkit-backdrop-filter:blur(9px);color:var(--ink)}
+#pausa b{font:700 26px/1.15 var(--hfont)}#pausa span{font-size:15px}#pausa button{margin-top:4px;display:inline-flex;align-items:center;gap:8px}
 .gfg>.gl:has(+.gtmp){align-self:start;line-height:36px}@media(max-width:600px){.gfg>.gl:has(+.gtmp){line-height:inherit}}.gtmp{display:flex;flex-wrap:wrap;align-items:center;gap:8px}.gtmp [hidden]{display:none!important}
 .gtmp .gtot{display:inline-flex;align-items:center;gap:6px;font-size:13px;color:var(--mute)}.gtmp input[type=number]{width:62px;min-height:36px;box-sizing:border-box;padding:4px 8px;font:600 14px/1 var(--font);color:var(--ink);background:var(--bg);border:1px solid var(--line);border-radius:min(var(--rb),10px)}
 @media(max-width:600px){.pl .rlj,.pl .rlj:last-child{height:28px;font-size:18px;padding:0 9px 0 7px;gap:6px}.pl:has(.rlj){padding-right:126px}.pl .rlj svg{width:16px;height:16px}}
@@ -1754,7 +1759,7 @@ function showBest(fenIdx,bestUci,pv){
   const why=fenIdx<hist.length?whyBest(fenIdx):[];
   $('coach').innerHTML=`<div class="av">${AV}</div><div class="tx"><div class="say"><p>La mejor jugada era <b>${esc(es(mv.san))}</b>${why.length?' porque '+why.join(', y ').replace(/ a el /g,' al '):''}.</p>${line?`<p class="line">La idea continúa así: ${esc(line)}</p>`:''}</div><div class="row">${fenIdx<hist.length&&pv?`<button class="pri" data-c="sidea" data-k="${fenIdx}:${new Chess(fens[fenIdx]).turn()}">▶ Ver la idea paso a paso</button>`:''}<button data-c="back">Volver a la partida</button><button data-c="next">Seguir</button></div></div>`;
 }
-$('coach').onclick=e=>{const b=e.target.closest('button');if(!b)return;if(b.dataset.c==='gsinp'){e.stopImmediatePropagation();sinpToggle();return}const c=b.dataset.c,i=idx-1,m=an&&an.moves[i];
+$('coach').onclick=e=>{const b=e.target.closest('button');if(!b)return;if(b.dataset.c==='gsinp'){e.stopImmediatePropagation();sinpToggle();return}const c=b.dataset.c,i=idx-1,m=an&&an.moves[i];if(game&&game.paused&&/^(gundo|gcont|ghint|gresign|gana)$/.test(c))clkPausa(false);
   if(c==='pback'){PZN='';prac=null;trySt=null;view=null;game=null;gs=null;draw();return}
   if(c==='gresume'){const S=liveSaved();if(S)restoreGame(S);return}
   if(c==='bhist'){showBotHistory();return}
@@ -1981,7 +1986,7 @@ function olArrow(){const old=document.getElementById('olarr');if(old)old.remove(
 ['mouseenter','mouseleave','transitionend','click'].forEach(ev=>$('odrawer').addEventListener(ev,()=>setTimeout(()=>{try{olArrow()}catch(e){}},30)));
 // partida contra el rival: volver a ella sin perderla, y guardarla por si se recarga la página
 function saveLive(){const G=game;if(!G||G.lesson||!G.opts||G.over)return;try{LS.set('partidaViva',{o:G.opts,t0:G.t0||0,sans:G.sans,tried:G.tried||[],cnt:G.cnt,cpl:G.cpl||{},errs:G.errs,hints:G.hints,clk:clkCopia(G),t:Date.now()})}catch(e){}}
-function resumeGame(){const G=game;if(!G)return;{const n=document.getElementById('livenote');if(n)n.remove()}olTok++;PRE=null;PREQ=[];prac=null;idea=null;
+function resumeGame(){const G=game;if(!G)return;{const n=document.getElementById('livenote');if(n)n.remove()}G.paused=false;olTok++;PRE=null;PREQ=[];prac=null;idea=null;
   for(const d of ['drawer','odrawer']){const e=$(d);if(e&&!e.classList.contains('pinned'))e.classList.remove('open')}
   const g=new Chess(G.fen0);let hl=null;for(const x of G.sans)hl=g.move(x)||hl;
   flipped=G.color==='b';trySt={fen:G.fen,best:'',sel:null,fails:0,game:true};
@@ -2643,7 +2648,7 @@ document.addEventListener('pointerdown',e=>{if(!LV||e.target.closest('#coach .sa
   if(own&&e.target.closest('#board')){e.stopPropagation();e.preventDefault()}},true);
 document.addEventListener('keydown',e=>{if(!LV)return;lvBack();if(e.key==='Escape')e.stopPropagation()},true);
 async function gameMove(from,to){lvDrop();
-  const G=game;if(!G||G.busy||G.wait||G.over)return;clkTick();if(G.over)return;
+  const G=game;if(!G||G.busy||G.wait||G.over||G.paused)return;clkTick();if(G.over)return;
   const g=new Chess(G.fen);if(g.turn()!==G.color)return;
   const mv=g.move({from,to,promotion:PROMO});if(!mv){trySt.sel=null;view.marks={};draw();return}
   G.busy=true;G.stack.push(G.fen);let before=G.ev;const fenB=G.fen,gen=G.gen=(G.gen||0)+1;
@@ -2712,6 +2717,7 @@ async function engineMove(pre){if(game)game.preRival=pre||null;
   else if(Math.random()<rnd){const m=legal[Math.floor(Math.random()*legal.length)];u=m.from+m.to+(m.promotion||'')}
   else if(G.level>=7&&pre&&pre.best)u=pre.best;
   else{try{u=(await evalPos(G.fen,d,ms)).best}catch(e){}}
+  await clkEspera(G,gen);
   if(game!==G||G.gen!==gen)return; // rebobinaste mientras el rival pensaba
   clkTick();if(G.over)return;
   if(!u){const m=legal[0];u=m.from+m.to}
@@ -2775,7 +2781,7 @@ function clkNew(tc,S,n){if(!tc||!(tc.b>0))return null;const b=tc.b*1000,C={w:b,b
   if(S&&S.sn&&S.sn.length===(n||0)+1){C.w=S.w;C.b=S.b;C.sn=S.sn}return C}
 const clkCopia=G=>G.clk?{w:Math.round(G.clk.w),b:Math.round(G.clk.b),sn:G.clk.sn}:undefined;
 // ¿de quién corre el reloj ahora? '' = detenido (corrección del entrenador, partida en pausa, pestaña oculta…)
-function clkSide(G){if(!G||!G.clk||G.over||G.sans.length<2||document.hidden||document.body.classList.contains('home-on'))return '';
+function clkSide(G){if(!G||!G.clk||G.over||G.paused||G.sans.length<2||document.hidden||document.body.classList.contains('home-on'))return '';
   if(G.pk==null&&!(trySt&&trySt.game))return '';const s=G.fen.split(' ')[1];return s===G.color?(G.busy?'':s):(G.wait||G.rev?'':s)}
 function clkTick(){const G=game,C=G&&G.clk;if(!C)return;const now=performance.now(),dt=now-C.t,s=clkSide(G);
   // un salto largo es el equipo suspendido, no tiempo pensado
@@ -2791,6 +2797,11 @@ function clkBack(G,n){const C=G.clk;if(!C)return;C.sn.length=Math.min(C.sn.lengt
 // el rival se apura cuando le queda poco: nunca gasta en una jugada más de 1/k de su tiempo
 const clkWait=(G,ms,k)=>G.clk?Math.min(ms,G.clk[G.color==='w'?'b':'w']/k):ms;
 function canMate(fen,c){const L=matOf(fen,c).map(x=>x.toLowerCase());return L.some(x=>'pqr'.includes(x))||L.filter(x=>x==='b').length>1||L.includes('b')&&L.includes('n')||L.filter(x=>x==='n').length>2}
+// ⏸ pausa: para los dos relojes, tapa el tablero y el rival espera
+function clkPausa(on){const G=game;if(!G||!G.clk||G.over||!!G.paused===on)return;clkTick();if(G.over)return;if(on)lvDrop();G.paused=on;saveLive();if(on)draw();else clkPaint();
+  const b=on?document.querySelector('#pausa button'):null;if(b)b.focus({preventScroll:true})}
+const clkEspera=async(G,gen)=>{while(G.paused&&game===G&&G.gen===gen)await new Promise(r=>setTimeout(r,120))};
+document.addEventListener('click',e=>{const b=e.target.closest('[data-pausa]');if(b){e.stopPropagation();clkPausa(b.dataset.pausa==='1')}});
 function clkFlag(G,s){lvDrop();G.gen=(G.gen||0)+1;clearTimeout(G.engT);G.busy=false;G.wait=null;PRE=null;PREQ=[];G.flag=s;
   if(G.pk!=null){view=G.liveV;trySt=G.liveT;G.pk=null;G.liveV=G.liveT=null}gameOver();drawUser()}
 // relojes (en segundos) después de cada jugada, con décimas, y el PGN con {[%clk h:mm:ss]}
@@ -2809,12 +2820,15 @@ function clkFmt(ms){const s=ms/1000;if(s<20){const d=Math.floor(s*10+1e-6);retur
   const x=Math.floor(s+1e-3),h=Math.floor(x/3600),m=Math.floor(x/60)%60;return (h?h+':'+String(m).padStart(2,'0'):m)+':'+String(x%60).padStart(2,'0')}
 function clkPaint(){const G=game,tc=G?(G.clk&&G.opts.tc):inSetup()?tcGet():null,top=flipped?'w':'b',run=G&&G.clk?clkSide(G):'';
   for(const [id,c] of [['top',top],['bot',top==='w'?'b':'w']]){const P=$(id);let e=P.querySelector('.rlj');if(!tc){if(e)e.remove();continue}
-    const tipo=(RELOJ[curSkin]||['aguja'])[0];
+    const tipo=(RELOJ[curSkin]||['aguja'])[0],mio=!!G&&!G.over&&c===G.color;
     if(!e||e.dataset.k!==tipo){if(e)e.remove();P.insertAdjacentHTML('beforeend',`<span class="rlj" role="timer" data-k="${tipo}"><svg viewBox="0 0 24 24" aria-hidden="true">${RJI[tipo]}</svg><b class="rjn"></b></span>`);e=P.lastElementChild}
     const ms=G?G.clk[c]:tc.b*1000,t=clkFmt(ms),turno=!!G&&!G.over&&G.fen.split(' ')[1]===c;
-    if(e.dataset.t!==t){e.dataset.t=t;e.lastElementChild.innerHTML=t.replace(/./g,x=>/\d/.test(x)?`<i>${x}</i>`:`<u>${x}</u>`);e.style.setProperty('--f',Math.min(1,ms/(tc.b*1000)).toFixed(3))}
+    if(e.dataset.t!==t){e.dataset.t=t;e.querySelector('.rjn').innerHTML=t.replace(/./g,x=>/\d/.test(x)?`<i>${x}</i>`:`<u>${x}</u>`);e.style.setProperty('--f',Math.min(1,ms/(tc.b*1000)).toFixed(3))}
+    {const q=e.querySelector('.rljp'),k=G&&G.paused?'0':'1';if(!mio){if(q)q.remove()}else if(!q||q.dataset.pausa!==k){if(q)q.remove();
+      e.insertAdjacentHTML('afterbegin',`<button type="button" class="rljp" data-pausa="${k}" title="${k==='1'?'Pausar la partida':'Seguir la partida'}" aria-label="${k==='1'?'Pausar la partida':'Seguir la partida'}"><svg viewBox="0 0 24 24" aria-hidden="true"><path class="fl" d="${k==='1'?'M6 4h4.500v16H6zM13.500 4H18v16h-4.500z':'M7 4l13 8-13 8z'}"/></svg></button>`)}}
     e.classList.toggle('on',turno);e.classList.toggle('low',!!G&&ms<=clkLow(G));e.classList.toggle('pz',turno&&!run&&G.sans.length>=2&&!G.rev&&!G.busy);
-    const yo=G?c===G.color:id==='bot',tt=`${yo?'Tu reloj':'Reloj del rival'}${e.classList.contains('pz')?' (en pausa)':''}`;if(e.title!==tt){e.title=tt;e.setAttribute('aria-label',tt)}}}
+    const yo=G?c===G.color:id==='bot',tt=`${yo?'Tu reloj':'Reloj del rival'}${e.classList.contains('pz')?' (en pausa)':''}`;if(e.title!==tt){e.title=tt;e.setAttribute('aria-label',tt)}}
+  const pa=!!(G&&G.clk&&G.paused&&!G.over),v=$('pausa');if(!pa){if(v)v.remove()}else if(!v)$('bwrap').insertAdjacentHTML('beforeend',`<div id="pausa" role="dialog" aria-label="Partida en pausa"><b>Partida en pausa</b><span>Los relojes están detenidos.</span><button type="button" class="pri big" data-pausa="0">${GI.play} Seguir jugando</button></div>`)}
 setInterval(clkTick,100);
 addEventListener('visibilitychange',()=>{clkTick();if(document.hidden&&game&&game.clk)saveLive()});addEventListener('pagehide',()=>{if(game&&game.clk){clkTick();saveLive()}});
 // al terminar una partida con el entrenador: la cargamos y la analizamos juntos, sin pasos extra
