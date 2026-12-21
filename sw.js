@@ -1,5 +1,5 @@
-// guarda la app en el teléfono para que funcione sin internet (versión d9e4a6656d)
-const C='ajedrez-d9e4a6656d',FILES=["./", "index.html", "manifest.json", "chess.min.js", "three.min.js", "icono-192.png", "icono-512.png", "sf/stockfish-19-lite-single.js", "sf/stockfish-19-lite-single.wasm"],
+// guarda la app en el teléfono para que funcione sin internet (versión 1d1d010c4a)
+const C='ajedrez-1d1d010c4a',FILES=["./", "index.html", "manifest.json", "chess.min.js", "three.min.js", "icono-192.png", "icono-512.png", "sf/stockfish-19-lite-single.js", "sf/stockfish-19-lite-single.wasm"],
   // aparte: si falta un audio, el resto de la app se guarda igual
   SONIDOS=["sounds/captura.mp3", "sounds/enroque.mp3", "sounds/jaque.mp3", "sounds/juegoempieza.mp3", "sounds/juegotermina.mp3", "sounds/movilegal.mp3", "sounds/movmismo.mp3", "sounds/movoponente.mp3", "sounds/notificacion.mp3", "sounds/pocotiempo.mp3", "sounds/premove.mp3", "sounds/promote.mp3"];
 // las fotos de los tableros se guardan al usarlas y quedan entre versiones (si cambia una foto, cambiarle el nombre)

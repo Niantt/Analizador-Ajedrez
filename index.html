@@ -321,7 +321,16 @@ button.pri,#moves button.on,.tabs button[aria-selected=true],.nb,#opan .eco{colo
 .gst.ar{background:color-mix(in srgb,var(--ok) 45%,transparent)}.gst.aw{background:color-mix(in srgb,#5b8def 30%,transparent)}
 #toast.show{animation:toastin 3.2s ease forwards}#toast.act{pointer-events:auto;animation-duration:12s}@keyframes toastin{0%{transform:translate(-50%,140%)}12%,85%{transform:translate(-50%,0)}100%{transform:translate(-50%,140%)}}
 .stabs{display:flex;gap:6px;flex-wrap:wrap;margin:8px 0 4px}.stabs button{min-height:36px;font-size:14px}.stabs button.on{background:var(--acc);color:var(--accfg);border-color:var(--acc)}
-.achg{display:grid;grid-template-columns:repeat(auto-fill,minmax(190px,1fr));gap:8px}.ach{border:1px solid var(--line);border-radius:10px;padding:8px 10px;display:flex;flex-direction:column;gap:2px;opacity:.5;filter:grayscale(1)}.ach.on{opacity:1;filter:none;border-color:#e0a526;background:rgba(224,165,38,.08)}.achi{font-size:26px}.ach .line{font-size:12px;color:var(--mute)}
+#logros{position:fixed;inset:0;z-index:190;background:rgba(0,0,0,.55);display:flex;align-items:center;justify-content:center;padding:16px}#logros.hid{display:none}
+#logros .sbox{background:var(--card);color:var(--ink);border-radius:var(--rc);padding:18px;width:min(920px,100%);max-height:100%;overflow:auto}
+#logros .lgh{display:flex;align-items:center;justify-content:space-between;gap:10px}#logros h2{margin:0}#logros h3{margin:20px 0 8px;display:flex;align-items:baseline;justify-content:space-between;gap:10px}#logros h3 span{font:400 13px/1.3 var(--font);color:var(--mute)}
+#logros .ti{--ic:var(--rm);--ib:var(--card)}#logros .pb{display:block;height:8px;border-radius:min(var(--rb),4px);background:color-mix(in srgb,var(--ink) 16%,transparent);overflow:hidden}#logros .pb i{display:block;height:100%;background:var(--rm)}
+#logros .lgt{margin:10px 0 0;display:grid;gap:8px}#logros .lgt p{margin:0}#logros .lgt .pb{height:12px;border-radius:min(var(--rb),6px)}
+.achg{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:8px}.ach{border:1px solid var(--line);border-radius:min(var(--rc),12px);padding:10px;display:grid;grid-template-columns:46px 1fr;gap:12px;align-items:center}
+.ach .md{width:46px;height:46px;border-radius:min(var(--rb),23px);display:grid;place-items:center;border:1px dashed var(--line)}.ach .md .ti{opacity:.45}.ach b{display:block;line-height:1.25}.ach .line{display:block;font-size:13px;line-height:1.35;color:var(--mute)}.ach .pb{margin:6px 0 3px}
+.ach.on{border-color:var(--rm);background:color-mix(in srgb,var(--rm) 9%,transparent)}.ach.on .md{border:2px solid var(--rm);background:color-mix(in srgb,var(--rm) 14%,transparent)}.ach.on .md .ti{opacity:1}
+.ach .nw{display:inline-block;margin-left:6px;padding:0 6px;border-radius:min(var(--rb),8px);background:var(--rm);color:var(--card);font-size:11.5px;line-height:17px;vertical-align:1px}
+#toast .achn{all:unset;cursor:pointer;display:flex;align-items:center;gap:10px}#toast .achn .ti{--ic:var(--rm);--ib:var(--card)}#toast .achn:focus-visible{outline:2px solid var(--rm);outline-offset:4px}
 .brg{display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:10px}.bri{display:flex;gap:10px;align-items:center;border:1px solid var(--line);border-radius:10px;padding:8px}
 .mb{display:grid;grid-template-columns:repeat(8,1fr);width:120px;height:120px;flex:none;border-radius:4px;overflow:hidden}.mbq{display:block;aspect-ratio:1;position:relative}.mbq.l{background:var(--lt)}.mbq.d{background:var(--dk)}.mbq.hl{box-shadow:inset 0 0 0 40px rgba(246,214,72,.55)}.mbq img{width:100%;height:100%;display:block;position:relative}
 .yrc{display:grid;grid-template-columns:repeat(auto-fill,minmax(200px,1fr));gap:10px}.yc{border-radius:12px;padding:12px;background:linear-gradient(135deg,color-mix(in srgb,var(--acc) 22%,var(--card)),var(--card));border:1px solid var(--line);display:flex;flex-direction:column}.yci{font-size:26px}.yc b{font-size:26px}.yc span:last-child{color:var(--mute);font-size:13px}
@@ -859,6 +868,7 @@ try{(function(){var ls=localStorage,b=document.body,m=ls.getItem('modo');
 <h1><svg class="jlogo" viewBox="0 0 100 100" aria-hidden="true"><rect width="100" height="100" rx="22" fill="#0b0b0c"/><path d="M24 70V32l13 20 13-26 13 26 13-20v38z" fill="none" stroke="#fff" stroke-width="8" stroke-linejoin="round"/><g fill="#fff"><circle cx="24" cy="27" r="5"/><circle cx="50" cy="20" r="5"/><circle cx="76" cy="27" r="5"/></g><path d="M22 80h56" stroke="#fff" stroke-width="8" stroke-linecap="round"/></svg>Jaque y Mate</h1>
 <p>Carga tu partida desde el panel "Partidas" de la izquierda, analízala con Stockfish y entiende cada jugada.</p>
 </div><nav class="hb"><button type="button" id="finbtn" title="Finales y patrones de mate, paso a paso y con dibujos">Finales</button><button type="button" id="puzbtn">Puzzles</button><button type="button" id="mastbtn" title="Adivina las jugadas de partidas famosas">Maestros</button><button type="button" id="trainbtn" title="Puzzles por tema, Puzzle Rush, amenazas, visión y metas diarias">Entrenar</button><button type="button" id="statbtn">Estadísticas</button></nav></header>
+<div id="logros" class="hid" role="dialog" aria-label="Mis logros"><div class="sbox"><div class="lgh"><h2>Mis logros</h2><button type="button" id="lgclose">Cerrar</button></div><div id="lgbody"></div></div></div>
 <div id="stats" class="hid" role="dialog" aria-label="Estadísticas"><div class="sbox"><div class="row" style="justify-content:space-between"><h2 style="margin:0">Tus estadísticas</h2><button type="button" id="sclose">Cerrar</button></div><div id="sbody"></div></div></div>
 <main>
 <section>
@@ -926,7 +936,7 @@ const $=id=>document.getElementById(id);
 const PIECES={"wP": "data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSI0NSIgaGVpZ2h0PSI0NSI+PHBhdGggZD0iTTIyLjUgOWMtMi4yMSAwLTQgMS43OS00IDQgMCAuODkuMjkgMS43MS43OCAyLjM4QzE3LjMzIDE2LjUgMTYgMTguNTkgMTYgMjFjMCAyLjAzLjk0IDMuODQgMi40MSA1LjAzLTMgMS4wNi03LjQxIDUuNTUtNy40MSAxMy40N2gyM2MwLTcuOTItNC40MS0xMi40MS03LjQxLTEzLjQ3IDEuNDctMS4xOSAyLjQxLTMgMi40MS01LjAzIDAtMi40MS0xLjMzLTQuNS0zLjI4LTUuNjIuNDktLjY3Ljc4LTEuNDkuNzgtMi4zOCAwLTIuMjEtMS43OS00LTQtNHoiIGZpbGw9IiNmZmYiIHN0cm9rZT0iIzAwMCIgc3Ryb2tlLXdpZHRoPSIxLjUiIHN0cm9rZS1saW5lY2FwPSJyb3VuZCIvPjwvc3ZnPg==", "wB": "data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSI0NSIgaGVpZ2h0PSI0NSI+PGcgZmlsbD0ibm9uZSIgZmlsbC1ydWxlPSJldmVub2RkIiBzdHJva2U9IiMwMDAiIHN0cm9rZS13aWR0aD0iMS41IiBzdHJva2UtbGluZWNhcD0icm91bmQiIHN0cm9rZS1saW5lam9pbj0icm91bmQiPjxnIGZpbGw9IiNmZmYiIHN0cm9rZS1saW5lY2FwPSJidXR0Ij48cGF0aCBkPSJNOSAzNmMzLjM5LS45NyAxMC4xMS40MyAxMy41LTIgMy4zOSAyLjQzIDEwLjExIDEuMDMgMTMuNSAyIDAgMCAxLjY1LjU0IDMgMi0uNjguOTctMS42NS45OS0zIC41LTMuMzktLjk3LTEwLjExLjQ2LTEzLjUtMS0zLjM5IDEuNDYtMTAuMTEuMDMtMTMuNSAxLTEuMzU0LjQ5LTIuMzIzLjQ3LTMtLjUgMS4zNTQtMS45NCAzLTIgMy0yeiIvPjxwYXRoIGQ9Ik0xNSAzMmMyLjUgMi41IDEyLjUgMi41IDE1IDAgLjUtMS41IDAtMiAwLTIgMC0yLjUtMi41LTQtMi41LTQgNS41LTEuNSA2LTExLjUtNS0xNS41LTExIDQtMTAuNSAxNC01IDE1LjUgMCAwLTIuNSAxLjUtMi41IDQgMCAwLS41LjUgMCAyeiIvPjxwYXRoIGQ9Ik0yNSA4YTIuNSAyLjUgMCAxIDEtNSAwIDIuNSAyLjUgMCAxIDEgNSAweiIvPjwvZz48cGF0aCBkPSJNMTcuNSAyNmgxME0xNSAzMGgxNW0tNy41LTE0LjV2NU0yMCAxOGg1IiBzdHJva2UtbGluZWpvaW49Im1pdGVyIi8+PC9nPjwvc3ZnPg==", "wN": "data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSI0NSIgaGVpZ2h0PSI0NSI+PGcgZmlsbD0ibm9uZSIgZmlsbC1ydWxlPSJldmVub2RkIiBzdHJva2U9IiMwMDAiIHN0cm9rZS13aWR0aD0iMS41IiBzdHJva2UtbGluZWNhcD0icm91bmQiIHN0cm9rZS1saW5lam9pbj0icm91bmQiPjxwYXRoIGQ9Ik0yMiAxMGMxMC41IDEgMTYuNSA4IDE2IDI5SDE1YzAtOSAxMC02LjUgOC0yMSIgZmlsbD0iI2ZmZiIvPjxwYXRoIGQ9Ik0yNCAxOGMuMzggMi45MS01LjU1IDcuMzctOCA5LTMgMi0yLjgyIDQuMzQtNSA0LTEuMDQyLS45NCAxLjQxLTMuMDQgMC0zLTEgMCAuMTkgMS4yMy0xIDItMSAwLTQuMDAzIDEtNC00IDAtMiA2LTEyIDYtMTJzMS44OS0xLjkgMi0zLjVjLS43My0uOTk0LS41LTItLjUtMyAxLTEgMyAyLjUgMyAyLjVoMnMuNzgtMS45OTIgMi41LTNjMSAwIDEgMyAxIDMiIGZpbGw9IiNmZmYiLz48cGF0aCBkPSJNOS41IDI1LjVhLjUuNSAwIDEgMS0xIDAgLjUuNSAwIDEgMSAxIDB6bTUuNDMzLTkuNzVhLjUgMS41IDMwIDEgMS0uODY2LS41LjUgMS41IDMwIDEgMSAuODY2LjV6IiBmaWxsPSIjMDAwIi8+PC9nPjwvc3ZnPg==", "wR": "data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSI0NSIgaGVpZ2h0PSI0NSI+PGcgZmlsbD0iI2ZmZiIgZmlsbC1ydWxlPSJldmVub2RkIiBzdHJva2U9IiMwMDAiIHN0cm9rZS13aWR0aD0iMS41IiBzdHJva2UtbGluZWNhcD0icm91bmQiIHN0cm9rZS1saW5lam9pbj0icm91bmQiPjxwYXRoIGQ9Ik05IDM5aDI3di0zSDl2M3ptMy0zdi00aDIxdjRIMTJ6bS0xLTIyVjloNHYyaDVWOWg1djJoNVY5aDR2NSIgc3Ryb2tlLWxpbmVjYXA9ImJ1dHQiLz48cGF0aCBkPSJNMzQgMTRsLTMgM0gxNGwtMy0zIi8+PHBhdGggZD0iTTMxIDE3djEyLjVIMTRWMTciIHN0cm9rZS1saW5lY2FwPSJidXR0IiBzdHJva2UtbGluZWpvaW49Im1pdGVyIi8+PHBhdGggZD0iTTMxIDI5LjVsMS41IDIuNWgtMjBsMS41LTIuNSIvPjxwYXRoIGQ9Ik0xMSAxNGgyMyIgZmlsbD0ibm9uZSIgc3Ryb2tlLWxpbmVqb2luPSJtaXRlciIvPjwvZz48L3N2Zz4=", "wQ": "data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSI0NSIgaGVpZ2h0PSI0NSI+PGcgZmlsbD0iI2ZmZiIgZmlsbC1ydWxlPSJldmVub2RkIiBzdHJva2U9IiMwMDAiIHN0cm9rZS13aWR0aD0iMS41IiBzdHJva2UtbGluZWNhcD0icm91bmQiIHN0cm9rZS1saW5lam9pbj0icm91bmQiPjxwYXRoIGQ9Ik04IDEyYTIgMiAwIDEgMS00IDAgMiAyIDAgMSAxIDQgMHptMTYuNS00LjVhMiAyIDAgMSAxLTQgMCAyIDIgMCAxIDEgNCAwek00MSAxMmEyIDIgMCAxIDEtNCAwIDIgMiAwIDEgMSA0IDB6TTE2IDguNWEyIDIgMCAxIDEtNCAwIDIgMiAwIDEgMSA0IDB6TTMzIDlhMiAyIDAgMSAxLTQgMCAyIDIgMCAxIDEgNCAweiIvPjxwYXRoIGQ9Ik05IDI2YzguNS0xLjUgMjEtMS41IDI3IDBsMi0xMi03IDExVjExbC01LjUgMTMuNS0zLTE1LTMgMTUtNS41LTE0VjI1TDcgMTRsMiAxMnoiIHN0cm9rZS1saW5lY2FwPSJidXR0Ii8+PHBhdGggZD0iTTkgMjZjMCAyIDEuNSAyIDIuNSA0IDEgMS41IDEgMSAuNSAzLjUtMS41IDEtMS41IDIuNS0xLjUgMi41LTEuNSAxLjUuNSAyLjUuNSAyLjUgNi41IDEgMTYuNSAxIDIzIDAgMCAwIDEuNS0xIDAtMi41IDAgMCAuNS0xLjUtMS0yLjUtLjUtMi41LS41LTIgLjUtMy41IDEtMiAyLjUtMiAyLjUtNC04LjUtMS41LTE4LjUtMS41LTI3IDB6IiBzdHJva2UtbGluZWNhcD0iYnV0dCIvPjxwYXRoIGQ9Ik0xMS41IDMwYzMuNS0xIDE4LjUtMSAyMiAwTTEyIDMzLjVjNi0xIDE1LTEgMjEgMCIgZmlsbD0ibm9uZSIvPjwvZz48L3N2Zz4=", "wK": "data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSI0NSIgaGVpZ2h0PSI0NSI+PGcgZmlsbD0ibm9uZSIgZmlsbC1ydWxlPSJldmVub2RkIiBzdHJva2U9IiMwMDAiIHN0cm9rZS13aWR0aD0iMS41IiBzdHJva2UtbGluZWNhcD0icm91bmQiIHN0cm9rZS1saW5lam9pbj0icm91bmQiPjxwYXRoIGQ9Ik0yMi41IDExLjYzVjZNMjAgOGg1IiBzdHJva2UtbGluZWpvaW49Im1pdGVyIi8+PHBhdGggZD0iTTIyLjUgMjVzNC41LTcuNSAzLTEwLjVjMCAwLTEtMi41LTMtMi41cy0zIDIuNS0zIDIuNWMtMS41IDMgMyAxMC41IDMgMTAuNSIgZmlsbD0iI2ZmZiIgc3Ryb2tlLWxpbmVjYXA9ImJ1dHQiIHN0cm9rZS1saW5lam9pbj0ibWl0ZXIiLz48cGF0aCBkPSJNMTEuNSAzN2M1LjUgMy41IDE1LjUgMy41IDIxIDB2LTdzOS00LjUgNi0xMC41Yy00LTYuNS0xMy41LTMuNS0xNiA0VjI3di0zLjVjLTMuNS03LjUtMTMtMTAuNS0xNi00LTMgNiA1IDEwIDUgMTBWMzd6IiBmaWxsPSIjZmZmIi8+PHBhdGggZD0iTTExLjUgMzBjNS41LTMgMTUuNS0zIDIxIDBtLTIxIDMuNWM1LjUtMyAxNS41LTMgMjEgMG0tMjEgMy41YzUuNS0zIDE1LjUtMyAyMSAwIi8+PC9nPjwvc3ZnPg==", "bP": "data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSI0NSIgaGVpZ2h0PSI0NSI+PHBhdGggZD0iTTIyLjUgOWMtMi4yMSAwLTQgMS43OS00IDQgMCAuODkuMjkgMS43MS43OCAyLjM4QzE3LjMzIDE2LjUgMTYgMTguNTkgMTYgMjFjMCAyLjAzLjk0IDMuODQgMi40MSA1LjAzLTMgMS4wNi03LjQxIDUuNTUtNy40MSAxMy40N2gyM2MwLTcuOTItNC40MS0xMi40MS03LjQxLTEzLjQ3IDEuNDctMS4xOSAyLjQxLTMgMi40MS01LjAzIDAtMi40MS0xLjMzLTQuNS0zLjI4LTUuNjIuNDktLjY3Ljc4LTEuNDkuNzgtMi4zOCAwLTIuMjEtMS43OS00LTQtNHoiIHN0cm9rZT0iIzAwMCIgc3Ryb2tlLXdpZHRoPSIxLjUiIHN0cm9rZS1saW5lY2FwPSJyb3VuZCIvPjwvc3ZnPg==", "bB": "data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSI0NSIgaGVpZ2h0PSI0NSI+PGcgZmlsbD0ibm9uZSIgZmlsbC1ydWxlPSJldmVub2RkIiBzdHJva2U9IiMwMDAiIHN0cm9rZS13aWR0aD0iMS41IiBzdHJva2UtbGluZWNhcD0icm91bmQiIHN0cm9rZS1saW5lam9pbj0icm91bmQiPjxnIGZpbGw9IiMwMDAiIHN0cm9rZS1saW5lY2FwPSJidXR0Ij48cGF0aCBkPSJNOSAzNmMzLjM5LS45NyAxMC4xMS40MyAxMy41LTIgMy4zOSAyLjQzIDEwLjExIDEuMDMgMTMuNSAyIDAgMCAxLjY1LjU0IDMgMi0uNjguOTctMS42NS45OS0zIC41LTMuMzktLjk3LTEwLjExLjQ2LTEzLjUtMS0zLjM5IDEuNDYtMTAuMTEuMDMtMTMuNSAxLTEuMzU0LjQ5LTIuMzIzLjQ3LTMtLjUgMS4zNTQtMS45NCAzLTIgMy0yeiIvPjxwYXRoIGQ9Ik0xNSAzMmMyLjUgMi41IDEyLjUgMi41IDE1IDAgLjUtMS41IDAtMiAwLTIgMC0yLjUtMi41LTQtMi41LTQgNS41LTEuNSA2LTExLjUtNS0xNS41LTExIDQtMTAuNSAxNC01IDE1LjUgMCAwLTIuNSAxLjUtMi41IDQgMCAwLS41LjUgMCAyeiIvPjxwYXRoIGQ9Ik0yNSA4YTIuNSAyLjUgMCAxIDEtNSAwIDIuNSAyLjUgMCAxIDEgNSAweiIvPjwvZz48cGF0aCBkPSJNMTcuNSAyNmgxME0xNSAzMGgxNW0tNy41LTE0LjV2NU0yMCAxOGg1IiBzdHJva2U9IiNlY2VjZWMiIHN0cm9rZS1saW5lam9pbj0ibWl0ZXIiLz48L2c+PC9zdmc+", "bN": "data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSI0NSIgaGVpZ2h0PSI0NSI+PGcgZmlsbD0ibm9uZSIgZmlsbC1ydWxlPSJldmVub2RkIiBzdHJva2U9IiMwMDAiIHN0cm9rZS13aWR0aD0iMS41IiBzdHJva2UtbGluZWNhcD0icm91bmQiIHN0cm9rZS1saW5lam9pbj0icm91bmQiPjxwYXRoIGQ9Ik0yMiAxMGMxMC41IDEgMTYuNSA4IDE2IDI5SDE1YzAtOSAxMC02LjUgOC0yMSIgZmlsbD0iIzAwMCIvPjxwYXRoIGQ9Ik0yNCAxOGMuMzggMi45MS01LjU1IDcuMzctOCA5LTMgMi0yLjgyIDQuMzQtNSA0LTEuMDQyLS45NCAxLjQxLTMuMDQgMC0zLTEgMCAuMTkgMS4yMy0xIDItMSAwLTQuMDAzIDEtNC00IDAtMiA2LTEyIDYtMTJzMS44OS0xLjkgMi0zLjVjLS43My0uOTk0LS41LTItLjUtMyAxLTEgMyAyLjUgMyAyLjVoMnMuNzgtMS45OTIgMi41LTNjMSAwIDEgMyAxIDMiIGZpbGw9IiMwMDAiLz48cGF0aCBkPSJNOS41IDI1LjVhLjUuNSAwIDEgMS0xIDAgLjUuNSAwIDEgMSAxIDB6bTUuNDMzLTkuNzVhLjUgMS41IDMwIDEgMS0uODY2LS41LjUgMS41IDMwIDEgMSAuODY2LjV6IiBmaWxsPSIjZWNlY2VjIiBzdHJva2U9IiNlY2VjZWMiLz48cGF0aCBkPSJNMjQuNTUgMTAuNGwtLjQ1IDEuNDUuNS4xNWMzLjE1IDEgNS42NSAyLjQ5IDcuOSA2Ljc1UzM1Ljc1IDI5LjA2IDM1LjI1IDM5bC0uMDUuNWgyLjI1bC4wNS0uNWMuNS0xMC4wNi0uODgtMTYuODUtMy4yNS0yMS4zNC0yLjM3LTQuNDktNS43OS02LjY0LTkuMTktNy4xNmwtLjUxLS4xeiIgZmlsbD0iI2VjZWNlYyIgc3Ryb2tlPSJub25lIi8+PC9nPjwvc3ZnPg==", "bR": "data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSI0NSIgaGVpZ2h0PSI0NSI+PGcgZmlsbC1ydWxlPSJldmVub2RkIiBzdHJva2U9IiMwMDAiIHN0cm9rZS13aWR0aD0iMS41IiBzdHJva2UtbGluZWNhcD0icm91bmQiIHN0cm9rZS1saW5lam9pbj0icm91bmQiPjxwYXRoIGQ9Ik05IDM5aDI3di0zSDl2M3ptMy41LTdsMS41LTIuNWgxN2wxLjUgMi41aC0yMHptLS41IDR2LTRoMjF2NEgxMnoiIHN0cm9rZS1saW5lY2FwPSJidXR0Ii8+PHBhdGggZD0iTTE0IDI5LjV2LTEzaDE3djEzSDE0eiIgc3Ryb2tlLWxpbmVjYXA9ImJ1dHQiIHN0cm9rZS1saW5lam9pbj0ibWl0ZXIiLz48cGF0aCBkPSJNMTQgMTYuNUwxMSAxNGgyM2wtMyAyLjVIMTR6TTExIDE0VjloNHYyaDVWOWg1djJoNVY5aDR2NUgxMXoiIHN0cm9rZS1saW5lY2FwPSJidXR0Ii8+PHBhdGggZD0iTTEyIDM1LjVoMjFtLTIwLTRoMTltLTE4LTJoMTdtLTE3LTEzaDE3TTExIDE0aDIzIiBmaWxsPSJub25lIiBzdHJva2U9IiNlY2VjZWMiIHN0cm9rZS13aWR0aD0iMSIgc3Ryb2tlLWxpbmVqb2luPSJtaXRlciIvPjwvZz48L3N2Zz4=", "bQ": "data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSI0NSIgaGVpZ2h0PSI0NSI+PGcgZmlsbC1ydWxlPSJldmVub2RkIiBzdHJva2U9IiMwMDAiIHN0cm9rZS13aWR0aD0iMS41IiBzdHJva2UtbGluZWNhcD0icm91bmQiIHN0cm9rZS1saW5lam9pbj0icm91bmQiPjxnIHN0cm9rZT0ibm9uZSI+PGNpcmNsZSBjeD0iNiIgY3k9IjEyIiByPSIyLjc1Ii8+PGNpcmNsZSBjeD0iMTQiIGN5PSI5IiByPSIyLjc1Ii8+PGNpcmNsZSBjeD0iMjIuNSIgY3k9IjgiIHI9IjIuNzUiLz48Y2lyY2xlIGN4PSIzMSIgY3k9IjkiIHI9IjIuNzUiLz48Y2lyY2xlIGN4PSIzOSIgY3k9IjEyIiByPSIyLjc1Ii8+PC9nPjxwYXRoIGQ9Ik05IDI2YzguNS0xLjUgMjEtMS41IDI3IDBsMi41LTEyLjVMMzEgMjVsLS4zLTE0LjEtNS4yIDEzLjYtMy0xNC41LTMgMTQuNS01LjItMTMuNkwxNCAyNSA2LjUgMTMuNSA5IDI2eiIgc3Ryb2tlLWxpbmVjYXA9ImJ1dHQiLz48cGF0aCBkPSJNOSAyNmMwIDIgMS41IDIgMi41IDQgMSAxLjUgMSAxIC41IDMuNS0xLjUgMS0xLjUgMi41LTEuNSAyLjUtMS41IDEuNS41IDIuNS41IDIuNSA2LjUgMSAxNi41IDEgMjMgMCAwIDAgMS41LTEgMC0yLjUgMCAwIC41LTEuNS0xLTIuNS0uNS0yLjUtLjUtMiAuNS0zLjUgMS0yIDIuNS0yIDIuNS00LTguNS0xLjUtMTguNS0xLjUtMjcgMHoiIHN0cm9rZS1saW5lY2FwPSJidXR0Ii8+PHBhdGggZD0iTTExIDM4LjVhMzUgMzUgMSAwIDAgMjMgMCIgZmlsbD0ibm9uZSIgc3Ryb2tlLWxpbmVjYXA9ImJ1dHQiLz48cGF0aCBkPSJNMTEgMjlhMzUgMzUgMSAwIDEgMjMgMG0tMjEuNSAyLjVoMjBtLTIxIDNhMzUgMzUgMSAwIDAgMjIgMG0tMjMgM2EzNSAzNSAxIDAgMCAyNCAwIiBmaWxsPSJub25lIiBzdHJva2U9IiNlY2VjZWMiLz48L2c+PC9zdmc+", "bK": "data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSI0NSIgaGVpZ2h0PSI0NSI+PGcgZmlsbD0ibm9uZSIgZmlsbC1ydWxlPSJldmVub2RkIiBzdHJva2U9IiMwMDAiIHN0cm9rZS13aWR0aD0iMS41IiBzdHJva2UtbGluZWNhcD0icm91bmQiIHN0cm9rZS1saW5lam9pbj0icm91bmQiPjxwYXRoIGQ9Ik0yMi41IDExLjYzVjYiIHN0cm9rZS1saW5lam9pbj0ibWl0ZXIiLz48cGF0aCBkPSJNMjIuNSAyNXM0LjUtNy41IDMtMTAuNWMwIDAtMS0yLjUtMy0yLjVzLTMgMi41LTMgMi41Yy0xLjUgMyAzIDEwLjUgMyAxMC41IiBmaWxsPSIjMDAwIiBzdHJva2UtbGluZWNhcD0iYnV0dCIgc3Ryb2tlLWxpbmVqb2luPSJtaXRlciIvPjxwYXRoIGQ9Ik0xMS41IDM3YzUuNSAzLjUgMTUuNSAzLjUgMjEgMHYtN3M5LTQuNSA2LTEwLjVjLTQtNi41LTEzLjUtMy41LTE2IDRWMjd2LTMuNWMtMy41LTcuNS0xMy0xMC41LTE2LTQtMyA2IDUgMTAgNSAxMFYzN3oiIGZpbGw9IiMwMDAiLz48cGF0aCBkPSJNMjAgOGg1IiBzdHJva2UtbGluZWpvaW49Im1pdGVyIi8+PHBhdGggZD0iTTMyIDI5LjVzOC41LTQgNi4wMy05LjY1QzM0LjE1IDE0IDI1IDE4IDIyLjUgMjQuNWwuMDEgMi4xLS4wMS0yLjFDMjAgMTggOS45MDYgMTQgNi45OTcgMTkuODVjLTIuNDk3IDUuNjUgNC44NTMgOSA0Ljg1MyA5IiBzdHJva2U9IiNlY2VjZWMiLz48cGF0aCBkPSJNMTEuNSAzMGM1LjUtMyAxNS41LTMgMjEgMG0tMjEgMy41YzUuNS0zIDE1LjUtMyAyMSAwbS0yMSAzLjVjNS41LTMgMTUuNS0zIDIxIDAiIHN0cm9rZT0iI2VjZWNlYyIvPjwvZz48L3N2Zz4="};
 // la explicación detallada vive dentro del globo del entrenador, debajo de su mensaje
 // número de versión (lo pone tools/build_web.py en cada actualización)
-const APPVER='1.1.44';
+const APPVER='1.1.45';
 document.body.insertAdjacentHTML('beforeend',`<div id="ver" title="Versión de la app">v${APPVER}</div>`);
 const CUR=document.createElement('div');CUR.id='cur';
 CUR.addEventListener('click',e=>{if(!e.target.closest('.jtog'))return;e.stopPropagation();JERGA=!JERGA;try{localStorage.setItem('jerga',JERGA?'1':'0')}catch(x){}drawAnalysis();if(!view&&an&&idx>0&&!(an.ia&&an.ia[idx-1]))coach()});
@@ -3591,7 +3601,11 @@ function weekly(H){
   return h+'</div>';
 }
 // exportar / importar los datos guardados en este navegador
-const SAVE_KEYS=['historial','puzzles','miPerfil','perfiles','site','tema','tabColor','piezas','jerga','mute','tablero','pinL','pinR','repertorio','finales','partidasBot','apFav'];
+const SAVE_KEYS=['historial','puzzles','miPerfil','perfiles','site','tema','tabColor','piezas','jerga','mute','tablero','pinL','pinR','repertorio','finales','partidasBot','apFav','logros','logrosVistos','brillantes','racha','lpr','rushBest','pdia','camino','duelo','bots','tacticas','habilidades'];
+const PROG_KEYS=['racha','lpr','rushBest','pdia','camino','duelo','bots','tacticas','finales'];
+// une dos avances quedándose siempre con lo mejor de cada uno, para no perder nada
+function mergeBest(a,b){if(a==null)return b;if(b==null)return a;if(typeof a==='number'&&typeof b==='number')return Math.max(a,b);if(typeof a==='boolean')return a||b;
+  if(typeof a==='object'&&typeof b==='object'&&!Array.isArray(a)){const o={...a};for(const k in b)o[k]=mergeBest(a[k],b[k]);return o}return a}
 function exportData(){const o={app:'analizador-ajedrez',v:1,fecha:new Date().toISOString(),datos:{}};
   for(const k of SAVE_KEYS){const v=localStorage.getItem(k);if(v!=null)o.datos[k]=v}
   const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([JSON.stringify(o)],{type:'application/json'}));
@@ -3604,7 +3618,13 @@ function importData(file){const fr=new FileReader();fr.onload=()=>{try{
   const nh=merge('historial'),np=merge('puzzles',(a,b)=>(b.tries||0)>(a.tries||0)?b:a);
   if(D.repertorio){const cur=LS.get('repertorio',{w:[],b:[]}),inc=JSON.parse(D.repertorio);for(const c of ['w','b'])for(const r of inc[c]||[])if(!cur[c].some(x=>x.line.join()===r.line.join()))cur[c].push(r);LS.set('repertorio',cur)}
   if(D.partidasBot){const cur=botGames(),inc=JSON.parse(D.partidasBot)||[];for(const r of inc)if(r&&r.id&&!cur.some(x=>x.id===r.id))cur.push(r);cur.sort((a,b)=>b.t-a.t);LS.set('partidasBot',cur.slice(0,BOTH_MAX))}
-  for(const k of SAVE_KEYS)if(!['historial','puzzles','repertorio','partidasBot'].includes(k)&&D[k]!=null)localStorage.setItem(k,D[k]);
+  for(const k of PROG_KEYS){if(!D[k])continue;const cur=LS.get(k,null),inc=JSON.parse(D[k]);let m=mergeBest(cur,inc);
+    if(k==='racha'&&cur&&inc){const [o,n]=(cur.last||'')<(inc.last||'')?[cur,inc]:[inc,cur];m={...n,best:Math.max(o.best||0,n.best||0,o.n||0,n.n||0)}}LS.set(k,m)}
+  if(D.logros){const cur=LS.get('logros',{}),inc=JSON.parse(D.logros);for(const k in inc)if(!cur[k]||inc[k]<cur[k])cur[k]=inc[k];LS.set('logros',cur)}
+  if(D.logrosVistos)LS.set('logrosVistos',[...new Set([...LS.get('logrosVistos',[]),...JSON.parse(D.logrosVistos)])]);
+  if(D.brillantes){const cur=LS.get('brillantes',[]);for(const x of JSON.parse(D.brillantes))if(!cur.some(y=>y.key===x.key&&y.i===x.i))cur.push(x);LS.set('brillantes',cur.sort((a,b)=>String(a.date).localeCompare(String(b.date))).slice(-80))}
+  if(D.habilidades){const cur=LS.get('habilidades',{g:[],k:{}}),inc=JSON.parse(D.habilidades);if((inc.g||[]).length>(cur.g||[]).length)LS.set('habilidades',inc)}
+  for(const k of SAVE_KEYS)if(!['historial','puzzles','repertorio','partidasBot','logros','logrosVistos','brillantes','habilidades',...PROG_KEYS].includes(k)&&D[k]!=null)localStorage.setItem(k,D[k]);
   updPuzBtn();showStats();$('iomsg').textContent=`Importado: ${nh} partidas y ${np} puzzles nuevos. Recarga la página para aplicar los ajustes.`}
   catch(e){$('iomsg').textContent='Ese archivo no parece una exportación del analizador.'}};fr.readAsText(file)}
 {const fi=document.createElement('input');fi.type='file';fi.accept='.json,application/json';fi.style.display='none';document.body.append(fi);
@@ -3678,7 +3698,7 @@ function allGamesHtml(){const T=LS.get('todas',null),H=Object.values(LS.get('his
 function showStats(){
   const H=Object.values(LS.get('historial',{})).sort((a,b)=>a.date.localeCompare(b.date));
   const B=$('sbody');
-  const io=`<div class="row io"><button type="button" data-io="exp" title="Descarga un archivo con tus puzzles, estadísticas, repertorio y ajustes">⬇ Exportar mis datos</button><button type="button" data-io="imp" title="Carga un archivo exportado desde otro computador">⬆ Importar datos</button><span class="msg" id="iomsg"></span></div>`;
+  const io=`<div class="row io"><button type="button" data-io="exp" title="Descarga un archivo con tus puzzles, estadísticas, logros, repertorio y ajustes">⬇ Exportar mis datos</button><button type="button" data-io="imp" title="Carga un archivo exportado desde otro computador">⬆ Importar datos</button><span class="msg" id="iomsg"></span></div>`;
   if(!H.length){B.innerHTML=io+allGamesHtml()+'<p>Todavía no hay partidas analizadas. Cada partida que analices se guarda aquí automáticamente.</p>';$('stats').classList.remove('hid');return}
   const avg=H.reduce((s,g)=>s+g.acc,0)/H.length,w=H.filter(g=>g.r==='victoria').length,dr=H.filter(g=>g.r==='tablas').length,l=H.filter(g=>g.r==='derrota').length;
   let h=io+weekly(H)+`<h3>Desde el principio</h3><div class="kpi"><div><b>${H.length}</b><span>partidas analizadas</span></div><div><b>${avg.toFixed(1)}</b><span>precisión media</span></div><div><b>${w} / ${dr} / ${l}</b><span>victorias / tablas / derrotas</span></div></div>`;
@@ -4703,47 +4723,75 @@ function achGame(key){const H=LS.get('historial',{}),g=H[key];if(!g)return;const
 
 // --- 🏆 logros
 const yearOf=d=>String(d||'').slice(0,4);
-var ACH=[
- ['an1','🔍','Primera revisión','Analiza tu primera partida',D=>D.H.length>=1],
- ['an10','📚','Estudioso','Analiza 10 partidas',D=>D.H.length>=10],
- ['an50','🎓','Investigador','Analiza 50 partidas',D=>D.H.length>=50],
- ['acc80','🎯','Buena puntería','Precisión de 80 o más en una partida',D=>D.H.some(g=>g.acc>=80)],
- ['acc90','🏹','Francotirador','Precisión de 90 o más en una partida',D=>D.H.some(g=>g.acc>=90)],
- ['elo15','📈','Como un 1500','Elo estimado de 1500 o más en una partida',D=>D.H.some(g=>g.elo>=1500)],
- ['elo20','🚀','Como un 2000','Elo estimado de 2000 o más en una partida',D=>D.H.some(g=>g.elo>=2000)],
- ['clean','🧼','Partida limpia','Gana una partida sin errores graves',D=>D.H.some(g=>g.r==='victoria'&&g.bl===0)],
- ['br1','💎','Brillante','Haz una jugada brillante',D=>D.BR.some(x=>x.cat==='brill')],
- ['br5','👑','Coleccionista de joyas','Haz 5 jugadas brillantes',D=>D.BR.filter(x=>x.cat==='brill').length>=5],
- ['gr5','❗','Única salida','Encuentra 5 jugadas geniales',D=>D.BR.filter(x=>x.cat==='great').length>=5],
- ['st3','🔥','Constante','Racha de 3 días cumpliendo las metas',D=>(D.racha.best||0)>=3],
- ['st7','🔥','Una semana entera','Racha de 7 días',D=>(D.racha.best||0)>=7],
- ['st30','🌋','Imparable','Racha de 30 días',D=>(D.racha.best||0)>=30],
- ['pz12','🧩','Ojo táctico','Nivel de puzzles 1200',D=>D.lpr>=1200],
- ['pz16','🧠','Calculadora','Nivel de puzzles 1600',D=>D.lpr>=1600],
- ['pz20','⚡','Mente rápida','Nivel de puzzles 2000',D=>D.lpr>=2000],
- ['ru10','⏱','A toda prisa','10 en Puzzle Rush',D=>D.rush>=10],
- ['ru20','🏎','Rayo','20 en Puzzle Rush',D=>D.rush>=20],
- ['dia7','📅','Fiel al día','Resuelve 7 puzzles del día',D=>D.dia>=7],
- ['w1','🌲','Explorador','Completa el mundo 1 del camino',D=>D.cam>=10],
- ['w5','🏜','Viajero','Llega al mundo 6 del camino',D=>D.cam>=50],
- ['w10','🚀','Hasta la galaxia','Completa todo el camino',D=>D.cam>=99],
- ['du1','⚔','Duelista','Gana un duelo de puzzles',D=>D.duel>=1],
- ['b12','🤖','Vence a la máquina','Gana a un rival de Elo 1200 o más',D=>D.bot>=1200],
- ['b18','🦾','Rompe-motores','Gana a un rival de Elo 1800 o más',D=>D.bot>=1800],
- ['bmx','🏆','Imposible','Gana a Stockfish al máximo',D=>D.bot>=3200],
- ['tac','📘','Táctico','Supera las 12 lecciones de táctica',D=>D.tac>=12],
- ['fin','🏁','Rey de los finales','Supera todas las lecciones de finales',D=>D.fin>=LESSONS.length],
- ['sk5','🏅','Especialista','Llega al nivel 5 en una habilidad',D=>D.skmax>=5]];
+// [id, ícono (TI), nombre, descripción, valor actual, meta, 'mejor' si el valor es una marca y no una cuenta]
+var ACHG=[
+ ['Revisar partidas',[
+  ['an1','lupa','Primera revisión','Analiza tu primera partida',D=>D.H.length,1],
+  ['an10','libro','Estudioso','Analiza 10 partidas',D=>D.H.length,10],
+  ['an50','jugar','Investigador','Analiza 50 partidas',D=>D.H.length,50],
+  ['acc80','diana','Buena puntería','Precisión de 80 o más en una partida',D=>D.acc,80,'mejor'],
+  ['acc90','diana','Francotirador','Precisión de 90 o más en una partida',D=>D.acc,90,'mejor'],
+  ['elo15','progreso','Como un 1500','Elo estimado de 1500 o más en una partida',D=>D.elo,1500,'mejor'],
+  ['elo20','progreso','Como un 2000','Elo estimado de 2000 o más en una partida',D=>D.elo,2000,'mejor'],
+  ['clean','escudo','Partida limpia','Gana una partida sin errores graves',D=>D.H.filter(g=>g.r==='victoria'&&g.bl===0).length,1]]],
+ ['Grandes jugadas',[
+  ['br1','gema','Brillante','Haz una jugada brillante',D=>D.BR.filter(x=>x.cat==='brill').length,1],
+  ['br5','corona','Coleccionista de joyas','Haz 5 jugadas brillantes',D=>D.BR.filter(x=>x.cat==='brill').length,5],
+  ['gr5','estrella','Única salida','Encuentra 5 jugadas geniales',D=>D.BR.filter(x=>x.cat==='great').length,5]]],
+ ['Contra la máquina',[
+  ['b12','robot','Vence a la máquina','Gana a un rival de Elo 1200 o más',D=>D.bot,1200,'mejor'],
+  ['b18','robot','Rompe-motores','Gana a un rival de Elo 1800 o más',D=>D.bot,1800,'mejor'],
+  ['bmx','logros','Imposible','Gana a Stockfish al máximo',D=>D.bot,3200,'mejor']]],
+ ['Puzzles',[
+  ['pz12','practicar','Ojo táctico','Nivel de puzzles 1200',D=>D.lpr,1200,'mejor'],
+  ['pz16','practicar','Calculadora','Nivel de puzzles 1600',D=>D.lpr,1600,'mejor'],
+  ['pz20','practicar','Mente rápida','Nivel de puzzles 2000',D=>D.lpr,2000,'mejor'],
+  ['ru10','reloj','A toda prisa','10 en Puzzle Rush',D=>D.rush,10,'mejor'],
+  ['ru20','reloj','Rayo','20 en Puzzle Rush',D=>D.rush,20,'mejor'],
+  ['dia7','calendario','Fiel al día','Resuelve 7 puzzles del día',D=>D.dia,7],
+  ['du1','espadas','Duelista','Gana un duelo de puzzles',D=>D.duel,1],
+  ['w1','mapa','Explorador','Completa el mundo 1 del camino',D=>D.cam,10],
+  ['w5','mapa','Viajero','Llega al mundo 6 del camino',D=>D.cam,50],
+  ['w10','mapa','Hasta la galaxia','Completa todo el camino',D=>D.cam,99]]],
+ ['Lecciones y habilidades',[
+  ['tac','libro','Táctico','Supera las 12 lecciones de táctica',D=>D.tac,12],
+  ['fin','bandera','Rey de los finales','Supera todas las lecciones de finales',D=>D.fin,LESSONS.length],
+  ['sk5','estrella','Especialista','Llega al nivel 5 en una habilidad',D=>D.skmax,5]]],
+ // las rachas diarias ya no se proponen: solo se ven si las ganaste
+ ['Constancia',[
+  ['st3','fuego','Constante','Racha de 3 días cumpliendo las metas',D=>D.racha.best||0,3],
+  ['st7','fuego','Una semana entera','Racha de 7 días',D=>D.racha.best||0,7],
+  ['st30','fuego','Imparable','Racha de 30 días',D=>D.racha.best||0,30]],true]];
+var ACH=ACHG.flatMap(g=>g[1]);
 function achData(){const HS=LS.get('habilidades',{k:{}});return {H:Object.values(LS.get('historial',{})),BR:LS.get('brillantes',[]),racha:LS.get('racha',{}),lpr:LS.get('lpr',0),rush:LS.get('rushBest',0),
   dia:Object.values(LS.get('pdia',{})).filter(x=>x.ok).length,cam:LS.get('camino',{lv:0}).lv,duel:LS.get('duelo',{w:0}).w,bot:LS.get('bots',{best:0}).best,
-  tac:Object.keys(LS.get('tacticas',{})).length,fin:Object.keys(LS.get('finales',{})).length,skmax:Math.max(0,...Object.values(HS.k||{}).map(o=>skLevel(o.pts)))}}
+  tac:Object.keys(LS.get('tacticas',{})).length,fin:Object.keys(LS.get('finales',{})).length,skmax:Math.max(0,...Object.values(HS.k||{}).map(o=>skLevel(o.pts))),
+  acc:Math.max(0,...Object.values(LS.get('historial',{})).map(g=>+g.acc||0)),elo:Math.max(0,...Object.values(LS.get('historial',{})).map(g=>+g.elo||0))}}
 function checkAch(silent){let L;try{L=JSON.parse(localStorage.getItem('logros'))}catch(e){}const first=!L;L=L||{};const D=achData(),nw=[];
-  for(const a of ACH){if(L[a[0]])continue;let ok=false;try{ok=a[4](D)}catch(e){}if(ok){L[a[0]]=today();nw.push(a)}}
-  if(nw.length||first)LS.set('logros',L);if(!silent&&!first)nw.slice(0,3).forEach((a,k)=>setTimeout(()=>toast(`${a[1]} <b>¡Logro desbloqueado!</b> ${esc(a[2])}`),k*2600))}
+  for(const a of ACH){if(L[a[0]])continue;let ok=false;try{ok=a[4](D)>=a[5]}catch(e){}if(ok){L[a[0]]=today();nw.push(a)}}
+  if(nw.length||first)LS.set('logros',L);if(LS.get('logrosVistos',null)===null)LS.set('logrosVistos',first?[]:Object.keys(L).filter(k=>!nw.some(a=>a[0]===k)));if(!silent&&!first)nw.slice(0,3).forEach((a,k)=>setTimeout(()=>{toast(`<button type="button" class="achn" title="Ver mis logros">${achIco(a[1])}<span><b>¡Logro desbloqueado!</b> ${esc(a[2])}</span></button>`);const t=$('toast');t.style.pointerEvents='auto';setTimeout(()=>{t.style.pointerEvents=''},3200)},k*2600))}
 function toast(h){let t=$('toast');if(!t){t=document.createElement('div');t.id='toast';document.body.append(t)}t.innerHTML=h;t.classList.remove('show','act');void t.offsetWidth;t.classList.add('show');try{play('logro')}catch(e){}}
 setInterval(()=>checkAch(),4000);setTimeout(()=>checkAch(),1500);
-function achHtml(){checkAch(true);const L=LS.get('logros',{}),n=ACH.filter(a=>L[a[0]]).length;
-  return `<h3>🏆 Logros: ${n} de ${ACH.length}</h3><div class="achg">${ACH.map(a=>`<div class="ach${L[a[0]]?' on':''}" title="${esc(a[3])}"><span class="achi">${L[a[0]]?a[1]:'🔒'}</span><b>${esc(a[2])}</b><span class="line">${esc(a[3])}${L[a[0]]?` · ${L[a[0]]}`:''}</span></div>`).join('')}</div>`}
+// --- sección "Mis logros": lo ganado queda en LS 'logros' ({id:fecha}); 'logrosVistos' marca los que ya miraste
+const achIco=k=>(window.TI||{})[k]||'';
+const achDate=d=>{const m=/^(\d+)-(\d+)-(\d+)$/.exec(d||'');return m?`${+m[3]} ${MES[m[2]-1].slice(0,3)} ${m[1]}`:''};
+const achNew=()=>{const V=LS.get('logrosVistos',null);return V?ACH.filter(a=>LS.get('logros',{})[a[0]]&&!V.includes(a[0])).length:0};
+function achHtml(){const L=LS.get('logros',{}),V=LS.get('logrosVistos',[]),D=achData(),val=a=>{try{return Math.max(0,+a[4](D)||0)}catch(e){return 0}},num=v=>String(Math.floor(v*10)/10).replace('.',',');
+  const GR=ACHG.map(([n,l,h])=>[n,h?l.filter(a=>L[a[0]]):l]).filter(g=>g[1].length),all=GR.flatMap(g=>g[1]),n=all.filter(a=>L[a[0]]).length;
+  const prog=a=>a[6]?`Tu mejor marca: ${num(val(a))} de ${a[5]}`:`Llevas ${num(val(a))} de ${a[5]}`;
+  const near=all.filter(a=>!L[a[0]]&&a[5]>1&&val(a)>0).sort((a,b)=>val(b)/b[5]-val(a)/a[5])[0];
+  const card=a=>{const d=L[a[0]],v=val(a);return `<div class="ach${d?' on':''}"><span class="md">${achIco(d?a[1]:'candado')}</span><div><b>${esc(a[2])}${d&&!V.includes(a[0])?'<span class="nw">Nuevo</span>':''}</b><span class="line">${esc(a[3])}</span>${d?`<span class="line">Ganado el ${achDate(d)}</span>`:a[5]>1&&v>0?`<span class="pb"><i style="width:${Math.min(100,v/a[5]*100)}%"></i></span><span class="line">${prog(a)}</span>`:''}</div></div>`};
+  return `<div class="lgt"><p>${n?`Has ganado <b>${n} de ${all.length}</b> logros.`:`Todavía no tienes logros. Hay ${all.length} por ganar.`}${n===all.length?' ¡Los tienes todos!':near?` El que tienes más cerca es <b>${esc(near[2])}</b>. ${prog(near)}.`:''}</p><span class="pb"><i style="width:${n/all.length*100}%"></i></span></div>`+
+    GR.map(([t,l])=>`<h3>${t}<span>${l.filter(a=>L[a[0]]).length} de ${l.length}</span></h3><div class="achg">${l.map(card).join('')}</div>`).join('')}
+let lgBack=null;
+function showLogros(){checkAch(true);lgBack=document.activeElement;$('stats').classList.add('hid');const t=$('toast');if(t)t.classList.remove('show');$('lgbody').innerHTML=achHtml();$('logros').classList.remove('hid');$('logros').querySelector('.sbox').scrollTop=0;$('lgclose').focus({preventScroll:true});
+  LS.set('logrosVistos',Object.keys(LS.get('logros',{})))}
+function hideLogros(){$('logros').classList.add('hid');if(lgBack&&lgBack.isConnected)lgBack.focus({preventScroll:true});lgBack=null}
+window.showLogros=showLogros;window.achNew=achNew;
+$('lgclose').onclick=hideLogros;$('logros').onclick=e=>{if(e.target.id==='logros')hideLogros()};
+document.addEventListener('keydown',e=>{if($('logros').classList.contains('hid'))return;
+  if(e.key==='Escape'){e.stopImmediatePropagation();hideLogros()}else if(e.key.startsWith('Arrow'))e.stopImmediatePropagation()},true);
+document.addEventListener('click',e=>{if(e.target.closest('#toast .achn')){$('toast').classList.remove('show');showLogros()}});
 
 // --- 💎 galería de jugadas brillantes y geniales
 function miniBoard(fen,u,col){const b=parseFen(fen);let h='';for(let i=0;i<8;i++)for(let j=0;j<8;j++){const r=col==='b'?7-i:i,c=col==='b'?7-j:j,sq='abcdefgh'[c]+(8-r),p=b[r][c];
@@ -4800,7 +4848,7 @@ function yearPng(){const y=new Date().getFullYear(),o=yearData(y),C=yearCards(o)
 
 // --- pestañas de Estadísticas
 function skillsTab(){const HS=LS.get('habilidades',{g:[],k:{}});return `<h3>🏅 Tus habilidades</h3><p class="line">Suben con cada partida que analizas (${HS.g.length} contadas). Cada 40 puntos subes de nivel; la media es la nota de tus últimas 10 partidas en esa área.</p>${skillsHtml(null,null)}`}
-var STABS=[['res','📊 Resumen',null],['hab','🏅 Habilidades',skillsTab],['log','🏆 Logros',achHtml],['bri','💎 Brillantes',briHtml],['ano','📅 Tu año',yearHtml]];
+var STABS=[['res','📊 Resumen',null],['hab','🏅 Habilidades',skillsTab],['bri','💎 Brillantes',briHtml],['ano','📅 Tu año',yearHtml]];
 function showStatsX(){showStats();const B=$('sbody');const main=B.innerHTML;
   B.innerHTML=`<div class="stabs">${STABS.map(([k,n],i)=>`<button type="button" data-st="tab" data-k="${k}" class="${i?'':'on'}">${n}</button>`).join('')}</div><div class="stp" data-p="res">${main}</div><div class="stp hid" data-p="x"></div>`}
 $('statbtn').onclick=showStatsX;
@@ -5432,7 +5480,7 @@ const A={
   puzzles:go(()=>click('puzbtn')),entrenar:go(()=>click('trainbtn')),finales:go(()=>click('finbtn')),maestros:go(()=>click('mastbtn')),
   explorar:go(()=>click('explore')),
   aperturas:()=>openOpen(),
-  progreso:go(()=>click('statbtn')),
+  progreso:go(()=>click('statbtn')),logros:()=>window.showLogros(),
   modo:()=>setModo(B.classList.contains('simple')?'completo':'simple'),
   guia:()=>{put('guia','0');hideHome();state()}
 };
@@ -5454,7 +5502,20 @@ const TI=(d=>Object.fromEntries(Object.entries(d).map(([k,[v,p,q]])=>[k,`<svg cl
   bandera:['<path class="a" d="M5 4h14.5l-3 4.8 3 4.7H5z"/><path class="l" d="M5 3v18"/>','M0 0h2v2h-2zM0 2h20v2h-20zM0 4h2v2h-2zM18 4h2v2h-2zM0 6h2v2h-2zM16 6h2v2h-2zM0 8h2v2h-2zM14 8h2v2h-2zM0 10h2v2h-2zM16 10h2v2h-2zM0 12h2v2h-2zM18 12h2v2h-2zM0 14h20v2h-20zM0 16h2v2h-2zM0 18h2v2h-2zM0 20h2v2h-2z','M2 4h16v2h-16zM2 6h14v2h-14zM2 8h12v2h-12zM2 10h14v2h-14zM2 12h16v2h-16z'],
   corona:['<path class="a" d="M3 7.5l4.5 4L12 5l4.5 6.5 4.5-4L19 18H5z"/><path class="l" d="M5 21h14"/>','M10 2h4v2h-4zM0 4h2v2h-2zM10 4h4v2h-4zM22 4h2v2h-2zM0 6h4v2h-4zM8 6h2v2h-2zM14 6h2v2h-2zM20 6h4v2h-4zM0 8h2v2h-2zM4 8h2v2h-2zM8 8h2v2h-2zM14 8h2v2h-2zM18 8h2v2h-2zM22 8h2v2h-2zM0 10h2v2h-2zM6 10h2v2h-2zM16 10h2v2h-2zM22 10h2v2h-2zM0 12h2v2h-2zM22 12h2v2h-2zM2 14h2v2h-2zM20 14h2v2h-2zM2 16h20v2h-20zM2 20h20v2h-20z','M10 6h4v2h-4zM2 8h2v2h-2zM10 8h4v2h-4zM20 8h2v2h-2zM2 10h4v2h-4zM8 10h8v2h-8zM18 10h4v2h-4zM2 12h20v2h-20zM4 14h16v2h-16z'],
   cuenta:['<circle class="a" cx="12" cy="8" r="4.2"/><path class="a" d="M4 20.5c.6-4.4 3.9-6.5 8-6.5s7.4 2.1 8 6.5z"/>','M8 2h8v2h-8zM6 4h2v2h-2zM16 4h2v2h-2zM6 6h2v2h-2zM16 6h2v2h-2zM6 8h2v2h-2zM16 8h2v2h-2zM8 10h8v2h-8zM4 12h16v2h-16zM2 14h2v2h-2zM20 14h2v2h-2zM0 16h2v2h-2zM22 16h2v2h-2zM0 18h2v2h-2zM22 18h2v2h-2zM0 20h24v2h-24z','M8 4h8v2h-8zM8 6h8v2h-8zM8 8h8v2h-8zM4 14h16v2h-16zM2 16h20v2h-20zM2 18h20v2h-20z'],
-  lupa:['<circle class="a" cx="10.5" cy="10.5" r="6.5"/><path class="l" d="m15.5 15.5 5 5"/>','M6 0h8v2h-8zM4 2h2v2h-2zM14 2h2v2h-2zM2 4h2v2h-2zM16 4h2v2h-2zM2 6h2v2h-2zM16 6h2v2h-2zM2 8h2v2h-2zM16 8h2v2h-2zM2 10h2v2h-2zM16 10h2v2h-2zM4 12h2v2h-2zM14 12h2v2h-2zM6 14h12v2h-12zM14 16h6v2h-6zM16 18h6v2h-6zM18 20h4v2h-4z','M6 2h8v2h-8zM4 4h12v2h-12zM4 6h12v2h-12zM4 8h12v2h-12zM4 10h12v2h-12zM6 12h8v2h-8z']});
+  lupa:['<circle class="a" cx="10.5" cy="10.5" r="6.5"/><path class="l" d="m15.5 15.5 5 5"/>','M6 0h8v2h-8zM4 2h2v2h-2zM14 2h2v2h-2zM2 4h2v2h-2zM16 4h2v2h-2zM2 6h2v2h-2zM16 6h2v2h-2zM2 8h2v2h-2zM16 8h2v2h-2zM2 10h2v2h-2zM16 10h2v2h-2zM4 12h2v2h-2zM14 12h2v2h-2zM6 14h12v2h-12zM14 16h6v2h-6zM16 18h6v2h-6zM18 20h4v2h-4z','M6 2h8v2h-8zM4 4h12v2h-12zM4 6h12v2h-12zM4 8h12v2h-12zM4 10h12v2h-12zM6 12h8v2h-8z'],
+  logros:['<path class="a" d="M7 4h10v6a5 5 0 0 1-10 0z"/><path class="l" d="M7 6H3.5v1.5A3.5 3.5 0 0 0 7 11M17 6h3.5v1.5A3.5 3.5 0 0 1 17 11M12 15v5M8 20.5h8"/>','M8 2h8v2h-8zM4 4h16v2h-16zM2 6h6v2h-6zM16 6h6v2h-6zM2 8h6v2h-6zM16 8h6v2h-6zM4 10h4v2h-4zM16 10h4v2h-4zM6 12h4v2h-4zM14 12h4v2h-4zM8 14h8v2h-8zM10 16h4v2h-4zM10 18h4v2h-4zM8 20h8v2h-8z','M8 6h8v2h-8zM8 8h8v2h-8zM8 10h8v2h-8zM10 12h4v2h-4z'],
+  diana:['<circle class="a" cx="12" cy="12" r="9"/><circle class="d" cx="12" cy="12" r="4.6"/><path class="d p" d="M12 12v.01"/>','M8 2h8v2h-8zM4 4h4v2h-4zM16 4h4v2h-4zM4 6h2v2h-2zM10 6h4v2h-4zM18 6h2v2h-2zM2 8h2v2h-2zM8 8h2v2h-2zM14 8h2v2h-2zM20 8h2v2h-2zM2 10h2v2h-2zM6 10h2v2h-2zM16 10h2v2h-2zM20 10h2v2h-2zM2 12h2v2h-2zM6 12h2v2h-2zM16 12h2v2h-2zM20 12h2v2h-2zM2 14h2v2h-2zM8 14h2v2h-2zM14 14h2v2h-2zM20 14h2v2h-2zM4 16h2v2h-2zM10 16h4v2h-4zM18 16h2v2h-2zM4 18h4v2h-4zM16 18h4v2h-4zM8 20h8v2h-8z','M8 4h8v2h-8zM6 6h4v2h-4zM14 6h4v2h-4zM4 8h4v2h-4zM10 8h4v2h-4zM16 8h4v2h-4zM4 10h2v2h-2zM8 10h8v2h-8zM18 10h2v2h-2zM4 12h2v2h-2zM8 12h8v2h-8zM18 12h2v2h-2zM4 14h4v2h-4zM10 14h4v2h-4zM16 14h4v2h-4zM6 16h4v2h-4zM14 16h4v2h-4zM8 18h8v2h-8z'],
+  gema:['<path class="a" d="M7 4h10l4.5 6L12 21 2.5 10z"/><path class="d" d="M3.5 10h17M12 20 8 10l4-5.5 4 5.5z"/>','M4 2h16v2h-16zM2 4h2v2h-2zM8 4h2v2h-2zM14 4h2v2h-2zM20 4h2v2h-2zM0 6h2v2h-2zM6 6h2v2h-2zM16 6h2v2h-2zM22 6h2v2h-2zM0 8h24v2h-24zM2 10h2v2h-2zM8 10h2v2h-2zM14 10h2v2h-2zM20 10h2v2h-2zM4 12h2v2h-2zM8 12h2v2h-2zM14 12h2v2h-2zM18 12h2v2h-2zM6 14h2v2h-2zM10 14h4v2h-4zM16 14h2v2h-2zM8 16h2v2h-2zM14 16h2v2h-2zM10 18h4v2h-4z','M4 4h4v2h-4zM10 4h4v2h-4zM16 4h4v2h-4zM2 6h4v2h-4zM8 6h8v2h-8zM18 6h4v2h-4zM4 10h4v2h-4zM10 10h4v2h-4zM16 10h4v2h-4zM6 12h2v2h-2zM10 12h4v2h-4zM16 12h2v2h-2zM8 14h2v2h-2zM14 14h2v2h-2zM10 16h4v2h-4z'],
+  reloj:['<circle class="a" cx="12" cy="13.5" r="7.5"/><path class="l" d="M9.5 2.5h5M12 2.5V6M18 6.5l1.5 1.5"/><path class="d" d="M12 9.5v4l2.5 2"/>','M8 2h8v2h-8zM10 4h4v2h-4zM6 6h14v2h-14zM4 8h4v2h-4zM16 8h4v2h-4zM4 10h2v2h-2zM10 10h4v2h-4zM18 10h2v2h-2zM4 12h2v2h-2zM10 12h4v2h-4zM18 12h2v2h-2zM4 14h2v2h-2zM12 14h4v2h-4zM18 14h2v2h-2zM4 16h2v2h-2zM18 16h2v2h-2zM6 18h2v2h-2zM16 18h2v2h-2zM8 20h8v2h-8z','M8 8h8v2h-8zM6 10h4v2h-4zM14 10h4v2h-4zM6 12h4v2h-4zM14 12h4v2h-4zM6 14h6v2h-6zM16 14h2v2h-2zM6 16h12v2h-12zM8 18h8v2h-8z'],
+  calendario:['<path class="a" d="M4 6h16v14H4z"/><path class="l" d="M8 3v5M16 3v5"/><path class="d" d="M4.5 10.5h15M9 15l2.2 2.2L15.5 13"/>','M4 4h16v2h-16zM2 6h20v2h-20zM2 8h4v2h-4zM18 8h4v2h-4zM2 10h20v2h-20zM2 12h4v2h-4zM14 12h2v2h-2zM18 12h4v2h-4zM2 14h4v2h-4zM8 14h2v2h-2zM12 14h2v2h-2zM18 14h4v2h-4zM2 16h4v2h-4zM10 16h2v2h-2zM18 16h4v2h-4zM2 18h20v2h-20zM4 20h16v2h-16z','M6 8h12v2h-12zM6 12h8v2h-8zM16 12h2v2h-2zM6 14h2v2h-2zM10 14h2v2h-2zM14 14h4v2h-4zM6 16h4v2h-4zM12 16h6v2h-6z'],
+  espadas:['<path class="a" d="M4 3.5h3L16.5 14 14 16.5 4 6.500zM20 3.500h-3L7.5 14 10 16.5 20 6.500z"/><path class="l" d="m12.5 18 5.5-5.500M17 17l3.5 3.500M11.5 18 6 12.500M7 17l-3.5 3.5"/>','M4 2h4v2h-4zM16 2h4v2h-4zM2 4h8v2h-8zM14 4h8v2h-8zM4 6h2v2h-2zM8 6h8v2h-8zM18 6h2v2h-2zM6 8h2v2h-2zM10 8h4v2h-4zM16 8h2v2h-2zM6 10h12v2h-12zM6 12h12v2h-12zM8 14h8v2h-8zM6 16h2v2h-2zM10 16h4v2h-4zM16 16h2v2h-2zM4 18h2v2h-2zM18 18h2v2h-2zM2 20h2v2h-2zM20 20h2v2h-2z','M6 6h2v2h-2zM16 6h2v2h-2zM8 8h2v2h-2zM14 8h2v2h-2z'],
+  libro:['<path class="a" d="M12 6.500C10 5 7 4.5 3 4.500V18c4 0 7 .5 9 2 2-1.5 5-2 9-2V4.500c-4 0-7 .5-9 2z"/><path class="d" d="M12 7v12.5"/>','M2 4h20v2h-20zM2 6h2v2h-2zM10 6h4v2h-4zM20 6h2v2h-2zM2 8h2v2h-2zM10 8h4v2h-4zM20 8h2v2h-2zM2 10h2v2h-2zM10 10h4v2h-4zM20 10h2v2h-2zM2 12h2v2h-2zM10 12h4v2h-4zM20 12h2v2h-2zM2 14h2v2h-2zM10 14h4v2h-4zM20 14h2v2h-2zM2 16h2v2h-2zM10 16h4v2h-4zM20 16h2v2h-2zM2 18h20v2h-20z','M4 6h6v2h-6zM14 6h6v2h-6zM4 8h6v2h-6zM14 8h6v2h-6zM4 10h6v2h-6zM14 10h6v2h-6zM4 12h6v2h-6zM14 12h6v2h-6zM4 14h6v2h-6zM14 14h6v2h-6zM4 16h6v2h-6zM14 16h6v2h-6z'],
+  mapa:['<path class="a" d="M12 21.500c-4-4.5-6.5-7.8-6.5-11.300a6.5 6.5 0 0 1 13 0c0 3.5-2.5 6.8-6.5 11.300z"/><circle class="d" cx="12" cy="10" r="2.4"/>','M10 2h4v2h-4zM6 4h4v2h-4zM14 4h4v2h-4zM6 6h2v2h-2zM10 6h4v2h-4zM16 6h2v2h-2zM4 8h2v2h-2zM8 8h8v2h-8zM18 8h2v2h-2zM4 10h2v2h-2zM8 10h8v2h-8zM18 10h2v2h-2zM4 12h4v2h-4zM10 12h4v2h-4zM16 12h4v2h-4zM6 14h2v2h-2zM16 14h2v2h-2zM8 16h2v2h-2zM14 16h2v2h-2zM8 18h8v2h-8zM10 20h4v2h-4z','M10 4h4v2h-4zM8 6h2v2h-2zM14 6h2v2h-2zM6 8h2v2h-2zM16 8h2v2h-2zM6 10h2v2h-2zM16 10h2v2h-2zM8 12h2v2h-2zM14 12h2v2h-2zM8 14h8v2h-8zM10 16h4v2h-4z'],
+  robot:['<path class="a" d="M4.5 8.500h15V20h-15z"/><path class="l" d="M12 8.500V4M2 12.500v3.500M22 12.500v3.5"/><path class="d p" d="M9 13v.01M15 13v.01M12 3.500v.01"/><path class="d" d="M9.5 17h5"/>','M10 2h4v2h-4zM10 4h4v2h-4zM10 6h4v2h-4zM4 8h16v2h-16zM4 10h2v2h-2zM18 10h2v2h-2zM0 12h6v2h-6zM8 12h2v2h-2zM14 12h2v2h-2zM18 12h6v2h-6zM0 14h6v2h-6zM18 14h6v2h-6zM4 16h2v2h-2zM8 16h8v2h-8zM18 16h2v2h-2zM4 18h16v2h-16zM4 20h16v2h-16z','M6 10h12v2h-12zM6 12h2v2h-2zM10 12h4v2h-4zM16 12h2v2h-2zM6 14h12v2h-12zM6 16h2v2h-2zM16 16h2v2h-2z'],
+  escudo:['<path class="a" d="M12 3l8 2.500V12c0 4.5-3.5 7.5-8 9.5-4.5-2-8-5-8-9.500V5.500z"/><path class="d" d="m8.5 12 2.5 2.5 4.5-5"/>','M8 2h8v2h-8zM4 4h6v2h-6zM14 4h6v2h-6zM2 6h4v2h-4zM18 6h4v2h-4zM2 8h4v2h-4zM14 8h2v2h-2zM18 8h4v2h-4zM2 10h4v2h-4zM12 10h4v2h-4zM18 10h4v2h-4zM4 12h2v2h-2zM8 12h6v2h-6zM18 12h2v2h-2zM4 14h2v2h-2zM10 14h2v2h-2zM18 14h2v2h-2zM4 16h4v2h-4zM16 16h4v2h-4zM6 18h4v2h-4zM14 18h4v2h-4zM8 20h8v2h-8z','M10 4h4v2h-4zM6 6h12v2h-12zM6 8h8v2h-8zM16 8h2v2h-2zM6 10h6v2h-6zM16 10h2v2h-2zM6 12h2v2h-2zM14 12h4v2h-4zM6 14h4v2h-4zM12 14h6v2h-6zM8 16h8v2h-8zM10 18h4v2h-4z'],
+  estrella:['<path class="a" d="m12 3 2.7 5.9 6.3.7-4.7 4.3 1.3 6.300L12 17l-5.6 3.2 1.3-6.300L3 9.600l6.3-.7z"/>','M10 2h4v2h-4zM10 4h4v2h-4zM10 6h4v2h-4zM2 8h8v2h-8zM14 8h8v2h-8zM4 10h2v2h-2zM18 10h2v2h-2zM6 12h2v2h-2zM16 12h2v2h-2zM6 14h2v2h-2zM16 14h2v2h-2zM6 16h2v2h-2zM10 16h4v2h-4zM16 16h2v2h-2zM6 18h4v2h-4zM14 18h4v2h-4zM6 20h2v2h-2zM16 20h2v2h-2z','M10 8h4v2h-4zM6 10h12v2h-12zM8 12h8v2h-8zM8 14h8v2h-8zM8 16h2v2h-2zM14 16h2v2h-2z'],
+  candado:['<path class="a" d="M5 11h14v9.500H5z"/><path class="l" d="M8 11V7.500a4 4 0 0 1 8 0V11"/><path class="d" d="M12 14.500v2.5"/>','M10 2h4v2h-4zM8 4h2v2h-2zM14 4h2v2h-2zM8 6h2v2h-2zM14 6h2v2h-2zM6 8h4v2h-4zM14 8h4v2h-4zM4 10h16v2h-16zM4 12h2v2h-2zM18 12h2v2h-2zM4 14h2v2h-2zM10 14h4v2h-4zM18 14h2v2h-2zM4 16h2v2h-2zM18 16h2v2h-2zM4 18h2v2h-2zM18 18h2v2h-2zM4 20h16v2h-16z','M6 12h12v2h-12zM6 14h4v2h-4zM14 14h4v2h-4zM6 16h12v2h-12zM6 18h12v2h-12z']});
+window.TI=TI;
 const practItems=()=>[{h:'Practicar'},
   {i:'practicar',t:'Puzzles de mis errores',s:dueN()?`${dueN()} para hoy`:'',f:A.puzzles},
   {i:'fuego',t:'Entrenamiento diario',s:strk()?`racha ${strk()}`:'',f:A.entrenar,title:$('trainbtn')&&$('trainbtn').title},
@@ -5463,7 +5524,7 @@ const practItems=()=>[{h:'Practicar'},
 // --- barra de íconos (computadora)
 window.TI=TI;
 const R=document.createElement('nav');R.id='rail';R.setAttribute('aria-label','Menú');
-const RI=[['inicio','Inicio'],['partidas','Partidas'],['jugar','Jugar'],['practicar','Practicar'],['progreso','Progreso'],['cuenta','Cuenta'],null,['modo',''],['estilo','Estilo'],['ajustes','Ajustes']];
+const RI=[['inicio','Inicio'],['partidas','Partidas'],['jugar','Jugar'],['practicar','Practicar'],['progreso','Progreso'],['logros','Logros'],['cuenta','Cuenta'],null,['modo',''],['estilo','Estilo'],['ajustes','Ajustes']];
 R.innerHTML=`<div class="lg" title="Jaque y Mate"><img alt="Jaque y Mate" src="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAxMDAgMTAwIj48cmVjdCB3aWR0aD0iMTAwIiBoZWlnaHQ9IjEwMCIgcng9IjIyIiBmaWxsPSIjMGIwYjBjIi8+PHBhdGggZD0iTTI0IDcwVjMybDEzIDIwIDEzLTI2IDEzIDI2IDEzLTIwdjM4eiIgZmlsbD0ibm9uZSIgc3Ryb2tlPSIjZmZmIiBzdHJva2Utd2lkdGg9IjgiIHN0cm9rZS1saW5lam9pbj0icm91bmQiLz48ZyBmaWxsPSIjZmZmIj48Y2lyY2xlIGN4PSIyNCIgY3k9IjI3IiByPSI1Ii8+PGNpcmNsZSBjeD0iNTAiIGN5PSIyMCIgcj0iNSIvPjxjaXJjbGUgY3g9Ijc2IiBjeT0iMjciIHI9IjUiLz48L2c+PHBhdGggZD0iTTIyIDgwaDU2IiBzdHJva2U9IiNmZmYiIHN0cm9rZS13aWR0aD0iOCIgc3Ryb2tlLWxpbmVjYXA9InJvdW5kIi8+PC9zdmc+"></div>`+RI.map(x=>x?`<button type="button" class="ri" data-rail="${x[0]}"><b>${TI[x[0]]||''}</b><span>${x[1]}</span><i></i></button>`:'<div class="sp"></div>').join('');
 document.body.append(R);
 document.body.insertAdjacentHTML('beforeend','<svg width="0" height="0" style="position:absolute" aria-hidden="true"><filter id="ti-mano" x="-10%" y="-10%" width="120%" height="120%"><feTurbulence type="fractalNoise" baseFrequency=".09" numOctaves="2" seed="4"/><feDisplacementMap in="SourceGraphic" scale="2.6" xChannelSelector="R" yChannelSelector="G"/></filter></svg>');
@@ -5475,12 +5536,13 @@ R.addEventListener('click',e=>{const b=e.target.closest('[data-rail]');if(!b)ret
 function railTitles(){const s=B.classList.contains('simple');const m=R.querySelector('[data-rail="modo"]');
   m.querySelector('b').innerHTML=TI[s?'simple':'completo'];m.querySelector('span').textContent=s?'Simple':'Completo';
   m.title=s?'Modo simple: solo lo necesario. Pulsa para ver todos los botones (modo completo).':'Modo completo: todos los botones. Pulsa para volver al modo simple.';
-  const t={inicio:'Pantalla de inicio',partidas:'Tus partidas de Chess.com / Lichess o pegar un PGN',jugar:lbl('playbtn')?'Jugar contra la máquina con el entrenador':'',practicar:'Puzzles, entrenamiento diario, finales y maestros',aperturas:'Aperturas de la partida y tu repertorio',progreso:'Estadísticas y progreso',cuenta:'Tu cuenta, para no perder el progreso',estilo:'Colores, tablero y piezas',ajustes:'Ajustes y sonidos'};
+  const t={inicio:'Pantalla de inicio',partidas:'Tus partidas de Chess.com / Lichess o pegar un PGN',jugar:lbl('playbtn')?'Jugar contra la máquina con el entrenador':'',practicar:'Puzzles, entrenamiento diario, finales y maestros',aperturas:'Aperturas de la partida y tu repertorio',progreso:'Estadísticas y progreso',logros:'Tus logros guardados y los que te faltan',cuenta:'Tu cuenta, para no perder el progreso',estilo:'Colores, tablero y piezas',ajustes:'Ajustes y sonidos'};
   for(const [k,v] of Object.entries(t)){const b=R.querySelector(`[data-rail="${k}"]`);if(b&&v)b.title=v}}
 function badges(){const n=R.querySelector('[data-rail="partidas"] i'),p=R.querySelector('[data-rail="practicar"] i');
   const nw=(lbl('dtab').match(/(\d+)\s*nueva/)||[])[1]||'';if(n.textContent!==nw)n.textContent=nw;
   const d=dueN()?String(dueN()):'';if(p.textContent!==d)p.textContent=d;
-  const on=B.classList.contains('home-on')?'inicio':$('drawer').classList.contains('open')?'partidas':$('odrawer').classList.contains('open')?'aperturas':'';
+  const l=R.querySelector('[data-rail="logros"] i'),ln=String(window.achNew()||'');if(l.textContent!==ln)l.textContent=ln;
+  const on=!$('logros').classList.contains('hid')?'logros':B.classList.contains('home-on')?'inicio':$('drawer').classList.contains('open')?'partidas':$('odrawer').classList.contains('open')?'aperturas':'';
   R.querySelectorAll('.ri').forEach(b=>b.classList.toggle('on',b.dataset.rail===on))}
 
 // --- celular: botón ☰ en la franja de arriba
@@ -5488,7 +5550,7 @@ const H=document.createElement('button');H.type='button';H.id='mkham';H.innerHTM
 document.querySelector('header').append(H);
 H.onclick=e=>{e.stopPropagation();const s=B.classList.contains('simple');menu(H,[
   {i:'inicio',t:'Inicio',f:A.inicio},{i:'partidas',t:'Mis partidas',f:A.partidas},{i:'jugar',t:'Jugar contra la máquina',f:A.jugar},
-  ...practItems(),{h:'Mi progreso'},{i:'progreso',t:'Estadísticas',f:A.progreso},...(window.cuentaMenu?[{i:'cuenta',t:'Mi cuenta',f:()=>window.cuentaMenu()}]:[]),
+  ...practItems(),{h:'Mi progreso'},{i:'progreso',t:'Estadísticas',f:A.progreso},{i:'logros',t:'Mis logros',s:window.achNew()?`${window.achNew()} ${window.achNew()>1?'nuevos':'nuevo'}`:'',f:A.logros},...(window.cuentaMenu?[{i:'cuenta',t:'Mi cuenta',f:()=>window.cuentaMenu()}]:[]),
   {h:'Ajustes'},{i:'estilo',t:'Colores, tablero y piezas',f:()=>themeMenu('tema')},{i:'ajustes',t:'Ajustes y sonidos',f:()=>themeMenu('aj')},
   {i:s?'completo':'simple',t:s?'Pasar a modo completo':'Pasar a modo simple',s:s?'ver todos los botones':'solo lo necesario',f:A.modo}])};
 
@@ -5539,7 +5601,7 @@ document.addEventListener('click',e=>{if(e.target.closest('#livenote [data-ln="g
 // el análisis automático actualiza el estado de las partidas copiadas aquí y abre la partida lista
 window.uxPick=pick;window.uxRefreshHome=()=>{if(B.classList.contains('home-on'))fillHome();else if(B.classList.contains('st-empty')&&!$('stf'))startCard()};
 document.addEventListener('click',e=>{if(!B.classList.contains('st-empty'))return;
-  if(e.target.closest('[data-oc],#oexb')){exitEmpty();return}if(e.target.closest('#startc,#drawer,#odrawer,#mktip,#home,#themes,#mkmenu,#rail,#mkham,#stats,#livenote'))return;
+  if(e.target.closest('[data-oc],#oexb')){exitEmpty();return}if(e.target.closest('#startc,#drawer,#odrawer,#mktip,#home,#themes,#mkmenu,#rail,#mkham,#stats,#logros,#toast,#livenote'))return;
   if(e.target.closest('button,#board'))exitEmpty()},true);
 
 // --- estado: sin partida / cargada / analizada
@@ -5600,7 +5662,7 @@ function fillHome(){
    <div class="t"><span class="i">${sv(IC.puz)}</span><h3>Practicar</h3><p>Ejercicios hechos con tus propios errores.</p><div class="lk"><button type="button" data-h="puzzles">Puzzles${due?` <small>· ${due} para hoy</small>`:''}</button><button type="button" data-h="entrenar">Entrenamiento diario</button><button type="button" data-h="finales">Finales</button><button type="button" data-h="aperturas">Aperturas</button><button type="button" data-h="maestros">Maestros</button></div></div>
   </div>
   ${window.cuentaBox?window.cuentaBox():''}
-  <div class="strip">${window.acctBox?window.acctBox():''}<div class="st"><div><small>Racha</small><b>${sk} ${sk===1?'día':'días'}</b></div><div><small>Hoy</small><b>${Math.min(dd.puz||0,5)}/5 puzzles · ${Math.min(dd.game||0,1)}/1 partida</b></div><button type="button" class="lnk" data-h="progreso">Mi progreso ${sv(IC.chev)}</button><button type="button" class="lnk" data-h="guia">Ver la guía ${sv(IC.chev)}</button><label><input type="checkbox" data-h="show"${get('inicio','si')!=='no'?' checked':''}> Mostrar esta pantalla al abrir</label></div></div></div>`}
+  <div class="strip">${window.acctBox?window.acctBox():''}<div class="st"><div><small>Racha</small><b>${sk} ${sk===1?'día':'días'}</b></div><div><small>Hoy</small><b>${Math.min(dd.puz||0,5)}/5 puzzles · ${Math.min(dd.game||0,1)}/1 partida</b></div><button type="button" class="lnk" data-h="progreso">Mi progreso ${sv(IC.chev)}</button><button type="button" class="lnk" data-h="logros">Mis logros ${sv(IC.chev)}</button><button type="button" class="lnk" data-h="guia">Ver la guía ${sv(IC.chev)}</button><label><input type="checkbox" data-h="show"${get('inicio','si')!=='no'?' checked':''}> Mostrar esta pantalla al abrir</label></div></div></div>`}
 HM.addEventListener('click',e=>{const b=e.target.closest('[data-h]');if(!b)return;const k=b.dataset.h;
   if(k==='show'){put('inicio',b.checked?'si':'no');return}
   if(k==='close'){try{window.uxClearGame&&window.uxClearGame()}catch(e){}exited=false;hideHome();state();return}
@@ -5615,7 +5677,7 @@ function showHome(){closeMenu();['drawer','odrawer'].forEach(id=>{const d=$(id);
 function hideHome(){if(!B.classList.contains('home-on'))return;B.classList.remove('home-on');badges();guide()}
 
 // cerrar los paneles al hacer clic fuera (ya no hay pestañas a los lados en la computadora)
-document.addEventListener('pointerdown',e=>{if(!desk())return;if(e.target.closest('#drawer,#odrawer,#rail,#mkmenu,#themes,#startc,#home,#stats'))return;
+document.addEventListener('pointerdown',e=>{if(!desk())return;if(e.target.closest('#drawer,#odrawer,#rail,#mkmenu,#themes,#startc,#home,#stats,#logros'))return;
   ['drawer','odrawer'].forEach(id=>{const d=$(id);if(d&&d.classList.contains('open')&&!d.classList.contains('pinned'))d.classList.remove('open')})});
 
 railTitles();if(B.classList.contains('home-on'))fillHome();state();fixCoach();badges();
