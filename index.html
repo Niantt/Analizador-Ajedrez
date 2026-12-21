@@ -583,6 +583,15 @@ body.home-on #home{display:block}
 #home .lk{display:flex;flex-direction:column;width:100%}
 #home .lk button{background:none;border:0;border-bottom:1px solid var(--line);border-radius:0;text-align:left;padding:8px 0;color:var(--ink);font-size:14.5px;min-height:0;box-shadow:none}
 #home .lk button:hover{color:var(--rm)}#home .lk small{color:var(--rm);font-weight:600}
+#home .elob{display:flex;align-items:center;gap:26px;background:var(--card);border:1px solid var(--line);border-radius:14px;padding:14px 20px;text-align:left}
+#home .el-n{flex:none;display:flex;flex-direction:column}#home .el-n small{font-size:12px;text-transform:uppercase;letter-spacing:.06em;color:var(--mute)}
+#home .el-n b{font-size:44px;line-height:1.05;color:var(--rm);font-variant-numeric:tabular-nums}#home .el-n span{font-size:13px;color:var(--mute)}
+#home .el-t{flex:1;min-width:0;font-size:14.5px;line-height:1.45}#home .el-t p{margin:0 0 3px;color:var(--mute)}#home .el-t p b{color:var(--ink)}
+#home .el-t .el-d{font-size:16.5px}#home .el-t .up,#home .el-t .up b{color:var(--ok)}#home .el-t .dn,#home .el-t .dn b{color:var(--bad)}
+#home .eldi{width:12px;height:12px;fill:currentColor;vertical-align:-1px}
+#home .el-t summary{cursor:pointer;color:var(--mute);font-size:13.5px;text-decoration:underline;text-underline-offset:3px;width:max-content}#home .el-t ul{margin:6px 0 2px;padding-left:18px}#home .el-t li{margin:3px 0}
+#home .el-g{flex:none;width:220px;height:60px}#home .el-g polyline{fill:none;stroke:var(--rm);stroke-width:2;stroke-linejoin:round;stroke-linecap:round}#home .el-g circle{fill:var(--rm)}
+@media(max-width:899px){#home .elob{flex-wrap:wrap;gap:8px 18px;padding:14px}#home .el-t{flex:1 1 190px}#home .el-g{width:100%;height:56px}}
 #home .strip{display:grid;grid-template-columns:1.2fr 1fr;gap:16px;align-items:start}
 #home .strip .acct{margin:0}
 #home .st{display:flex;flex-wrap:wrap;gap:14px 26px;align-items:center;padding:12px 6px;color:var(--mute)}
@@ -2865,30 +2874,106 @@ function botWhen(t){const d=new Date(t),now=new Date(),hm=d.toLocaleTimeString('
     day=x=>x.toLocaleDateString('sv'),yd=new Date(now-864e5);
   return day(d)===day(now)?`hoy, ${hm}`:day(d)===day(yd)?`ayer, ${hm}`:d.toLocaleDateString('es',{day:'numeric',month:'short',year:d.getFullYear()===now.getFullYear()?undefined:'numeric'})+`, ${hm}`}
 function botHistBtn(){const n=botGames().length;return n?`<button class="gh" data-c="bhist" title="Revisa las partidas que jugaste con el entrenador">📜 Mis partidas (${n})</button>`:''}
-// 📈 Tu nivel: se calcula con tus últimas partidas contra el entrenador (resultado + cuánto pierdes por jugada)
-// y te sugiere el rival que más te hace mejorar: un poco más fuerte que tú
+// 🎯 Elo estimado: una sola cifra que junta todo lo que se sabe de ti, en la escala de Chess.com.
+// Para cada Elo posible (100 a 2800) se mira qué tan bien explica: tus resultados contra cada rival, cuánto pierdes por jugada,
+// tus errores graves, tu rating real y tus puzzles. Lo reciente pesa más. Las tablas salen de 1.900 partidas de Lichess.
+// [Elo, pérdida típica por jugada en una partida, % de jugadas que son error grave]
+const NIVT=[[100,108,12],[150,103,11.2],[300,88,9.7],[475,84,8],[650,71,6.7],[860,65,5.9],[1100,62,5.5],[1350,55,4.7],[1600,50,4.4],[1860,48,4],[2150,44,3.5],[2400,38,2.8],[2800,26,1.2]];
+const LI2CC=[[400,100],[600,200],[800,400],[1000,550],[1200,750],[1400,980],[1600,1230],[1800,1470],[2000,1720],[2200,2000],[2400,2300],[2800,2800]];
+const lerpT=(T,x,k=1)=>{if(x<=T[0][0])return T[0][k];for(let i=1;i<T.length;i++)if(x<=T[i][0]){const a=T[i-1],b=T[i];return a[k]+(b[k]-a[k])*(x-a[0])/(b[0]-a[0])}return T[T.length-1][k]};
+const li2cc=r=>Math.round(lerpT(LI2CC,r));
+const NIVG=[];for(let e=100;e<=2800;e+=25)NIVG.push([e,Math.log(lerpT(NIVT,e)),lerpT(NIVT,e,2)/100]);
+const TCSD={rapid:80,classical:80,blitz:140,bullet:240,daily:240,correspondence:260};
+const nivOk=r=>r&&r.elo&&r.elo<3200&&['win','lose','draw'].includes(r.res)&&r.sans&&r.sans.length>=14
+  &&!(r.o&&(r.o.variant==='koth'||r.o.variant==='3check'))&&(r.fen0===new Chess().fen()||(r.o&&r.o.variant==='c960'));
+// D: {bot, real:[{t,r,n,tc,li}], pz:[{t,r,n}], an:[{t,e}]}; hasta: solo cuenta lo que pasó antes de esa fecha
+function eloCalc(D,hasta){const T=hasta||Infinity,B=D.bot.filter(r=>r.t<=T).slice(0,40),A=D.an.filter(x=>x.t<=T).slice(0,12);
+  // de cada tipo de partida (rápida, blitz…) vale el último rating que tenías en esa fecha
+  const RL={};for(const x of D.real)if(x.t<=T){const k=(x.li?'li':'cc')+x.tc,o=RL[k];RL[k]={...x,n:x.n+(o?o.n:0)}}
+  const R=Object.values(RL).filter(x=>x.n>=3),pz=D.pz.filter(x=>x.t<=T).pop();
+  if(B.length<3&&!R.length)return {need:3-B.length};
+  const last=Math.max(0,...B.map(r=>r.t),...R.map(r=>r.t),...A.map(r=>r.t)),old=t=>Math.pow(.5,Math.max(0,last-t)/(60*864e5));
+  const L=NIVG.map(([e])=>-((e-700)**2)/(2*700**2)),norm=(m,sd)=>NIVG.forEach(([e],i)=>{L[i]-=(e-m)**2/(2*sd*sd)});
+  B.forEach((r,k)=>{const w=Math.pow(.93,k)*old(r.t),hp=(r.hints||0)*.5+(r.tried||[]).length*.7,
+      wr=.8*w/(r.res==='lose'?1:1+hp),nm=r.nm||0,wq=r.acpl!=null&&nm>=6?.7*w*Math.min(1,nm/20)*Math.max(.2,1-1.5*(r.hints||0)/nm):0,q=Math.log(Math.max(3,r.acpl||0)),bl=(r.cnt||{}).blun||0;
+    NIVG.forEach(([e,la,lb],i)=>{const p=1/(1+Math.pow(10,(r.elo-e)/500));L[i]+=wr*(r.res==='win'?Math.log(p):r.res==='lose'?Math.log(1-p):(Math.log(p)+Math.log(1-p))/2)-wq*((q-la)**2/(2*.62*.62)-.6*(bl*Math.log(lb)-lb*nm))})});
+  // el rating real es lo más fiable, sobre todo en partidas largas y con muchas partidas
+  for(const x of R)norm(x.li?li2cc(x.r):x.r,((TCSD[x.tc]||200)+200/Math.sqrt(x.n)+(x.li?60:0))/Math.sqrt(old(x.t)));
+  // la precisión de una sola partida dice poco, y en un puzzle ya sabes que hay algo que encontrar: pesan poco
+  A.forEach((x,k)=>norm(x.e,800/Math.sqrt(Math.pow(.9,k)*old(x.t))));
+  if(pz&&pz.n>=20)norm(li2cc(pz.r-250),500);
+  const mx=Math.max(...L),P=L.map(x=>Math.exp(x-mx)),S=P.reduce((a,b)=>a+b,0),m=NIVG.reduce((a,[e],i)=>a+e*P[i],0)/S,sd=Math.sqrt(NIVG.reduce((a,[e],i)=>a+(e-m)**2*P[i],0)/S);
+  // techo 1: con los errores graves que cometes no puedes tener un Elo donde casi nadie falla tanto
+  let est=m,techo=null;const Q=B.filter(r=>(r.nm||0)>=6).slice(0,12),nq=Q.reduce((a,r)=>a+r.nm,0),bl=Q.reduce((a,r)=>a+((r.cnt||{}).blun||0),0);
+  if(Q.length>=3){let c=Math.max(100,...R.map(x=>x.li?li2cc(x.r):x.r));for(const [e,,b] of NIVG)if(bl/nq<=b+2.2*Math.sqrt(1.6*b/nq))c=Math.max(c,e);if(c<est){est=c+(est-c)*Math.exp((c-est)/150);techo='err'}}
+  // techo 2: nunca muy por encima de lo mejor que has demostrado: 125 puntos con una sola victoria, hasta 300 con ocho
+  // (una victoria con pistas o rebobinando demuestra menos)
+  const win=B.filter(r=>r.res!=='lose').map(r=>r.elo-Math.min(300,80*((r.hints||0)+(r.tried||[]).length))),real=R.map(x=>x.li?li2cc(x.r):x.r),
+    top=Math.max(0,...win,...real),cap=top?Math.max(...real.map(x=>x+300),...win.map(e=>e+Math.min(300,100+25*win.filter(x=>x>=e).length))):Math.max(...B.map(r=>r.elo));
+  if(cap<est){est=cap;techo='top'}
+  est=Math.max(100,Math.round(est/5)*5);const h=Math.max(40,sd);
+  return {est,lo:Math.max(100,Math.round((est-h)/25)*25),hi:Math.round((est+h)/25)*25,sd,last,techo,top,nBot:B.length,R,pz:pz&&pz.n>=20?pz:null,nAn:A.length,blg:Q.length>=3?bl/Q.length:null}}
+// rating real por día: LS 'ratingReal' {'cc|usuario|rapid':{'2026-12-21':[rating al final del día, partidas]}}
+function ratSave(list){try{const o=LS.get('ratingReal',{}),n={};
+  for(const g of [...list].sort((a,b)=>a.t-b.t)){if(!(+g.r>0)||!g.t)continue;const k=`${g.li?'li':'cc'}|${g.u}|${g.tc||'?'}`,d=new Date(g.t*1000).toLocaleDateString('sv'),K=n[k]=n[k]||{};K[d]=[+g.r,(K[d]?K[d][1]:0)+1]}
+  for(const k in n){const K=o[k]=o[k]||{};for(const d in n[k])if(!K[d]||n[k][d][1]>=K[d][1])K[d]=n[k][d];for(const d of Object.keys(K).sort().slice(0,-150))delete K[d]}
+  const a=JSON.stringify(o);if(a!==localStorage.getItem('ratingReal')){localStorage.setItem('ratingReal',a);return true}}catch(e){}return false}
+// partidas de la lista de Chess.com / Lichess, solo las de tus propias cuentas
+function ratGames(list){const PF=LS.get('perfiles',{})||{};return ratSave(list.map(g=>{const li=/lichess\.org/i.test(g.url||''),u=String(PF[li?'li':'cc']||'').toLowerCase(),
+    P=u&&[g.white,g.black].find(p=>String(p.username).toLowerCase()===u);return P?{li,u,t:g.end_time,r:P.rating,tc:g.time_class}:{}}))}
+function ratTodas(){const T=LS.get('todas',null),PF=LS.get('perfiles',{})||{};if(!T||!T.g)return;
+  ratSave(Object.entries(T.g).map(([k,g])=>{const li=k.startsWith('li'),u=String(PF[li?'li':'cc']||'').toLowerCase();return u?{li,u,t:g.t,r:g.me,tc:g.tc}:{}}))}
+function eloData(){const PF=LS.get('perfiles',{})||{},day=d=>new Date(d+'T23:59:59').getTime(),byT=(a,b)=>a.t-b.t;
+  if(!localStorage.getItem('ratingReal')){ratTodas();const c=LS.get('listaPartidas',null);if(c&&Array.isArray(c.g))ratGames(c.g)}
+  const real=[];for(const [k,K] of Object.entries(LS.get('ratingReal',{}))){const [s,u,tc]=k.split('|');if(String(PF[s]||'').toLowerCase()!==u)continue;
+    for(const d in K)real.push({t:Math.min(Date.now(),day(d)),r:K[d][0],n:K[d][1],tc,li:s==='li'})}
+  const h=Object.entries(LS.get('lprH',{})).map(([d,x])=>({t:Math.min(Date.now(),day(d)),r:x[0],n:x[1]})).sort(byT),nd=LS.get('lpdone',[]).length,
+    pz=h.length?h:nd&&LS.get('lpr',0)?[{t:0,r:LS.get('lpr',0),n:nd}]:[];
+  const an=Object.entries(LS.get('historial',{})).filter(([k,x])=>x&&x.elo&&x.date&&!/YoRival|Rival (Elo \d+|Stockfish.*)Yo$|YoStockfish|Stockfish.*Yo$/.test(k)).map(([k,x])=>({t:Math.min(Date.now(),day(x.date)),e:x.src==='Lichess'?li2cc(x.elo):x.elo})).sort((a,b)=>b.t-a.t);
+  return {bot:botGames().filter(nivOk).sort((a,b)=>b.t-a.t),real:real.sort(byT),pz,an}}
+// tu Elo de hoy, cuánto cambió y su recorrido. No se guarda: se rehace siempre desde tus partidas, igual en todos tus equipos
+let ELOC=null;
+function eloEstimado(){const sig=['partidasBot','ratingReal','lprH','perfiles','historial','listaPartidas'].map(k=>{const v=localStorage.getItem(k)||'';return v.length+v.slice(0,60)+v.slice(-60)}).join('~')+new Date().toDateString();
+  if(ELOC&&ELOC.sig===sig)return ELOC.v;
+  const D=eloData(),N=eloCalc(D);
+  if(!N.need){const now=Date.now(),W=7*864e5,b=D.bot[0];
+    const days=[...new Set([...D.bot,...D.real].map(x=>x.t).filter(t=>t>now-90*864e5).sort((a,b)=>a-b))],pts=[];
+    for(const t of days){const x=eloCalc(D,t);if(!x.need)pts.push({t,e:x.est})}
+    if(!pts.length||pts[pts.length-1].e!==N.est)pts.push({t:now,e:N.est});N.pts=pts.length>40?pts.filter((p,i)=>i%Math.ceil(pts.length/40)===0||i===pts.length-1):pts;
+    const wk=eloCalc(D,now-W);if(!wk.need){N.d=N.est-wk.est;N.dq='esta semana'}else if(pts.length>1){N.d=N.est-pts[0].e;N.dq='desde que empezaste'}
+    // lo que movió la última partida con el entrenador
+    if(b&&b.t>=N.last-864e5){const y=eloCalc({...D,bot:D.bot.slice(1)});if(!y.need)N.ult={d:N.est-y.est,r:b}}}
+  ELOC={sig,v:N};return N}
+window.eloEstimado=eloEstimado;
+const eloFlecha=d=>`<svg class="eldi" viewBox="0 0 12 12" aria-hidden="true"><path d="${d>0?'M6 2l5 8H1z':d<0?'M6 10L1 2h10z':'M1 5h10v2H1z'}"/></svg>`;
+// tarjeta del inicio
+function eloBox(){const N=eloEstimado(),n1=x=>String(Math.round(x*10)/10).replace('.',',');
+  if(N.need)return `<div class="elob"><div class="el-n"><small>Tu Elo estimado</small><b>?</b></div><div class="el-t"><p>Juega ${plur(N.need,'partida','partidas')} más con el entrenador (de al menos 7 jugadas) o agrega tu cuenta de Chess.com o Lichess, y te digo en qué Elo estás.</p></div></div>`;
+  const d=N.d,cls=d>0?'up':d<0?'dn':'eq',tr=d==null?'':`<p class="el-d ${cls}">${eloFlecha(d)} <b>${d>0?`Subiste ${d}`:d<0?`Bajaste ${-d}`:'Sigues igual'}</b> ${d?N.dq:N.dq==='esta semana'?'que hace una semana':''}</p>`;
+  const u=N.ult,c=u&&u.r.cnt||{},eb=c.blun||0,ut=u?`<p class="el-u">Última partida: <b class="${u.d>0?'up':u.d<0?'dn':''}">${u.d>0?'+':u.d<0?'−':''}${Math.abs(u.d)}</b> · ${u.r.res==='win'?'ganaste':u.r.res==='lose'?'perdiste':'empataste'} contra ${eloTxt(u.r.elo)}, ${eb?plur(eb,'error grave','errores graves'):'sin errores graves'}</p>`:'';
+  let g='';if(N.pts.length>=3){const X=N.pts,lo=Math.min(...X.map(p=>p.e)),hi=Math.max(...X.map(p=>p.e)),mid=(lo+hi)/2,sp=Math.max(80,hi-lo),xy=X.map((p,i)=>[4+i*212/(X.length-1),30-(p.e-mid)/sp*44]);
+    g=`<svg class="el-g" viewBox="0 0 220 60" role="img" aria-label="Tu Elo estimado: de ${X[0].e} a ${N.est}"><title>De ${X[0].e} a ${N.est}</title><polyline points="${xy.map(p=>p.map(v=>v.toFixed(1)).join()).join(' ')}"/><circle cx="${xy[xy.length-1][0]}" cy="${xy[xy.length-1][1].toFixed(1)}" r="3.5"/></svg>`}
+  const TC={rapid:'rápidas',blitz:'blitz',bullet:'bala',daily:'por correspondencia',classical:'clásicas',correspondence:'por correspondencia'},li=[];
+  for(const x of N.R)li.push(`<b>Tu rating real:</b> ${x.r} en ${x.li?'Lichess':'Chess.com'} (${TC[x.tc]||esc(x.tc)})${x.li?`, que en Chess.com serían unos ${li2cc(x.r)}`:''}. Es lo que más pesa.`);
+  if(N.nBot)li.push(`<b>Entrenador:</b> ${plur(N.nBot,'partida','partidas')}. Cuenta contra quién ganas o pierdes y cuánto pierdes en cada jugada. Si usas pistas o rebobinas, la victoria vale menos.`);
+  if(N.blg!=null)li.push(`<b>Errores graves:</b> ${n1(N.blg)} por partida.${N.techo==='err'?' Ahora mismo son lo que te frena: con menos errores, tu Elo sube.':' Si cometes muchos, tu Elo no puede subir aunque ganes.'}`);
+  if(N.techo==='top')li.push(`<b>Límite:</b> ${N.top?`no te pongo muy por encima de lo mejor que has demostrado hasta ahora (${N.top}). Gana a un rival más fuerte, sin ayudas, y sube.`:'todavía no le has ganado a nadie; en cuanto ganes una, sube.'}`);
+  if(N.nAn)li.push(`<b>Partidas analizadas:</b> ${N.nAn}. Pesan poco, porque la precisión de una partida cambia mucho.`);
+  if(N.pz)li.push(`<b>Puzzles:</b> nivel ${N.pz.r}. Pesan poco, porque en un puzzle ya sabes que hay algo que encontrar.`);
+  return `<div class="elob"><div class="el-n"><small>Tu Elo estimado</small><b>${N.est}</b><span title="Lo más probable es que estés en este rango">entre ${N.lo} y ${N.hi}</span></div><div class="el-t">${tr}${ut}<details><summary>¿Cómo se calcula?</summary><ul>${li.map(x=>`<li>${x}</li>`).join('')}<li>Lo reciente pesa más. Usa la escala de Chess.com y es una estimación, no un rating oficial.</li></ul></details></div>${g}</div>`}
+window.eloBox=eloBox;
+// 📈 Rival sugerido: un poco más fuerte que tu Elo estimado, según tus últimas partidas con el entrenador
 const NIV_MIN=3;
 function nivelJugador(){
-  const START=new Chess().fen(),ok=r=>r&&r.elo&&r.elo<3200&&['win','lose','draw'].includes(r.res)&&r.sans&&r.sans.length>=14
-    &&!(r.o&&(r.o.variant==='koth'||r.o.variant==='3check'))&&(r.fen0===START||(r.o&&r.o.variant==='c960'));
-  const L=botGames().filter(ok).slice(0,10);
+  const L=botGames().filter(nivOk).slice(0,10);
   if(L.length<NIV_MIN)return {need:NIV_MIN-L.length,n:L.length};
-  // cuánto pierdes de media por jugada → Elo aproximado (≈100 → 1000, ≈65 → 1500, ≈40 → 2000)
-  const accElo=a=>Math.max(100,Math.min(2800,3100*Math.exp(-0.011*a)));
-  let sw=0,se=0;
-  L.forEach((r,k)=>{const help=Math.min(250,(r.hints||0)*30+(r.tried||[]).length*40);
-    const res=r.elo+(r.res==='win'?250-help:r.res==='draw'?-Math.min(help,150):-250);
-    const e=r.acpl!=null&&(r.nm||0)>=6?(res+accElo(r.acpl))/2:res,w=Math.pow(.85,k);sw+=w;se+=w*e});
-  // nunca más de 300 por encima del rival más fuerte al que le ganaste o empataste (lo que no has demostrado, no cuenta)
-  const top=Math.max(...L.map(r=>r.res==='lose'?0:r.elo)),cap=top?top+300:Math.max(...L.map(r=>r.elo));
-  let est=Math.max(100,Math.min(cap,Math.round(se/sw/50)*50)),cur=L[0].elo,EL=ELOS.filter(e=>e<3200);
+  const est=eloEstimado().est,cur=L[0].elo,EL=ELOS.filter(e=>e<3200);
   const snap=x=>EL.reduce((a,e)=>Math.abs(e-x)<Math.abs(a-x)?e:a,EL[0]);
   let sug=snap(Math.max(cur-300,Math.min(cur+200,est+100))); // se sube de a poco
   // lo que pasó contra tu rival de ahora manda: si le ganas las últimas 3 subes, si pierdes las 3 bajas
   const vsCur=L.filter(r=>r.elo===cur).slice(0,3),allW=vsCur.length===3&&vsCur.every(r=>r.res==='win'),allL=vsCur.length===3&&vsCur.every(r=>r.res==='lose');
   const vs5=L.filter(r=>r.elo===cur).slice(0,5),w5=vs5.filter(r=>r.res==='win').length,l5=vs5.filter(r=>r.res==='lose').length;
   if(sug>cur&&w5<=l5)sug=cur;if(sug<cur&&w5>l5)sug=cur; // no te sube si le pierdes más de lo que le ganas (ni te baja si le ganas)
-  if(l5>w5&&est>cur)est=cur;
   if(allW&&sug<=cur)sug=EL.find(e=>e>cur)||cur;
   if(allL&&sug>=cur)sug=[...EL].reverse().find(e=>e<cur)||cur;
   const R5=L.slice(0,5),W=R5.filter(r=>r.res==='win').length,P=R5.filter(r=>r.res==='lose').length,D=R5.length-W-P,
@@ -3770,8 +3855,8 @@ function weekly(H){
   return h+'</div>';
 }
 // exportar / importar los datos guardados en este navegador
-const SAVE_KEYS=['historial','puzzles','miPerfil','perfiles','site','tema','tabColor','piezas','jerga','mute','tablero','pinL','pinR','repertorio','finales','partidasBot','apFav','logros','logrosVistos','brillantes','racha','lpr','rushBest','pdia','camino','duelo','bots','tacticas','habilidades'];
-const PROG_KEYS=['racha','lpr','rushBest','pdia','camino','duelo','bots','tacticas','finales'];
+const SAVE_KEYS=['historial','puzzles','miPerfil','perfiles','site','tema','tabColor','piezas','jerga','mute','tablero','pinL','pinR','repertorio','finales','partidasBot','apFav','logros','logrosVistos','brillantes','racha','lpr','lprH','ratingReal','rushBest','pdia','camino','duelo','bots','tacticas','habilidades'];
+const PROG_KEYS=['racha','lpr','lprH','ratingReal','rushBest','pdia','camino','duelo','bots','tacticas','finales'];
 // une dos avances quedándose siempre con lo mejor de cada uno, para no perder nada
 function mergeBest(a,b){if(a==null)return b;if(b==null)return a;if(typeof a==='number'&&typeof b==='number')return Math.max(a,b);if(typeof a==='boolean')return a||b;
   if(typeof a==='object'&&typeof b==='object'&&!Array.isArray(a)){const o={...a};for(const k in b)o[k]=mergeBest(a[k],b[k]);return o}return a}
@@ -3836,7 +3921,7 @@ async function importAll(onProg){const PF=LS.get('perfiles',{})||{},raw0=(localS
         T.g[g.url]={t:g.end_time,c,r:P.result==='win'?'v':DRAWS.includes(P.result)?'t':'d',op:openingOfPgn(g.pgn),tc:g.time_class||'',e:P.result==='timeout'?'p':(c==='w'?g.black:g.white).result==='timeout'?'g':'',me:P.rating||null,acc:g.accuracies?g.accuracies[c==='w'?'white':'black']:null,mv:pgnMoves(g.pgn)}}
       if(!cur&&!T.done.includes(url))T.done.push(url);LS.set('todas',T)}}
   }
-  LS.set('todas',T);return Object.keys(T.g).length}
+  LS.set('todas',T);ratTodas();return Object.keys(T.g).length}
 function allGamesHtml(){const T=LS.get('todas',null),H=Object.values(LS.get('historial',{}));
   const btn=`<div class="row"><button type="button" class="pri" data-io="all">📥 ${T?'Actualizar':'Importar'} todas mis partidas</button><span class="msg" id="allmsg">${T?'':'Trae todas tus partidas de Chess.com o Lichess (solo resultados, sin analizarlas) para ver tendencias.'}</span></div>`;
   if(!T||!Object.keys(T.g).length)return '<h3>Todas mis partidas</h3>'+btn;
@@ -4155,7 +4240,7 @@ async function search(u,quiet,s=site){
     for(const g of list)if(!seenUrls.has(g.url)){if(!first)newUrls.add(g.url);seenUrls.add(g.url)}
     games=list;
     if(!games.length){m.textContent='No hay partidas recientes para ese usuario.';$('games').innerHTML='';return}
-    if(searchedSite==='both'||PERF[searchedSite]===u)LS.set('listaPartidas',{u,s:searchedSite,g:games});
+    if(searchedSite==='both'||PERF[searchedSite]===u){LS.set('listaPartidas',{u,s:searchedSite,g:games});ratGames(games)}
     showGames(u);try{autoQueue()}catch(e){}
   }catch(err){if(!quiet||btn){m.classList.add('err');
     m.textContent=err instanceof TypeError?`No pude conectar con ${SITE[searchedSite]}. Revisa tu conexión, o usa la pestaña "Pegar PGN".`:err.message}}
@@ -4266,7 +4351,7 @@ function lpNext(pre){const t=lpTema,ts=t?t.split(','):[],p=lpPick(x=>!t||ts.some
   lpSay(`${typeof pre==='string'&&pre?`${pre}<br>`:''}${LPG&&GRUPOS[LPG]?`<span class="line">${GRUPOS[LPG].i} Entrenando: ${GRUPOS[LPG].n.toLowerCase()}</span><br>`:''}${T?`<span class="line">${T[1]} ${T[0]}: ${T[2]}</span><br>`:''}Juegan ${st.lp.me==='w'?'blancas':'negras'}. Encuentra la mejor jugada. <span class="line">Puzzle de ${p[3]} puntos</span>`,lpBtns())}
 const lpBtns=()=>`<button data-c="lphint">Pista</button><button data-c="lpsol">Solución</button><button data-c="${LPG?'zmenu':'ttemas'}">Cambiar tema</button>`;
 function lpResult(st,ok){const L=st.lp,p=L.p,done=LS.get('lpdone',[]);if(!done.includes(p[0])){done.push(p[0]);LS.set('lpdone',done.slice(-1500))}
-  if(L.mode==='tema'){const r=lpRating(),E=1/(1+Math.pow(10,(p[3]-r)/400)),nr=Math.max(100,Math.round(r+24*((ok?1:0)-E)));LS.set('lpr',nr);return nr-r}return 0}
+  if(L.mode==='tema'){const r=lpRating(),E=1/(1+Math.pow(10,(p[3]-r)/400)),nr=Math.max(100,Math.round(r+24*((ok?1:0)-E)));LS.set('lpr',nr);const H=LS.get('lprH',{});H[new Date().toLocaleDateString('sv')]=[nr,LS.get('lpdone',[]).length];LS.set('lprH',H);return nr-r}return 0}
 function lpMove(from,to){
   const st=trySt,L=st.lp;if(st.busy)return;
   const g=new Chess(st.fen),mv=g.move({from,to,promotion:'q'});if(!mv){st.sel=null;view.marks={};draw();return}
@@ -5825,9 +5910,9 @@ function fillHome(){
   const revBt=g0?'<button type="button" class="pri" data-h="rev">Revisar esta partida</button><button type="button" class="lnk" data-h="otra">Elegir otra partida</button>':loaded?'<button type="button" class="pri" data-h="rev2">Revisar esta partida</button><button type="button" class="lnk" data-h="otra">Elegir otra partida</button>':'<button type="button" class="pri" data-h="empezar">Empezar</button>';
   const due=dueN(),nBot=(J('partidasBot',[])||[]).length||0;
   HM.innerHTML=`<div class="hero"><button type="button" class="x" data-h="close" title="Tablero vacío, sin ninguna partida cargada"><span class="xt">Ir al tablero vacío</span>${sv(IC.x)}</button>${crown}<h1>Jaque y Mate</h1><p>${me?'Hola, '+esc(me)+'. ':'¡Hola! '}¿Qué hacemos hoy?</p><span class="hver" title="Versión de la app">${esc((document.getElementById('ver')||{}).textContent||'')}</span></div>
-  <div class="wrap"><div class="tri">
+  <div class="wrap">${(()=>{try{return window.eloBox?window.eloBox():''}catch(e){return ''}})()}<div class="tri">
    <div class="t on"><span class="i">${sv(IC.rev)}</span><h3>Revisar mi partida</h3>${revBody}<span class="sp"></span>${revBt}</div>
-   <div class="t"><span class="i">${sv(IC.play)}</span><h3>Jugar con entrenador</h3><p>Contra la máquina a tu nivel. Te aviso al momento si una jugada es mala.</p>${(()=>{try{const N=window.nivelJugador&&window.nivelJugador();return N&&!N.need?`<p class="hniv">📈 Tu nivel: <b>~${N.est}</b> · Rival sugerido: <b>Elo ${N.sug}</b></p>`:''}catch(e){return ''}})()}<span class="sp"></span>${live?'<button type="button" class="pri" data-h="seguir">Seguir mi partida a medias</button><button type="button" class="lnk" data-h="jugar">Empezar una nueva</button>':'<button type="button" class="pri2" data-h="jugar">Jugar</button>'}${nBot?`<button type="button" class="lnk" data-h="bhist">📜 Mis partidas anteriores (${nBot})</button>`:''}</div>
+   <div class="t"><span class="i">${sv(IC.play)}</span><h3>Jugar con entrenador</h3><p>Contra la máquina a tu nivel. Te aviso al momento si una jugada es mala.</p>${(()=>{try{const N=window.nivelJugador&&window.nivelJugador();return N&&!N.need?`<p class="hniv">📈 Rival sugerido: <b>Elo ${N.sug}</b></p>`:''}catch(e){return ''}})()}<span class="sp"></span>${live?'<button type="button" class="pri" data-h="seguir">Seguir mi partida a medias</button><button type="button" class="lnk" data-h="jugar">Empezar una nueva</button>':'<button type="button" class="pri2" data-h="jugar">Jugar</button>'}${nBot?`<button type="button" class="lnk" data-h="bhist">📜 Mis partidas anteriores (${nBot})</button>`:''}</div>
    <div class="t"><span class="i">${sv(IC.puz)}</span><h3>Practicar</h3><p>Ejercicios hechos con tus propios errores.</p><div class="lk"><button type="button" data-h="puzzles">Puzzles${due?` <small>· ${due} para hoy</small>`:''}</button><button type="button" data-h="entrenar">Entrenamiento diario</button><button type="button" data-h="finales">Finales</button><button type="button" data-h="aperturas">Aperturas</button><button type="button" data-h="maestros">Maestros</button></div></div>
   </div>
   ${window.cuentaBox?window.cuentaBox():''}
@@ -6139,7 +6224,7 @@ const ESPECIAL={
   rushBest:(b,l,r)=>Math.max(l||0,r||0),lpdone:(b,l,r)=>junta(b,l,r).slice(-1500),
   partidasBot:(b,l,r)=>junta(b,l,r).sort((x,y)=>(y.t||0)-(x.t||0)).slice(0,60)};
 const SUMA=/^(duelo|habilidades)$/;
-const PROG=/^(historial|puzzles|partidasBot|repertorio|finales|todas|variantes|notas|brillantes|racha|diario|pdia|camino|duelo|bots|tacticas|habilidades|logros|logrosVistos|lpdone|apFav|maestros|perfiles|estadoP|rebobinados|gfav)$/;
+const PROG=/^(historial|puzzles|partidasBot|repertorio|finales|todas|variantes|notas|brillantes|racha|diario|pdia|camino|duelo|bots|tacticas|habilidades|logros|logrosVistos|lpdone|apFav|maestros|perfiles|estadoP|rebobinados|gfav|lprH|ratingReal)$/;
 // cada clave de localStorage llega como texto; devuelve el texto que debe quedar
 function juntaClave(k,b,l,r){
   if(l===r&&(b===undefined||!SUMA.test(k))||r===b&&l!==undefined)return l;
