@@ -5344,7 +5344,7 @@ function step(now){raf=0;if(!active)return;const dt=Math.min(.05,(now-(lastT||no
 function eyes(o,t,dt){const E=o.eyes;E.bt+=dt;let open=1;if(E.bt>E.blink){const u=(E.bt-E.blink)/.16;open=Math.abs(1-2*Math.min(1,u))*.92+.08;if(u>=1){E.bt=0;E.blink=1.5+Math.random()*4}}
   const sur=o===held||o.sel>.5;let lx=Math.sin(t*.7+o.ph)*.022,lz=Math.sin(t*.43+o.ph*2)*.012;
   if(held&&held!==o){const dx=held.pos.x-o.pos.x,dy=held.pos.y-o.pos.y,l=Math.hypot(dx,dy)||1;lx=dx/l*.026;lz=dy/l*.014+.008}
-  for(const L of E.L){L.e.scale.set(sur?1.3:1,1,(sur?1.3:1)*open);L.pu.position.set(lx,0,lz);L.pu.scale.setScalar(sur?.62:1)}}
+  const s=sur?1.3:1,ps=sur?.7:1;for(const L of E.L){L.e.scale.set(s,s,s*open);L.pu.position.set(lx,0,lz);L.pu.scale.set(ps,1,ps)}}
 function kick(){if(!raf&&active)raf=requestAnimationFrame(step)}
 // la cámara copia la transformación CSS del tablero (perspective + translateY(-3%) + rotateX(36°) + scale)
 function layout(){const W=board.clientWidth;if(!W||!R)return;const m=.25,sz=Math.round(W*(1+2*m));
