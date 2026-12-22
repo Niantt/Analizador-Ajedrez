@@ -5867,7 +5867,7 @@ function onAplica(G,S){const O=G.online;if(game!==G||G.over||S.rev<O.rev)return;
   let mia=true;
   if(us.length<cur.length||cur.some((u,i)=>u!==us[i]))onRehace(G,us);
   else for(const u of us.slice(cur.length)){const c=G.fen.split(' ')[1];if(!onJuega(G,u)){onRehace(G,us);break}if(c!==G.color)mia=false}
-  O.pend='';O.S=S;O.fuera=S.rivalHace!=null&&S.rivalHace>100000;
+  O.pend='';O.S=S;O.fuera=S.rivalHace!=null&&S.rivalHace>130000;
   if(G.clk){const C=G.clk,L=S.relojes?S.relojes.split(' '):[],b=G.opts.tc.b*1000;C.sn=[[b,b]];L.forEach((x,i)=>{const y=C.sn[i].slice();y[i%2]=+x*100;C.sn.push(y)});onReloj(C,S.w,S.b)}
   if(!S.activa){onFin(G,S);return}
   if(!mia){O.vi=performance.now();if(document.hidden)onTitulo('Te toca');runPremove(G)}
@@ -5900,13 +5900,14 @@ async function onMueve(G,from,to){const O=G.online;if(G.over||O.pend||G.fen.spli
   if(G.clk){onTic(G);const C=G.clk,c=G.color;onReloj(C,C.w+(c==='w'&&n>=2?C.i:0),C.b+(c==='b'&&n>=2?C.i:0));if(C[c]>clkLow(G)*1.5)C.av[c]=0}
   O.pend=u;O.rinde=false;onJuega(G,u);if(G.clk&&n>=1)G.clk.at=performance.now();onDi(G);
   // aunque salgas de la partida, la jugada se sigue mandando hasta que llegue
-  for(let k=0;;k++){try{const S=await cuentaApi('partida-mover',{id:O.id,n,jugada:u,uso});O.pend='';onAplica(G,S);return}
+  for(let k=0;;k++){try{const S=await cuentaApi('partida-mover',{id:O.id,n,jugada:u,uso});O.pend='';onAplica(G,S);if(O.desp)O.desp();return}
     catch(e){if(e.message==='red'||e.message==='servidor'){if(game===G&&k)onDi(G,'Sin conexión. Vuelvo a mandar tu jugada…');await onEspera(Math.min(10000,1000*1.5**k));continue}
       O.pend='';O.rev=0;try{onAplica(G,await cuentaApi('partida-ver',{id:O.id}))}catch(x){onErr(x)}return}}}
 async function onBucle(G){const O=G.online;let mal=0;
   while(game===G&&!G.over){
     if(document.hidden&&!G.clk&&OCULTA&&Date.now()-OCULTA>300000){await onEspera(2000);continue} // sin tiempo y con la pestaña olvidada: no gastar
-    try{const S=await cuentaApi('partida-ver',{id:O.id,rev:O.rev});mal=0;onAplica(G,S)}
+    // al llegar mi jugada (desp) se pide de nuevo al momento: así el servidor pasa a mirar seguido, porque le toca al rival
+    try{const S=await Promise.race([cuentaApi('partida-ver',{id:O.id,rev:O.rev}),new Promise(k=>{O.desp=k})]);mal=0;if(S)onAplica(G,S)}
     catch(e){if(game!==G)break;if(e.message==='no-hay-partida'||e.message==='sin-sesion'){onErr(e);break}
       if(++mal>1&&!O.pend)onDi(G,'Sin conexión. Intento volver…');await onEspera(Math.min(15000,1000*2**mal))}}
   AVF='';avBucle()}
