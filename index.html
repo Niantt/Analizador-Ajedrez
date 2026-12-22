@@ -993,6 +993,7 @@ body.rail #amigos{left:76px}
 #amigos .amr .jg{min-height:36px;padding:0 8px;font-size:14px}
 #amigos .amr .lgb{min-height:36px;padding:0 2px;display:inline-flex;align-items:center;justify-content:flex-end;gap:5px;background:none;border-color:transparent;box-shadow:none;color:inherit;font-weight:700}
 .amr .lgb::after{content:"";width:7px;height:7px;border:solid currentColor;border-width:0 2px 2px 0;transform:translateY(-2px) rotate(45deg);opacity:.6}.amr .lgb[aria-expanded=true]::after{transform:translateY(2px) rotate(225deg)}
+.amv2{display:flex;align-items:center;justify-content:space-between;gap:8px;padding:0 8px 7px 28px;font-size:13px;line-height:1.3;color:var(--mute)}.amv2 b{color:var(--ink);font-variant-numeric:tabular-nums}.amv2 .g{color:var(--ok,#3fa45b)}.amv2 .p{color:var(--bad,#e5534b)}#amigos .amv2 button{min-height:30px;flex:none}
 .amd{border-top:1px solid var(--line);padding:10px 12px 12px}.amd ul{list-style:none;margin:0 0 10px;padding:0;display:flex;flex-wrap:wrap;gap:6px}
 .amd li{display:inline-flex;align-items:center;gap:6px;border:1px solid var(--line);border-radius:min(var(--rb),16px);padding:3px 10px 3px 6px;font-size:14px}.amd li .ti{width:20px;height:20px;--ic:var(--rm);--ib:var(--card)}
 .ams{display:flex;align-items:center;gap:8px;flex-wrap:wrap;border:1px solid var(--line);border-radius:min(var(--rc),12px);padding:6px 8px;margin:0 0 6px}.ams b{flex:1 1 90px;min-width:0;overflow:hidden;text-overflow:ellipsis}
@@ -1008,7 +1009,21 @@ body.rail #amigos{left:76px}
 @media(max-width:899px){#mkbar{display:flex;gap:8px}#mkbar button{flex:1 1 auto;white-space:nowrap}#mkami{display:inline-flex;align-items:center;justify-content:center;gap:6px;min-height:40px;font-size:15px}#mkami .ti{width:20px;height:20px}#mkami i{font:700 12px/18px system-ui,sans-serif;min-width:18px;border-radius:9px;background:var(--acc);color:var(--accfg);padding:0 4px;box-sizing:border-box}#mkami i:empty{display:none}
  #home .amib{padding:12px 14px}#amigos,body.rail #amigos{left:8px;right:8px;top:8px;width:auto;max-height:min(76vh,620px);animation-name:ami-b}#amigos .sbox{border-left:1px solid var(--line);border-radius:var(--rc);box-shadow:0 10px 34px rgba(0,0,0,.5)}}
 @media(prefers-reduced-motion:reduce){#amigos{animation:none}}
-@media(max-width:380px){.amcab .g{visibility:hidden}}
+/* torneos: segunda pestaña del panel de Amigos */
+#amigos .amt{display:grid;grid-template-columns:1fr 1fr;gap:6px;margin:10px 0 0}#amigos .amt button[aria-selected=true]{background:var(--acc);color:var(--accfg);border-color:var(--acc)}
+#amigos .amt i{font:700 12px/18px system-ui,sans-serif;display:inline-block;min-width:18px;border-radius:9px;background:var(--acc);color:var(--accfg);margin-left:6px;box-sizing:border-box;padding:0 4px}#amigos .amt [aria-selected=true] i{background:var(--accfg);color:var(--acc)}
+#amigos .to-av{margin:6px 0 0}#amigos .to-av:empty{display:none}
+#amigos .to-b{display:flex;flex-wrap:wrap;gap:8px;margin:10px 0}#amigos .to-b button{min-height:40px;flex:1 1 auto}
+#amigos .to-n{white-space:normal;overflow-wrap:anywhere;line-height:1.25}#amigos .to-n small{display:flex;align-items:center;gap:6px;color:var(--mute);font-weight:400;font-size:13px}
+#amigos .to-h{font-size:19px;overflow-wrap:anywhere;margin-bottom:0}#amigos .to-h+.sub{margin-top:2px}
+#amigos :is(.to-v,.to-s){background:none!important;border:0!important;box-shadow:none!important;color:var(--rm);text-decoration:underline;text-underline-offset:3px;font-weight:400;padding:0}#amigos .to-b .to-s{color:var(--mute);min-height:36px}
+.amr.to-f{grid-template-columns:18px minmax(0,1fr) 18px 18px 18px 46px}.to-f .e b{font-size:17px}
+#amigos .to-g{display:flex;align-items:center;gap:10px;border:1px solid var(--rm);border-radius:min(var(--rc),12px);padding:8px 12px;margin:8px 0;font-size:16px;background:color-mix(in srgb,var(--rm) 9%,transparent)}.to-g .ti{width:26px;height:26px;flex:none;--ic:var(--rm);--ib:var(--card)}
+#amigos .to-l{display:block;font-size:13px;font-weight:700;color:var(--mute);margin:10px 0 5px}#amigos #to-nom{width:100%;min-height:40px;box-sizing:border-box;font-size:16px}
+#amigos .to-t{display:grid;grid-template-columns:1fr 1fr;gap:6px}#amigos .to-t .on{background:var(--acc);color:var(--accfg);border-color:var(--acc)}
+#amigos .to-q{border:1px solid var(--line);border-radius:min(var(--rc),12px);margin:6px 0;max-height:260px;overflow:auto}#amigos .to-q>*{display:flex;align-items:center;gap:8px;min-height:40px;padding:0 12px;margin:0;font-size:15px}#amigos .to-q>*+*{border-top:1px solid var(--line)}
+#amigos .to-q span:not(.ampt){flex:1;min-width:0;overflow-wrap:anywhere}#amigos .to-q small{color:var(--mute);font-size:13px;flex:none}#amigos .to-q input{width:20px;height:20px;accent-color:var(--acc);flex:none}#amigos .to-q label{cursor:pointer}
+#home .amib .it>.ti{width:24px;height:24px;flex:none;--ic:var(--rm);--ib:var(--card)}
 </style>
 </head>
 <body>
@@ -5970,11 +5985,12 @@ function avAplica(o){const antes=AVI;AVI=o;
 function avPinta(){let c=$('avisos');const L=[];
   if(onYo()&&!onVivo()){
     for(const r of AVI.recibidos){const k='r'+r.nombre+r.fecha;if(AVNO.has(k))continue;const mio=r.color==='r'?'color al azar':r.color==='w'?'juegas con negras':'juegas con blancas';
-      L.push(`<div class="av-c nue" role="alert"><span><b>${esc(r.nombre)}</b> te invita a jugar<small>${onTc(r)} · ${mio}</small></span><span class="av-b"><button type="button" class="pri" data-on="si" data-n="${esc(r.nombre)}">Jugar</button><button type="button" data-on="no" data-n="${esc(r.nombre)}">Ahora no</button></span></div>`)}
+      L.push(`<div class="av-c nue" role="alert"><span><b>${esc(r.nombre)}</b> ${r.torneo?'te llama a jugar':'te invita a jugar'}<small>${r.torneo?esc(r.torneo)+' · ':''}${onTc(r)} · ${mio}</small></span><span class="av-b"><button type="button" class="pri" data-on="si" data-n="${esc(r.nombre)}">Jugar</button><button type="button" data-on="no" data-n="${esc(r.nombre)}">Ahora no</button></span></div>`)}
     for(const r of AVI.enviados){if(!AVESP.has(r.nombre))continue;
       L.push(`<div class="av-c"><span><i class="av-g"></i>Esperando a <b>${esc(r.nombre)}</b><small>${onTc(r)}. Si no tiene la app abierta, la verá al entrar.</small></span><span class="av-b"><button type="button" data-on="cancela" data-n="${esc(r.nombre)}">Cancelar</button></span></div>`)}
     for(const p of AVI.partidas){const k=p.id+p.n+p.activa;if(AVNO.has(k)||!p.activa&&(p.n<2||AVISTA.has(p.id))||p.activa&&!p.teToca&&!p.base&&p.n>=2)continue;
       L.push(`<div class="av-c"><span>${p.activa?`Tu partida con <b>${esc(p.rival)}</b><small>${p.teToca?'Te toca jugar':'Le toca a '+esc(p.rival)} · ${onTc(p)}</small>`:`Terminó tu partida con <b>${esc(p.rival)}</b><small>Mira cómo acabó y analízala</small>`}</span><span class="av-b"><button type="button" class="pri" data-on="abre" data-id="${p.id}">${p.activa?'Seguir':'Ver'}</button><button type="button" class="av-x" data-on="x" data-k="${esc(k)}" aria-label="Cerrar aviso">✕</button></span></div>`)}}
+  if(onYo()&&!onVivo()&&window.torneosAvisos)L.push(...window.torneosAvisos());
   if(!L.length){if(c)c.remove();return}
   if(!c){c=document.createElement('div');c.id='avisos';document.body.append(c)}
   const h=L.join('');if(c.dataset.h!==h){c.dataset.h=h;c.innerHTML=h}}
@@ -5991,9 +6007,10 @@ function retoFuera(l,n){AVI={...AVI,[l]:AVI[l].filter(x=>x.nombre!==n)};avCambia
 // --- invitar
 const ONTC=[[0,0],[1,0],[3,2],[5,0],[10,0],[15,10],[20,0],[30,0],[60,0]];
 function retoCierra(){const m=$('retom');if(m){const a=m._antes;m.remove();if(a&&a.isConnected)a.focus()}}
-async function retoManda(n,base,inc,color){const r=await cuentaApi('reto-crear',{usuario:n,base,inc,color});retoCierra();
+async function retoManda(n,base,inc,color){return retoListo(await cuentaApi('reto-crear',{usuario:n,base,inc,color}),base,inc,color)}
+async function retoListo(r,base,inc,color,torneo){retoCierra();
   if(r.partida){await onAbrir(r.partida);return}
-  AVESP.add(r.nombre);AVI={...AVI,enviados:[...AVI.enviados.filter(x=>x.nombre!==r.nombre),{nombre:r.nombre,color,base,inc,fecha:Date.now()}]};avCambia();avPinta();avBucle()}
+  AVESP.add(r.nombre);AVI={...AVI,enviados:[...AVI.enviados.filter(x=>x.nombre!==r.nombre),{nombre:r.nombre,color,base,inc,fecha:Date.now(),torneo}]};avCambia();avPinta();avBucle()}
 function retarAmigo(nombre){const p=partidaCon(nombre);if(p){onAbrir(p.id);return}
   const rec=AVI.recibidos.find(x=>igualN(x.nombre,nombre)),env=AVI.enviados.find(x=>igualN(x.nombre,nombre));
   let T=String(LS.get('amTiempo','10+0')),C=LS.get('amColor','r');if(!ONTC.some(x=>x.join('+')===T))T='10+0';
@@ -6014,6 +6031,10 @@ function retarAmigo(nombre){const p=partidaCon(nombre);if(p){onAbrir(p.id);retur
   document.body.append(m);m.querySelector(rec?'.rm-r .pri':'.rm-i').focus()}
 function partidaCon(n){const p=AVI.partidas.find(x=>x.activa&&igualN(x.rival,n));return p?{id:p.id,teToca:p.teToca}:null}
 window.retarAmigo=retarAmigo;window.partidaCon=partidaCon;
+// torneos (tor-js): jugar la partida que toca, y si ya nos estamos llamando para una de ese torneo
+window.torneoJugar=async(id,rival,nombre)=>{const r=await cuentaApi('torneo-jugar',{id,usuario:rival});await retoListo(r,r.base,r.inc,r.color,nombre)};
+window.retoCon=(n,torneo)=>{const de=l=>l.some(x=>x.nombre===n&&x.torneo===torneo);return de(AVI.recibidos)?'rec':de(AVI.enviados)?'env':''};
+window.avisosPinta=avPinta;
 // --- la partida
 let onAbriendo='';
 async function onAbrir(id){if(onAbriendo===id)return;onAbriendo=id;
@@ -6055,8 +6076,10 @@ function onDi(G,extra){const O=G.online,S=O.S,r=`<b>${esc(O.rival)}</b>`,mio=G.f
   if(O.fuera&&!mio)t+=`<span class="line">${r} no está en línea ahora.${G.clk?'':' Puedes salir: te aviso cuando te toque.'}</span>`;
   if(extra)t+=`<span class="line">${extra}</span>`;
   const b=gameBtns();if(G.say&&G.say[0]===t&&G.say[1]===b&&$('coach').querySelector('.tx.gm .gtiles'))return;gameSay(t,b)}
+// en una partida de torneo no hay revancha: se vuelve al torneo
+function onOtra(G,c,t){const T=window.torneoDe&&window.torneoDe(G.online.id);return T?`<button class="${c}" data-to="ver" data-n="${T}">Ver el torneo</button>`:`<button class="${c}" data-c="gagain">${GI.again} ${t}</button>`}
 function onBtns(G,end){const O=G.online,S=O.S;
-  if(end)return `<div class="gch">${G.sans.length>1?`<button class="pri big" data-c="gana">${GI.search} Analizar juntos</button>`:''}<button class="big" data-c="gagain">${GI.again} Revancha</button><span class="sp"></span><button class="gh" data-c="pback">${GI.exit} Salir</button></div>`;
+  if(end)return `<div class="gch">${G.sans.length>1?`<button class="pri big" data-c="gana">${GI.search} Analizar juntos</button>`:''}${onOtra(G,"big","Revancha")}<span class="sp"></span><button class="gh" data-c="pback">${GI.exit} Salir</button></div>`;
   if(O.rinde)return `<div class="gch"><b>¿Seguro que te rindes?</b><button class="pri" data-c="on-rindesi">Sí, rendirme</button><button data-c="on-rindeno">Seguir jugando</button></div>`;
   if(S&&S.tablas&&S.tablas!==G.color)return `<div class="gtiles"><button data-c="on-tablas">${GI.crown}<span>Aceptar tablas</span></button><button data-c="on-notablas">${GI.play}<span>Seguir jugando</span></button></div>`;
   const pre=G.sans.length<2;
@@ -6088,7 +6111,7 @@ const onFuera=id=>{AVI={...AVI,partidas:AVI.partidas.filter(x=>x.id!==id)};avCam
 function onFin(G,S){const O=G.online;G.over=true;onFuera(O.id);AVISTA.add(O.id);cuentaApi('partida-ver',{id:O.id,visto:true}).catch(()=>{}); // así el servidor sabe que ya la vi
  PRE=null;PREQ=[];lvDrop();if(G.pk!=null){view=G.liveV||view;G.pk=null;G.liveV=G.liveT=null}
   trySt=null;view.trying=false;view.arrows='';AVF='';
-  if(S.motivo==='cancelada'){draw();gameSay(`La partida con <b>${esc(O.rival)}</b> se canceló antes de empezar. No cuenta para nadie.`,`<div class="gch"><button class="pri big" data-c="gagain">${GI.again} Invitar otra vez</button><span class="sp"></span><button class="gh" data-c="pback">${GI.exit} Salir</button></div>`);document.dispatchEvent(new Event('partidas-cambio'));return}
+  if(S.motivo==='cancelada'){draw();gameSay(`La partida con <b>${esc(O.rival)}</b> se canceló antes de empezar. No cuenta para nadie.`,`<div class="gch">${onOtra(G,"pri big","Invitar otra vez")}<span class="sp"></span><button class="gh" data-c="pback">${GI.exit} Salir</button></div>`);document.dispatchEvent(new Event('partidas-cambio'));return}
   const r=S.res==='1/2-1/2'?'draw':(S.res==='1-0')===(G.color==='w')?'win':'lose',pierde=r==='win'?(G.color==='w'?'b':'w'):G.color;
   if(r==='draw')view.enddraw=1;else if(S.motivo!=='mate')view.endres={kind:S.motivo==='tiempo'?'time':'resign',lose:pierde};
   draw();setTimeout(()=>play(r),250);O.fin=onPor(S,r);LASTG=G.opts;saveBotGame(G,r);if(G.sans.length>=10)dg('game');
@@ -6110,7 +6133,7 @@ function tiAp(n){const [f,...r]=String(n).split(':'),fam=esName(f.trim()),v=r.jo
   return /^(Queen's Pawn Game|King's Pawn Game|Indian Defense)$/.test(f.trim())?t:fam+', '+t}
 let tiUlt='';
 function seccion(){const B=document.body,co=$('coach'),en=q=>co.querySelector(q),ab=id=>{const d=$(id);return d.classList.contains('open')&&!d.classList.contains('pinned')};
-  if($('amigos'))return 'Mis amigos';
+  if($('amigos'))return $('amigos').dataset.tab==='torneos'?'Torneos':'Mis amigos';
   if(!$('logros').classList.contains('hid'))return 'Mis logros';
   if(!$('stats').classList.contains('hid'))return 'Mis estadísticas';
   if(B.classList.contains('home-on'))return 'Inicio';
@@ -6719,7 +6742,7 @@ const ESPECIAL={
   rushBest:(b,l,r)=>Math.max(l||0,r||0),lpdone:(b,l,r)=>junta(b,l,r).slice(-1500),
   partidasBot:(b,l,r)=>junta(b,l,r).sort((x,y)=>(y.t||0)-(x.t||0)).slice(0,60)};
 const SUMA=/^(duelo|habilidades)$/;
-const PROG=/^(historial|puzzles|partidasBot|repertorio|finales|todas|variantes|notas|brillantes|racha|diario|pdia|camino|duelo|bots|tacticas|habilidades|logros|logrosVistos|lpdone|apFav|maestros|perfiles|estadoP|rebobinados|gfav|lprH|ratingReal)$/;
+const PROG=/^(historial|puzzles|partidasBot|repertorio|finales|todas|variantes|notas|brillantes|racha|diario|pdia|camino|duelo|bots|tacticas|habilidades|logros|logrosVistos|lpdone|apFav|maestros|perfiles|torneosVistos|estadoP|rebobinados|gfav|lprH|ratingReal)$/;
 // cada clave de localStorage llega como texto; devuelve el texto que debe quedar
 function juntaClave(k,b,l,r){
   if(l===r&&(b===undefined||!SUMA.test(k))||r===b&&l!==undefined)return l;
@@ -6906,53 +6929,62 @@ function ficha(){let elo=null,logros=[];try{const N=window.eloEstimado();if(!N.n
   try{logros=Object.keys(JSON.parse(ls.getItem('logros'))||{}).sort()}catch(e){}return {elo,logros}}
 const nadie=()=>!D||!(D.amigos.length+D.recibidas.length+D.enviadas.length);
 function pide(){return andando||(andando=traer().finally(()=>{andando=null}))}
-async function traer(){const u=yo();if(u!==deQuien){D=null;mandada='';conocidas=null;deQuien=u}
+async function traer(){const u=yo();if(u!==deQuien){D=null;if(window.torneosDatos)window.torneosDatos(null);mandada='';conocidas=null;deQuien=u}
   if(!u){falla='';pinta();return}
   ultima=Date.now();
   try{let f=ficha(),s=JSON.stringify(f),manda=!nadie()&&s!==mandada;
-    let r=await window.cuentaApi('amigos',manda?{ficha:f}:{});if(yo()!==u)return;D=r;
+    let r=await window.cuentaApi('amigos',manda?{ficha:f}:{});if(yo()!==u)return;D=r;torneos(r);
     // la ficha solo se sube si hay alguien que pueda llegar a verla
-    if(!manda&&s!==mandada&&!nadie()){r=await window.cuentaApi('amigos',{ficha:f});if(yo()!==u)return;D=r;manda=true}
+    if(!manda&&s!==mandada&&!nadie()){r=await window.cuentaApi('amigos',{ficha:f});if(yo()!==u)return;D=r;torneos(r);manda=true}
     if(manda)mandada=s;falla='';avisa()}
   catch(e){falla=window.cuentaMsg(e)}
   pinta()}
+const torneos=r=>{if(window.torneosDatos)window.torneosDatos(r.torneos||[])}; // vienen en la misma respuesta
 function avisa(){const n=D.recibidas.filter(x=>conocidas&&!conocidas.includes(x));conocidas=D.recibidas;
   if(n.length&&!W&&window.toast){window.toast(`<button type="button" class="achn" data-am="abre">${ti('amigos')}<span><b>${esc(n[0])}</b> quiere ser tu amigo. Pulsa para responder.</span></button>`);
     const t=document.getElementById('toast');if(t){t.style.pointerEvents='auto';setTimeout(()=>{t.style.pointerEvents=''},3200)}}}
-const visto=a=>{if(a.enLinea)return 'En línea';if(!a.visto)return 'Sin entrar aún';const m=Math.max(1,Math.round((Date.now()-a.visto)/6e4));
+const visto=a=>{if(a.jugando)return 'Jugando';if(a.enLinea)return 'En línea';if(!a.visto)return 'Sin entrar aún';const m=Math.max(1,Math.round((Date.now()-a.visto)/6e4));
   return m<60?`Hace ${m} min`:m<1440?`Hace ${Math.round(m/60)} h`:m<2880?'Ayer':m<43200?`Hace ${Math.round(m/1440)} días`:'Hace más de un mes'};
 const punto=on=>`<span class="ampt${on?' si':''}" aria-hidden="true"></span>`;
 // partidas en línea: retarAmigo abre el reto (o la partida que ya hay) y partidaCon dice si hay una en juego
 const jugar=n=>{if(!window.retarAmigo)return '';const p=window.partidaCon&&window.partidaCon(n);return `<button type="button" class="pri jg" data-am="jugar" data-n="${esc(n)}">${p?'Seguir':'Jugar'}</button>`};
+// marcador entre los dos (vs viene contado desde mi lado) y, si está jugando con otra persona, el botón para mirar (lo define la parte en línea)
+const entre=a=>{const v=a.vs,m=a.jugando&&window.mirarAmigo;if(!v&&!m)return '';
+  return `<div class="amv2">${v?`<span title="Partidas en línea entre ustedes">Ganaste <b class="g">${v.g}</b> · Perdiste <b class="p">${v.p}</b> · Tablas <b>${v.t}</b></span>`:'<span></span>'}${m?`<button type="button" data-am="mirar" data-n="${esc(a.nombre)}">Mirar</button>`:''}</div>`};
 // --- cuadro del inicio
 function caja(){const u=yo(),A=D?[...D.amigos].sort((a,b)=>b.enLinea-a.enLinea||(b.visto||0)-(a.visto||0)):[],on=A.filter(a=>a.enLinea).length,R=D?D.recibidas:[];
   const sub=!u?'Mira quién está en línea, su Elo y sus logros.':!D?(falla||'Buscando a tus amigos…'):!A.length?'Agrega a alguien con su usuario o mándale tu link.':on?`${on} en línea ahora`:'Ninguno en línea ahora';
   const it=R.map(n=>`<div class="it"><span class="w"><b>${esc(n)}</b><small>Quiere ser tu amigo</small></span><button type="button" class="pri" data-am="aceptar" data-n="${esc(n)}">Aceptar</button></div>`)
-    .concat(A.map(a=>`<div class="it">${punto(a.enLinea)}<span class="w"><b>${esc(a.nombre)}</b><small>${visto(a)}${a.elo?` · Elo ${a.elo}`:''}</small></span>${jugar(a.nombre)}</div>`)).slice(0,4);
+    .concat(A.map(a=>`<div class="it">${punto(a.enLinea)}<span class="w"><b>${esc(a.nombre)}</b><small>${visto(a)}${a.elo?` · Elo ${a.elo}`:''}</small></span>${jugar(a.nombre)}</div>`)).slice(0,4),to=u&&window.torneosCaja?window.torneosCaja():[];it.unshift(...to);
   return `<div class="amib"><div class="ami-t">${ti('amigos')}<div><b>Amigos</b><small>${esc(sub)}</small></div></div>
-    <div class="bs">${A.length?'<button type="button" data-am="abre">Ver la tabla</button>':''}<button type="button"${A.length?'':' class="pri"'} data-am="agregar">Agregar amigo</button></div>${it.length?`<div class="ls">${it.join('')}</div>`:''}</div>`}
+    <div class="bs">${A.length?'<button type="button" data-am="abre">Ver la tabla</button>':''}<button type="button"${A.length?'':' class="pri"'} data-am="agregar">Agregar amigo</button>${u?'<button type="button" data-to="lista">Torneos</button>':''}</div>${it.length?`<div class="ls">${it.join('')}</div>`:''}</div>`}
 window.amigosBox=caja;
 // --- ventana
 const fila=(a,i)=>{const L=a.logros.map(x=>window.achDe&&window.achDe(x)).filter(Boolean),ab=!a.yo&&abierto===id(a.nombre)||a.yo&&abierto==='*';
   return `<div class="amf${a.yo?' yo':''}"><div class="amr"><span class="n">${i+1}</span><div class="q"><b>${esc(a.nombre)}</b><small>${a.yo?'Tú':punto(a.enLinea)+visto(a)}</small></div>
-    <span class="e"><b>${a.elo||'?'}</b></span><span class="e"><button type="button" class="lgb" data-am="ver" data-n="${a.yo?'*':esc(id(a.nombre))}" aria-expanded="${ab}" aria-label="${L.length} logros de ${esc(a.nombre)}">${L.length}</button></span><span class="e">${a.yo?'':jugar(a.nombre)}</span></div>
+    <span class="e"><b>${a.elo||'?'}</b></span><span class="e"><button type="button" class="lgb" data-am="ver" data-n="${a.yo?'*':esc(id(a.nombre))}" aria-expanded="${ab}" aria-label="${L.length} logros de ${esc(a.nombre)}">${L.length}</button></span><span class="e">${a.yo?'':jugar(a.nombre)}</span></div>${a.yo?'':entre(a)}
     ${ab?`<div class="amd">${L.length?`<ul>${L.map(x=>`<li title="${esc(x[3])}">${ti(x[1])}${esc(x[2])}</li>`).join('')}</ul>`:`<p class="sub">Todavía no ${a.yo?'tienes':'tiene'} logros.</p>`}${a.yo?'':`<button type="button" data-am="quitar" data-n="${esc(a.nombre)}">Quitar de mis amigos</button>`}</div>`:''}</div>`};
 function lista(){
   if(!D)return `<p class="sub">${esc(falla||'Buscando a tus amigos…')}</p>`;
   const T=[...D.amigos,{nombre:yo(),yo:true,...ficha()}].sort((a,b)=>(b.elo||0)-(a.elo||0)||b.logros.length-a.logros.length);
   return `${falla?`<p class="sub">${esc(falla)}</p>`:''}${D.recibidas.length?`<h3>Quieren ser tus amigos</h3>${D.recibidas.map(n=>`<div class="ams"><b>${esc(n)}</b><button type="button" class="pri" data-am="aceptar" data-n="${esc(n)}">Aceptar</button><button type="button" data-am="rechazar" data-n="${esc(n)}">Rechazar</button></div>`).join('')}`:''}
-    ${D.amigos.length?`<h3>Tabla de amigos</h3><div class="amr amcab"><span></span><span class="q">Jugador</span><span>Elo</span><span class="g">Logros</span><span></span></div>${T.map(fila).join('')}<p class="sub">El Elo es el estimado de la app. Tus amigos solo ven tu usuario, tu Elo, tus logros y si estás en línea.</p>`
+    ${D.amigos.length?`<h3>Tabla de amigos</h3><div class="amr amcab"><span></span><span class="q">Jugador</span><span>Elo</span><span class="g">Logros</span><span></span></div>${T.map(fila).join('')}<p class="sub">El Elo es el estimado de la app. Tus amigos solo ven tu usuario, tu Elo, tus logros y si estás en línea o jugando.</p>`
       :D.recibidas.length?'':'<p class="sub">Todavía no tienes amigos aquí. Cuando alguien acepte, verás su Elo, sus logros y si está en línea.</p>'}
     ${D.enviadas.length?`<h3>Esperando respuesta</h3>${D.enviadas.map(n=>`<div class="ams"><b>${esc(n)}</b><button type="button" data-am="cancelar" data-n="${esc(n)}">Cancelar</button></div>`).join('')}`:''}`}
 const invitado=()=>{const n=ls.getItem('cuentaAmigo');return n&&RXU.test(n)?n:null};
 function armar(){const u=yo(),inv=invitado();
+  if(!u)tab='amigos';W.dataset.tab=tab;const pt=(k,t,h)=>`<button type="button" role="tab" aria-selected="${tab===k}" ${h}>${t}</button>`;
   W.innerHTML=`<div class="sbox"><div class="lgh"><h2 id="amt">Amigos</h2><button type="button" data-am="cierra">Cerrar</button></div>
-   ${u?`${inv&&id(inv)!==id(u)?`<div class="ams amv"><b>${esc(inv)} te invitó a ser amigos</b><button type="button" class="pri" data-am="invsi">Agregar</button><button type="button" data-am="invno">No, gracias</button></div>`:''}
+   ${u?`<div class="amt" role="tablist">${pt('amigos','Amigos','data-am="tab"')}${pt('torneos','Torneos<i hidden></i>','data-to="lista"')}</div>`:''}
+   ${tab==='torneos'?`<p class="av to-av" role="status"></p><div class="aml">${pone()}</div>`:u?`${inv&&id(inv)!==id(u)?`<div class="ams amv"><b>${esc(inv)} te invitó a ser amigos</b><button type="button" class="pri" data-am="invsi">Agregar</button><button type="button" data-am="invno">No, gracias</button></div>`:''}
     <form><input name="u" aria-label="Usuario de tu amigo" placeholder="Usuario de tu amigo" autocomplete="off" autocapitalize="none" spellcheck="false" maxlength="20" required><button class="pri">Agregar</button></form>
     <div class="avl"><button type="button" data-am="link">Invitar con un link</button><p class="av" role="status"></p></div><div class="aml">${lista()}</div>`
    :`<p>${inv?`<b>${esc(inv)}</b> te invitó a ser amigos. `:''}Con una cuenta puedes agregar amigos, ver quién está en línea y comparar su Elo y sus logros. No pedimos correo.</p><div class="ams" style="border:0;padding:0"><button type="button" class="pri" data-cta="crear">Crear cuenta</button><button type="button" data-cta="entrar">Ya tengo cuenta</button></div>`}</div>`;
-  const f=W.querySelector('form');if(f)f.onsubmit=e=>{e.preventDefault();pedir(f.u.value,f.u)}}
-function abrir(foco){if(!W){antes=document.activeElement;W=document.createElement('div');W.id='amigos';W.tabIndex=-1;W.setAttribute('role','dialog');W.setAttribute('aria-labelledby','amt');document.body.append(W);
+  numT();const f=W.querySelector('form');if(f)f.onsubmit=e=>{e.preventDefault();pedir(f.u.value,f.u)}}
+// segunda pestaña: la llena tor-js
+let tab='amigos';const pone=()=>tab==='torneos'?window.torneosVista():lista();
+function numT(){const i=W&&W.querySelector('.amt i'),n=window.torneosPend?window.torneosPend():0;if(i){i.textContent=n;i.hidden=!n}}
+function abrir(foco,cual){tab=cual||(!foco&&D&&!D.recibidas.length&&window.torneosPend&&window.torneosPend()?'torneos':'amigos');if(!W){antes=document.activeElement;W=document.createElement('div');W.id='amigos';W.tabIndex=-1;W.setAttribute('role','dialog');W.setAttribute('aria-labelledby','amt');document.body.append(W);
     const d=document.getElementById('drawer');if(d&&!d.classList.contains('pinned'))d.classList.remove('open')}
   const rb=document.querySelector('#rail [data-rail="amigos"]'),y=rb?rb.getBoundingClientRect().top:0;
   W.style.setProperty('--amy',Math.max(8,Math.min(y-6,innerHeight-560))+'px'); // a la altura de su botón, si cabe
@@ -6960,10 +6992,10 @@ function abrir(foco){if(!W){antes=document.activeElement;W=document.createElemen
 function cerrar(){if(!W)return;W.remove();W=null;abierto='';if(antes&&antes.isConnected)antes.focus({preventScroll:true})}
 function aviso(t,mal){const p=W&&W.querySelector('.av');if(p){p.textContent=t;p.className='av '+(mal?'mal':'ok')}}
 function pinta(){
-  if(W){const l=W.querySelector('.aml');if(!!l!==!!yo())armar();else if(l){const a=document.activeElement,k=l.contains(a)&&a.dataset.am,n=k&&a.dataset.n,h=lista();
-    if(l._h!==h){l.innerHTML=l._h=h;if(k){const b=[...l.querySelectorAll('[data-am]')].find(x=>x.dataset.am===k&&x.dataset.n===n);if(b)b.focus({preventScroll:true})}}}}
+  if(W){const l=W.querySelector('.aml');if(!!l!==!!yo())armar();else if(l){const a=document.activeElement,k=l.contains(a)&&(a.dataset.am||a.dataset.to||a.name),n=k&&a.dataset.n,h=pone();numT();
+    if(l._h!==h){l.innerHTML=l._h=h;if(k){const b=[...l.querySelectorAll('button,input')].find(x=>(x.dataset.am||x.dataset.to||x.name)===k&&x.dataset.n===n),c=a.selectionStart;if(b){b.focus({preventScroll:true});if(b.type==='text')b.setSelectionRange(c,c)}}}}}
   document.querySelectorAll('#home .amib').forEach(x=>{const d=document.createElement('div');d.innerHTML=caja();x.replaceWith(d.firstChild)});
-  const R=D?D.recibidas.length:0,on=D?D.amigos.filter(a=>a.enLinea).length:0,t=String(R||on||''),w=R?'Solicitudes sin responder':on?'En línea ahora':'';
+  const R=(D?D.recibidas.length:0)+(yo()&&window.torneosPend?window.torneosPend():0),on=D?D.amigos.filter(a=>a.enLinea).length:0,t=String(R||on||''),w=R?'Invitaciones sin responder':on?'En línea ahora':'';
   document.querySelectorAll('#rail [data-rail="amigos"] i,#mkami i').forEach(i=>{if(i.textContent!==t)i.textContent=t;i.title=w;i.classList.toggle('li',!R&&on>0)})}
 async function pedir(n,campo){n=n.normalize('NFC').trim();if(!RXU.test(n))return aviso(window.cuentaMsg(Error('usuario-invalido')),true);
   aviso('Un momento…');
@@ -6977,8 +7009,8 @@ async function hacer(ruta,n,ok,b){if(b)b.disabled=true;try{const r=await window.
 async function link(b){const url='https://jaqueymate.pages.dev/#amigo='+encodeURIComponent(yo()),texto=`Agrégame en Jaque y Mate, soy ${yo()}:`;
   if(navigator.share&&matchMedia('(pointer:coarse)').matches){try{await navigator.share({text:texto,url});return}catch(e){if(e.name==='AbortError')return}}
   try{await navigator.clipboard.writeText(`${texto} ${url}`);aviso('Link copiado. Mándaselo a tu amigo por donde quieras.')}catch(e){aviso(url)}}
-const H={abre:(n,b)=>b.id==='mkami'&&W?cerrar():abrir(),agregar:()=>abrir(true),cierra:cerrar,
-  jugar:n=>{cerrar();window.retarAmigo(n)},ver:n=>{abierto=abierto===n?'':n;pinta()},
+const H={abre:(n,b)=>b.id==='mkami'&&W?cerrar():abrir(),tab:()=>abrir(false,'amigos'),agregar:()=>abrir(true),cierra:cerrar,
+  jugar:n=>{cerrar();window.retarAmigo(n)},mirar:n=>{cerrar();window.mirarAmigo(n)},ver:n=>{abierto=abierto===n?'':n;pinta()},
   aceptar:(n,b)=>hacer('amigo-aceptar',n,x=>`¡Listo! ${x} y tú ya son amigos.`,b),rechazar:(n,b)=>hacer('amigo-quitar',n,()=>'Solicitud rechazada.',b),cancelar:(n,b)=>hacer('amigo-quitar',n,()=>'Solicitud cancelada.',b),
   quitar:(n,b)=>{if(!b.dataset.si){b.dataset.si=1;b.textContent=`¿Seguro? Pulsa otra vez para quitar a ${n}`;return}abierto='';hacer('amigo-quitar',n,x=>`${x} ya no está en tus amigos.`,b)},
   link:(n,b)=>link(b),invsi:async()=>{if(await pedir(invitado())){ls.removeItem('cuentaAmigo');const x=W&&W.querySelector('.amv');if(x)x.remove()}},invno:()=>{ls.removeItem('cuentaAmigo');armar()}};
@@ -6987,7 +7019,7 @@ document.addEventListener('keydown',e=>{if(!W||document.getElementById('cuentam'
   if(e.key==='Escape'){e.stopImmediatePropagation();cerrar()}else if(e.key.startsWith('Arrow')&&W.contains(e.target))e.stopImmediatePropagation()},true); // dentro del panel, las flechas no mueven la partida
 // se cierra al tocar fuera, como Partidas y Aperturas
 document.addEventListener('pointerdown',e=>{if(W&&!e.target.closest('#amigos,#cuentam,#toast,#avisos,#retom,#mkami,[data-rail="amigos"]'))cerrar()});
-window.showAmigos=()=>W?cerrar():abrir();window.abrirAmigos=()=>abrir();document.addEventListener('partidas-cambio',()=>pinta());window.amigosPinta=pinta;window.amigosPide=pide;window.amigosLista=()=>D?D.amigos:[];
+window.showAmigos=()=>W?cerrar():abrir();window.abrirAmigos=(cual,foco)=>abrir(foco,cual);window.cerrarAmigos=cerrar;window.amigosAviso=aviso;document.addEventListener('partidas-cambio',()=>pinta());window.amigosPinta=pinta;window.amigosPide=pide;window.amigosLista=()=>D?D.amigos:[];
 // --- botón en el celular, siempre a la vista
 const mh=document.getElementById('mkham');if(mh){const b=document.createElement('button');b.type='button';b.id='mkami';b.dataset.am='abre';b.innerHTML=ti('amigos')+'Amigos<i></i>';const w=document.createElement('div');w.id='mkbar';mh.before(w);w.append(b,mh)}
 // --- link de invitación (#amigo=usuario): se recuerda mientras crea su cuenta
@@ -6999,6 +7031,132 @@ if(!W&&invitado()&&yo()&&id(invitado())!==id(yo()))abrir();
 setInterval(()=>{if(document.visibilityState==='visible'&&navigator.onLine!==false&&yo()&&Date.now()-ultima>(W?45e3:12e4)-2e3)pide()},5000);
 document.addEventListener('visibilitychange',()=>{if(document.visibilityState==='visible'&&yo()&&Date.now()-ultima>3e4)pide()});
 window.uxRefreshHome&&window.uxRefreshHome();pide();
+})();
+</script>
+<script id="tor-js">
+// ---------- torneos entre amigos: todos contra todos (functions/api/_torneos.js). Se ven en la segunda pestaña del panel de Amigos ----------
+// Los datos llegan con la respuesta de "amigos" (window.torneosDatos), así no se hacen más peticiones de fondo.
+(function(){
+if(!window.cuentaApi||!window.abrirAmigos)return;
+const ls=localStorage,esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c])),ti=k=>(window.TI||{})[k]||'';
+const TIEMPOS=[[180,2,'3 min + 2 s'],[300,0,'5 min'],[600,0,'10 min'],[900,10,'15 min + 10 s']],MAX=8;
+const MSG={'no-hay-torneo':'Ese torneo ya no existe.','torneo-empezo':'Ese torneo ya empezó.','torneo-termino':'Ese torneo ya terminó.','torneo-jugada':'Esa partida ya se jugó.','torneo-pocos':'Hacen falta al menos 3 jugadores para empezar.',
+  'torneo-jugadores':'Un torneo es de 3 a 8 jugadores, contándote a ti.','torneo-nombre':'Ponle un nombre de hasta 30 letras.','muchos-torneos':'Ya tienes 5 torneos abiertos. Termina alguno primero.','otra-partida':'Ya tienen otra partida empezada. Termínenla primero y luego jueguen la del torneo.',
+  'no-son-amigos':'Solo puedes invitar a tus amigos.','muchos-intentos':'Hiciste muchos intentos seguidos. Espera un rato.'};
+const msg=e=>MSG[e&&e.message]||window.cuentaMsg(e),plur=(n,a,b)=>`${n} ${n===1?a:b}`;
+let L=null,sel='',nuevo=null,todas=false,seguro='';
+const vistos=()=>{try{return JSON.parse(ls.getItem('torneosVistos'))||{}}catch(e){return {}}};
+function ver(t){const v=vistos();if(!t||!t.dentro||v[t.id]===t.estado||!t.estado)return;v[t.id]=t.estado;
+  // solo se recuerdan los que todavía salen en la lista
+  for(const k in v)if(!L.some(x=>x.id===k))delete v[k];try{ls.setItem('torneosVistos',JSON.stringify(v))}catch(e){}}
+const tc=t=>(TIEMPOS.find(x=>x[0]===t.base&&x[1]===t.inc)||[0,0,t.base/60+' min'])[2];
+const media=n=>n%1?(n>=1?Math.floor(n):'')+'½':String(n);
+function queda(t){const h=(t.vence-Date.now())/36e5;return h<=0?'último momento':h<1.5?'queda 1 hora':h<36?`quedan ${Math.round(h)} horas`:`quedan ${Math.round(h/24)} días`}
+
+// --- posiciones: puntos; si empatan, lo que hicieron entre ellos; después, más ganadas. Si nada los separa, comparten el puesto
+function tabla(t){const F=t.jugadores.map((j,i)=>({i,j,pts:0,pj:0,g:0,e:0,p:0}));
+  const da=(b)=>b.res==='1-0'?[1,0]:b.res==='0-1'?[0,1]:[.5,.5];
+  for(const x of t.juegos)if(x.res){const [a,b]=da(x);for(const [f,v] of [[F[x.b],a],[F[x.n],b]]){f.pts+=v;f.pj++;f[v===1?'g':v?'e':'p']++}}
+  for(const f of F){const ig=F.filter(o=>o.pts===f.pts).map(o=>o.i);f.entre=0;
+    for(const x of t.juegos)if(x.res&&ig.includes(x.b)&&ig.includes(x.n)){const [a,b]=da(x);if(x.b===f.i)f.entre+=a;if(x.n===f.i)f.entre+=b}}
+  const cmp=(a,b)=>b.pts-a.pts||b.entre-a.entre||b.g-a.g;
+  F.sort((a,b)=>cmp(a,b)||a.j.nombre.localeCompare(b.j.nombre));
+  F.forEach((f,k)=>{f.pos=k&&!cmp(F[k-1],f)?F[k-1].pos:k+1});return F}
+const ganan=t=>{const F=tabla(t);return F[0]&&F[0].pts?F.filter(f=>f.pos===1).map(f=>f.j.nombre):[]};
+const junta=N=>N.length<2?N.join(''):N.slice(0,-1).join(', ')+' y '+N[N.length-1];
+const mias=t=>t.juegos.filter(x=>x.b===t.yo||x.n===t.yo),faltan=t=>mias(t).filter(x=>!x.res).length;
+function resumen(t){
+  if(!t.dentro)return `${t.creador} te invita`;
+  if(t.estado===0){const n=t.jugadores.filter(j=>j.estado===0).length;return n?`Falta que ${n===1?'responda 1 persona':`respondan ${n} personas`}`:'Faltan jugadores para empezar'}
+  if(t.estado===2){const g=ganan(t);return g.length?(g.length>1?'Ganaron ':'Ganó ')+junta(g):'Terminó sin partidas'}
+  const f=tabla(t).find(x=>x.i===t.yo),n=faltan(t);return `${f.pj?`Vas ${f.pos}.º · `:''}${n?`te ${n===1?'falta':'faltan'} ${plur(n,'partida','partidas')}`:'ya jugaste todas'}`}
+
+// --- pantallas
+const bot=(k,n,t,c='')=>`<button type="button"${c?` class="${c}"`:''} data-to="${k}" data-n="${esc(n)}">${t}</button>`;
+const punto=on=>`<span class="ampt${on?' si':''}"${on?' title="En línea"':''}></span>`;
+const invita=t=>`<div class="to-b">${bot('si',t.id,'Participar','pri')}${bot('no',t.id,'No, gracias')}</div>`;
+function vista(){
+  if(!L)return '<p class="sub">Buscando tus torneos…</p>';
+  if(nuevo)return vNuevo();
+  const t=sel&&L.find(x=>x.id===sel);if(t){ver(t);return vTorneo(t)}
+  const A=L.filter(x=>x.estado<2),Z=L.filter(x=>x.estado===2);
+  const it=t=>`<div class="ams"><b class="to-n">${esc(t.nombre)}<small>${esc(resumen(t))}</small></b>${bot('ver',t.id,'Ver',t.estado<2?'pri':'')}</div>`;
+  return `${A.length?A.map(it).join(''):'<p>Juega con tus amigos todos contra todos: una partida contra cada uno, y gana quien sume más puntos.</p>'}
+    <div class="to-b">${bot('nuevo','','Crear un torneo',A.length?'':'pri')}</div>${Z.length?`<h3>Terminados</h3>${Z.map(it).join('')}`:''}`}
+function vNuevo(){const N=nuevo,am=window.amigosLista(),t=N.id&&L.find(x=>x.id===N.id);
+  const hay=t?t.jugadores.filter(j=>j.estado<2):[],q=am.filter(a=>!hay.some(j=>j.nombre===a.nombre)),n=N.con.size+(t?hay.length:1);
+  if(!t&&am.length<2)return `${bot('atras','','Volver','to-v')}<h3>Crear un torneo</h3><p>Hacen falta al menos 3 jugadores, y por ahora ${am.length?'solo tienes 1 amigo agregado':'no tienes amigos agregados'}. Agrega a alguien más y vuelve.</p><div class="to-b">${bot('amigos','','Agregar amigos','pri')}</div>`;
+  return `${bot('atras','','Volver','to-v')}<h3>${t?'Invitar a más amigos':'Crear un torneo'}</h3>
+   ${t?'':`<label class="to-l" for="to-nom">Nombre</label><input id="to-nom" name="to-nom" maxlength="30" autocomplete="off" value="${esc(N.nombre)}">
+   <span class="to-l">Tiempo de cada jugador por partida</span><div class="to-t">${TIEMPOS.map((x,i)=>`<button type="button" data-to="tiempo" data-n="${i}" class="${i===N.t?'on':''}" aria-pressed="${i===N.t}">${x[2]}</button>`).join('')}</div>`}
+   <span class="to-l">¿A quién invitas?</span><div class="to-q">${q.map(a=>`<label><input type="checkbox" name="to-c-${esc(a.nombre)}" data-toc="${esc(a.nombre)}"${N.con.has(a.nombre)?' checked':''}${!N.con.has(a.nombre)&&n>=MAX?' disabled':''}><span>${esc(a.nombre)}</span>${punto(a.enLinea)}</label>`).join('')||'<p class="sub">Todos tus amigos ya están en este torneo.</p>'}</div>
+   <p class="sub">${n<3?'Elige por lo menos 2 amigos.':`Son ${n} jugadores: ${n*(n-1)/2} partidas en total, ${n-1} para cada uno.`}${n>=MAX?' Es el máximo.':''}</p>
+   <div class="to-b"><button type="button" class="pri" data-to="crear"${(t?N.con.size:n>=3)&&!N.va?'':' disabled'}>${N.va?'Un momento…':t?'Invitar':'Crear e invitar'}</button></div>`}
+function fJuego(t,x){const soyB=x.b===t.yo,r=t.jugadores[soyB?x.n:x.b],v=x.res==='1/2-1/2'?'Tablas':(x.res==='1-0')===soyB?'Ganaste':'Perdiste',re=window.retoCon?window.retoCon(r.nombre,t.nombre):'';
+  const sub=x.res?`${v}${x.motivo==='salio'?': no se jugó porque alguien se salió':''}`:t.estado===2?'No se jugó':x.viva?'Partida en marcha':re==='rec'?'Te está llamando':re==='env'?'Esperando a que acepte':`${r.enLinea?'En línea':'No está en línea'} · juegas con ${soyB?'blancas':'negras'}`;
+  return `<div class="ams to-j"><b class="to-n">${esc(r.nombre)}<small>${x.res||t.estado===2?'':punto(r.enLinea)}${sub}</small></b>${x.res||t.estado===2||re==='env'?'':`<button type="button" class="pri" data-to="jugar" data-n="${esc(t.id)}" data-r="${esc(r.nombre)}">${x.viva?'Seguir':'Jugar'}</button>`}</div>`}
+function vTorneo(t){const F=t.estado?tabla(t):[],M=mias(t).sort((a,b)=>!!a.res-!!b.res||b.viva-a.viva),hechas=t.juegos.filter(x=>x.res).length,g=t.estado===2?ganan(t):[];
+  const est=t.estado===0?'Esperando respuestas':t.estado===2?'Terminado':`${hechas} de ${t.juegos.length} partidas · ${queda(t)}`;
+  const fila=f=>`<div class="amf${f.i===t.yo?' yo':''}"><div class="amr to-f"><span class="n">${f.pos}</span><div class="q"><b>${esc(f.j.nombre)}</b>${f.j.estado===3||f.i===t.yo?`<small>${f.j.estado===3?'Se salió':'Tú'}</small>`:''}</div><span class="e">${f.g}</span><span class="e">${f.e}</span><span class="e">${f.p}</span><span class="e"><b>${media(f.pts)}</b></span></div></div>`;
+  const otras=t.juegos.filter(x=>x.b!==t.yo&&x.n!==t.yo).sort((a,b)=>b.viva-a.viva||!!b.res-!!a.res);
+  const quitar=(k,txt,si)=>bot(k,t.id,seguro===k+t.id?si:txt,'to-s');
+  return `${bot('atras','','Todos los torneos','to-v')}<h3 class="to-h">${esc(t.nombre)}</h3><p class="sub">${est} · ${tc(t)} por jugador</p>
+   ${g.length?`<div class="to-g">${ti('corona')}<span>${t.yo>=0&&g.includes(t.jugadores[t.yo].nombre)?g.length>1?`Primer lugar compartido: ${esc(junta(g))}`:'¡Ganaste el torneo!':`${g.length>1?'Ganaron':'Ganó'} <b>${esc(junta(g))}</b>`}</span></div>`:''}
+   ${!t.dentro?`<p><b>${esc(t.creador)}</b> te invita. Se juega una partida contra cada participante, cuando los dos puedan, durante 7 días. Los demás verán tu usuario y si estás en línea.</p>${invita(t)}`:''}
+   ${t.estado===0?`<div class="to-q">${t.jugadores.map(j=>`<div><span>${esc(j.nombre)}</span><small>${j.estado===1?'Participa':j.estado===2?'No puede':'Sin responder'}</small></div>`).join('')}</div>
+     ${t.mio?`<p class="sub">Empieza solo cuando respondan todos. También puedes empezar con quienes ya aceptaron, si son al menos 3.</p><div class="to-b">${t.jugadores.filter(j=>j.estado===1).length>2?bot('empezar',t.id,'Empezar ya','pri'):''}${bot('invitar',t.id,'Invitar a más')}</div>`:t.dentro?`<p class="sub">Empieza cuando respondan todos o cuando ${esc(t.creador)} lo decida.</p>`:''}`
+   :`<div class="amr to-f amcab"><span></span><span class="q">Jugador</span><span title="Ganadas">G</span><span title="Empatadas">E</span><span title="Perdidas">P</span><span>Puntos</span></div>${F.map(fila).join('')}
+     ${M.length?`<h3>Tus partidas</h3>${M.map(x=>fJuego(t,x)).join('')}`:''}
+     ${otras.length?`<button type="button" class="to-v" data-to="todas" aria-expanded="${todas}">${todas?'Ocultar las demás partidas':'Ver las demás partidas'}</button>${todas?`<div class="to-q">${otras.map(x=>`<div><span>${esc(t.jugadores[x.b].nombre)} y ${esc(t.jugadores[x.n].nombre)}</span>${x.viva&&x.partida&&window.mirarPartida?bot('mirar',x.partida,'Mirar'):`<small>${x.res?x.res==='1/2-1/2'?'Tablas':'Ganó '+esc(t.jugadores[x.res==='1-0'?x.b:x.n].nombre):x.viva?'Jugando ahora':t.estado===2?'No se jugó':'Pendiente'}</small>`}</div>`).join('')}</div>`:''}`:''}
+     <p class="sub">Ganar vale 1 punto y empatar, medio. Si hay empate en puntos, cuenta lo que hicieron entre ellos.</p>`}
+   ${t.dentro&&t.estado<2?`<div class="to-b">${t.mio?quitar('cerrar',t.estado?'Terminar ahora':'Cancelar el torneo',t.estado?'¿Seguro? Lo que falta no contará':'¿Seguro? Se borra para todos'):''}${t.mio&&!t.estado?'':quitar('salir','Salirme',t.estado?'¿Seguro? Pierdes lo que te falta':'¿Seguro? Pulsa otra vez')}</div>`:''}`}
+window.torneosVista=vista;
+
+// --- inicio, número del botón Amigos y avisos flotantes
+const inv=()=>(L||[]).filter(t=>!t.dentro);
+window.torneosPend=()=>inv().length;
+window.torneosCaja=()=>(L||[]).filter(t=>t.estado<2).map(t=>`<div class="it">${ti('logros')}<span class="w"><b>${esc(t.nombre)}</b><small>${esc(resumen(t))}</small></span>${bot('ver',t.id,'Ver','pri')}</div>`);
+window.torneosAvisos=()=>{const v=vistos();return (L||[]).filter(t=>!t.dentro?v[t.id]!==0:t.estado&&(v[t.id]||0)<t.estado).map(t=>`<div class="av-c${t.dentro?'':' nue'}" role="alert"><span>${!t.dentro?`<b>${esc(t.creador)}</b> te invita a un torneo<small>${esc(t.nombre)} · ${tc(t)} por jugador</small>`
+  :t.estado===1?`Empezó <b>${esc(t.nombre)}</b><small>Te ${faltan(t)===1?'toca':'tocan'} ${plur(faltan(t),'partida','partidas')}</small>`:`Terminó <b>${esc(t.nombre)}</b><small>${esc(resumen(t))}</small>`}</span><span class="av-b">${bot('ver',t.id,'Ver','pri')}<button type="button" class="av-x" data-to="x" data-n="${esc(t.id)}" aria-label="Cerrar aviso">✕</button></span></div>`)};
+window.torneoDe=id=>{const t=(L||[]).find(t=>t.juegos.some(x=>x.partida===id));return t?t.id:''};
+
+// --- datos
+let firma='';
+function pon(T){L=T;const f=JSON.stringify(T);if(f===firma)return;firma=f;pinta()}
+function pinta(){window.amigosPinta();if(window.avisosPinta)window.avisosPinta()}
+window.torneosDatos=T=>{L=T;firma=JSON.stringify(T||null);if(window.avisosPinta)window.avisosPinta()}; // quien llama ya va a pintar el panel
+let pide=0;
+function refresca(){clearTimeout(pide);pide=setTimeout(()=>{if(window.cuentaUsuario())window.cuentaApi('torneos').then(r=>pon(r.torneos)).catch(()=>{})},700)}
+// al empezar o terminar una partida cambia la tabla
+document.addEventListener('partidas-cambio',()=>{if((L||[]).some(t=>t.estado===1&&t.dentro))refresca()});
+async function manda(ruta,o,b){if(b)b.disabled=true;
+  try{const r=await window.cuentaApi(ruta,o);if(r.torneos)pon(r.torneos);window.amigosAviso('');return r}
+  catch(e){window.amigosAviso(msg(e),true);if(/^(no-hay-)?torneo/.test(e.message))refresca();return null}
+  finally{if(b&&b.isConnected)b.disabled=false}}
+const abre=()=>window.abrirAmigos('torneos'),dos=(k,n)=>{if(seguro===k+n){seguro='';return true}seguro=k+n;pinta();return false};
+const H={
+  ver:n=>{sel=n;nuevo=null;todas=false;seguro='';abre();ver((L||[]).find(t=>t.id===n));pinta()},
+  x:n=>{const t=L.find(t=>t.id===n);if(!t)return;if(t.dentro)ver(t);else{const v=vistos();v[n]=0;try{ls.setItem('torneosVistos',JSON.stringify(v))}catch(e){}}pinta()},
+  lista:()=>{const A=(L||[]).filter(t=>t.estado<2);nuevo=null;seguro='';sel=A.length===1?A[0].id:'';abre()}, // con uno solo en marcha se entra directo
+  atras:()=>{if(nuevo)nuevo=null;else sel='';seguro='';window.amigosAviso('');pinta()},
+  nuevo:()=>{nuevo={id:'',nombre:('Torneo de '+window.cuentaUsuario()).slice(0,30),t:2,con:new Set()};window.amigosAviso('');pinta()},
+  invitar:n=>{nuevo={id:n,nombre:'',t:2,con:new Set()};window.amigosAviso('');pinta()},
+  amigos:()=>{nuevo=null;window.abrirAmigos('amigos',true)},
+  tiempo:n=>{nuevo.t=+n;pinta()},
+  crear:async()=>{const N=nuevo,x=TIEMPOS[N.t];if(N.va)return;N.va=true;pinta();
+    const r=await manda(N.id?'torneo-invitar':'torneo-crear',{id:N.id||undefined,nombre:N.nombre,base:x[0],inc:x[1],amigos:[...N.con]});N.va=false;
+    if(r&&nuevo===N){sel=N.id||r.id;nuevo=null;window.amigosAviso(N.id?'Invitaciones enviadas.':'Listo. Tus amigos ya tienen la invitación.')}pinta()},
+  si:async(n,b)=>{if(await manda('torneo-responder',{id:n,si:true},b)){sel=n;pinta()}},
+  no:async(n,b)=>{if(await manda('torneo-responder',{id:n},b)){sel='';pinta()}},
+  empezar:(n,b)=>manda('torneo-accion',{id:n,que:'empezar'},b),
+  cerrar:(n,b)=>{if(dos('cerrar',n))manda('torneo-accion',{id:n,que:'cerrar'},b)},
+  salir:(n,b)=>{if(dos('salir',n))manda('torneo-accion',{id:n,que:'salir'},b)},
+  todas:()=>{todas=!todas;pinta()},
+  mirar:n=>{window.cerrarAmigos();window.mirarPartida(n)},
+  jugar:async(n,b)=>{b.disabled=true;try{await window.torneoJugar(n,b.dataset.r);window.cerrarAmigos()}catch(e){window.amigosAviso(msg(e),true);refresca()}if(b.isConnected)b.disabled=false}};
+document.addEventListener('click',e=>{const b=e.target.closest&&e.target.closest('[data-to]');if(!b||b.disabled)return;e.stopPropagation();H[b.dataset.to](b.dataset.n,b)},true);
+document.addEventListener('input',e=>{if(!nuevo)return;const c=e.target;if(c.id==='to-nom')nuevo.nombre=c.value;
+  else if(c.dataset&&c.dataset.toc){nuevo.con[c.checked?'add':'delete'](c.dataset.toc);pinta()}});
 })();
 </script>
 <!-- Íconos de la app: Lucide (https://lucide.dev), licencia ISC, Copyright (c) Lucide Icons and Contributors -->

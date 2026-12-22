@@ -83,8 +83,8 @@ export function accionesTorneos({ Falla, json, cuerpo, sesion, limite, leerUsuar
         id: t.id, nombre: t.nombre, estado: t.estado, base: t.base, inc: t.inc, mio, vence: t.vence, fin: t.fin, yo: i(yo), dentro: J[i(yo)]?.estado === 1,
         creador: J[i(t.creador)]?.nombre ?? '',
         jugadores: J.map(j => ({ nombre: j.nombre, estado: j.estado, enLinea: !!j.visto && j.visto > ahora - EN_LINEA })),
-        // b y n = puesto en "jugadores"; el enlace a la partida solo lo reciben sus dos jugadores
-        juegos: juegos.map(j => ({ b: i(j.blancas), n: i(j.blancas === j.x ? j.y : j.x), res: j.res, motivo: j.motivo, viva: j.viva, partida: j.x === yo || j.y === yo ? j.partida : '' })),
+        // b y n = puesto en "jugadores". La partida ajena solo se manda mientras se juega, para poder mirarla
+        juegos: juegos.map(j => ({ b: i(j.blancas), n: i(j.blancas === j.x ? j.y : j.x), res: j.res, motivo: j.motivo, viva: j.viva, partida: j.x === yo || j.y === yo || j.viva ? j.partida : '' })),
       };
     });
     if (Q.length) await db.batch(Q);
