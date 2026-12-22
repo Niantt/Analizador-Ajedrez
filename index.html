@@ -5696,11 +5696,13 @@ function tiAp(n){const [f,...r]=String(n).split(':'),fam=esName(f.trim()),v=r.jo
   return /^(Queen's Pawn Game|King's Pawn Game|Indian Defense)$/.test(f.trim())?t:fam+', '+t}
 let tiUlt='';
 function seccion(){const B=document.body,co=$('coach'),en=q=>co.querySelector(q),ab=id=>{const d=$(id);return d.classList.contains('open')&&!d.classList.contains('pinned')};
+  if($('amigos'))return 'Mis amigos';
   if(!$('logros').classList.contains('hid'))return 'Mis logros';
   if(!$('stats').classList.contains('hid'))return 'Mis estadísticas';
   if(B.classList.contains('home-on'))return 'Inicio';
   const t=trySt;
   if(prac)return `${tiAp(prac.name)} (${prac.learn?'aprendiendo':'a prueba'})`;
+  if(game&&game.online)return (game.over?'Partida con ':'Jugando con ')+(game.online.rival||'un amigo');
   if(game){if(game.lesson)return 'Final: '+game.lesson.name;if(game.retry)return 'Rejugando mi error';
     return (game.over?'Partida contra la IA':'Jugando contra la IA')+(game.elo?game.elo>=3200?' (máximo)':` (Elo ${game.elo})`:'')}
   if(en('#glevel'))return 'Nueva partida contra la IA';
@@ -5728,9 +5730,11 @@ function seccion(){const B=document.body,co=$('coach'),en=q=>co.querySelector(q)
   if(ab('drawer'))return 'Mis partidas';
   return 'Tablero'}
 let tiPend=false;
-function titulo(){if(tiPend)return;tiPend=true;setTimeout(()=>{tiPend=false;try{const s=seccion();if(s!=='Inicio')tiUlt=s;const t='Jaque y Mate: '+s;if(document.title!==t)document.title=t}catch(e){console.error(e)}},0)}
+function titulo(){if(tiPend)return;tiPend=true;setTimeout(()=>{tiPend=false;if(document.hidden&&document.title.startsWith('●'))return; // aviso de partida en línea ("● Te toca"): no taparlo
+  try{const s=seccion();if(s!=='Inicio')tiUlt=s;const t='Jaque y Mate: '+s;if(document.title!==t)document.title=t}catch(e){console.error(e)}},0)}
 {const O=new MutationObserver(titulo);for(const id of ['coach','board','moves'])O.observe($(id),{childList:true,subtree:true});
-  for(const e of [document.body,$('stats'),$('logros'),$('drawer'),$('odrawer')])O.observe(e,{attributes:true,attributeFilter:['class']});titulo()}
+  for(const e of [document.body,$('stats'),$('logros'),$('drawer'),$('odrawer')])O.observe(e,{attributes:true,attributeFilter:['class'],childList:e===document.body}); // la ventana de amigos se agrega y se quita del body
+  document.addEventListener('visibilitychange',titulo);titulo()}
 
 if(!fens.length){fens=[new Chess().fen()];list();draw()}
 prof();
