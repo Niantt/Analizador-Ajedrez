@@ -36,6 +36,10 @@ export const enlazar = (db, r, partida) => db.prepare(`UPDATE torneo_juegos SET 
 export const retoDeTorneo = (db, de, para) => db.prepare(`SELECT 1 AS si FROM retos r JOIN torneo_juegos j ON j.reto_de = r.de AND j.reto_fecha = r.fecha
   WHERE r.de = ?1 AND r.para = ?2 AND j.x = ?3 AND j.y = ?4`).bind(de, para, Math.min(de, para), Math.max(de, para)).first();
 
+// ¿Es una partida de un torneo que también juego yo? Entonces la puedo mirar
+export const enMiTorneo = (db, yo, partida) => db.prepare(`SELECT 1 AS si FROM torneo_jugadores m JOIN torneo_juegos j ON j.torneo = m.torneo
+  WHERE m.cuenta = ?1 AND m.estado = 1 AND j.partida = ?2`).bind(yo, partida).first();
+
 export function accionesTorneos({ Falla, json, cuerpo, sesion, limite, leerUsuario, marcarVisto, EN_LINEA }) {
   // Mis torneos con jugadores y partidas. De paso guarda los resultados nuevos y cierra lo que ya terminó
   async function listar(db, yo) {
