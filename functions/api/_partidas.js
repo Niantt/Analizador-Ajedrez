@@ -1,13 +1,18 @@
 // Partidas en línea entre amigos (retos + jugadas). Este archivo no es una ruta: lo usa [accion].js.
 // No hay WebSockets porque Pages Functions no puede crear Durable Objects por sí solo. En su lugar el navegador deja una
-// petición abierta ~23 s y el servidor mira la base cada poco: gasta una petición cada 23 s y la jugada llega en menos de 1 s.
+// petición abierta y el servidor mira la base cada poco: seguido cuando le toca al rival, más lento cuando nadie está por mover.
 // Límites gratis que mandan aquí: 50 consultas a D1 por petición, 100.000 peticiones y 100.000 filas escritas al día.
 // El servidor es el árbitro: comprueba cada jugada y lleva los relojes.
 import { Chess } from '../../chess.min.js';
 
 const MIN = 60_000, HORA = 60 * MIN, DIA = 24 * HORA;
-const VUELTAS_VER = 34, PAUSA_VER = 680;      // espera de jugadas
-const VUELTAS_AVISOS = 15, PAUSA_AVISOS = 1550; // espera de retos
+const ESPERA = 23_000, VUELTAS = 42;           // cuánto se deja abierta una petición (lo que se cumpla primero)
+const PAUSA_RIVAL = 200, PAUSA_MIA = 500, PAUSA_LENTA = 900; // espera de jugadas; la lenta, si llevan 3 min sin mover
+const PAUSA_AVISOS = 1550, PAUSA_RETADO = 600; // espera de retos; la corta, mientras espero que me acepten
+// La base puede estar en otro continente: cada consulta en fila suma un viaje. Por eso lo que se puede va en paralelo.
+const PARTIDA = `SELECT p.*, (SELECT visto FROM presencia WHERE cuenta = p.blancas) AS pres_b,
+  (SELECT visto FROM presencia WHERE cuenta = p.negras) AS pres_n FROM partidas p WHERE p.id = ?`;
+export const SIN_PREPARAR = new Set(['partida-ver', 'partida-mover']); // si hay partida, las tablas ya existen
 const MAX_ACTIVAS = 30, MAX_JUGADAS = 600;
 const GRACIA = 1200;  // lo que tarda la red no se descuenta del reloj (como mucho esto por jugada)
 
@@ -58,8 +63,9 @@ export function accionesPartidas({ Falla, json, cuerpo, sesion, limite, leerUsua
   }
   const activaEntre = (db, a, b) => db.prepare(`SELECT id FROM partidas WHERE blancas = ?1 AND negras = ?2 AND activa = 1
     UNION ALL SELECT id FROM partidas WHERE blancas = ?2 AND negras = ?1 AND activa = 1 LIMIT 1`).bind(a, b).first();
-  async function leer(db, id, yo) {
-    const p = typeof id === 'string' && await db.prepare('SELECT * FROM partidas WHERE id = ?').bind(id).first();
+  const traer = (db, id) => typeof id === 'string' ? db.prepare(PARTIDA).bind(id).first() : null;
+  const leer = async (db, id, yo) => mia(await traer(db, id), yo);
+  function mia(p, yo) {
     if (!p || (p.blancas !== yo && p.negras !== yo)) throw new Falla(404, 'no-hay-partida');
     return p;
   }
@@ -164,32 +170,35 @@ export function accionesPartidas({ Falla, json, cuerpo, sesion, limite, leerUsua
       const s = await sesion(db, request), { firma } = await cuerpo(request);
       await marcarVisto(db, s.cuenta);
       let a = await avisos(db, s.cuenta);
-      for (let i = 0; i < VUELTAS_AVISOS && a.firma === firma; i++) { await espera(PAUSA_AVISOS); a = await avisos(db, s.cuenta); }
+      const hasta = Date.now() + ESPERA;
+      for (let i = 0; i < VUELTAS && Date.now() < hasta && a.firma === firma; i++) { await espera(a.enviados.length ? PAUSA_RETADO : PAUSA_AVISOS); a = await avisos(db, s.cuenta); }
       return json(a);
     },
 
     // Estado de una partida. Con "rev" espera a que haya algo más nuevo
     async 'partida-ver'({ db, request }) {
-      const s = await sesion(db, request), { id, rev, visto } = await cuerpo(request);
-      await marcarVisto(db, s.cuenta);
-      let p = await vigente(db, await leer(db, id, s.cuenta), s.cuenta);
-      for (let i = 0; i < VUELTAS_VER && p.activa && p.rev === rev; i++) {
-        await espera(PAUSA_VER);
-        const r = await db.prepare('SELECT rev FROM partidas WHERE id = ?').bind(id).first();
-        if (!r) throw new Falla(404, 'no-hay-partida');
-        if (r.rev !== p.rev || Date.now() >= bandera(p)) p = await vigente(db, await leer(db, id, s.cuenta), s.cuenta);
+      const { id, rev, visto } = await cuerpo(request), hasta = Date.now() + ESPERA;
+      const [s, p0] = await Promise.all([sesion(db, request), traer(db, id)]);
+      mia(p0, s.cuenta);
+      const marca = marcarVisto(db, s.cuenta).catch(() => {}), yo = p0.blancas === s.cuenta ? 'w' : 'b';
+      let p = await vigente(db, p0, s.cuenta);
+      for (let i = 0; i < VUELTAS && Date.now() < hasta && p.activa && p.rev === rev; i++) {
+        await espera(Date.now() - p.desde > 3 * MIN ? PAUSA_LENTA : turnoDe(p) === yo ? PAUSA_MIA : PAUSA_RIVAL);
+        // sin cambios no devuelve nada; con cambios trae la partida entera en la misma consulta
+        const q = await db.prepare(PARTIDA + ' AND p.rev <> ?').bind(id, p.rev).first();
+        if (q || Date.now() >= bandera(p)) p = await vigente(db, q || p, s.cuenta);
       }
-      const mio = p.blancas === s.cuenta ? 'visto_b' : 'visto_n';
+      const mio = yo === 'w' ? 'visto_b' : 'visto_n', v = yo === 'w' ? p.pres_n : p.pres_b;
       // el navegador avisa cuando de verdad mostró el final (si ya se había salido, le llega como aviso)
       if (visto && !p.activa && !p[mio]) await db.prepare(`UPDATE partidas SET ${mio} = 1 WHERE id = ?`).bind(id).run();
-      const v = await db.prepare('SELECT visto FROM presencia WHERE cuenta = ?').bind(p.blancas === s.cuenta ? p.negras : p.blancas).first();
-      return json({ ...vista(p, s.cuenta), rivalHace: v ? Date.now() - v.visto : null });
+      await marca;
+      return json({ ...vista(p, s.cuenta), rivalHace: v ? Date.now() - v : null });
     },
 
     // {id, n: jugadas que ya había, jugada: "e2e4" o "e7e8q", uso: ms que pensó según su navegador}
     async 'partida-mover'({ db, request }) {
-      const ahora = Date.now(), s = await sesion(db, request), o = await cuerpo(request);
-      let p = await leer(db, o.id, s.cuenta);
+      const ahora = Date.now(), o = await cuerpo(request), [s, p0] = await Promise.all([sesion(db, request), traer(db, o.id)]);
+      let p = mia(p0, s.cuenta);
       const yo = p.blancas === s.cuenta ? 'w' : 'b';
       if (typeof o.jugada !== 'string' || !/^[a-h][1-8][a-h][1-8][qrbn]?$/.test(o.jugada)) throw new Falla(400, 'datos-invalidos');
       // el navegador reintenta si se corta internet: si esa jugada ya está, no es un error
