@@ -997,6 +997,7 @@ body.rail #amigos{left:76px}
 #amigos .amr .jg{min-height:36px;padding:0 8px;font-size:14px}
 #amigos .amr .lgb{min-height:36px;padding:0 2px;display:inline-flex;align-items:center;justify-content:flex-end;gap:5px;background:none;border-color:transparent;box-shadow:none;color:inherit;font-weight:700}
 .amr .lgb::after{content:"";width:7px;height:7px;border:solid currentColor;border-width:0 2px 2px 0;transform:translateY(-2px) rotate(45deg);opacity:.6}.amr .lgb[aria-expanded=true]::after{transform:translateY(2px) rotate(225deg)}
+.amv2{display:flex;align-items:center;justify-content:space-between;gap:8px;padding:0 8px 7px 28px;font-size:13px;line-height:1.3;color:var(--mute)}.amv2 b{color:var(--ink);font-variant-numeric:tabular-nums}.amv2 .g{color:var(--ok,#3fa45b)}.amv2 .p{color:var(--bad,#e5534b)}#amigos .amv2 button{min-height:30px;flex:none}
 .amd{border-top:1px solid var(--line);padding:10px 12px 12px}.amd ul{list-style:none;margin:0 0 10px;padding:0;display:flex;flex-wrap:wrap;gap:6px}
 .amd li{display:inline-flex;align-items:center;gap:6px;border:1px solid var(--line);border-radius:min(var(--rb),16px);padding:3px 10px 3px 6px;font-size:14px}.amd li .ti{width:20px;height:20px;--ic:var(--rm);--ib:var(--card)}
 .ams{display:flex;align-items:center;gap:8px;flex-wrap:wrap;border:1px solid var(--line);border-radius:min(var(--rc),12px);padding:6px 8px;margin:0 0 6px}.ams b{flex:1 1 90px;min-width:0;overflow:hidden;text-overflow:ellipsis}
@@ -1012,7 +1013,6 @@ body.rail #amigos{left:76px}
 @media(max-width:899px){#mkbar{display:flex;gap:8px}#mkbar button{flex:1 1 auto;white-space:nowrap}#mkami{display:inline-flex;align-items:center;justify-content:center;gap:6px;min-height:40px;font-size:15px}#mkami .ti{width:20px;height:20px}#mkami i{font:700 12px/18px system-ui,sans-serif;min-width:18px;border-radius:9px;background:var(--acc);color:var(--accfg);padding:0 4px;box-sizing:border-box}#mkami i:empty{display:none}
  #home .amib{padding:12px 14px}#amigos,body.rail #amigos{left:8px;right:8px;top:8px;width:auto;max-height:min(76vh,620px);animation-name:ami-b}#amigos .sbox{border-left:1px solid var(--line);border-radius:var(--rc);box-shadow:0 10px 34px rgba(0,0,0,.5)}}
 @media(prefers-reduced-motion:reduce){#amigos{animation:none}}
-@media(max-width:380px){.amcab .g{visibility:hidden}}
 </style>
 </head>
 <body>
@@ -6140,8 +6140,8 @@ function onFin(G,S){const O=G.online;if(O.mira){onFinMira(G,S);return}O.charla=f
   if(ana){clearTimeout(reviewT);reviewT=setTimeout(()=>{if(game===G)reviewGame()},4500)}}
 // revancha: mismo tiempo y colores cambiados, con un solo clic
 function onRevancha(o){retoManda(o.rival,o.tc?o.tc.b:0,o.tc?o.tc.i:0,o.color==='w'?'b':'w').catch(onErr)}
-if(window.amigosPinta)window.amigosPinta();
 $('coach').addEventListener('click',e=>{const b=e.target.closest('[data-c^="on-"]');if(b){e.stopImmediatePropagation();onAccion(b.dataset.c,b)}},true);
+if(window.amigosPinta)window.amigosPinta();
 // ---------- título de la pestaña: "Jaque y Mate: lo que estás haciendo" ----------
 // una sección nueva solo necesita una línea en seccion()
 const TIADJ={Exchange:'del Cambio',Advance:'del Avance',Classical:'Clásica',Modern:'Moderna',Dragon:'del Dragón',Closed:'Cerrada',Open:'Abierta',Main:'Principal'};
@@ -6961,11 +6961,14 @@ async function traer(){const u=yo();if(u!==deQuien){D=null;mandada='';conocidas=
 function avisa(){const n=D.recibidas.filter(x=>conocidas&&!conocidas.includes(x));conocidas=D.recibidas;
   if(n.length&&!W&&window.toast){window.toast(`<button type="button" class="achn" data-am="abre">${ti('amigos')}<span><b>${esc(n[0])}</b> quiere ser tu amigo. Pulsa para responder.</span></button>`);
     const t=document.getElementById('toast');if(t){t.style.pointerEvents='auto';setTimeout(()=>{t.style.pointerEvents=''},3200)}}}
-const visto=a=>{if(a.enLinea)return 'En línea';if(!a.visto)return 'Sin entrar aún';const m=Math.max(1,Math.round((Date.now()-a.visto)/6e4));
+const visto=a=>{if(a.jugando)return 'Jugando';if(a.enLinea)return 'En línea';if(!a.visto)return 'Sin entrar aún';const m=Math.max(1,Math.round((Date.now()-a.visto)/6e4));
   return m<60?`Hace ${m} min`:m<1440?`Hace ${Math.round(m/60)} h`:m<2880?'Ayer':m<43200?`Hace ${Math.round(m/1440)} días`:'Hace más de un mes'};
 const punto=on=>`<span class="ampt${on?' si':''}" aria-hidden="true"></span>`;
 // partidas en línea: retarAmigo abre el reto (o la partida que ya hay) y partidaCon dice si hay una en juego
 const jugar=n=>{if(!window.retarAmigo)return '';const p=window.partidaCon&&window.partidaCon(n);return `<button type="button" class="pri jg" data-am="jugar" data-n="${esc(n)}">${p?'Seguir':'Jugar'}</button>`};
+// marcador entre los dos (vs viene contado desde mi lado) y, si está jugando con otra persona, el botón para mirar (lo define la parte en línea)
+const entre=a=>{const v=a.vs,m=a.jugando&&window.mirarAmigo;if(!v&&!m)return '';
+  return `<div class="amv2">${v?`<span title="Partidas en línea entre ustedes">Ganaste <b class="g">${v.g}</b> · Perdiste <b class="p">${v.p}</b> · Tablas <b>${v.t}</b></span>`:'<span></span>'}${m?`<button type="button" data-am="mirar" data-n="${esc(a.nombre)}">Mirar</button>`:''}</div>`};
 // --- cuadro del inicio
 function caja(){const u=yo(),A=D?[...D.amigos].sort((a,b)=>b.enLinea-a.enLinea||(b.visto||0)-(a.visto||0)):[],on=A.filter(a=>a.enLinea).length,R=D?D.recibidas:[];
   const sub=!u?'Mira quién está en línea, su Elo y sus logros.':!D?(falla||'Buscando a tus amigos…'):!A.length?'Agrega a alguien con su usuario o mándale tu link.':on?`${on} en línea ahora`:'Ninguno en línea ahora';
@@ -6977,13 +6980,13 @@ window.amigosBox=caja;
 // --- ventana
 const fila=(a,i)=>{const L=a.logros.map(x=>window.achDe&&window.achDe(x)).filter(Boolean),ab=!a.yo&&abierto===id(a.nombre)||a.yo&&abierto==='*';
   return `<div class="amf${a.yo?' yo':''}"><div class="amr"><span class="n">${i+1}</span><div class="q"><b>${esc(a.nombre)}</b><small>${a.yo?'Tú':punto(a.enLinea)+visto(a)}</small></div>
-    <span class="e"><b>${a.elo||'?'}</b></span><span class="e"><button type="button" class="lgb" data-am="ver" data-n="${a.yo?'*':esc(id(a.nombre))}" aria-expanded="${ab}" aria-label="${L.length} logros de ${esc(a.nombre)}">${L.length}</button></span><span class="e">${a.yo?'':jugar(a.nombre)}</span></div>
+    <span class="e"><b>${a.elo||'?'}</b></span><span class="e"><button type="button" class="lgb" data-am="ver" data-n="${a.yo?'*':esc(id(a.nombre))}" aria-expanded="${ab}" aria-label="${L.length} logros de ${esc(a.nombre)}">${L.length}</button></span><span class="e">${a.yo?'':jugar(a.nombre)}</span></div>${a.yo?'':entre(a)}
     ${ab?`<div class="amd">${L.length?`<ul>${L.map(x=>`<li title="${esc(x[3])}">${ti(x[1])}${esc(x[2])}</li>`).join('')}</ul>`:`<p class="sub">Todavía no ${a.yo?'tienes':'tiene'} logros.</p>`}${a.yo?'':`<button type="button" data-am="quitar" data-n="${esc(a.nombre)}">Quitar de mis amigos</button>`}</div>`:''}</div>`};
 function lista(){
   if(!D)return `<p class="sub">${esc(falla||'Buscando a tus amigos…')}</p>`;
   const T=[...D.amigos,{nombre:yo(),yo:true,...ficha()}].sort((a,b)=>(b.elo||0)-(a.elo||0)||b.logros.length-a.logros.length);
   return `${falla?`<p class="sub">${esc(falla)}</p>`:''}${D.recibidas.length?`<h3>Quieren ser tus amigos</h3>${D.recibidas.map(n=>`<div class="ams"><b>${esc(n)}</b><button type="button" class="pri" data-am="aceptar" data-n="${esc(n)}">Aceptar</button><button type="button" data-am="rechazar" data-n="${esc(n)}">Rechazar</button></div>`).join('')}`:''}
-    ${D.amigos.length?`<h3>Tabla de amigos</h3><div class="amr amcab"><span></span><span class="q">Jugador</span><span>Elo</span><span class="g">Logros</span><span></span></div>${T.map(fila).join('')}<p class="sub">El Elo es el estimado de la app. Tus amigos solo ven tu usuario, tu Elo, tus logros y si estás en línea.</p>`
+    ${D.amigos.length?`<h3>Tabla de amigos</h3><div class="amr amcab"><span></span><span class="q">Jugador</span><span>Elo</span><span class="g">Logros</span><span></span></div>${T.map(fila).join('')}<p class="sub">El Elo es el estimado de la app. Tus amigos solo ven tu usuario, tu Elo, tus logros y si estás en línea o jugando.</p>`
       :D.recibidas.length?'':'<p class="sub">Todavía no tienes amigos aquí. Cuando alguien acepte, verás su Elo, sus logros y si está en línea.</p>'}
     ${D.enviadas.length?`<h3>Esperando respuesta</h3>${D.enviadas.map(n=>`<div class="ams"><b>${esc(n)}</b><button type="button" data-am="cancelar" data-n="${esc(n)}">Cancelar</button></div>`).join('')}`:''}`}
 const invitado=()=>{const n=ls.getItem('cuentaAmigo');return n&&RXU.test(n)?n:null};
@@ -7020,7 +7023,7 @@ async function link(b){const url='https://jaqueymate.pages.dev/#amigo='+encodeUR
   if(navigator.share&&matchMedia('(pointer:coarse)').matches){try{await navigator.share({text:texto,url});return}catch(e){if(e.name==='AbortError')return}}
   try{await navigator.clipboard.writeText(`${texto} ${url}`);aviso('Link copiado. Mándaselo a tu amigo por donde quieras.')}catch(e){aviso(url)}}
 const H={abre:(n,b)=>b.id==='mkami'&&W?cerrar():abrir(),agregar:()=>abrir(true),cierra:cerrar,
-  jugar:n=>{cerrar();window.retarAmigo(n)},ver:n=>{abierto=abierto===n?'':n;pinta()},
+  jugar:n=>{cerrar();window.retarAmigo(n)},mirar:n=>{cerrar();window.mirarAmigo(n)},ver:n=>{abierto=abierto===n?'':n;pinta()},
   aceptar:(n,b)=>hacer('amigo-aceptar',n,x=>`¡Listo! ${x} y tú ya son amigos.`,b),rechazar:(n,b)=>hacer('amigo-quitar',n,()=>'Solicitud rechazada.',b),cancelar:(n,b)=>hacer('amigo-quitar',n,()=>'Solicitud cancelada.',b),
   quitar:(n,b)=>{if(!b.dataset.si){b.dataset.si=1;b.textContent=`¿Seguro? Pulsa otra vez para quitar a ${n}`;return}abierto='';hacer('amigo-quitar',n,x=>`${x} ya no está en tus amigos.`,b)},
   link:(n,b)=>link(b),invsi:async()=>{if(await pedir(invitado())){ls.removeItem('cuentaAmigo');const x=W&&W.querySelector('.amv');if(x)x.remove()}},invno:()=>{ls.removeItem('cuentaAmigo');armar()}};
