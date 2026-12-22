@@ -200,6 +200,17 @@ const ACCIONES = {
     return json({ nombre: c.nombre });
   },
 
+  // Solo el dueño: deja abrir el modo debug y da números del sitio, sin nombres de nadie
+  async debug({ db, request, env }) {
+    const s = await sesion(db, request, env);
+    if (!s.dueno) throw new Falla(403, 'no-eres-dueno');
+    const ahora = Date.now();
+    const n = await db.prepare(`SELECT (SELECT COUNT(*) FROM cuentas) AS cuentas, (SELECT COUNT(*) FROM cuentas WHERE creada > ?1) AS nuevas,
+      (SELECT COUNT(*) FROM presencia WHERE visto > ?2) AS enLinea, (SELECT COUNT(*) FROM partidas WHERE activa = 1 AND desde > ?3) AS jugando`)
+      .bind(ahora - 7 * DIA, ahora - EN_LINEA, ahora - 5 * MIN).first();
+    return json({ ...n, cupo: MAX_CUENTAS });
+  },
+
   // Devuelve el progreso, o solo {rev} si el equipo ya tiene esa versión
   async leer({ db, request, url, env }) {
     const s = await sesion(db, request, env), tengo = Number(url.searchParams.get('rev')) || 0;
