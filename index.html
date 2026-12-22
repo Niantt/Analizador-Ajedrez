@@ -53,6 +53,8 @@ body.tabimg:not(.b3d) #board .sq{background:transparent}
 .sq.hl::after{content:"";position:absolute;inset:0;background:var(--hl)}
 .pc{position:relative;z-index:1;width:92%;height:92%;pointer-events:none}
 .pcg{position:absolute;left:4%;top:4%;width:92%;height:92%;pointer-events:none}
+/* aviso de jaque: casilla roja con resplandor debajo del rey (jaqueFx) */
+.jaq{position:absolute;inset:0;border-radius:6%;pointer-events:none;background:radial-gradient(circle,#ff2a1f 0 30%,#e8140c 62%,#c40d08);box-shadow:0 0 1.1em .25em rgba(255,30,20,.75)}
 .co{position:absolute;font-size:11px;font-weight:600;z-index:1}
 .co.f{right:3px;bottom:1px}.co.r{left:3px;top:1px}
 /* coordenadas afuera del tablero (Estilo > Tablero): van en el hueco junto a la barra de evaluación y sobre la fila de abajo, así el tablero no se achica */
@@ -936,7 +938,7 @@ body.b3gl #board{z-index:1}
 body.b3gl #board::before,body.b3gl #board::after{display:none}
 body.b3gl #board .sq{background:transparent!important}
 body.b3gl #board .pc{opacity:0!important;filter:none!important;animation:none!important}
-body.b3gl .ghost{opacity:0!important}
+body.b3gl .ghost,body.b3gl .jaq{opacity:0!important}
 </style>
 <style id="share-css">
 .shbtn{background:var(--acc)!important;color:var(--accfg)!important;font-weight:700!important;border:0!important;border-radius:10px!important;cursor:pointer;white-space:nowrap}
@@ -1229,7 +1231,7 @@ function draw(){document.body.classList.toggle('enlinea',!!(game&&game.online&&!
     h+='</div>';
   }
   coordsOut();
-  $('board').innerHTML=h;if(typeof RAA!=='undefined'&&RAA)raNota('tablero redibujado');if(SLIDES.length)resumeSlides();if(endB&&endB.lose)tipped=endB.key;
+  $('board').innerHTML=h;if(typeof RAA!=='undefined'&&RAA)raNota('tablero redibujado');if(SLIDES.length)resumeSlides();if(JAQ)jaquePon();if(endB&&endB.lose)tipped=endB.key;
   if(bdg&&bKey!==shownBadge&&(bdg.cat==='brill'||bdg.cat==='great'))brillFx(bdg.sq,bdg.cat);
   shownBadge=bKey;shownEnd=endB?endB.key:'';
   $('board').classList.toggle('try',!!(view&&view.trying));
@@ -4353,6 +4355,23 @@ function runSlide(S,img){const size=$('board').clientWidth/8,[x1,y1]=sqXY(S.f),[
 function resumeSlides(){
   for(let i=SLIDES.length-1;i>=0;i--){const S=SLIDES[i];S.p=S.a&&S.a.currentTime||0;const img=S.p<S.ms-15&&document.querySelector(`[data-sq="${S.t}"] .pc`);
     if(!img||img.alt!==S.alt){SLIDES.splice(i,1);continue}runSlide(S,img)}}
+// ---------- aviso de jaque, con el ritmo del de Chess.com: la casilla del rey crece en rojo (50 ms), tiembla 5 veces
+// (200 ms cada una, 4 grados a cada lado) y se encoge (250 ms) ----------
+// JAQ = {rey: 'K' o 'k', fen: posición en la que se dio, a: animación}. Si el tablero se redibuja a la mitad, sigue desde donde iba
+var JAQ=null,JAQT=0;
+const JAQMS=1300,JAQK=(()=>{const o=ms=>ms/JAQMS,k=[{offset:0,transform:'scale(0)'},{offset:o(50),transform:'scale(1.08)'}];
+  for(let i=0;i<5;i++)k.push({offset:o(100+i*200),transform:'scale(1.08) rotate(-4deg)'},{offset:o(200+i*200),transform:'scale(1.08) rotate(4deg)'});
+  k.push({offset:o(1050),transform:'scale(1.08)',easing:'cubic-bezier(.16,1,.3,1)'},{offset:1,transform:'scale(0)'});return k})();
+const fenVista=()=>view?view.fen:fens[idx]||'';
+function jaqueQuita(){clearTimeout(JAQT);JAQ=null;document.querySelectorAll('#board .jaq').forEach(e=>{e.parentNode.style.zIndex='';e.remove()})}
+// color = el del rey en jaque; espera = ms hasta que la pieza que da jaque llega a su casilla
+function jaqueFx(color,espera){jaqueQuita();if(!LS.get('animJaque',true))return;
+  const J={rey:color==='w'?'K':'k',fen:fenVista(),a:null};JAQT=setTimeout(()=>{if(fenVista()!==J.fen)return;JAQ=J;jaquePon()},espera||0)}
+function jaquePon(){const J=JAQ,img=J.fen===fenVista()&&document.querySelector(`#board .pc[alt="${J.rey}"]`);if(!img){JAQ=null;return}
+  const p=J.a&&J.a.currentTime||0,cell=img.closest('.sq'),e=document.createElement('span');e.className='jaq';
+  // por encima de las casillas vecinas, pero por debajo de la pieza que se esté deslizando (10)
+  if(!cell.style.zIndex)cell.style.zIndex=1;cell.insertBefore(e,img);if(window.b3Jaque)b3Jaque();
+  const a=J.a=e.animate(JAQK,{duration:JAQMS});a.currentTime=p;a.onfinish=()=>{if(JAQ===J&&J.a===a)jaqueQuita()}}
 // velocidad con la que se mueven las piezas (Ajustes): nombre y duración en ms según el estilo.
 // Suave: igual para los dos lados. Clásico: [tus jugadas, las del rival], el rival un poco más lento
 const VMOV={instantanea:{n:'Instantánea',suave:[0,0],clasico:[0,0]},rapida:{n:'Rápida',suave:[110,110],clasico:[120,170]},
@@ -4396,7 +4415,9 @@ function animate(from,to,m){
   SLIDES.length=0;
   const suave=emovKey()==='suave',b3=document.body.classList.contains('b3d'),ev=sndOf(m);
   const ms=VMOV[vmovKey()][suave?'suave':'clasico'][game&&m&&m.color&&m.color!==game.color?1:0];
-  if(suave&&ms&&!drop)setTimeout(()=>play(ev),ms*(b3?B3EXTRA:1)*TOQUE);else play(ev);
+  const llega=suave&&ms&&!drop?ms*(b3?B3EXTRA:1)*TOQUE:0;if(llega)setTimeout(()=>play(ev),llega);else play(ev);
+  // el mate ya tiene su propia insignia sobre el rey
+  if(m&&/\+/.test(m.san||''))jaqueFx(m.color==='w'?'b':'w',llega);else jaqueQuita();
   if(game&&m&&m.color&&m.color!==game.color&&!game.online&&!(typeof LV!=='undefined'&&LV&&LV.v===view)&&game.pk==null)raJugada(m,ms);else raNota('otra animación: '+(m?m.san:from+to));
   if(!ms)return;
   const slide=(f,t,cap)=>{const img=document.querySelector(`[data-sq="${t}"] .pc`);if(!img)return;
@@ -5138,7 +5159,7 @@ function brillFx(sq,cat){setTimeout(()=>play('brill'),200);if(!LS.get('asentar',
   cell.appendChild(sp);setTimeout(()=>sp.remove(),1200)}
 function settle(img){if(LS.get('asentar',true))img.animate(document.body.classList.contains('pz-oj')?[{transform:'scale(1.18,.78)'},{transform:'scale(.9,1.12)'},{transform:'scale(1.04,.97)'},{transform:'none'}]:[{transform:'scale(1.03)'},{transform:'scale(.992)'},{transform:'none'}],{duration:document.body.classList.contains('pz-oj')?380:150,easing:'ease-out'});
   if(LS.get('vibrar',true)&&navigator.vibrate&&matchMedia('(pointer:coarse)').matches)try{navigator.vibrate(8)}catch(e){}}
-SETTINGS.push(()=>`<h4>✨ Movimiento de las piezas</h4><label>Velocidad: <select data-s="velmov">${Object.keys(VMOV).map(k=>`<option value="${k}"${vmovKey()===k?' selected':''}>${VMOV[k].n}</option>`).join('')}</select></label><label>Estilo: <select data-s="estmov">${Object.keys(EMOV).map(k=>`<option value="${k}"${emovKey()===k?' selected':''}>${EMOV[k]}</option>`).join('')}</select></label><div class="ajck"><label><input type="checkbox" data-s="asent"${LS.get('asentar',true)?' checked':''}> Física suave: la pieza se inclina al arrastrarla y rebota al caer</label><label><input type="checkbox" data-s="vibr"${LS.get('vibrar',true)?' checked':''}> Vibración suave en el celular</label></div><button type="button" class="small" data-regani title="Copia qué pasó con cada jugada del rival, para averiguar por qué no se animó">Copiar registro de animaciones</button>`);
+SETTINGS.push(()=>`<h4>✨ Movimiento de las piezas</h4><label>Velocidad: <select data-s="velmov">${Object.keys(VMOV).map(k=>`<option value="${k}"${vmovKey()===k?' selected':''}>${VMOV[k].n}</option>`).join('')}</select></label><label>Estilo: <select data-s="estmov">${Object.keys(EMOV).map(k=>`<option value="${k}"${emovKey()===k?' selected':''}>${EMOV[k]}</option>`).join('')}</select></label><div class="ajck"><label><input type="checkbox" data-s="asent"${LS.get('asentar',true)?' checked':''}> Física suave: la pieza se inclina al arrastrarla y rebota al caer</label><label><input type="checkbox" data-s="vibr"${LS.get('vibrar',true)?' checked':''}> Vibración suave en el celular</label><label><input type="checkbox" data-s="bool" data-k="animJaque"${LS.get('animJaque',true)?' checked':''}> Avisar el jaque: la casilla del rey se pone roja y tiembla</label></div><button type="button" class="small" data-regani title="Copia qué pasó con cada jugada del rival, para averiguar por qué no se animó">Copiar registro de animaciones</button>`);
 document.addEventListener('click',async e=>{const b=e.target.closest('[data-regani]');if(!b)return;await shCopy(raTexto(),'Registro copiado: pégalo en el chat')},true);
 SETCH.asent=t=>LS.set('asentar',t.checked);SETCH.velmov=t=>{LS.set('velMov',t.value);raSuceso('velocidad cambiada a '+t.value)};SETCH.estmov=t=>{LS.set('estMov',t.value);raSuceso('estilo cambiado a '+t.value)};SETCH.vibr=t=>LS.set('vibrar',t.checked);
 
@@ -5544,7 +5565,7 @@ function bover(h){let o=$('bover');if(!o){o=document.createElement('div');o.id='
 function attempt(from,to,dragged){
   if(!trySt){return}
   const g=new Chess(trySt.fen),p=g.get(from),legal=g.moves({verbose:true}).some(m=>m.from===from&&m.to===to);
-  if(!legal&&p&&p.color===g.turn()&&from!==to){const q=g.get(to);if(!(q&&q.color===p.color))play('illegal')}
+  if(!legal&&p&&p.color===g.turn()&&from!==to){const q=g.get(to);if(!(q&&q.color===p.color)){play('illegal');if(g.in_check())jaqueFx(g.turn())}}
   const isPromo=p&&p.type==='p'&&(to[1]==='8'||to[1]==='1')&&legal;
   const go_=pr=>{if(trySt&&trySt.game&&LS.get('confirmar',false)&&legal){const san=new Chess(trySt.fen).move({from,to,promotion:pr||'q'}).san;PEND={from,to,pr,dragged};
       view.marks={[from]:'sel',[to]:'ok'};draw();bover(`<div class="bo-box">¿Jugar <b>${esc(es(san))}</b>? <button type="button" class="pri" data-bo="ok">✔ Sí</button><button type="button" data-bo="no">✖ No</button></div>`);return}
@@ -6723,6 +6744,14 @@ addEventListener('pointerdown',e=>{ptr.x=e.clientX;ptr.y=e.clientY},{capture:tru
 new MutationObserver(ms=>{if(!active)return;for(const m of ms){
   for(const n of m.addedNodes)if(n.classList&&n.classList.contains('ghost')){const d=readDom();if(!d)continue;const sq=Object.keys(d.m).find(s=>d.m[s].drag)||d.sel;const o=sq&&P.get(sq);if(o){held=o;o.anim=null;kick()}}
   for(const n of m.removedNodes)if(n.classList&&n.classList.contains('ghost')&&held){const o=held;held=null;setTimeout(()=>{if(P.get(o.sq)===o&&!o.anim)goTo(o,.12)},90)}}}).observe(document.body,{childList:true});
+// ---- aviso de jaque: el 3D copia el tamaño y el giro de la casilla roja del tablero normal (.jaq), pero debajo del rey ----
+let jqM=null;window.b3Jaque=()=>kick();
+function jaque3D(){const e=board.querySelector('.jaq');if(!e){if(jqM)jqM.visible=false;return false}
+  if(!jqM){const c=document.createElement('canvas');c.width=c.height=256;const x=c.getContext('2d');x.shadowColor='rgba(255,30,20,.9)';x.shadowBlur=44;x.fillStyle='#e8140c';for(let i=0;i<2;i++)x.fillRect(53,53,150,150);
+    x.shadowBlur=0;const g=x.createRadialGradient(128,128,20,128,128,106);g.addColorStop(0,'#ff3a2e');g.addColorStop(1,'#d8100a');x.fillStyle=g;x.fillRect(53,53,150,150);
+    const tx=new THREE.CanvasTexture(c);tx.encoding=THREE.sRGBEncoding;jqM=new THREE.Mesh(new THREE.PlaneGeometry(256/150,256/150),new THREE.MeshBasicMaterial({map:tx,transparent:true,depthWrite:false}));G.add(jqM)}
+  const m=new DOMMatrix(getComputedStyle(e).transform),h=home(e.parentNode.dataset.sq);jqM.visible=true;jqM.position.set(h.x,h.y,.012);
+  jqM.scale.setScalar(Math.max(.001,Math.hypot(m.a,m.b)));jqM.rotation.z=-Math.atan2(m.b,m.a);return true}
 // ---- animación ----
 function step(now){raf=0;if(!active)return;const dt=Math.min(.05,(now-(lastT||now))/1000)||.016;lastT=now;let busy=!!held||eyesOn||flying.length>0;const t=now/1000;
   for(const o of P.values()){
@@ -6745,7 +6774,7 @@ function step(now){raf=0;if(!active)return;const dt=Math.min(.05,(now-(lastT||no
   for(let i=flying.length-1;i>=0;i--){const f=flying[i];if(f.delay>0){f.delay-=dt;continue}f.t+=dt;f.v.z-=13*dt;f.o.root.position.addScaledVector(f.v,dt);
     f.o.body.rotation.x+=f.w.x*dt;f.o.body.rotation.y+=f.w.y*dt;f.o.body.rotation.z+=f.w.z*dt;
     if(f.t>1.2)f.o.body.scale.multiplyScalar(.9);if(f.t>1.8){G.remove(f.o.root);flying.splice(i,1)}}
-  R.render(scene,cam);if(busy)kick()}
+  if(jaque3D())busy=true;R.render(scene,cam);if(busy)kick()}
 function eyes(o,t,dt){const E=o.eyes;E.bt+=dt;let open=1;if(E.bt>E.blink){const u=(E.bt-E.blink)/.16;open=Math.abs(1-2*Math.min(1,u))*.92+.08;if(u>=1){E.bt=0;E.blink=1.5+Math.random()*4}}
   const sur=o===held||o.sel>.5;let lx=Math.sin(t*.7+o.ph)*.022,lz=Math.sin(t*.43+o.ph*2)*.012;
   if(held&&held!==o){const dx=held.pos.x-o.pos.x,dy=held.pos.y-o.pos.y,l=Math.hypot(dx,dy)||1;lx=dx/l*.026;lz=dy/l*.014+.008}
