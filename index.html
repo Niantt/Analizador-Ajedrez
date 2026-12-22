@@ -4364,14 +4364,15 @@ function resumeSlides(){
   for(let i=SLIDES.length-1;i>=0;i--){const S=SLIDES[i];S.p=S.a&&S.a.currentTime||0;const img=S.p<S.ms-15&&document.querySelector(`[data-sq="${S.t}"] .pc`);
     if(!img||img.alt!==S.alt){SLIDES.splice(i,1);continue}runSlide(S,img)}}
 // ---------- aviso de jaque, con el ritmo del de Chess.com: la casilla del rey crece en rojo (50 ms), tiembla 5 veces
-// (200 ms cada una, 4 grados a cada lado) y se encoge (250 ms) ----------
+// (200 ms cada una, 4 grados a cada lado) y se encoge (250 ms). El rey tiembla a la vez, un poco más ----------
 // JAQ = {rey: 'K' o 'k', fen: posición en la que se dio, a: animación}. Si el tablero se redibuja a la mitad, sigue desde donde iba
 var JAQ=null,JAQT=0;
 const JAQMS=1300,JAQK=(()=>{const o=ms=>ms/JAQMS,k=[{offset:0,transform:'scale(0)'},{offset:o(50),transform:'scale(1.08)'}];
   for(let i=0;i<5;i++)k.push({offset:o(100+i*200),transform:'scale(1.08) rotate(-4deg)'},{offset:o(200+i*200),transform:'scale(1.08) rotate(4deg)'});
-  k.push({offset:o(1050),transform:'scale(1.08)',easing:'cubic-bezier(.16,1,.3,1)'},{offset:1,transform:'scale(0)'});return k})();
+  k.push({offset:o(1050),transform:'scale(1.08)',easing:'cubic-bezier(.16,1,.3,1)'},{offset:1,transform:'scale(0)'});return k})(),
+  JAQR=JAQK.map(({offset,transform})=>({offset,transform:/-4deg/.test(transform)?'rotate(-7deg)':/4deg/.test(transform)?'rotate(7deg)':'none'}));
 const fenVista=()=>view?view.fen:fens[idx]||'';
-function jaqueQuita(){clearTimeout(JAQT);JAQ=null;document.querySelectorAll('#board .jaq').forEach(e=>{e.parentNode.style.zIndex='';e.remove()})}
+function jaqueQuita(){clearTimeout(JAQT);JAQ=null;document.querySelectorAll('#board .jaq').forEach(e=>{const c=e.parentNode;c.style.zIndex='';e.remove();const k=c.querySelector('.pc');if(k)k.getAnimations().forEach(a=>{if(a.id==='jaq')a.cancel()})})}
 // color = el del rey en jaque; espera = ms hasta que la pieza que da jaque llega a su casilla
 function jaqueFx(color,espera){jaqueQuita();if(!LS.get('animJaque',true))return;
   const J={rey:color==='w'?'K':'k',fen:fenVista(),a:null};JAQT=setTimeout(()=>{if(fenVista()!==J.fen)return;JAQ=J;jaquePon()},espera||0)}
@@ -4379,7 +4380,7 @@ function jaquePon(){const J=JAQ,img=J.fen===fenVista()&&document.querySelector(`
   const p=J.a&&J.a.currentTime||0,cell=img.closest('.sq'),e=document.createElement('span');e.className='jaq';
   // por encima de las casillas vecinas, pero por debajo de la pieza que se esté deslizando (10)
   if(!cell.style.zIndex)cell.style.zIndex=1;cell.insertBefore(e,img);if(window.b3Jaque)b3Jaque();
-  const a=J.a=e.animate(JAQK,{duration:JAQMS});a.currentTime=p;a.onfinish=()=>{if(JAQ===J&&J.a===a)jaqueQuita()}}
+  img.animate(JAQR,{duration:JAQMS,id:'jaq'}).currentTime=p;const a=J.a=e.animate(JAQK,{duration:JAQMS});a.currentTime=p;a.onfinish=()=>{if(JAQ===J&&J.a===a)jaqueQuita()}}
 // velocidad con la que se mueven las piezas (Ajustes): nombre y duración en ms según el estilo.
 // Suave: igual para los dos lados. Clásico: [tus jugadas, las del rival], el rival un poco más lento
 const VMOV={instantanea:{n:'Instantánea',suave:[0,0],clasico:[0,0]},rapida:{n:'Rápida',suave:[110,110],clasico:[120,170]},
@@ -6774,15 +6775,15 @@ new MutationObserver(ms=>{if(!active)return;for(const m of ms){
   for(const n of m.addedNodes)if(n.classList&&n.classList.contains('ghost')){const d=readDom();if(!d)continue;const sq=Object.keys(d.m).find(s=>d.m[s].drag)||d.sel;const o=sq&&P.get(sq);if(o){held=o;o.anim=null;kick()}}
   for(const n of m.removedNodes)if(n.classList&&n.classList.contains('ghost')&&held){const o=held;held=null;setTimeout(()=>{if(P.get(o.sq)===o&&!o.anim)goTo(o,.12)},90)}}}).observe(document.body,{childList:true});
 // ---- aviso de jaque: el 3D copia el tamaño y el giro de la casilla roja del tablero normal (.jaq), pero debajo del rey ----
-let jqM=null;window.b3Jaque=()=>kick();
-function jaque3D(){const e=board.querySelector('.jaq');if(!e){if(jqM)jqM.visible=false;return false}
+let jqM=null,jqSq='',jqA=0;window.b3Jaque=()=>kick();
+function jaque3D(){const e=board.querySelector('.jaq');if(!e){jqSq='';if(jqM)jqM.visible=false;return false}
   if(!jqM){const c=document.createElement('canvas');c.width=c.height=256;const x=c.getContext('2d');x.shadowColor='rgba(255,30,20,.9)';x.shadowBlur=44;x.fillStyle='#e8140c';for(let i=0;i<2;i++)x.fillRect(53,53,150,150);
     x.shadowBlur=0;const g=x.createRadialGradient(128,128,20,128,128,106);g.addColorStop(0,'#ff3a2e');g.addColorStop(1,'#d8100a');x.fillStyle=g;x.fillRect(53,53,150,150);
     const tx=new THREE.CanvasTexture(c);tx.encoding=THREE.sRGBEncoding;jqM=new THREE.Mesh(new THREE.PlaneGeometry(256/150,256/150),new THREE.MeshBasicMaterial({map:tx,transparent:true,depthWrite:false}));G.add(jqM)}
   const m=new DOMMatrix(getComputedStyle(e).transform),h=home(e.parentNode.dataset.sq);jqM.visible=true;jqM.position.set(h.x,h.y,.012);
-  jqM.scale.setScalar(Math.max(.001,Math.hypot(m.a,m.b)));jqM.rotation.z=-Math.atan2(m.b,m.a);return true}
+  jqM.scale.setScalar(Math.max(.001,Math.hypot(m.a,m.b)));jqM.rotation.z=-Math.atan2(m.b,m.a);jqSq=e.parentNode.dataset.sq;jqA=Math.atan2(m.b,m.a)*7/4;return true}
 // ---- animación ----
-function step(now){raf=0;if(!active)return;const dt=Math.min(.05,(now-(lastT||now))/1000)||.016;lastT=now;let busy=!!held||eyesOn||flying.length>0;const t=now/1000;
+function step(now){raf=0;if(!active)return;const dt=Math.min(.05,(now-(lastT||now))/1000)||.016;lastT=now;let busy=!!held||eyesOn||flying.length>0;const t=now/1000;if(jaque3D())busy=true;
   for(const o of P.values()){
     if(o===held){const p=pointerLocal(.55);if(p){const k=60,dmp=.82;o.vel.x=(o.vel.x+(p.x-o.pos.x)*k*dt)*dmp;o.vel.y=(o.vel.y+(p.y-o.pos.y)*k*dt)*dmp;o.pos.x+=o.vel.x;o.pos.y+=o.vel.y}o.pos.z+=(.55-o.pos.z)*.25}
     else if(o.anim){const a=o.anim;a.t+=dt/a.dur;const u=Math.min(1,a.t),e=u<.5?2*u*u:1-Math.pow(-2*u+2,2)/2;
@@ -6794,7 +6795,7 @@ function step(now){raf=0;if(!active)return;const dt=Math.min(.05,(now-(lastT||no
     const selT=o.isSel&&o!==held?1:0;o.sel+=(selT-o.sel)*.2;if(o.sel>.01)busy=true;
     const tipT=o.tip?1.35:0;if(Math.abs(o.tipA-tipT)>.002){o.tipA+=(tipT-o.tipA)*.08;busy=true}
     o.root.position.set(o.pos.x,o.pos.y,o.pos.z+o.sel*.14);
-    o.body.rotation.set(T0.x+(o.sel?Math.sin(t*9)*.09*o.sel:0),T0.y+o.tipA,o.sel?Math.sin(t*7)*.12*o.sel:0);
+    o.body.rotation.set(T0.x+(o.sel?Math.sin(t*9)*.09*o.sel:0),T0.y+o.tipA+(o.sq===jqSq?jqA:0),o.sel?Math.sin(t*7)*.12*o.sel:0);
     let sz=1;if(o.squash!=null){o.squash+=dt/.45;const u=o.squash;sz=1-.3*Math.exp(-6*u)*Math.cos(16*u);if(u>=1)o.squash=null;busy=true}
     if(eyesOn&&o.squash==null)sz*=1+.025*Math.sin(t*2.4+o.ph);
     if(o.pop!=null){o.pop+=dt/.3;const s=Math.min(1,o.pop);o.body.scale.setScalar(s*(1+.2*Math.sin(Math.PI*s)));if(s>=1)o.pop=null;busy=true}
@@ -6803,7 +6804,7 @@ function step(now){raf=0;if(!active)return;const dt=Math.min(.05,(now-(lastT||no
   for(let i=flying.length-1;i>=0;i--){const f=flying[i];if(f.delay>0){f.delay-=dt;continue}f.t+=dt;f.v.z-=13*dt;f.o.root.position.addScaledVector(f.v,dt);
     f.o.body.rotation.x+=f.w.x*dt;f.o.body.rotation.y+=f.w.y*dt;f.o.body.rotation.z+=f.w.z*dt;
     if(f.t>1.2)f.o.body.scale.multiplyScalar(.9);if(f.t>1.8){G.remove(f.o.root);flying.splice(i,1)}}
-  if(jaque3D())busy=true;R.render(scene,cam);if(busy)kick()}
+  R.render(scene,cam);if(busy)kick()}
 function eyes(o,t,dt){const E=o.eyes;E.bt+=dt;let open=1;if(E.bt>E.blink){const u=(E.bt-E.blink)/.16;open=Math.abs(1-2*Math.min(1,u))*.92+.08;if(u>=1){E.bt=0;E.blink=1.5+Math.random()*4}}
   const sur=o===held||o.sel>.5;let lx=Math.sin(t*.7+o.ph)*.022,lz=Math.sin(t*.43+o.ph*2)*.012;
   if(held&&held!==o){const dx=held.pos.x-o.pos.x,dy=held.pos.y-o.pos.y,l=Math.hypot(dx,dy)||1;lx=dx/l*.026;lz=dy/l*.014+.008}
