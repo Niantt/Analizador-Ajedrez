@@ -561,6 +561,8 @@ body.st-empty #startc{display:flex}
 body.guia-on #mkspot,body.guia-on #mktip{display:block}
 /* pantalla de inicio */
 body.home-on #home{display:block}
+body.cargando>*:not(#home):not(#rail){visibility:hidden!important}
+body.cargando #rail:empty{background:var(--bg)}
 #home{position:fixed;inset:0;z-index:45;background:var(--bg);color:var(--ink);overflow:auto;padding:0}
 #home svg.hi{width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round;vertical-align:-3px;flex:none}
 #home .hero .hver{position:absolute;right:14px;bottom:10px;font-size:12px;color:var(--mute);opacity:.85;font-variant-numeric:tabular-nums}
@@ -915,6 +917,60 @@ body.rail.pinL.pinR .rtabs .shtab{padding:0 8px;font-size:12px!important;margin:
 #shrcv .t{flex:1;line-height:1.35;display:flex;flex-direction:column}#shrcv .t span{color:var(--mute);font-size:13px}
 #shrcv .pri{padding:10px 12px;font-size:14px;white-space:nowrap}#shrcv .x{border:0;background:none;box-shadow:none;color:var(--mute);font-size:18px;padding:4px;min-height:0;cursor:pointer}
 </style>
+<!-- data-fin: van aquí para que el Inicio salga con su estilo desde el principio; al terminar de cargar pasan al final, así mandan sobre los estilos de los temas -->
+<style data-fin id="cta-css">
+.cta{border:1px solid var(--line);border-radius:12px;padding:10px 14px;display:flex;align-items:center;gap:8px 12px;flex-wrap:wrap;background:var(--card);color:var(--ink)}
+#home .cta{margin-top:-6px}
+.cta .ci{width:24px;height:24px;flex:none;fill:none;stroke:var(--acc);stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.cta .ct{flex:1 1 220px;min-width:0;line-height:1.35}.cta .ct small{display:block;color:var(--mute);font-size:13px}
+.cta .cb{display:flex;gap:8px;flex-wrap:wrap}
+#cuentam{position:fixed;inset:0;z-index:120;background:rgba(0,0,0,.6);display:grid;place-items:center;padding:14px}
+#cuentam .cm{position:relative;width:min(420px,100%);max-height:100%;overflow:auto;background:var(--card);color:var(--ink);border:1px solid var(--line);border-radius:14px;box-shadow:0 18px 50px rgba(0,0,0,.55);padding:20px}
+#cuentam h3{margin:0 40px 6px 0;font:700 21px/1.25 var(--hfont)}
+#cuentam p{margin:0 0 12px;line-height:1.45}#cuentam .sub{color:var(--mute);font-size:14px}
+#cuentam .cx{position:absolute;top:12px;right:12px;width:36px;height:36px;min-height:0;padding:0;border-radius:50%}
+#cuentam label{display:block;font-size:14px;font-weight:600;margin:0 0 12px}
+#cuentam label input{display:block;width:100%;box-sizing:border-box;margin-top:4px;min-height:42px;font-size:16px}
+#cuentam label small{display:block;font-weight:400;color:var(--mute);margin-top:3px}
+#cuentam .bs{display:flex;flex-direction:column;gap:8px}#cuentam .bs button{min-height:42px;font-size:15px}#cuentam .bs .pri{min-height:46px;font-size:16px;font-weight:700}
+#cuentam .lk{background:none!important;border:0!important;box-shadow:none!important;color:var(--mute);text-decoration:underline;text-underline-offset:3px;min-height:34px!important;font-size:14px!important}
+#cuentam .err{color:#e5534b;font-weight:600;min-height:1.4em;margin:0 0 8px;font-size:14px}
+#cuentam .cod{font:700 20px/1.3 ui-monospace,Consolas,monospace;letter-spacing:.04em;text-align:center;border:1.5px dashed var(--acc);border-radius:10px;padding:14px 6px;margin:0 0 12px;user-select:all}
+</style>
+<style data-fin id="ami-css">
+#amigos{position:fixed;inset:0;z-index:110;background:rgba(0,0,0,.55);display:flex;align-items:center;justify-content:center;padding:16px}
+#amigos .sbox{background:var(--card);color:var(--ink);border-radius:var(--rc);padding:18px;width:min(720px,100%);max-height:100%;overflow:auto;box-sizing:border-box}
+#amigos .lgh{display:flex;align-items:center;justify-content:space-between;gap:10px}#amigos h2{margin:0}
+#amigos h3{margin:20px 0 8px;font-size:17px}#amigos p{margin:8px 0;line-height:1.45}#amigos .sub{color:var(--mute);font-size:14px}
+#amigos form{display:flex;gap:8px;flex-wrap:wrap;margin:14px 0 0}#amigos form input{flex:1 1 180px;min-width:0;min-height:44px;box-sizing:border-box;font-size:16px}
+#amigos button{min-height:40px}#amigos form button{min-height:44px}
+#amigos .av{min-height:1.4em;margin:8px 0 0;font-size:14px;font-weight:600}#amigos .av.mal{color:var(--bad,#e5534b)}#amigos .av.ok{color:var(--ok,#3fa45b)}
+.amf{border:1px solid var(--line);border-radius:min(var(--rc),12px);margin:0 0 8px}
+.amf.yo{border-color:var(--rm);background:color-mix(in srgb,var(--rm) 9%,transparent)}
+.amr{display:grid;grid-template-columns:26px minmax(0,1fr) 64px 78px 84px;align-items:center;gap:10px;padding:8px 12px}
+.amr .n{color:var(--mute);font-weight:700;text-align:center}.amr .q{min-width:0}.amr .q b{display:block;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.amr .q small{color:var(--mute);font-size:13px;display:flex;align-items:center;gap:6px}
+.ampt{flex:none;width:9px;height:9px;border-radius:50%;box-sizing:border-box;border:1.5px solid var(--mute)}.ampt.si{background:var(--ok,#3fa45b);border-color:var(--ok,#3fa45b)}
+.amr .e{text-align:right}.amr .e b{font-size:18px;font-variant-numeric:tabular-nums}.amcab{padding:0 13px 4px;color:var(--mute);font-size:13px}.amcab span{text-align:right}.amcab .q{text-align:left}
+#amigos .amr .lgb{min-height:36px;padding:0 8px;display:inline-flex;align-items:center;justify-content:flex-end;gap:5px;background:none;border-color:transparent;box-shadow:none;color:inherit;font-weight:700}
+.amr .lgb::after{content:"";width:7px;height:7px;border:solid currentColor;border-width:0 2px 2px 0;transform:translateY(-2px) rotate(45deg);opacity:.6}.amr .lgb[aria-expanded=true]::after{transform:translateY(2px) rotate(225deg)}
+.amd{border-top:1px solid var(--line);padding:10px 12px 12px}.amd ul{list-style:none;margin:0 0 10px;padding:0;display:flex;flex-wrap:wrap;gap:6px}
+.amd li{display:inline-flex;align-items:center;gap:6px;border:1px solid var(--line);border-radius:min(var(--rb),16px);padding:3px 10px 3px 6px;font-size:14px}.amd li .ti{width:20px;height:20px;--ic:var(--rm);--ib:var(--card)}
+.ams{display:flex;align-items:center;gap:8px;flex-wrap:wrap;border:1px solid var(--line);border-radius:min(var(--rc),12px);padding:8px 12px;margin:0 0 8px}.ams b{flex:1 1 140px;min-width:0;overflow:hidden;text-overflow:ellipsis}
+.ams.amv{border-color:var(--rm);margin-top:14px}
+#home .amib{background:var(--card);color:var(--ink);border:1px solid var(--line);border-radius:14px;padding:12px 20px;display:flex;align-items:center;gap:10px 18px;flex-wrap:wrap;text-align:left}
+#home .amib .ami-t{display:flex;align-items:center;gap:10px;flex:1 1 200px;min-width:0;line-height:1.35}.amib .ami-t>.ti{width:28px;height:28px;flex:none;--ic:var(--rm);--ib:var(--card)}
+#home .amib small{display:block;color:var(--mute);font-size:13px}#home .amib .bs{display:flex;gap:8px;flex-wrap:wrap}#home .amib button{min-height:40px}
+#home .amib .ls{flex:1 1 100%;display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:8px}
+#home .amib .it{display:flex;align-items:center;gap:8px;border:1px solid var(--line);border-radius:10px;padding:6px 6px 6px 12px;min-height:40px}#home .amib .it span.w{flex:1;min-width:0;line-height:1.25}.amib .it b{display:block;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+#rail .ri i.li{background:var(--ok,#3fa45b);color:var(--hdr)}
+#mkami{display:none}
+@media(min-width:900px) and (max-height:720px){#rail .ri{padding:5px 0 3px!important}}
+@media(max-width:899px){#mkbar{display:flex;gap:8px}#mkbar button{flex:1 1 auto;white-space:nowrap}#mkami{display:inline-flex;align-items:center;justify-content:center;gap:6px;min-height:40px;font-size:15px}#mkami .ti{width:20px;height:20px}#mkami i{font:700 12px/18px system-ui,sans-serif;min-width:18px;border-radius:9px;background:var(--acc);color:var(--accfg);padding:0 4px;box-sizing:border-box}#mkami i:empty{display:none}
+ #home .amib{padding:12px 14px}#amigos{padding:0}#amigos .sbox{border-radius:0;height:100%;padding:14px}
+ .amr{grid-template-columns:18px minmax(0,1fr) 48px 50px 70px;gap:6px;padding:8px}.amcab{padding:0 9px 4px}#amigos .amr .lgb{padding:0 2px}#amigos .amr .jg{padding:0 8px}}
+@media(max-width:380px){.amcab .g{visibility:hidden}}
+</style>
 </head>
 <body>
 <script>
@@ -922,6 +978,22 @@ body.rail.pinL.pinR .rtabs .shtab{padding:0 8px;font-size:12px!important;margin:
 try{(function(){var ls=localStorage,b=document.body,m=ls.getItem('modo');
   if(!m){var old=ls.length>0;m=old?'completo':'simple';ls.setItem('modo',m);if(!ls.getItem('guia'))ls.setItem('guia',old?'hecha':'0')}
   b.classList.add('rail');if(m==='simple')b.classList.add('simple');if(ls.getItem('inicio')!=='no'&&!/^#(ap|pj?=)/.test(location.hash))b.classList.add('home-on')})()}catch(e){}
+// Mientras carga el resto, se ve el Inicio de la última vez con tu tema (LS 'fotoInicio') y no el tablero a medio armar.
+// body.cargando esconde lo demás; lo quita el último script. Si haces clic antes de tiempo, el clic se repite al terminar.
+(function(){const b=document.body,h=document.documentElement;let F={};try{F=JSON.parse(localStorage.getItem('fotoInicio'))||{}}catch(e){}
+  b.classList.add('cargando');
+  if(F.s){h.setAttribute('style',F.s);b.dataset.skin=F.k||'';b.dataset.ico=F.i||''}
+  if(F.f&&/^https:\/\/fonts\.googleapis\.com\//.test(F.f)){const l=document.createElement('link');l.id='skinfont';l.rel='stylesheet';l.href=F.f;document.head.append(l)}
+  const R=document.createElement('nav'),H=document.createElement('div');R.id='rail';H.id='home';if(F.r)R.innerHTML=F.r;
+  H.innerHTML=F.h||'<div class="hero"><svg class="crown" viewBox="0 0 100 100" aria-hidden="true"><rect width="100" height="100" rx="22" fill="#0b0b0c"/><path d="M24 70V32l13 20 13-26 13 26 13-20v38z" fill="none" stroke="#fff" stroke-width="8" stroke-linejoin="round"/><g fill="#fff"><circle cx="24" cy="27" r="5"/><circle cx="50" cy="20" r="5"/><circle cx="76" cy="27" r="5"/></g><path d="M22 80h56" stroke="#fff" stroke-width="8" stroke-linecap="round"/></svg><h1>Jaque y Mate</h1><p>Cargando…</p></div>';
+  b.append(R,H);let c='';
+  const clic=e=>{const t=e.target.closest&&e.target.closest('[data-h],[data-rail]');e.preventDefault();e.stopPropagation();if(t)c=t.dataset.h?`#home [data-h="${t.dataset.h}"]`:`#rail [data-rail="${t.dataset.rail}"]`};
+  addEventListener('click',clic,true);
+  window.uxListo=()=>{removeEventListener('click',clic,true);b.classList.remove('cargando');const t=c&&document.querySelector(c);if(t)t.click()};
+  window.uxFoto=()=>{if(window.uxSinFoto||b.classList.contains('cargando'))return;const f=document.getElementById('skinfont'),o={s:h.getAttribute('style'),k:b.dataset.skin,i:b.dataset.ico,f:f&&f.href,r:R.innerHTML,h:H.innerHTML};
+    if(o.h.length+o.r.length>4e5)o.h='';try{localStorage.setItem('fotoInicio',JSON.stringify(o))}catch(e){try{localStorage.removeItem('fotoInicio')}catch(x){}}};
+  // si algo fallara antes del último script, la página igual se muestra
+  addEventListener('load',()=>{if(b.classList.contains('cargando'))uxListo()})})();
 </script>
 <header><div>
 <h1><svg class="jlogo" viewBox="0 0 100 100" aria-hidden="true"><rect width="100" height="100" rx="22" fill="#0b0b0c"/><path d="M24 70V32l13 20 13-26 13 26 13-20v38z" fill="none" stroke="#fff" stroke-width="8" stroke-linejoin="round"/><g fill="#fff"><circle cx="24" cy="27" r="5"/><circle cx="50" cy="20" r="5"/><circle cx="76" cy="27" r="5"/></g><path d="M22 80h56" stroke="#fff" stroke-width="8" stroke-linecap="round"/></svg>Jaque y Mate</h1>
@@ -6097,7 +6169,7 @@ const practItems=()=>[{h:'Practicar'},
 
 // --- barra de íconos (computadora)
 window.TI=TI;
-const R=document.createElement('nav');R.id='rail';R.setAttribute('aria-label','Menú');
+const R=document.getElementById('rail');R.setAttribute('aria-label','Menú');
 const RI=[['inicio','Inicio'],['partidas','Partidas'],['jugar','Jugar'],['amigos','Amigos'],['practicar','Practicar'],['progreso','Progreso'],['logros','Logros'],['cuenta','Cuenta'],null,['modo',''],['estilo','Estilo'],['ajustes','Ajustes']];
 R.innerHTML=`<div class="lg" title="Jaque y Mate"><img alt="Jaque y Mate" src="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAxMDAgMTAwIj48cmVjdCB3aWR0aD0iMTAwIiBoZWlnaHQ9IjEwMCIgcng9IjIyIiBmaWxsPSIjMGIwYjBjIi8+PHBhdGggZD0iTTI0IDcwVjMybDEzIDIwIDEzLTI2IDEzIDI2IDEzLTIwdjM4eiIgZmlsbD0ibm9uZSIgc3Ryb2tlPSIjZmZmIiBzdHJva2Utd2lkdGg9IjgiIHN0cm9rZS1saW5lam9pbj0icm91bmQiLz48ZyBmaWxsPSIjZmZmIj48Y2lyY2xlIGN4PSIyNCIgY3k9IjI3IiByPSI1Ii8+PGNpcmNsZSBjeD0iNTAiIGN5PSIyMCIgcj0iNSIvPjxjaXJjbGUgY3g9Ijc2IiBjeT0iMjciIHI9IjUiLz48L2c+PHBhdGggZD0iTTIyIDgwaDU2IiBzdHJva2U9IiNmZmYiIHN0cm9rZS13aWR0aD0iOCIgc3Ryb2tlLWxpbmVjYXA9InJvdW5kIi8+PC9zdmc+"></div>`+RI.map(x=>x?`<button type="button" class="ri" data-rail="${x[0]}"><b>${TI[x[0]]||''}</b><span>${x[1]}</span><i></i></button>`:'<div class="sp"></div>').join('');
 document.body.append(R);
@@ -6215,7 +6287,7 @@ setInterval(()=>{badges();if(B.classList.contains('guia-on')){if(gStep===2){cons
   if(t&&busy&&!t.dataset.busy){t.dataset.busy=1;t.textContent='Estoy revisando tu partida con Stockfish. Tarda unos segundos…'}}place()}},700);
 
 // --- pantalla de inicio
-const HM=document.createElement('div');HM.id='home';HM.setAttribute('role','dialog');HM.setAttribute('aria-label','Inicio');document.body.append(HM);
+const HM=document.getElementById('home');HM.setAttribute('role','dialog');HM.setAttribute('aria-label','Inicio');document.body.append(HM);
 function fillHome(){
   const me=get('miPerfil','').replace(/^li:/,''),g0=gameBtns(1)[0],live=J('partidaViva',null);
   const r=J('racha',{}),today=new Date().toLocaleDateString('sv'),yd=new Date(Date.now()-864e5).toLocaleDateString('sv');
@@ -6477,25 +6549,6 @@ new MutationObserver(update).observe(document.body,{attributes:true,attributeFil
 window.__b3=()=>({active,failed,n:P.size,held:held&&held.sq,model,colName,thName,eyesOn});
 })();
 </script>
-<style id="cta-css">
-.cta{border:1px solid var(--line);border-radius:12px;padding:10px 14px;display:flex;align-items:center;gap:8px 12px;flex-wrap:wrap;background:var(--card);color:var(--ink)}
-#home .cta{margin-top:-6px}
-.cta .ci{width:24px;height:24px;flex:none;fill:none;stroke:var(--acc);stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
-.cta .ct{flex:1 1 220px;min-width:0;line-height:1.35}.cta .ct small{display:block;color:var(--mute);font-size:13px}
-.cta .cb{display:flex;gap:8px;flex-wrap:wrap}
-#cuentam{position:fixed;inset:0;z-index:120;background:rgba(0,0,0,.6);display:grid;place-items:center;padding:14px}
-#cuentam .cm{position:relative;width:min(420px,100%);max-height:100%;overflow:auto;background:var(--card);color:var(--ink);border:1px solid var(--line);border-radius:14px;box-shadow:0 18px 50px rgba(0,0,0,.55);padding:20px}
-#cuentam h3{margin:0 40px 6px 0;font:700 21px/1.25 var(--hfont)}
-#cuentam p{margin:0 0 12px;line-height:1.45}#cuentam .sub{color:var(--mute);font-size:14px}
-#cuentam .cx{position:absolute;top:12px;right:12px;width:36px;height:36px;min-height:0;padding:0;border-radius:50%}
-#cuentam label{display:block;font-size:14px;font-weight:600;margin:0 0 12px}
-#cuentam label input{display:block;width:100%;box-sizing:border-box;margin-top:4px;min-height:42px;font-size:16px}
-#cuentam label small{display:block;font-weight:400;color:var(--mute);margin-top:3px}
-#cuentam .bs{display:flex;flex-direction:column;gap:8px}#cuentam .bs button{min-height:42px;font-size:15px}#cuentam .bs .pri{min-height:46px;font-size:16px;font-weight:700}
-#cuentam .lk{background:none!important;border:0!important;box-shadow:none!important;color:var(--mute);text-decoration:underline;text-underline-offset:3px;min-height:34px!important;font-size:14px!important}
-#cuentam .err{color:#e5534b;font-weight:600;min-height:1.4em;margin:0 0 8px;font-size:14px}
-#cuentam .cod{font:700 20px/1.3 ui-monospace,Consolas,monospace;letter-spacing:.04em;text-align:center;border:1.5px dashed var(--acc);border-radius:10px;padding:14px 6px;margin:0 0 12px;user-select:all}
-</style>
 <script id="cta-js">
 // ---------- cuenta: guarda el progreso en el servidor (functions/api) y lo junta entre equipos ----------
 // Sin cuenta, la app sigue igual: todo queda en este navegador. Con cuenta, cada equipo sigue usando su
@@ -6506,7 +6559,7 @@ if(!(window.crypto&&crypto.subtle&&window.CompressionStream&&window.indexedDB))r
 const ls=localStorage,esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const jp=(t,d)=>{try{const v=JSON.parse(t);return v===undefined?d:v}catch(e){return d}};
 // lo que NO sube: cachés que se rehacen solas, la partida a medias, el token de Lichess (es una clave) y lo propio de cada pantalla
-const LOCAL=/^(an2:.*|cuenta.*|liToken|exGuardado|partidaViva|listaPartidas|autoListas|ultimaPGN|pzLimpio\d*|histLimpio|sndMios|tablero|pinL|pinR|panelV2|coachBig|modo|mute|vol|voz|vibrar)$/;
+const LOCAL=/^(an2:.*|cuenta.*|liToken|exGuardado|partidaViva|listaPartidas|autoListas|ultimaPGN|pzLimpio\d*|histLimpio|sndMios|tablero|pinL|pinR|panelV2|coachBig|modo|mute|vol|voz|vibrar|fotoInicio)$/;
 let C=jp(ls.getItem('cuenta'),null); // {u: nombre, t: token}
 let DUENO=false,estado='',ultima=+ls.getItem('cuentaFecha')||0,BASE=null;
 
@@ -6678,7 +6731,7 @@ function dentro(r){const de=ls.getItem('cuentaDe');
     <div class="bs"><button type="button" class="pri sin">Usar solo lo de ${esc(r.nombre)}</button><button type="button" class="con">Sumarlo a la cuenta de ${esc(r.nombre)}</button></div><p class="sub" style="margin:12px 0 0">Si eliges la primera, lo de ${esc(de)} se quita de este equipo. Lo que ya estaba en su cuenta no se pierde.</p>`,true);
     w.querySelector('.sin').onclick=()=>{limpiar();abrir(r)};w.querySelector('.con').onclick=()=>abrir(r);return}
   abrir(r)}
-function limpiar(){for(const k of Object.keys(ls))if(!LOCAL.test(k)||/^(an2:.*|partidaViva|listaPartidas|autoListas|ultimaPGN|liToken)$/.test(k))ls.removeItem(k)}
+function limpiar(){window.uxSinFoto=true;for(const k of Object.keys(ls))if(!LOCAL.test(k)||/^(an2:.*|partidaViva|listaPartidas|autoListas|ultimaPGN|liToken|fotoInicio)$/.test(k))ls.removeItem(k)}
 async function abrir(r){C={u:r.nombre,t:r.token};BASE=null;
   if(!escribir('cuenta',S(C))){C=null;ventana('<h3 id="ctat">No hay espacio en este navegador</h3><p>No pude guardar tu sesión. Libera espacio y entra de nuevo.</p>');return}
   escribir('cuentaDe',r.nombre.toLowerCase());ventana(`<h3 id="ctat">Hola, ${esc(r.nombre)}</h3><p>Estoy trayendo tu progreso…</p>`,true);
@@ -6719,40 +6772,6 @@ window.cuentaMsg=msg;
 refresca();if(C)callado();
 })();
 </script>
-<style id="ami-css">
-#amigos{position:fixed;inset:0;z-index:110;background:rgba(0,0,0,.55);display:flex;align-items:center;justify-content:center;padding:16px}
-#amigos .sbox{background:var(--card);color:var(--ink);border-radius:var(--rc);padding:18px;width:min(720px,100%);max-height:100%;overflow:auto;box-sizing:border-box}
-#amigos .lgh{display:flex;align-items:center;justify-content:space-between;gap:10px}#amigos h2{margin:0}
-#amigos h3{margin:20px 0 8px;font-size:17px}#amigos p{margin:8px 0;line-height:1.45}#amigos .sub{color:var(--mute);font-size:14px}
-#amigos form{display:flex;gap:8px;flex-wrap:wrap;margin:14px 0 0}#amigos form input{flex:1 1 180px;min-width:0;min-height:44px;box-sizing:border-box;font-size:16px}
-#amigos button{min-height:40px}#amigos form button{min-height:44px}
-#amigos .av{min-height:1.4em;margin:8px 0 0;font-size:14px;font-weight:600}#amigos .av.mal{color:var(--bad,#e5534b)}#amigos .av.ok{color:var(--ok,#3fa45b)}
-.amf{border:1px solid var(--line);border-radius:min(var(--rc),12px);margin:0 0 8px}
-.amf.yo{border-color:var(--rm);background:color-mix(in srgb,var(--rm) 9%,transparent)}
-.amr{display:grid;grid-template-columns:26px minmax(0,1fr) 64px 78px 84px;align-items:center;gap:10px;padding:8px 12px}
-.amr .n{color:var(--mute);font-weight:700;text-align:center}.amr .q{min-width:0}.amr .q b{display:block;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
-.amr .q small{color:var(--mute);font-size:13px;display:flex;align-items:center;gap:6px}
-.ampt{flex:none;width:9px;height:9px;border-radius:50%;box-sizing:border-box;border:1.5px solid var(--mute)}.ampt.si{background:var(--ok,#3fa45b);border-color:var(--ok,#3fa45b)}
-.amr .e{text-align:right}.amr .e b{font-size:18px;font-variant-numeric:tabular-nums}.amcab{padding:0 13px 4px;color:var(--mute);font-size:13px}.amcab span{text-align:right}.amcab .q{text-align:left}
-#amigos .amr .lgb{min-height:36px;padding:0 8px;display:inline-flex;align-items:center;justify-content:flex-end;gap:5px;background:none;border-color:transparent;box-shadow:none;color:inherit;font-weight:700}
-.amr .lgb::after{content:"";width:7px;height:7px;border:solid currentColor;border-width:0 2px 2px 0;transform:translateY(-2px) rotate(45deg);opacity:.6}.amr .lgb[aria-expanded=true]::after{transform:translateY(2px) rotate(225deg)}
-.amd{border-top:1px solid var(--line);padding:10px 12px 12px}.amd ul{list-style:none;margin:0 0 10px;padding:0;display:flex;flex-wrap:wrap;gap:6px}
-.amd li{display:inline-flex;align-items:center;gap:6px;border:1px solid var(--line);border-radius:min(var(--rb),16px);padding:3px 10px 3px 6px;font-size:14px}.amd li .ti{width:20px;height:20px;--ic:var(--rm);--ib:var(--card)}
-.ams{display:flex;align-items:center;gap:8px;flex-wrap:wrap;border:1px solid var(--line);border-radius:min(var(--rc),12px);padding:8px 12px;margin:0 0 8px}.ams b{flex:1 1 140px;min-width:0;overflow:hidden;text-overflow:ellipsis}
-.ams.amv{border-color:var(--rm);margin-top:14px}
-#home .amib{background:var(--card);color:var(--ink);border:1px solid var(--line);border-radius:14px;padding:12px 20px;display:flex;align-items:center;gap:10px 18px;flex-wrap:wrap;text-align:left}
-#home .amib .ami-t{display:flex;align-items:center;gap:10px;flex:1 1 200px;min-width:0;line-height:1.35}.amib .ami-t>.ti{width:28px;height:28px;flex:none;--ic:var(--rm);--ib:var(--card)}
-#home .amib small{display:block;color:var(--mute);font-size:13px}#home .amib .bs{display:flex;gap:8px;flex-wrap:wrap}#home .amib button{min-height:40px}
-#home .amib .ls{flex:1 1 100%;display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:8px}
-#home .amib .it{display:flex;align-items:center;gap:8px;border:1px solid var(--line);border-radius:10px;padding:6px 6px 6px 12px;min-height:40px}#home .amib .it span.w{flex:1;min-width:0;line-height:1.25}.amib .it b{display:block;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
-#rail .ri i.li{background:var(--ok,#3fa45b);color:var(--hdr)}
-#mkami{display:none}
-@media(min-width:900px) and (max-height:720px){#rail .ri{padding:5px 0 3px!important}}
-@media(max-width:899px){#mkbar{display:flex;gap:8px}#mkbar button{flex:1 1 auto;white-space:nowrap}#mkami{display:inline-flex;align-items:center;justify-content:center;gap:6px;min-height:40px;font-size:15px}#mkami .ti{width:20px;height:20px}#mkami i{font:700 12px/18px system-ui,sans-serif;min-width:18px;border-radius:9px;background:var(--acc);color:var(--accfg);padding:0 4px;box-sizing:border-box}#mkami i:empty{display:none}
- #home .amib{padding:12px 14px}#amigos{padding:0}#amigos .sbox{border-radius:0;height:100%;padding:14px}
- .amr{grid-template-columns:18px minmax(0,1fr) 48px 50px 70px;gap:6px;padding:8px}.amcab{padding:0 9px 4px}#amigos .amr .lgb{padding:0 2px}#amigos .amr .jg{padding:0 8px}}
-@media(max-width:380px){.amcab .g{visibility:hidden}}
-</style>
 <script id="ami-js">
 // ---------- amigos: solicitudes, tabla con Elo y logros, y quién está en línea (functions/api, rutas amigo*) ----------
 (function(){
@@ -6883,6 +6902,11 @@ scan(document.body);
 const O=new MutationObserver(R=>{for(const x of R)for(const n of x.addedNodes)if(n.isConnected)scan(n);O.takeRecords()});
 O.observe(document.body,{childList:true,subtree:true});
 }
+</script>
+<script>
+// todo listo: se muestra la página y se guarda cómo quedó el Inicio para la próxima vez
+document.querySelectorAll('style[data-fin]').forEach(x=>document.body.append(x));
+uxListo();setTimeout(uxFoto,3000);addEventListener('pagehide',uxFoto);
 </script>
 </body>
 </html>
