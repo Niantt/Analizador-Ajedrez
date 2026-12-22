@@ -3,7 +3,7 @@
 // en una clave derivada (PBKDF2, 300 000 vueltas) y de esa clave solo se guarda un hash con sal.
 // El progreso es un texto opaco (JSON comprimido en base64) con un número de versión.
 
-import { TABLAS, BORRAR, accionesPartidas } from './_partidas.js';
+import { TABLAS, BORRAR, SIN_PREPARAR, accionesPartidas } from './_partidas.js';
 
 const MAX_DATOS = 1_900_000;   // D1 admite hasta 2 MB por valor
 const MAX_CUENTAS = 500;       // el sitio es público: así nadie llena la base gratis
@@ -291,7 +291,7 @@ export async function onRequest({ request, env, params }) {
   if (request.method !== 'POST') return json({ error: 'usa-post' }, 405);
   if (!env.DB) return json({ error: 'sin-configurar' }, 503);
   try {
-    await preparar(env.DB);
+    if (!SIN_PREPARAR.has(params.accion)) await preparar(env.DB);
     return await f({ db: env.DB, env, request, url: new URL(request.url), ip: request.headers.get('CF-Connecting-IP') || 'local' });
   } catch (e) {
     if (e instanceof Falla) return json({ error: e.message }, e.status);

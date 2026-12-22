@@ -144,6 +144,12 @@ main{padding-left:52px;padding-right:52px}
 @keyframes olp{50%{transform:translate(.15em,-50%)}}
 #opan .var{border-left:3px solid var(--line);padding:4px 0 4px 10px;margin:8px 0;font-size:15px}
 #opan .dev{background:color-mix(in srgb,var(--warn) 16%,var(--card));border-radius:8px;padding:8px 10px;font-size:15px}
+/* cerrado, el panel solo reacciona en su botón (con 12-16px de margen) y en la chincheta, no en todo el borde derecho */
+@media(min-width:900px){
+ #odrawer:not(:hover,.open,.pinned){pointer-events:none}
+ #odrawer #otab,#odrawer .pin{pointer-events:auto}
+ #otab::before{content:"";position:absolute;inset:-16px -12px}
+}
 @media(prefers-reduced-motion:reduce){#odrawer{transition:none}}
 @media(prefers-reduced-motion:reduce){#drawer{transition:none}}
 #bw{display:flex;gap:6px}
@@ -561,6 +567,8 @@ body.st-empty #startc{display:flex}
 body.guia-on #mkspot,body.guia-on #mktip{display:block}
 /* pantalla de inicio */
 body.home-on #home{display:block}
+body.cargando>*:not(#home):not(#rail){visibility:hidden!important}
+body.cargando #rail:empty{background:var(--bg)}
 #home{position:fixed;inset:0;z-index:45;background:var(--bg);color:var(--ink);overflow:auto;padding:0}
 #home svg.hi{width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round;vertical-align:-3px;flex:none}
 #home .hero .hver{position:absolute;right:14px;bottom:10px;font-size:12px;color:var(--mute);opacity:.85;font-variant-numeric:tabular-nums}
@@ -709,6 +717,34 @@ body[data-ico=pixel] .ti{width:24px;height:24px}body[data-ico=pixel] .ti .tv{dis
 .gtiles b.gico{display:inline-grid;place-items:center;font-size:17px;line-height:1}
 body.enlinea #odrawer,body.enlinea #otab{display:none!important}body.enlinea #ebar,body.enlinea #rbig,body.enlinea #ctl{visibility:hidden}
 @media(max-width:600px){#avisos{left:8px;right:8px;top:8px;width:auto}}
+</style>
+<style id="media-css">
+/* ventana angosta (por ejemplo, media pantalla): el tablero va arriba, bien grande, y lo demás debajo; la página se desplaza */
+body:not(.lay-E) :is(#rtabs,#ropen,#rinfo){display:none}
+@media(min-width:900px) and (max-width:1150px){
+ body.rail main:not(#_){--av:calc(100vw - 184px);--bs:min(var(--av),max(460px,calc(100vh - 370px)))!important;
+  height:auto;min-height:100vh;grid-template-columns:minmax(0,1fr);align-content:start;row-gap:10px}
+ body.rail:is(.pinL,.pinR) main:not(#_){padding-left:16px;padding-right:52px}
+ body.rail #split{display:none}
+ /* aquí un panel fijado no cabe al lado del tablero: se abre encima con su botón y se vuelve a esconder */
+ body.rail #odrawer.pinned:not(.open,:hover){transform:translateX(calc(100% - 40px));pointer-events:none}
+ body.rail #odrawer.pinned :is(#otab,.pin){pointer-events:auto}
+ body.rail #drawer.pinned:not(.open){transform:translateX(calc(-100% - 80px))}
+ body.rail.pinL.pinR #odrawer.pinned #otab{display:block}
+ body.rail main>section:first-child{width:calc(var(--bs) + 28px);max-width:100%;justify-self:center}
+ body.rail #side:not(#_){height:auto;overflow:visible}
+ body.rail #side>#coach:not(#_){flex:none!important;height:max(210px,calc(100vh - var(--bs) - 185px))!important}
+ body.rail:not(.engame) #side>#coach:not(#_){height:max(300px,calc(100vh - var(--bs) - 185px))!important}
+ body.rail:not(#_) #side>#coach:has(.gsu):not(#_){height:auto!important}#coach:has(.gsu) .say{overflow:visible}
+ body.rail #side>#movc:not(#_){flex:none!important;height:auto!important}
+ body.rail #side>#movc #moves{max-height:260px}
+ .lay-E #side>.nav{order:1;border-bottom:1px solid var(--line)}.lay-E #side>#coach{order:2}.lay-E #side>#rctl{order:3;padding-bottom:10px;border-bottom:1px solid var(--line)}
+ .lay-E #side>#rtabs{order:4}.lay-E #side>#ropen{order:5}.lay-E #side>#movc{order:6}
+ .lay-E #rtabs .rbigc{display:none}
+}
+@media(min-width:600px) and (max-width:899px){
+ main>section:first-child{width:min(100%,max(420px,calc(100vh - 400px)));justify-self:center}
+}
 </style>
 
 <style id="mat-css">
@@ -915,6 +951,65 @@ body.rail.pinL.pinR .rtabs .shtab{padding:0 8px;font-size:12px!important;margin:
 #shrcv .t{flex:1;line-height:1.35;display:flex;flex-direction:column}#shrcv .t span{color:var(--mute);font-size:13px}
 #shrcv .pri{padding:10px 12px;font-size:14px;white-space:nowrap}#shrcv .x{border:0;background:none;box-shadow:none;color:var(--mute);font-size:18px;padding:4px;min-height:0;cursor:pointer}
 </style>
+<!-- data-fin: van aquí para que el Inicio salga con su estilo desde el principio; al terminar de cargar pasan al final, así mandan sobre los estilos de los temas -->
+<style data-fin id="cta-css">
+.cta{border:1px solid var(--line);border-radius:12px;padding:10px 14px;display:flex;align-items:center;gap:8px 12px;flex-wrap:wrap;background:var(--card);color:var(--ink)}
+#home .cta{margin-top:-6px}
+.cta .ci{width:24px;height:24px;flex:none;fill:none;stroke:var(--acc);stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.cta .ct{flex:1 1 220px;min-width:0;line-height:1.35}.cta .ct small{display:block;color:var(--mute);font-size:13px}
+.cta .cb{display:flex;gap:8px;flex-wrap:wrap}
+#cuentam{position:fixed;inset:0;z-index:120;background:rgba(0,0,0,.6);display:grid;place-items:center;padding:14px}
+#cuentam .cm{position:relative;width:min(420px,100%);max-height:100%;overflow:auto;background:var(--card);color:var(--ink);border:1px solid var(--line);border-radius:14px;box-shadow:0 18px 50px rgba(0,0,0,.55);padding:20px}
+#cuentam h3{margin:0 40px 6px 0;font:700 21px/1.25 var(--hfont)}
+#cuentam p{margin:0 0 12px;line-height:1.45}#cuentam .sub{color:var(--mute);font-size:14px}
+#cuentam .cx{position:absolute;top:12px;right:12px;width:36px;height:36px;min-height:0;padding:0;border-radius:50%}
+#cuentam label{display:block;font-size:14px;font-weight:600;margin:0 0 12px}
+#cuentam label input{display:block;width:100%;box-sizing:border-box;margin-top:4px;min-height:42px;font-size:16px}
+#cuentam label small{display:block;font-weight:400;color:var(--mute);margin-top:3px}
+#cuentam .bs{display:flex;flex-direction:column;gap:8px}#cuentam .bs button{min-height:42px;font-size:15px}#cuentam .bs .pri{min-height:46px;font-size:16px;font-weight:700}
+#cuentam .lk{background:none!important;border:0!important;box-shadow:none!important;color:var(--mute);text-decoration:underline;text-underline-offset:3px;min-height:34px!important;font-size:14px!important}
+#cuentam .err{color:#e5534b;font-weight:600;min-height:1.4em;margin:0 0 8px;font-size:14px}
+#cuentam .cod{font:700 20px/1.3 ui-monospace,Consolas,monospace;letter-spacing:.04em;text-align:center;border:1.5px dashed var(--acc);border-radius:10px;padding:14px 6px;margin:0 0 12px;user-select:all}
+</style>
+<style data-fin id="ami-css">
+/* panel desplegable, como el de Partidas pero más chico: ocupa solo lo que necesita y no oscurece la página */
+#amigos{position:fixed;left:0;top:var(--amy,8px);max-height:calc(100vh - var(--amy,8px) - 8px);width:340px;z-index:110;display:flex;animation:ami-e .2s ease;outline:0}
+body.rail #amigos{left:76px}
+@keyframes ami-e{from{opacity:0;transform:translateX(-28px)}}@keyframes ami-b{from{opacity:0;transform:translateY(-16px)}}
+#amigos .sbox{flex:1;min-width:0;background:var(--card);color:var(--ink);border:1px solid var(--line);border-left:0;border-radius:0 var(--rc) var(--rc) 0;padding:10px 12px 12px;overflow:auto;box-sizing:border-box;box-shadow:6px 6px 24px rgba(0,0,0,.4)}
+#amigos .lgh{display:flex;align-items:center;justify-content:space-between;gap:10px}#amigos h2{margin:0}
+#amigos h3{margin:10px 0 6px;font-size:15px}#amigos p{margin:8px 0;line-height:1.45}#amigos .sub{color:var(--mute);font-size:13px}
+#amigos form{display:flex;gap:8px;margin:8px 0 0}#amigos form input{flex:1 1 0;min-width:0;min-height:40px;box-sizing:border-box;font-size:16px}
+#amigos button{min-height:36px;padding:0 10px;font-size:14px}#amigos form button{min-height:40px}
+#amigos .avl{display:flex;align-items:center;gap:10px;min-height:36px;margin-top:4px}#amigos .avl button{flex:none;padding:0;background:none!important;border:0!important;box-shadow:none!important;color:var(--rm);text-decoration:underline;text-underline-offset:3px;font-weight:400}
+#amigos .av{flex:1;min-width:0;margin:0;font-size:13px;line-height:1.3;font-weight:600;overflow-wrap:anywhere}#amigos .av.mal{color:var(--bad,#e5534b)}#amigos .av.ok{color:var(--ok,#3fa45b)}
+.amf{border:1px solid var(--line);border-radius:min(var(--rc),12px);margin:0 0 6px}
+.amf.yo{border-color:var(--rm);background:color-mix(in srgb,var(--rm) 9%,transparent)}
+.amr{display:grid;grid-template-columns:14px minmax(0,1fr) 40px 44px 62px;align-items:center;gap:6px;padding:6px 8px}
+.amr .n{color:var(--mute);font-weight:700;text-align:center}.amr .q{min-width:0}.amr .q b{display:block;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.amr .q small{color:var(--mute);font-size:13px;display:flex;align-items:center;gap:6px}
+.ampt{flex:none;width:9px;height:9px;border-radius:50%;box-sizing:border-box;border:1.5px solid var(--mute)}.ampt.si{background:var(--ok,#3fa45b);border-color:var(--ok,#3fa45b)}
+.amr .e{text-align:right}.amr .e b{font-size:16px;font-variant-numeric:tabular-nums}.amcab{padding:0 9px 4px;color:var(--mute);font-size:13px}.amcab span{text-align:right}.amcab .q{text-align:left}
+#amigos .amr .jg{min-height:36px;padding:0 8px;font-size:14px}
+#amigos .amr .lgb{min-height:36px;padding:0 2px;display:inline-flex;align-items:center;justify-content:flex-end;gap:5px;background:none;border-color:transparent;box-shadow:none;color:inherit;font-weight:700}
+.amr .lgb::after{content:"";width:7px;height:7px;border:solid currentColor;border-width:0 2px 2px 0;transform:translateY(-2px) rotate(45deg);opacity:.6}.amr .lgb[aria-expanded=true]::after{transform:translateY(2px) rotate(225deg)}
+.amd{border-top:1px solid var(--line);padding:10px 12px 12px}.amd ul{list-style:none;margin:0 0 10px;padding:0;display:flex;flex-wrap:wrap;gap:6px}
+.amd li{display:inline-flex;align-items:center;gap:6px;border:1px solid var(--line);border-radius:min(var(--rb),16px);padding:3px 10px 3px 6px;font-size:14px}.amd li .ti{width:20px;height:20px;--ic:var(--rm);--ib:var(--card)}
+.ams{display:flex;align-items:center;gap:8px;flex-wrap:wrap;border:1px solid var(--line);border-radius:min(var(--rc),12px);padding:6px 8px;margin:0 0 6px}.ams b{flex:1 1 90px;min-width:0;overflow:hidden;text-overflow:ellipsis}
+.ams.amv{border-color:var(--rm);margin-top:14px}
+#home .amib{background:var(--card);color:var(--ink);border:1px solid var(--line);border-radius:14px;padding:12px 20px;display:flex;align-items:center;gap:10px 18px;flex-wrap:wrap;text-align:left}
+#home .amib .ami-t{display:flex;align-items:center;gap:10px;flex:1 1 200px;min-width:0;line-height:1.35}.amib .ami-t>.ti{width:28px;height:28px;flex:none;--ic:var(--rm);--ib:var(--card)}
+#home .amib small{display:block;color:var(--mute);font-size:13px}#home .amib .bs{display:flex;gap:8px;flex-wrap:wrap}#home .amib button{min-height:40px}
+#home .amib .ls{flex:1 1 100%;display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:8px}
+#home .amib .it{display:flex;align-items:center;gap:8px;border:1px solid var(--line);border-radius:10px;padding:6px 6px 6px 12px;min-height:40px}#home .amib .it span.w{flex:1;min-width:0;line-height:1.25}.amib .it b{display:block;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+#rail .ri i.li{background:var(--ok,#3fa45b);color:var(--hdr)}
+#mkami{display:none}
+@media(min-width:900px) and (max-height:720px){#rail .ri{padding:5px 0 3px!important}}
+@media(max-width:899px){#mkbar{display:flex;gap:8px}#mkbar button{flex:1 1 auto;white-space:nowrap}#mkami{display:inline-flex;align-items:center;justify-content:center;gap:6px;min-height:40px;font-size:15px}#mkami .ti{width:20px;height:20px}#mkami i{font:700 12px/18px system-ui,sans-serif;min-width:18px;border-radius:9px;background:var(--acc);color:var(--accfg);padding:0 4px;box-sizing:border-box}#mkami i:empty{display:none}
+ #home .amib{padding:12px 14px}#amigos,body.rail #amigos{left:8px;right:8px;top:8px;width:auto;max-height:min(76vh,620px);animation-name:ami-b}#amigos .sbox{border-left:1px solid var(--line);border-radius:var(--rc);box-shadow:0 10px 34px rgba(0,0,0,.5)}}
+@media(prefers-reduced-motion:reduce){#amigos{animation:none}}
+@media(max-width:380px){.amcab .g{visibility:hidden}}
+</style>
 </head>
 <body>
 <script>
@@ -922,6 +1017,22 @@ body.rail.pinL.pinR .rtabs .shtab{padding:0 8px;font-size:12px!important;margin:
 try{(function(){var ls=localStorage,b=document.body,m=ls.getItem('modo');
   if(!m){var old=ls.length>0;m=old?'completo':'simple';ls.setItem('modo',m);if(!ls.getItem('guia'))ls.setItem('guia',old?'hecha':'0')}
   b.classList.add('rail');if(m==='simple')b.classList.add('simple');if(ls.getItem('inicio')!=='no'&&!/^#(ap|pj?=)/.test(location.hash))b.classList.add('home-on')})()}catch(e){}
+// Mientras carga el resto, se ve el Inicio de la última vez con tu tema (LS 'fotoInicio') y no el tablero a medio armar.
+// body.cargando esconde lo demás; lo quita el último script. Si haces clic antes de tiempo, el clic se repite al terminar.
+(function(){const b=document.body,h=document.documentElement;let F={};try{F=JSON.parse(localStorage.getItem('fotoInicio'))||{}}catch(e){}
+  b.classList.add('cargando');
+  if(F.s){h.setAttribute('style',F.s);b.dataset.skin=F.k||'';b.dataset.ico=F.i||''}
+  if(F.f&&/^https:\/\/fonts\.googleapis\.com\//.test(F.f)){const l=document.createElement('link');l.id='skinfont';l.rel='stylesheet';l.href=F.f;document.head.append(l)}
+  const R=document.createElement('nav'),H=document.createElement('div');R.id='rail';H.id='home';if(F.r)R.innerHTML=F.r;
+  H.innerHTML=F.h||'<div class="hero"><svg class="crown" viewBox="0 0 100 100" aria-hidden="true"><rect width="100" height="100" rx="22" fill="#0b0b0c"/><path d="M24 70V32l13 20 13-26 13 26 13-20v38z" fill="none" stroke="#fff" stroke-width="8" stroke-linejoin="round"/><g fill="#fff"><circle cx="24" cy="27" r="5"/><circle cx="50" cy="20" r="5"/><circle cx="76" cy="27" r="5"/></g><path d="M22 80h56" stroke="#fff" stroke-width="8" stroke-linecap="round"/></svg><h1>Jaque y Mate</h1><p>Cargando…</p></div>';
+  b.append(R,H);let c='';
+  const clic=e=>{const t=e.target.closest&&e.target.closest('[data-h],[data-rail]');e.preventDefault();e.stopPropagation();if(t)c=t.dataset.h?`#home [data-h="${t.dataset.h}"]`:`#rail [data-rail="${t.dataset.rail}"]`};
+  addEventListener('click',clic,true);
+  window.uxListo=()=>{removeEventListener('click',clic,true);b.classList.remove('cargando');const t=c&&document.querySelector(c);if(t)t.click()};
+  window.uxFoto=()=>{if(window.uxSinFoto||b.classList.contains('cargando'))return;const f=document.getElementById('skinfont'),o={s:h.getAttribute('style'),k:b.dataset.skin,i:b.dataset.ico,f:f&&f.href,r:R.innerHTML,h:H.innerHTML};
+    if(o.h.length+o.r.length>4e5)o.h='';try{localStorage.setItem('fotoInicio',JSON.stringify(o))}catch(e){try{localStorage.removeItem('fotoInicio')}catch(x){}}};
+  // si algo fallara antes del último script, la página igual se muestra
+  addEventListener('load',()=>{if(b.classList.contains('cargando'))uxListo()})})();
 </script>
 <header><div>
 <h1><svg class="jlogo" viewBox="0 0 100 100" aria-hidden="true"><rect width="100" height="100" rx="22" fill="#0b0b0c"/><path d="M24 70V32l13 20 13-26 13 26 13-20v38z" fill="none" stroke="#fff" stroke-width="8" stroke-linejoin="round"/><g fill="#fff"><circle cx="24" cy="27" r="5"/><circle cx="50" cy="20" r="5"/><circle cx="76" cy="27" r="5"/></g><path d="M22 80h56" stroke="#fff" stroke-width="8" stroke-linecap="round"/></svg>Jaque y Mate</h1>
@@ -999,7 +1110,7 @@ const $=id=>document.getElementById(id);
 const PIECES={"wP": "data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSI0NSIgaGVpZ2h0PSI0NSI+PHBhdGggZD0iTTIyLjUgOWMtMi4yMSAwLTQgMS43OS00IDQgMCAuODkuMjkgMS43MS43OCAyLjM4QzE3LjMzIDE2LjUgMTYgMTguNTkgMTYgMjFjMCAyLjAzLjk0IDMuODQgMi40MSA1LjAzLTMgMS4wNi03LjQxIDUuNTUtNy40MSAxMy40N2gyM2MwLTcuOTItNC40MS0xMi40MS03LjQxLTEzLjQ3IDEuNDctMS4xOSAyLjQxLTMgMi40MS01LjAzIDAtMi40MS0xLjMzLTQuNS0zLjI4LTUuNjIuNDktLjY3Ljc4LTEuNDkuNzgtMi4zOCAwLTIuMjEtMS43OS00LTQtNHoiIGZpbGw9IiNmZmYiIHN0cm9rZT0iIzAwMCIgc3Ryb2tlLXdpZHRoPSIxLjUiIHN0cm9rZS1saW5lY2FwPSJyb3VuZCIvPjwvc3ZnPg==", "wB": "data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSI0NSIgaGVpZ2h0PSI0NSI+PGcgZmlsbD0ibm9uZSIgZmlsbC1ydWxlPSJldmVub2RkIiBzdHJva2U9IiMwMDAiIHN0cm9rZS13aWR0aD0iMS41IiBzdHJva2UtbGluZWNhcD0icm91bmQiIHN0cm9rZS1saW5lam9pbj0icm91bmQiPjxnIGZpbGw9IiNmZmYiIHN0cm9rZS1saW5lY2FwPSJidXR0Ij48cGF0aCBkPSJNOSAzNmMzLjM5LS45NyAxMC4xMS40MyAxMy41LTIgMy4zOSAyLjQzIDEwLjExIDEuMDMgMTMuNSAyIDAgMCAxLjY1LjU0IDMgMi0uNjguOTctMS42NS45OS0zIC41LTMuMzktLjk3LTEwLjExLjQ2LTEzLjUtMS0zLjM5IDEuNDYtMTAuMTEuMDMtMTMuNSAxLTEuMzU0LjQ5LTIuMzIzLjQ3LTMtLjUgMS4zNTQtMS45NCAzLTIgMy0yeiIvPjxwYXRoIGQ9Ik0xNSAzMmMyLjUgMi41IDEyLjUgMi41IDE1IDAgLjUtMS41IDAtMiAwLTIgMC0yLjUtMi41LTQtMi41LTQgNS41LTEuNSA2LTExLjUtNS0xNS41LTExIDQtMTAuNSAxNC01IDE1LjUgMCAwLTIuNSAxLjUtMi41IDQgMCAwLS41LjUgMCAyeiIvPjxwYXRoIGQ9Ik0yNSA4YTIuNSAyLjUgMCAxIDEtNSAwIDIuNSAyLjUgMCAxIDEgNSAweiIvPjwvZz48cGF0aCBkPSJNMTcuNSAyNmgxME0xNSAzMGgxNW0tNy41LTE0LjV2NU0yMCAxOGg1IiBzdHJva2UtbGluZWpvaW49Im1pdGVyIi8+PC9nPjwvc3ZnPg==", "wN": "data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSI0NSIgaGVpZ2h0PSI0NSI+PGcgZmlsbD0ibm9uZSIgZmlsbC1ydWxlPSJldmVub2RkIiBzdHJva2U9IiMwMDAiIHN0cm9rZS13aWR0aD0iMS41IiBzdHJva2UtbGluZWNhcD0icm91bmQiIHN0cm9rZS1saW5lam9pbj0icm91bmQiPjxwYXRoIGQ9Ik0yMiAxMGMxMC41IDEgMTYuNSA4IDE2IDI5SDE1YzAtOSAxMC02LjUgOC0yMSIgZmlsbD0iI2ZmZiIvPjxwYXRoIGQ9Ik0yNCAxOGMuMzggMi45MS01LjU1IDcuMzctOCA5LTMgMi0yLjgyIDQuMzQtNSA0LTEuMDQyLS45NCAxLjQxLTMuMDQgMC0zLTEgMCAuMTkgMS4yMy0xIDItMSAwLTQuMDAzIDEtNC00IDAtMiA2LTEyIDYtMTJzMS44OS0xLjkgMi0zLjVjLS43My0uOTk0LS41LTItLjUtMyAxLTEgMyAyLjUgMyAyLjVoMnMuNzgtMS45OTIgMi41LTNjMSAwIDEgMyAxIDMiIGZpbGw9IiNmZmYiLz48cGF0aCBkPSJNOS41IDI1LjVhLjUuNSAwIDEgMS0xIDAgLjUuNSAwIDEgMSAxIDB6bTUuNDMzLTkuNzVhLjUgMS41IDMwIDEgMS0uODY2LS41LjUgMS41IDMwIDEgMSAuODY2LjV6IiBmaWxsPSIjMDAwIi8+PC9nPjwvc3ZnPg==", "wR": "data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSI0NSIgaGVpZ2h0PSI0NSI+PGcgZmlsbD0iI2ZmZiIgZmlsbC1ydWxlPSJldmVub2RkIiBzdHJva2U9IiMwMDAiIHN0cm9rZS13aWR0aD0iMS41IiBzdHJva2UtbGluZWNhcD0icm91bmQiIHN0cm9rZS1saW5lam9pbj0icm91bmQiPjxwYXRoIGQ9Ik05IDM5aDI3di0zSDl2M3ptMy0zdi00aDIxdjRIMTJ6bS0xLTIyVjloNHYyaDVWOWg1djJoNVY5aDR2NSIgc3Ryb2tlLWxpbmVjYXA9ImJ1dHQiLz48cGF0aCBkPSJNMzQgMTRsLTMgM0gxNGwtMy0zIi8+PHBhdGggZD0iTTMxIDE3djEyLjVIMTRWMTciIHN0cm9rZS1saW5lY2FwPSJidXR0IiBzdHJva2UtbGluZWpvaW49Im1pdGVyIi8+PHBhdGggZD0iTTMxIDI5LjVsMS41IDIuNWgtMjBsMS41LTIuNSIvPjxwYXRoIGQ9Ik0xMSAxNGgyMyIgZmlsbD0ibm9uZSIgc3Ryb2tlLWxpbmVqb2luPSJtaXRlciIvPjwvZz48L3N2Zz4=", "wQ": "data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSI0NSIgaGVpZ2h0PSI0NSI+PGcgZmlsbD0iI2ZmZiIgZmlsbC1ydWxlPSJldmVub2RkIiBzdHJva2U9IiMwMDAiIHN0cm9rZS13aWR0aD0iMS41IiBzdHJva2UtbGluZWNhcD0icm91bmQiIHN0cm9rZS1saW5lam9pbj0icm91bmQiPjxwYXRoIGQ9Ik04IDEyYTIgMiAwIDEgMS00IDAgMiAyIDAgMSAxIDQgMHptMTYuNS00LjVhMiAyIDAgMSAxLTQgMCAyIDIgMCAxIDEgNCAwek00MSAxMmEyIDIgMCAxIDEtNCAwIDIgMiAwIDEgMSA0IDB6TTE2IDguNWEyIDIgMCAxIDEtNCAwIDIgMiAwIDEgMSA0IDB6TTMzIDlhMiAyIDAgMSAxLTQgMCAyIDIgMCAxIDEgNCAweiIvPjxwYXRoIGQ9Ik05IDI2YzguNS0xLjUgMjEtMS41IDI3IDBsMi0xMi03IDExVjExbC01LjUgMTMuNS0zLTE1LTMgMTUtNS41LTE0VjI1TDcgMTRsMiAxMnoiIHN0cm9rZS1saW5lY2FwPSJidXR0Ii8+PHBhdGggZD0iTTkgMjZjMCAyIDEuNSAyIDIuNSA0IDEgMS41IDEgMSAuNSAzLjUtMS41IDEtMS41IDIuNS0xLjUgMi41LTEuNSAxLjUuNSAyLjUuNSAyLjUgNi41IDEgMTYuNSAxIDIzIDAgMCAwIDEuNS0xIDAtMi41IDAgMCAuNS0xLjUtMS0yLjUtLjUtMi41LS41LTIgLjUtMy41IDEtMiAyLjUtMiAyLjUtNC04LjUtMS41LTE4LjUtMS41LTI3IDB6IiBzdHJva2UtbGluZWNhcD0iYnV0dCIvPjxwYXRoIGQ9Ik0xMS41IDMwYzMuNS0xIDE4LjUtMSAyMiAwTTEyIDMzLjVjNi0xIDE1LTEgMjEgMCIgZmlsbD0ibm9uZSIvPjwvZz48L3N2Zz4=", "wK": "data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSI0NSIgaGVpZ2h0PSI0NSI+PGcgZmlsbD0ibm9uZSIgZmlsbC1ydWxlPSJldmVub2RkIiBzdHJva2U9IiMwMDAiIHN0cm9rZS13aWR0aD0iMS41IiBzdHJva2UtbGluZWNhcD0icm91bmQiIHN0cm9rZS1saW5lam9pbj0icm91bmQiPjxwYXRoIGQ9Ik0yMi41IDExLjYzVjZNMjAgOGg1IiBzdHJva2UtbGluZWpvaW49Im1pdGVyIi8+PHBhdGggZD0iTTIyLjUgMjVzNC41LTcuNSAzLTEwLjVjMCAwLTEtMi41LTMtMi41cy0zIDIuNS0zIDIuNWMtMS41IDMgMyAxMC41IDMgMTAuNSIgZmlsbD0iI2ZmZiIgc3Ryb2tlLWxpbmVjYXA9ImJ1dHQiIHN0cm9rZS1saW5lam9pbj0ibWl0ZXIiLz48cGF0aCBkPSJNMTEuNSAzN2M1LjUgMy41IDE1LjUgMy41IDIxIDB2LTdzOS00LjUgNi0xMC41Yy00LTYuNS0xMy41LTMuNS0xNiA0VjI3di0zLjVjLTMuNS03LjUtMTMtMTAuNS0xNi00LTMgNiA1IDEwIDUgMTBWMzd6IiBmaWxsPSIjZmZmIi8+PHBhdGggZD0iTTExLjUgMzBjNS41LTMgMTUuNS0zIDIxIDBtLTIxIDMuNWM1LjUtMyAxNS41LTMgMjEgMG0tMjEgMy41YzUuNS0zIDE1LjUtMyAyMSAwIi8+PC9nPjwvc3ZnPg==", "bP": "data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSI0NSIgaGVpZ2h0PSI0NSI+PHBhdGggZD0iTTIyLjUgOWMtMi4yMSAwLTQgMS43OS00IDQgMCAuODkuMjkgMS43MS43OCAyLjM4QzE3LjMzIDE2LjUgMTYgMTguNTkgMTYgMjFjMCAyLjAzLjk0IDMuODQgMi40MSA1LjAzLTMgMS4wNi03LjQxIDUuNTUtNy40MSAxMy40N2gyM2MwLTcuOTItNC40MS0xMi40MS03LjQxLTEzLjQ3IDEuNDctMS4xOSAyLjQxLTMgMi40MS01LjAzIDAtMi40MS0xLjMzLTQuNS0zLjI4LTUuNjIuNDktLjY3Ljc4LTEuNDkuNzgtMi4zOCAwLTIuMjEtMS43OS00LTQtNHoiIHN0cm9rZT0iIzAwMCIgc3Ryb2tlLXdpZHRoPSIxLjUiIHN0cm9rZS1saW5lY2FwPSJyb3VuZCIvPjwvc3ZnPg==", "bB": "data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSI0NSIgaGVpZ2h0PSI0NSI+PGcgZmlsbD0ibm9uZSIgZmlsbC1ydWxlPSJldmVub2RkIiBzdHJva2U9IiMwMDAiIHN0cm9rZS13aWR0aD0iMS41IiBzdHJva2UtbGluZWNhcD0icm91bmQiIHN0cm9rZS1saW5lam9pbj0icm91bmQiPjxnIGZpbGw9IiMwMDAiIHN0cm9rZS1saW5lY2FwPSJidXR0Ij48cGF0aCBkPSJNOSAzNmMzLjM5LS45NyAxMC4xMS40MyAxMy41LTIgMy4zOSAyLjQzIDEwLjExIDEuMDMgMTMuNSAyIDAgMCAxLjY1LjU0IDMgMi0uNjguOTctMS42NS45OS0zIC41LTMuMzktLjk3LTEwLjExLjQ2LTEzLjUtMS0zLjM5IDEuNDYtMTAuMTEuMDMtMTMuNSAxLTEuMzU0LjQ5LTIuMzIzLjQ3LTMtLjUgMS4zNTQtMS45NCAzLTIgMy0yeiIvPjxwYXRoIGQ9Ik0xNSAzMmMyLjUgMi41IDEyLjUgMi41IDE1IDAgLjUtMS41IDAtMiAwLTIgMC0yLjUtMi41LTQtMi41LTQgNS41LTEuNSA2LTExLjUtNS0xNS41LTExIDQtMTAuNSAxNC01IDE1LjUgMCAwLTIuNSAxLjUtMi41IDQgMCAwLS41LjUgMCAyeiIvPjxwYXRoIGQ9Ik0yNSA4YTIuNSAyLjUgMCAxIDEtNSAwIDIuNSAyLjUgMCAxIDEgNSAweiIvPjwvZz48cGF0aCBkPSJNMTcuNSAyNmgxME0xNSAzMGgxNW0tNy41LTE0LjV2NU0yMCAxOGg1IiBzdHJva2U9IiNlY2VjZWMiIHN0cm9rZS1saW5lam9pbj0ibWl0ZXIiLz48L2c+PC9zdmc+", "bN": "data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSI0NSIgaGVpZ2h0PSI0NSI+PGcgZmlsbD0ibm9uZSIgZmlsbC1ydWxlPSJldmVub2RkIiBzdHJva2U9IiMwMDAiIHN0cm9rZS13aWR0aD0iMS41IiBzdHJva2UtbGluZWNhcD0icm91bmQiIHN0cm9rZS1saW5lam9pbj0icm91bmQiPjxwYXRoIGQ9Ik0yMiAxMGMxMC41IDEgMTYuNSA4IDE2IDI5SDE1YzAtOSAxMC02LjUgOC0yMSIgZmlsbD0iIzAwMCIvPjxwYXRoIGQ9Ik0yNCAxOGMuMzggMi45MS01LjU1IDcuMzctOCA5LTMgMi0yLjgyIDQuMzQtNSA0LTEuMDQyLS45NCAxLjQxLTMuMDQgMC0zLTEgMCAuMTkgMS4yMy0xIDItMSAwLTQuMDAzIDEtNC00IDAtMiA2LTEyIDYtMTJzMS44OS0xLjkgMi0zLjVjLS43My0uOTk0LS41LTItLjUtMyAxLTEgMyAyLjUgMyAyLjVoMnMuNzgtMS45OTIgMi41LTNjMSAwIDEgMyAxIDMiIGZpbGw9IiMwMDAiLz48cGF0aCBkPSJNOS41IDI1LjVhLjUuNSAwIDEgMS0xIDAgLjUuNSAwIDEgMSAxIDB6bTUuNDMzLTkuNzVhLjUgMS41IDMwIDEgMS0uODY2LS41LjUgMS41IDMwIDEgMSAuODY2LjV6IiBmaWxsPSIjZWNlY2VjIiBzdHJva2U9IiNlY2VjZWMiLz48cGF0aCBkPSJNMjQuNTUgMTAuNGwtLjQ1IDEuNDUuNS4xNWMzLjE1IDEgNS42NSAyLjQ5IDcuOSA2Ljc1UzM1Ljc1IDI5LjA2IDM1LjI1IDM5bC0uMDUuNWgyLjI1bC4wNS0uNWMuNS0xMC4wNi0uODgtMTYuODUtMy4yNS0yMS4zNC0yLjM3LTQuNDktNS43OS02LjY0LTkuMTktNy4xNmwtLjUxLS4xeiIgZmlsbD0iI2VjZWNlYyIgc3Ryb2tlPSJub25lIi8+PC9nPjwvc3ZnPg==", "bR": "data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSI0NSIgaGVpZ2h0PSI0NSI+PGcgZmlsbC1ydWxlPSJldmVub2RkIiBzdHJva2U9IiMwMDAiIHN0cm9rZS13aWR0aD0iMS41IiBzdHJva2UtbGluZWNhcD0icm91bmQiIHN0cm9rZS1saW5lam9pbj0icm91bmQiPjxwYXRoIGQ9Ik05IDM5aDI3di0zSDl2M3ptMy41LTdsMS41LTIuNWgxN2wxLjUgMi41aC0yMHptLS41IDR2LTRoMjF2NEgxMnoiIHN0cm9rZS1saW5lY2FwPSJidXR0Ii8+PHBhdGggZD0iTTE0IDI5LjV2LTEzaDE3djEzSDE0eiIgc3Ryb2tlLWxpbmVjYXA9ImJ1dHQiIHN0cm9rZS1saW5lam9pbj0ibWl0ZXIiLz48cGF0aCBkPSJNMTQgMTYuNUwxMSAxNGgyM2wtMyAyLjVIMTR6TTExIDE0VjloNHYyaDVWOWg1djJoNVY5aDR2NUgxMXoiIHN0cm9rZS1saW5lY2FwPSJidXR0Ii8+PHBhdGggZD0iTTEyIDM1LjVoMjFtLTIwLTRoMTltLTE4LTJoMTdtLTE3LTEzaDE3TTExIDE0aDIzIiBmaWxsPSJub25lIiBzdHJva2U9IiNlY2VjZWMiIHN0cm9rZS13aWR0aD0iMSIgc3Ryb2tlLWxpbmVqb2luPSJtaXRlciIvPjwvZz48L3N2Zz4=", "bQ": "data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSI0NSIgaGVpZ2h0PSI0NSI+PGcgZmlsbC1ydWxlPSJldmVub2RkIiBzdHJva2U9IiMwMDAiIHN0cm9rZS13aWR0aD0iMS41IiBzdHJva2UtbGluZWNhcD0icm91bmQiIHN0cm9rZS1saW5lam9pbj0icm91bmQiPjxnIHN0cm9rZT0ibm9uZSI+PGNpcmNsZSBjeD0iNiIgY3k9IjEyIiByPSIyLjc1Ii8+PGNpcmNsZSBjeD0iMTQiIGN5PSI5IiByPSIyLjc1Ii8+PGNpcmNsZSBjeD0iMjIuNSIgY3k9IjgiIHI9IjIuNzUiLz48Y2lyY2xlIGN4PSIzMSIgY3k9IjkiIHI9IjIuNzUiLz48Y2lyY2xlIGN4PSIzOSIgY3k9IjEyIiByPSIyLjc1Ii8+PC9nPjxwYXRoIGQ9Ik05IDI2YzguNS0xLjUgMjEtMS41IDI3IDBsMi41LTEyLjVMMzEgMjVsLS4zLTE0LjEtNS4yIDEzLjYtMy0xNC41LTMgMTQuNS01LjItMTMuNkwxNCAyNSA2LjUgMTMuNSA5IDI2eiIgc3Ryb2tlLWxpbmVjYXA9ImJ1dHQiLz48cGF0aCBkPSJNOSAyNmMwIDIgMS41IDIgMi41IDQgMSAxLjUgMSAxIC41IDMuNS0xLjUgMS0xLjUgMi41LTEuNSAyLjUtMS41IDEuNS41IDIuNS41IDIuNSA2LjUgMSAxNi41IDEgMjMgMCAwIDAgMS41LTEgMC0yLjUgMCAwIC41LTEuNS0xLTIuNS0uNS0yLjUtLjUtMiAuNS0zLjUgMS0yIDIuNS0yIDIuNS00LTguNS0xLjUtMTguNS0xLjUtMjcgMHoiIHN0cm9rZS1saW5lY2FwPSJidXR0Ii8+PHBhdGggZD0iTTExIDM4LjVhMzUgMzUgMSAwIDAgMjMgMCIgZmlsbD0ibm9uZSIgc3Ryb2tlLWxpbmVjYXA9ImJ1dHQiLz48cGF0aCBkPSJNMTEgMjlhMzUgMzUgMSAwIDEgMjMgMG0tMjEuNSAyLjVoMjBtLTIxIDNhMzUgMzUgMSAwIDAgMjIgMG0tMjMgM2EzNSAzNSAxIDAgMCAyNCAwIiBmaWxsPSJub25lIiBzdHJva2U9IiNlY2VjZWMiLz48L2c+PC9zdmc+", "bK": "data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSI0NSIgaGVpZ2h0PSI0NSI+PGcgZmlsbD0ibm9uZSIgZmlsbC1ydWxlPSJldmVub2RkIiBzdHJva2U9IiMwMDAiIHN0cm9rZS13aWR0aD0iMS41IiBzdHJva2UtbGluZWNhcD0icm91bmQiIHN0cm9rZS1saW5lam9pbj0icm91bmQiPjxwYXRoIGQ9Ik0yMi41IDExLjYzVjYiIHN0cm9rZS1saW5lam9pbj0ibWl0ZXIiLz48cGF0aCBkPSJNMjIuNSAyNXM0LjUtNy41IDMtMTAuNWMwIDAtMS0yLjUtMy0yLjVzLTMgMi41LTMgMi41Yy0xLjUgMyAzIDEwLjUgMyAxMC41IiBmaWxsPSIjMDAwIiBzdHJva2UtbGluZWNhcD0iYnV0dCIgc3Ryb2tlLWxpbmVqb2luPSJtaXRlciIvPjxwYXRoIGQ9Ik0xMS41IDM3YzUuNSAzLjUgMTUuNSAzLjUgMjEgMHYtN3M5LTQuNSA2LTEwLjVjLTQtNi41LTEzLjUtMy41LTE2IDRWMjd2LTMuNWMtMy41LTcuNS0xMy0xMC41LTE2LTQtMyA2IDUgMTAgNSAxMFYzN3oiIGZpbGw9IiMwMDAiLz48cGF0aCBkPSJNMjAgOGg1IiBzdHJva2UtbGluZWpvaW49Im1pdGVyIi8+PHBhdGggZD0iTTMyIDI5LjVzOC41LTQgNi4wMy05LjY1QzM0LjE1IDE0IDI1IDE4IDIyLjUgMjQuNWwuMDEgMi4xLS4wMS0yLjFDMjAgMTggOS45MDYgMTQgNi45OTcgMTkuODVjLTIuNDk3IDUuNjUgNC44NTMgOSA0Ljg1MyA5IiBzdHJva2U9IiNlY2VjZWMiLz48cGF0aCBkPSJNMTEuNSAzMGM1LjUtMyAxNS41LTMgMjEgMG0tMjEgMy41YzUuNS0zIDE1LjUtMyAyMSAwbS0yMSAzLjVjNS41LTMgMTUuNS0zIDIxIDAiIHN0cm9rZT0iI2VjZWNlYyIvPjwvZz48L3N2Zz4="};
 // la explicación detallada vive dentro del globo del entrenador, debajo de su mensaje
 // número de versión (lo pone tools/build_web.py en cada actualización)
-const APPVER='1.2.0';
+const APPVER='1.2.1';
 document.body.insertAdjacentHTML('beforeend',`<div id="ver" title="Versión de la app">v${APPVER}</div>`);
 const CUR=document.createElement('div');CUR.id='cur';
 CUR.addEventListener('click',e=>{if(!e.target.closest('.jtog'))return;e.stopPropagation();JERGA=!JERGA;try{localStorage.setItem('jerga',JERGA?'1':'0')}catch(x){}drawAnalysis();if(!view&&an&&idx>0&&!(an.ia&&an.ia[idx-1]))coach()});
@@ -2674,7 +2785,11 @@ function lvShow(el){const G=game;if(!G||!view)return;if(LV&&LV.v!==view)lvDrop()
 function lvDrop(){const L=LV;if(!L)return false;LV=null;L.el.classList.remove('cur');if(L.box)L.box.classList.remove('lvpin');
   document.querySelectorAll('#coach .lvback').forEach(b=>b.remove());if(view!==L.v)return false;view=L.saved;return true}
 function lvBack(){if(lvDrop()){SLIDES.length=0;draw()}}
-$('coach').addEventListener('mouseover',e=>{if(LV&&LV.pin&&LV.v===view)return;const box=e.target.closest('.lvb');if(!box)return;
+// solo cuando mueves el ratón de verdad: si el texto cambia debajo del ratón quieto, el navegador también avisa con mouseover,
+// y eso tapaba la jugada del rival a mitad de su animación. LVT: hasta cuándo se deja ver esa jugada antes de enseñar nada
+var LVT=0;
+$('coach').addEventListener('mousemove',e=>{if(!(e.movementX||e.movementY)||performance.now()<LVT)return;
+  if(LV&&LV.pin&&LV.v===view)return;const box=e.target.closest('.lvb');if(!box)return;
   const el=e.target.closest('[data-lv]')||(LV&&LV.box===box?null:box.querySelector('[data-lv]'));if(el)lvShow(el)});
 $('coach').addEventListener('mouseout',e=>{if(!LV||LV.pin||(e.relatedTarget&&LV.box.contains(e.relatedTarget)))return;lvBack()});
 $('coach').addEventListener('click',e=>{if(e.target.closest('.lvback')){e.stopPropagation();lvBack();return}
@@ -2763,7 +2878,7 @@ async function engineMove(pre){if(game&&game.online)return;if(game)game.preRival
   u=variantGuard(G,legal,u);
   const fenR=G.fen,mv=g.move({from:u.slice(0,2),to:u.slice(2,4),promotion:u[4]||'q'});
   lvDrop();G.pk=null;G.liveV=G.liveT=null;G.fen=g.fen();G.sans.push(mv.san);clkMoved(G,mv.color);G.lastR={fen:fenR,san:mv.san,n:G.sans.length};trySt={fen:G.fen,best:'',sel:null,fails:0,game:true};
-  view={fen:G.fen,hl:mv,trying:true,marks:{},arrows:'',badge:view&&view.badge};draw();animate(mv.from,mv.to,mv);
+  view={fen:G.fen,hl:mv,trying:true,marks:{},arrows:'',badge:view&&view.badge};draw();animate(mv.from,mv.to,mv);LVT=performance.now()+900;
   G.busy=false;
   if(gameOver()){PRE=null;PREQ=[];drawUser();return}
   runPremove(G);
@@ -4119,13 +4234,15 @@ function attachCur(){const say=$('coach').querySelector('.say');if(!say||!an||sa
 new MutationObserver(attachCur).observe($('coach'),{childList:true});
 // divisor arrastrable entre el tablero y la columna derecha (el tamaño queda guardado)
 {const sp=$('split'),mn=document.querySelector('main');
-  const setBs=v=>{mn.style.setProperty('--bs',v+'px')};
+  let bsv=0;
+  // el tamaño elegido se respeta mientras quepa; en una ventana más chica el tablero se achica solo y no tapa el panel
+  const setBs=v=>{bsv=v;mn.style.setProperty('--bs',`min(${v}px,max(260px,calc(100vw - 520px)))`)};
   try{const v=+localStorage.getItem('tablero');if(v)setBs(v)}catch(e){}
   sp.addEventListener('pointerdown',e=>{sp.setPointerCapture(e.pointerId);sp.classList.add('drag');
     const x0=mn.getBoundingClientRect().left+parseFloat(getComputedStyle(mn).paddingLeft);
     const mv=ev=>{const v=Math.round(Math.max(260,Math.min(innerHeight-200,ev.clientX-x0-28-3)));setBs(v)};
     const up=()=>{sp.classList.remove('drag');sp.removeEventListener('pointermove',mv);sp.removeEventListener('pointerup',up);
-      try{localStorage.setItem('tablero',parseInt(mn.style.getPropertyValue('--bs')))}catch(e){}};
+      if(bsv)try{localStorage.setItem('tablero',bsv)}catch(e){}};
     sp.addEventListener('pointermove',mv);sp.addEventListener('pointerup',up)});
   sp.addEventListener('dblclick',()=>{mn.style.removeProperty('--bs');try{localStorage.removeItem('tablero')}catch(e){}})}
 // vuelve a la partida cargada, en la misma jugada, cerrando aperturas, puzzles, maestros, explorar…
@@ -5519,8 +5636,23 @@ function infoE(){const m=meta||{},row=(k,v)=>v?`<tr><td>${k}</td><td>${esc(Strin
   $('rinfo').innerHTML=hist.length?`<table>${row('Blancas',(m.White||'?')+(m.WhiteElo?' ('+m.WhiteElo+')':''))}${row('Negras',(m.Black||'?')+(m.BlackElo?' ('+m.BlackElo+')':''))}${row('Resultado',m.Result&&m.Result!=='*'?m.Result:'')}${row('Terminación',m.Termination)}${row('Jugada el',gameWhen(m))}${TIME?row('Tiempo usado',(()=>{const t=[0,0];TIME.spent.forEach((x,i)=>{if(x!=null)t[i%2]+=x});return `Blancas ${fmtS(t[0])} · Negras ${fmtS(t[1])}`})()):''}${row('Ritmo',m.TimeControl)}${row('Apertura',ap)}${row('Jugadas',Math.ceil(hist.length/2))}${row('Sitio',m.Site)}</table>`:'<p class="msg">Carga una partida para ver su información.</p>'}
 // estilo del panel de jugadas: A Lichess (por defecto), B pestañas, C barra compacta, D dos columnas
 const PEST=[['E','Como Chess.com: tablero grande y un panel a la derecha (recomendado)'],['A','Estilo Lichess: jugadas arriba, gráfico abajo'],['B','Pestañas: Jugadas / Resumen'],['C','Barra compacta: resumen y gráfico en una franja'],['D','Dos columnas: jugadas y tabla de símbolos']];
+const MQE=matchMedia('(min-width:900px)');
+// el panel tipo Chess.com solo va en ventanas anchas: al achicar o agrandar la ventana, cada pieza vuelve a su lugar
+function anchoE(k){const on=k==='E'&&MQE.matches,nav=document.querySelector('main .nav'),side=$('side'),mc=$('movc');
+  if(on&&!$('rtabs'))buildE();
+  else if($('rtabs')){mc.classList.remove('tabR','tabI');side.classList.remove('tabX');
+    document.querySelectorAll('#rtabs [data-rt],#movc .vtabs button').forEach(b=>b.classList.toggle('act',!(b.dataset.rt||+b.dataset.vt)));
+    if(on){side.append(mc,$('rctl'),nav);if(document.body.classList.contains('coachBig'))side.append(mc)}
+    else{$('coach').after($('rctl'));side.append(mc);$('themes').before(nav)}}
+  document.body.classList.toggle('lay-E',on)}
+// ventana angosta: los paneles van debajo del tablero, así que la página baja sola hasta lo que hay que llenar y vuelve al tablero al empezar
+const MQA=matchMedia('(min-width:600px) and (max-width:1150px)');
+{let cfg=false;new MutationObserver(()=>{const g=!!$('coach').querySelector('.gsu');if(g===cfg)return;cfg=g;if(!MQA.matches)return;
+  if(g)$('coach').scrollIntoView({block:$('coach').offsetHeight>innerHeight?'start':'end'});else window.scrollTo(0,0)}).observe($('coach'),{childList:true,subtree:true})}
+$('otab').addEventListener('click',()=>{const o=$('odrawer');if(MQA.matches&&MQE.matches&&o.classList.contains('pinned'))o.classList.toggle('open')});
+MQE.addEventListener('change',()=>anchoE(LS.get('panelV2','E')));
 function setPanel(k){if(!PEST.some(p=>p[0]===k))k='E';const was=LS.get('panelV2','E');LS.set('panelV2',k);if((was==='E')!==(k==='E')&&document.body.dataset.lay){location.reload();return}
-  document.body.dataset.lay='1';if(k==='E'&&matchMedia('(min-width:900px)').matches)buildE();document.body.classList.toggle('lay-E',k==='E'&&matchMedia('(min-width:900px)').matches);PEST.forEach(p=>document.body.classList.toggle('pl-'+p[0],p[0]===k||(k==='E'&&p[0]==='A')));
+  document.body.dataset.lay='1';anchoE(k);PEST.forEach(p=>document.body.classList.toggle('pl-'+p[0],p[0]===k||(k==='E'&&p[0]==='A')));
   setTimeout(()=>{const on=document.querySelector('#moves button.on');if(on)on.scrollIntoView({block:'nearest'})},0)}
 setPanel(LS.get('panelV2','E'));
 document.querySelector('#movc .vtabs').addEventListener('click',e=>{const b=e.target.closest('[data-vt]');if(!b)return;
@@ -5867,7 +5999,7 @@ function onAplica(G,S){const O=G.online;if(game!==G||G.over||S.rev<O.rev)return;
   let mia=true;
   if(us.length<cur.length||cur.some((u,i)=>u!==us[i]))onRehace(G,us);
   else for(const u of us.slice(cur.length)){const c=G.fen.split(' ')[1];if(!onJuega(G,u)){onRehace(G,us);break}if(c!==G.color)mia=false}
-  O.pend='';O.S=S;O.fuera=S.rivalHace!=null&&S.rivalHace>100000;
+  O.pend='';O.S=S;O.fuera=S.rivalHace!=null&&S.rivalHace>130000;
   if(G.clk){const C=G.clk,L=S.relojes?S.relojes.split(' '):[],b=G.opts.tc.b*1000;C.sn=[[b,b]];L.forEach((x,i)=>{const y=C.sn[i].slice();y[i%2]=+x*100;C.sn.push(y)});onReloj(C,S.w,S.b)}
   if(!S.activa){onFin(G,S);return}
   if(!mia){O.vi=performance.now();if(document.hidden)onTitulo('Te toca');runPremove(G)}
@@ -5900,13 +6032,14 @@ async function onMueve(G,from,to){const O=G.online;if(G.over||O.pend||G.fen.spli
   if(G.clk){onTic(G);const C=G.clk,c=G.color;onReloj(C,C.w+(c==='w'&&n>=2?C.i:0),C.b+(c==='b'&&n>=2?C.i:0));if(C[c]>clkLow(G)*1.5)C.av[c]=0}
   O.pend=u;O.rinde=false;onJuega(G,u);if(G.clk&&n>=1)G.clk.at=performance.now();onDi(G);
   // aunque salgas de la partida, la jugada se sigue mandando hasta que llegue
-  for(let k=0;;k++){try{const S=await cuentaApi('partida-mover',{id:O.id,n,jugada:u,uso});O.pend='';onAplica(G,S);return}
+  for(let k=0;;k++){try{const S=await cuentaApi('partida-mover',{id:O.id,n,jugada:u,uso});O.pend='';onAplica(G,S);if(O.desp)O.desp();return}
     catch(e){if(e.message==='red'||e.message==='servidor'){if(game===G&&k)onDi(G,'Sin conexión. Vuelvo a mandar tu jugada…');await onEspera(Math.min(10000,1000*1.5**k));continue}
       O.pend='';O.rev=0;try{onAplica(G,await cuentaApi('partida-ver',{id:O.id}))}catch(x){onErr(x)}return}}}
 async function onBucle(G){const O=G.online;let mal=0;
   while(game===G&&!G.over){
     if(document.hidden&&!G.clk&&OCULTA&&Date.now()-OCULTA>300000){await onEspera(2000);continue} // sin tiempo y con la pestaña olvidada: no gastar
-    try{const S=await cuentaApi('partida-ver',{id:O.id,rev:O.rev});mal=0;onAplica(G,S)}
+    // al llegar mi jugada (desp) se pide de nuevo al momento: así el servidor pasa a mirar seguido, porque le toca al rival
+    try{const S=await Promise.race([cuentaApi('partida-ver',{id:O.id,rev:O.rev}),new Promise(k=>{O.desp=k})]);mal=0;if(S)onAplica(G,S)}
     catch(e){if(game!==G)break;if(e.message==='no-hay-partida'||e.message==='sin-sesion'){onErr(e);break}
       if(++mal>1&&!O.pend)onDi(G,'Sin conexión. Intento volver…');await onEspera(Math.min(15000,1000*2**mal))}}
   AVF='';avBucle()}
@@ -6036,8 +6169,10 @@ document.addEventListener('keydown',e=>{if(e.key==='Escape'){closeMenu();if(B.cl
 // --- acciones (usan los botones de siempre, así todo sigue funcionando igual)
 const click=id=>{const b=$(id);if(b)b.click()};
 const lbl=id=>{const b=$(id);return b?b.textContent.replace(/\s+/g,' ').trim():''};
-function drawer(id,on){const d=$(id);if(!d)return;if(d.classList.contains('pinned'))return;const o=on??!d.classList.contains('open');
-  const other=$(id==='drawer'?'odrawer':'drawer');if(o&&other&&!other.classList.contains('pinned'))other.classList.remove('open');d.classList.toggle('open',o)}
+// ventana angosta: un panel fijado no va al lado sino encima, así que se abre y se cierra como los demás
+const encima=()=>matchMedia('(min-width:900px) and (max-width:1150px)').matches;
+function drawer(id,on){const d=$(id);if(!d)return;if(d.classList.contains('pinned')&&!encima())return;const o=on??!d.classList.contains('open');
+  const other=$(id==='drawer'?'odrawer':'drawer');if(o&&other&&(!other.classList.contains('pinned')||encima()))other.classList.remove('open');d.classList.toggle('open',o)}
 const openGames=()=>{hideHome();desk()?drawer('drawer',true):($('drawer').classList.add('open'))};
 const openOpen=()=>{hideHome();exitEmpty();desk()?drawer('odrawer'):click('otab')};
 function themeMenu(tab,anchor){hideHome();setTimeout(()=>{const m=$('themes');if(m.classList.contains('hid'))$('theme').click();
@@ -6097,7 +6232,7 @@ const practItems=()=>[{h:'Practicar'},
 
 // --- barra de íconos (computadora)
 window.TI=TI;
-const R=document.createElement('nav');R.id='rail';R.setAttribute('aria-label','Menú');
+const R=document.getElementById('rail');R.setAttribute('aria-label','Menú');
 const RI=[['inicio','Inicio'],['partidas','Partidas'],['jugar','Jugar'],['amigos','Amigos'],['practicar','Practicar'],['progreso','Progreso'],['logros','Logros'],['cuenta','Cuenta'],null,['modo',''],['estilo','Estilo'],['ajustes','Ajustes']];
 R.innerHTML=`<div class="lg" title="Jaque y Mate"><img alt="Jaque y Mate" src="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAxMDAgMTAwIj48cmVjdCB3aWR0aD0iMTAwIiBoZWlnaHQ9IjEwMCIgcng9IjIyIiBmaWxsPSIjMGIwYjBjIi8+PHBhdGggZD0iTTI0IDcwVjMybDEzIDIwIDEzLTI2IDEzIDI2IDEzLTIwdjM4eiIgZmlsbD0ibm9uZSIgc3Ryb2tlPSIjZmZmIiBzdHJva2Utd2lkdGg9IjgiIHN0cm9rZS1saW5lam9pbj0icm91bmQiLz48ZyBmaWxsPSIjZmZmIj48Y2lyY2xlIGN4PSIyNCIgY3k9IjI3IiByPSI1Ii8+PGNpcmNsZSBjeD0iNTAiIGN5PSIyMCIgcj0iNSIvPjxjaXJjbGUgY3g9Ijc2IiBjeT0iMjciIHI9IjUiLz48L2c+PHBhdGggZD0iTTIyIDgwaDU2IiBzdHJva2U9IiNmZmYiIHN0cm9rZS13aWR0aD0iOCIgc3Ryb2tlLWxpbmVjYXA9InJvdW5kIi8+PC9zdmc+"></div>`+RI.map(x=>x?`<button type="button" class="ri" data-rail="${x[0]}"><b>${TI[x[0]]||''}</b><span>${x[1]}</span><i></i></button>`:'<div class="sp"></div>').join('');
 document.body.append(R);
@@ -6215,7 +6350,7 @@ setInterval(()=>{badges();if(B.classList.contains('guia-on')){if(gStep===2){cons
   if(t&&busy&&!t.dataset.busy){t.dataset.busy=1;t.textContent='Estoy revisando tu partida con Stockfish. Tarda unos segundos…'}}place()}},700);
 
 // --- pantalla de inicio
-const HM=document.createElement('div');HM.id='home';HM.setAttribute('role','dialog');HM.setAttribute('aria-label','Inicio');document.body.append(HM);
+const HM=document.getElementById('home');HM.setAttribute('role','dialog');HM.setAttribute('aria-label','Inicio');document.body.append(HM);
 function fillHome(){
   const me=get('miPerfil','').replace(/^li:/,''),g0=gameBtns(1)[0],live=J('partidaViva',null);
   const r=J('racha',{}),today=new Date().toLocaleDateString('sv'),yd=new Date(Date.now()-864e5).toLocaleDateString('sv');
@@ -6252,7 +6387,7 @@ function hideHome(){if(!B.classList.contains('home-on'))return;B.classList.remov
 
 // cerrar los paneles al hacer clic fuera (ya no hay pestañas a los lados en la computadora)
 document.addEventListener('pointerdown',e=>{if(!desk())return;if(e.target.closest('#drawer,#odrawer,#rail,#mkmenu,#themes,#startc,#home,#stats,#logros,#amigos,#cuentam'))return;
-  ['drawer','odrawer'].forEach(id=>{const d=$(id);if(d&&d.classList.contains('open')&&!d.classList.contains('pinned'))d.classList.remove('open')})});
+  ['drawer','odrawer'].forEach(id=>{const d=$(id);if(d&&d.classList.contains('open')&&(!d.classList.contains('pinned')||encima()))d.classList.remove('open')})});
 
 railTitles();if(B.classList.contains('home-on'))fillHome();state();fixCoach();badges();
 setTimeout(()=>{const lg=R.querySelector('.lg img');if(lg&&!lg.getAttribute('src'))lg.src=knight();railTitles()},500);
@@ -6477,25 +6612,6 @@ new MutationObserver(update).observe(document.body,{attributes:true,attributeFil
 window.__b3=()=>({active,failed,n:P.size,held:held&&held.sq,model,colName,thName,eyesOn});
 })();
 </script>
-<style id="cta-css">
-.cta{border:1px solid var(--line);border-radius:12px;padding:10px 14px;display:flex;align-items:center;gap:8px 12px;flex-wrap:wrap;background:var(--card);color:var(--ink)}
-#home .cta{margin-top:-6px}
-.cta .ci{width:24px;height:24px;flex:none;fill:none;stroke:var(--acc);stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
-.cta .ct{flex:1 1 220px;min-width:0;line-height:1.35}.cta .ct small{display:block;color:var(--mute);font-size:13px}
-.cta .cb{display:flex;gap:8px;flex-wrap:wrap}
-#cuentam{position:fixed;inset:0;z-index:120;background:rgba(0,0,0,.6);display:grid;place-items:center;padding:14px}
-#cuentam .cm{position:relative;width:min(420px,100%);max-height:100%;overflow:auto;background:var(--card);color:var(--ink);border:1px solid var(--line);border-radius:14px;box-shadow:0 18px 50px rgba(0,0,0,.55);padding:20px}
-#cuentam h3{margin:0 40px 6px 0;font:700 21px/1.25 var(--hfont)}
-#cuentam p{margin:0 0 12px;line-height:1.45}#cuentam .sub{color:var(--mute);font-size:14px}
-#cuentam .cx{position:absolute;top:12px;right:12px;width:36px;height:36px;min-height:0;padding:0;border-radius:50%}
-#cuentam label{display:block;font-size:14px;font-weight:600;margin:0 0 12px}
-#cuentam label input{display:block;width:100%;box-sizing:border-box;margin-top:4px;min-height:42px;font-size:16px}
-#cuentam label small{display:block;font-weight:400;color:var(--mute);margin-top:3px}
-#cuentam .bs{display:flex;flex-direction:column;gap:8px}#cuentam .bs button{min-height:42px;font-size:15px}#cuentam .bs .pri{min-height:46px;font-size:16px;font-weight:700}
-#cuentam .lk{background:none!important;border:0!important;box-shadow:none!important;color:var(--mute);text-decoration:underline;text-underline-offset:3px;min-height:34px!important;font-size:14px!important}
-#cuentam .err{color:#e5534b;font-weight:600;min-height:1.4em;margin:0 0 8px;font-size:14px}
-#cuentam .cod{font:700 20px/1.3 ui-monospace,Consolas,monospace;letter-spacing:.04em;text-align:center;border:1.5px dashed var(--acc);border-radius:10px;padding:14px 6px;margin:0 0 12px;user-select:all}
-</style>
 <script id="cta-js">
 // ---------- cuenta: guarda el progreso en el servidor (functions/api) y lo junta entre equipos ----------
 // Sin cuenta, la app sigue igual: todo queda en este navegador. Con cuenta, cada equipo sigue usando su
@@ -6506,7 +6622,7 @@ if(!(window.crypto&&crypto.subtle&&window.CompressionStream&&window.indexedDB))r
 const ls=localStorage,esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const jp=(t,d)=>{try{const v=JSON.parse(t);return v===undefined?d:v}catch(e){return d}};
 // lo que NO sube: cachés que se rehacen solas, la partida a medias, el token de Lichess (es una clave) y lo propio de cada pantalla
-const LOCAL=/^(an2:.*|cuenta.*|liToken|exGuardado|partidaViva|listaPartidas|autoListas|ultimaPGN|pzLimpio\d*|histLimpio|sndMios|tablero|pinL|pinR|panelV2|coachBig|modo|mute|vol|voz|vibrar)$/;
+const LOCAL=/^(an2:.*|cuenta.*|liToken|exGuardado|partidaViva|listaPartidas|autoListas|ultimaPGN|pzLimpio\d*|histLimpio|sndMios|tablero|pinL|pinR|panelV2|coachBig|modo|mute|vol|voz|vibrar|fotoInicio)$/;
 let C=jp(ls.getItem('cuenta'),null); // {u: nombre, t: token}
 let DUENO=false,estado='',ultima=+ls.getItem('cuentaFecha')||0,BASE=null;
 
@@ -6678,7 +6794,7 @@ function dentro(r){const de=ls.getItem('cuentaDe');
     <div class="bs"><button type="button" class="pri sin">Usar solo lo de ${esc(r.nombre)}</button><button type="button" class="con">Sumarlo a la cuenta de ${esc(r.nombre)}</button></div><p class="sub" style="margin:12px 0 0">Si eliges la primera, lo de ${esc(de)} se quita de este equipo. Lo que ya estaba en su cuenta no se pierde.</p>`,true);
     w.querySelector('.sin').onclick=()=>{limpiar();abrir(r)};w.querySelector('.con').onclick=()=>abrir(r);return}
   abrir(r)}
-function limpiar(){for(const k of Object.keys(ls))if(!LOCAL.test(k)||/^(an2:.*|partidaViva|listaPartidas|autoListas|ultimaPGN|liToken)$/.test(k))ls.removeItem(k)}
+function limpiar(){window.uxSinFoto=true;for(const k of Object.keys(ls))if(!LOCAL.test(k)||/^(an2:.*|partidaViva|listaPartidas|autoListas|ultimaPGN|liToken|fotoInicio)$/.test(k))ls.removeItem(k)}
 async function abrir(r){C={u:r.nombre,t:r.token};BASE=null;
   if(!escribir('cuenta',S(C))){C=null;ventana('<h3 id="ctat">No hay espacio en este navegador</h3><p>No pude guardar tu sesión. Libera espacio y entra de nuevo.</p>');return}
   escribir('cuentaDe',r.nombre.toLowerCase());ventana(`<h3 id="ctat">Hola, ${esc(r.nombre)}</h3><p>Estoy trayendo tu progreso…</p>`,true);
@@ -6719,40 +6835,6 @@ window.cuentaMsg=msg;
 refresca();if(C)callado();
 })();
 </script>
-<style id="ami-css">
-#amigos{position:fixed;inset:0;z-index:110;background:rgba(0,0,0,.55);display:flex;align-items:center;justify-content:center;padding:16px}
-#amigos .sbox{background:var(--card);color:var(--ink);border-radius:var(--rc);padding:18px;width:min(720px,100%);max-height:100%;overflow:auto;box-sizing:border-box}
-#amigos .lgh{display:flex;align-items:center;justify-content:space-between;gap:10px}#amigos h2{margin:0}
-#amigos h3{margin:20px 0 8px;font-size:17px}#amigos p{margin:8px 0;line-height:1.45}#amigos .sub{color:var(--mute);font-size:14px}
-#amigos form{display:flex;gap:8px;flex-wrap:wrap;margin:14px 0 0}#amigos form input{flex:1 1 180px;min-width:0;min-height:44px;box-sizing:border-box;font-size:16px}
-#amigos button{min-height:40px}#amigos form button{min-height:44px}
-#amigos .av{min-height:1.4em;margin:8px 0 0;font-size:14px;font-weight:600}#amigos .av.mal{color:var(--bad,#e5534b)}#amigos .av.ok{color:var(--ok,#3fa45b)}
-.amf{border:1px solid var(--line);border-radius:min(var(--rc),12px);margin:0 0 8px}
-.amf.yo{border-color:var(--rm);background:color-mix(in srgb,var(--rm) 9%,transparent)}
-.amr{display:grid;grid-template-columns:26px minmax(0,1fr) 64px 78px 84px;align-items:center;gap:10px;padding:8px 12px}
-.amr .n{color:var(--mute);font-weight:700;text-align:center}.amr .q{min-width:0}.amr .q b{display:block;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
-.amr .q small{color:var(--mute);font-size:13px;display:flex;align-items:center;gap:6px}
-.ampt{flex:none;width:9px;height:9px;border-radius:50%;box-sizing:border-box;border:1.5px solid var(--mute)}.ampt.si{background:var(--ok,#3fa45b);border-color:var(--ok,#3fa45b)}
-.amr .e{text-align:right}.amr .e b{font-size:18px;font-variant-numeric:tabular-nums}.amcab{padding:0 13px 4px;color:var(--mute);font-size:13px}.amcab span{text-align:right}.amcab .q{text-align:left}
-#amigos .amr .lgb{min-height:36px;padding:0 8px;display:inline-flex;align-items:center;justify-content:flex-end;gap:5px;background:none;border-color:transparent;box-shadow:none;color:inherit;font-weight:700}
-.amr .lgb::after{content:"";width:7px;height:7px;border:solid currentColor;border-width:0 2px 2px 0;transform:translateY(-2px) rotate(45deg);opacity:.6}.amr .lgb[aria-expanded=true]::after{transform:translateY(2px) rotate(225deg)}
-.amd{border-top:1px solid var(--line);padding:10px 12px 12px}.amd ul{list-style:none;margin:0 0 10px;padding:0;display:flex;flex-wrap:wrap;gap:6px}
-.amd li{display:inline-flex;align-items:center;gap:6px;border:1px solid var(--line);border-radius:min(var(--rb),16px);padding:3px 10px 3px 6px;font-size:14px}.amd li .ti{width:20px;height:20px;--ic:var(--rm);--ib:var(--card)}
-.ams{display:flex;align-items:center;gap:8px;flex-wrap:wrap;border:1px solid var(--line);border-radius:min(var(--rc),12px);padding:8px 12px;margin:0 0 8px}.ams b{flex:1 1 140px;min-width:0;overflow:hidden;text-overflow:ellipsis}
-.ams.amv{border-color:var(--rm);margin-top:14px}
-#home .amib{background:var(--card);color:var(--ink);border:1px solid var(--line);border-radius:14px;padding:12px 20px;display:flex;align-items:center;gap:10px 18px;flex-wrap:wrap;text-align:left}
-#home .amib .ami-t{display:flex;align-items:center;gap:10px;flex:1 1 200px;min-width:0;line-height:1.35}.amib .ami-t>.ti{width:28px;height:28px;flex:none;--ic:var(--rm);--ib:var(--card)}
-#home .amib small{display:block;color:var(--mute);font-size:13px}#home .amib .bs{display:flex;gap:8px;flex-wrap:wrap}#home .amib button{min-height:40px}
-#home .amib .ls{flex:1 1 100%;display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:8px}
-#home .amib .it{display:flex;align-items:center;gap:8px;border:1px solid var(--line);border-radius:10px;padding:6px 6px 6px 12px;min-height:40px}#home .amib .it span.w{flex:1;min-width:0;line-height:1.25}.amib .it b{display:block;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
-#rail .ri i.li{background:var(--ok,#3fa45b);color:var(--hdr)}
-#mkami{display:none}
-@media(min-width:900px) and (max-height:720px){#rail .ri{padding:5px 0 3px!important}}
-@media(max-width:899px){#mkbar{display:flex;gap:8px}#mkbar button{flex:1 1 auto;white-space:nowrap}#mkami{display:inline-flex;align-items:center;justify-content:center;gap:6px;min-height:40px;font-size:15px}#mkami .ti{width:20px;height:20px}#mkami i{font:700 12px/18px system-ui,sans-serif;min-width:18px;border-radius:9px;background:var(--acc);color:var(--accfg);padding:0 4px;box-sizing:border-box}#mkami i:empty{display:none}
- #home .amib{padding:12px 14px}#amigos{padding:0}#amigos .sbox{border-radius:0;height:100%;padding:14px}
- .amr{grid-template-columns:18px minmax(0,1fr) 48px 50px 70px;gap:6px;padding:8px}.amcab{padding:0 9px 4px}#amigos .amr .lgb{padding:0 2px}#amigos .amr .jg{padding:0 8px}}
-@media(max-width:380px){.amcab .g{visibility:hidden}}
-</style>
 <script id="ami-js">
 // ---------- amigos: solicitudes, tabla con Elo y logros, y quién está en línea (functions/api, rutas amigo*) ----------
 (function(){
@@ -6778,7 +6860,7 @@ async function traer(){const u=yo();if(u!==deQuien){D=null;mandada='';conocidas=
 function avisa(){const n=D.recibidas.filter(x=>conocidas&&!conocidas.includes(x));conocidas=D.recibidas;
   if(n.length&&!W&&window.toast){window.toast(`<button type="button" class="achn" data-am="abre">${ti('amigos')}<span><b>${esc(n[0])}</b> quiere ser tu amigo. Pulsa para responder.</span></button>`);
     const t=document.getElementById('toast');if(t){t.style.pointerEvents='auto';setTimeout(()=>{t.style.pointerEvents=''},3200)}}}
-const visto=a=>{if(a.enLinea)return 'En línea';if(!a.visto)return 'Sin conectarse aún';const m=Math.max(1,Math.round((Date.now()-a.visto)/6e4));
+const visto=a=>{if(a.enLinea)return 'En línea';if(!a.visto)return 'Sin entrar aún';const m=Math.max(1,Math.round((Date.now()-a.visto)/6e4));
   return m<60?`Hace ${m} min`:m<1440?`Hace ${Math.round(m/60)} h`:m<2880?'Ayer':m<43200?`Hace ${Math.round(m/1440)} días`:'Hace más de un mes'};
 const punto=on=>`<span class="ampt${on?' si':''}" aria-hidden="true"></span>`;
 // partidas en línea: retarAmigo abre el reto (o la partida que ya hay) y partidaCon dice si hay una en juego
@@ -6805,15 +6887,17 @@ function lista(){
     ${D.enviadas.length?`<h3>Esperando respuesta</h3>${D.enviadas.map(n=>`<div class="ams"><b>${esc(n)}</b><button type="button" data-am="cancelar" data-n="${esc(n)}">Cancelar</button></div>`).join('')}`:''}`}
 const invitado=()=>{const n=ls.getItem('cuentaAmigo');return n&&RXU.test(n)?n:null};
 function armar(){const u=yo(),inv=invitado();
-  W.innerHTML=`<div class="sbox" role="dialog" aria-modal="true" aria-labelledby="amt"><div class="lgh"><h2 id="amt">Amigos</h2><button type="button" data-am="cierra">Cerrar</button></div>
+  W.innerHTML=`<div class="sbox"><div class="lgh"><h2 id="amt">Amigos</h2><button type="button" data-am="cierra">Cerrar</button></div>
    ${u?`${inv&&id(inv)!==id(u)?`<div class="ams amv"><b>${esc(inv)} te invitó a ser amigos</b><button type="button" class="pri" data-am="invsi">Agregar</button><button type="button" data-am="invno">No, gracias</button></div>`:''}
-    <form><input name="u" aria-label="Usuario de tu amigo" placeholder="Usuario de tu amigo" autocomplete="off" autocapitalize="none" spellcheck="false" maxlength="20" required><button class="pri">Agregar</button><button type="button" data-am="link">Invitar con un link</button></form>
-    <p class="av" role="status"></p><div class="aml">${lista()}</div>`
+    <form><input name="u" aria-label="Usuario de tu amigo" placeholder="Usuario de tu amigo" autocomplete="off" autocapitalize="none" spellcheck="false" maxlength="20" required><button class="pri">Agregar</button></form>
+    <div class="avl"><button type="button" data-am="link">Invitar con un link</button><p class="av" role="status"></p></div><div class="aml">${lista()}</div>`
    :`<p>${inv?`<b>${esc(inv)}</b> te invitó a ser amigos. `:''}Con una cuenta puedes agregar amigos, ver quién está en línea y comparar su Elo y sus logros. No pedimos correo.</p><div class="ams" style="border:0;padding:0"><button type="button" class="pri" data-cta="crear">Crear cuenta</button><button type="button" data-cta="entrar">Ya tengo cuenta</button></div>`}</div>`;
   const f=W.querySelector('form');if(f)f.onsubmit=e=>{e.preventDefault();pedir(f.u.value,f.u)}}
-function abrir(foco){if(!W){antes=document.activeElement;W=document.createElement('div');W.id='amigos';document.body.append(W);
-    W.addEventListener('pointerdown',e=>{if(e.target===W)cerrar()})}
-  armar();const b=W.querySelector(foco&&yo()?'input':'[data-am="cierra"]');if(b)b.focus({preventScroll:true});if(yo())pide()}
+function abrir(foco){if(!W){antes=document.activeElement;W=document.createElement('div');W.id='amigos';W.tabIndex=-1;W.setAttribute('role','dialog');W.setAttribute('aria-labelledby','amt');document.body.append(W);
+    const d=document.getElementById('drawer');if(d&&!d.classList.contains('pinned'))d.classList.remove('open')}
+  const rb=document.querySelector('#rail [data-rail="amigos"]'),y=rb?rb.getBoundingClientRect().top:0;
+  W.style.setProperty('--amy',Math.max(8,Math.min(y-6,innerHeight-560))+'px'); // a la altura de su botón, si cabe
+  armar();(foco&&W.querySelector('form input')||W).focus({preventScroll:true});if(yo())pide()}
 function cerrar(){if(!W)return;W.remove();W=null;abierto='';if(antes&&antes.isConnected)antes.focus({preventScroll:true})}
 function aviso(t,mal){const p=W&&W.querySelector('.av');if(p){p.textContent=t;p.className='av '+(mal?'mal':'ok')}}
 function pinta(){
@@ -6834,17 +6918,17 @@ async function hacer(ruta,n,ok,b){if(b)b.disabled=true;try{const r=await window.
 async function link(b){const url='https://jaqueymate.pages.dev/#amigo='+encodeURIComponent(yo()),texto=`Agrégame en Jaque y Mate, soy ${yo()}:`;
   if(navigator.share&&matchMedia('(pointer:coarse)').matches){try{await navigator.share({text:texto,url});return}catch(e){if(e.name==='AbortError')return}}
   try{await navigator.clipboard.writeText(`${texto} ${url}`);aviso('Link copiado. Mándaselo a tu amigo por donde quieras.')}catch(e){aviso(url)}}
-const H={abre:()=>abrir(),agregar:()=>abrir(true),cierra:cerrar,
+const H={abre:(n,b)=>b.id==='mkami'&&W?cerrar():abrir(),agregar:()=>abrir(true),cierra:cerrar,
   jugar:n=>{cerrar();window.retarAmigo(n)},ver:n=>{abierto=abierto===n?'':n;pinta()},
   aceptar:(n,b)=>hacer('amigo-aceptar',n,x=>`¡Listo! ${x} y tú ya son amigos.`,b),rechazar:(n,b)=>hacer('amigo-quitar',n,()=>'Solicitud rechazada.',b),cancelar:(n,b)=>hacer('amigo-quitar',n,()=>'Solicitud cancelada.',b),
   quitar:(n,b)=>{if(!b.dataset.si){b.dataset.si=1;b.textContent=`¿Seguro? Pulsa otra vez para quitar a ${n}`;return}abierto='';hacer('amigo-quitar',n,x=>`${x} ya no está en tus amigos.`,b)},
   link:(n,b)=>link(b),invsi:async()=>{if(await pedir(invitado())){ls.removeItem('cuentaAmigo');const x=W&&W.querySelector('.amv');if(x)x.remove()}},invno:()=>{ls.removeItem('cuentaAmigo');armar()}};
 document.addEventListener('click',e=>{const b=e.target.closest&&e.target.closest('[data-am]');if(!b)return;e.stopPropagation();H[b.dataset.am](b.dataset.n,b)},true);
-document.addEventListener('keydown',e=>{if(!W||document.getElementById('cuentam'))return; // las flechas no deben mover la partida de atrás
-  if(e.key==='Escape'){e.stopImmediatePropagation();cerrar()}else if(e.key.startsWith('Arrow'))e.stopImmediatePropagation();
-  else if(e.key==='Tab'){const F=[...W.querySelectorAll('button,input')].filter(x=>!x.disabled&&x.offsetParent),a=F[0],z=F[F.length-1];
-    if(e.shiftKey&&document.activeElement===a){e.preventDefault();z.focus()}else if(!e.shiftKey&&document.activeElement===z){e.preventDefault();a.focus()}}},true);
-window.showAmigos=window.abrirAmigos=()=>abrir();document.addEventListener('partidas-cambio',()=>pinta());window.amigosPinta=pinta;window.amigosPide=pide;window.amigosLista=()=>D?D.amigos:[];
+document.addEventListener('keydown',e=>{if(!W||document.getElementById('cuentam'))return;
+  if(e.key==='Escape'){e.stopImmediatePropagation();cerrar()}else if(e.key.startsWith('Arrow')&&W.contains(e.target))e.stopImmediatePropagation()},true); // dentro del panel, las flechas no mueven la partida
+// se cierra al tocar fuera, como Partidas y Aperturas
+document.addEventListener('pointerdown',e=>{if(W&&!e.target.closest('#amigos,#cuentam,#toast,#avisos,#retom,#mkami,[data-rail="amigos"]'))cerrar()});
+window.showAmigos=()=>W?cerrar():abrir();window.abrirAmigos=()=>abrir();document.addEventListener('partidas-cambio',()=>pinta());window.amigosPinta=pinta;window.amigosPide=pide;window.amigosLista=()=>D?D.amigos:[];
 // --- botón en el celular, siempre a la vista
 const mh=document.getElementById('mkham');if(mh){const b=document.createElement('button');b.type='button';b.id='mkami';b.dataset.am='abre';b.innerHTML=ti('amigos')+'Amigos<i></i>';const w=document.createElement('div');w.id='mkbar';mh.before(w);w.append(b,mh)}
 // --- link de invitación (#amigo=usuario): se recuerda mientras crea su cuenta
@@ -6883,6 +6967,11 @@ scan(document.body);
 const O=new MutationObserver(R=>{for(const x of R)for(const n of x.addedNodes)if(n.isConnected)scan(n);O.takeRecords()});
 O.observe(document.body,{childList:true,subtree:true});
 }
+</script>
+<script>
+// todo listo: se muestra la página y se guarda cómo quedó el Inicio para la próxima vez
+document.querySelectorAll('style[data-fin]').forEach(x=>document.body.append(x));
+uxListo();setTimeout(uxFoto,3000);addEventListener('pagehide',uxFoto);
 </script>
 </body>
 </html>
