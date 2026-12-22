@@ -5059,7 +5059,7 @@ let lgBack=null;
 function showLogros(){checkAch(true);lgBack=document.activeElement;$('stats').classList.add('hid');const t=$('toast');if(t)t.classList.remove('show');$('lgbody').innerHTML=achHtml();$('logros').classList.remove('hid');$('logros').querySelector('.sbox').scrollTop=0;$('lgclose').focus({preventScroll:true});
   LS.set('logrosVistos',Object.keys(LS.get('logros',{})))}
 function hideLogros(){$('logros').classList.add('hid');if(lgBack&&lgBack.isConnected)lgBack.focus({preventScroll:true});lgBack=null}
-window.showLogros=showLogros;window.achNew=achNew;
+window.showLogros=showLogros;window.achNew=achNew;window.achDe=id=>ACH.find(a=>a[0]===id);
 $('lgclose').onclick=hideLogros;$('logros').onclick=e=>{if(e.target.id==='logros')hideLogros()};
 document.addEventListener('keydown',e=>{if($('logros').classList.contains('hid'))return;
   if(e.key==='Escape'){e.stopImmediatePropagation();hideLogros()}else if(e.key.startsWith('Arrow'))e.stopImmediatePropagation()},true);
@@ -5752,7 +5752,7 @@ const A={
   puzzles:go(()=>click('puzbtn')),entrenar:go(()=>click('trainbtn')),finales:go(()=>click('finbtn')),maestros:go(()=>click('mastbtn')),
   explorar:go(()=>click('explore')),
   aperturas:()=>openOpen(),
-  progreso:go(()=>click('statbtn')),logros:()=>window.showLogros(),
+  progreso:go(()=>click('statbtn')),logros:()=>window.showLogros(),amigos:()=>window.showAmigos&&window.showAmigos(),
   modo:()=>setModo(B.classList.contains('simple')?'completo':'simple'),
   guia:()=>{put('guia','0');hideHome();state()}
 };
@@ -5774,6 +5774,7 @@ const TI=(d=>Object.fromEntries(Object.entries(d).map(([k,[v,p,q]])=>[k,`<svg cl
   bandera:['<path class="a" d="M5 4h14.5l-3 4.8 3 4.7H5z"/><path class="l" d="M5 3v18"/>','M0 0h2v2h-2zM0 2h20v2h-20zM0 4h2v2h-2zM18 4h2v2h-2zM0 6h2v2h-2zM16 6h2v2h-2zM0 8h2v2h-2zM14 8h2v2h-2zM0 10h2v2h-2zM16 10h2v2h-2zM0 12h2v2h-2zM18 12h2v2h-2zM0 14h20v2h-20zM0 16h2v2h-2zM0 18h2v2h-2zM0 20h2v2h-2z','M2 4h16v2h-16zM2 6h14v2h-14zM2 8h12v2h-12zM2 10h14v2h-14zM2 12h16v2h-16z'],
   corona:['<path class="a" d="M3 7.5l4.5 4L12 5l4.5 6.5 4.5-4L19 18H5z"/><path class="l" d="M5 21h14"/>','M10 2h4v2h-4zM0 4h2v2h-2zM10 4h4v2h-4zM22 4h2v2h-2zM0 6h4v2h-4zM8 6h2v2h-2zM14 6h2v2h-2zM20 6h4v2h-4zM0 8h2v2h-2zM4 8h2v2h-2zM8 8h2v2h-2zM14 8h2v2h-2zM18 8h2v2h-2zM22 8h2v2h-2zM0 10h2v2h-2zM6 10h2v2h-2zM16 10h2v2h-2zM22 10h2v2h-2zM0 12h2v2h-2zM22 12h2v2h-2zM2 14h2v2h-2zM20 14h2v2h-2zM2 16h20v2h-20zM2 20h20v2h-20z','M10 6h4v2h-4zM2 8h2v2h-2zM10 8h4v2h-4zM20 8h2v2h-2zM2 10h4v2h-4zM8 10h8v2h-8zM18 10h4v2h-4zM2 12h20v2h-20zM4 14h16v2h-16z'],
   cuenta:['<circle class="a" cx="12" cy="8" r="4.2"/><path class="a" d="M4 20.5c.6-4.4 3.9-6.5 8-6.5s7.4 2.1 8 6.5z"/>','M8 2h8v2h-8zM6 4h2v2h-2zM16 4h2v2h-2zM6 6h2v2h-2zM16 6h2v2h-2zM6 8h2v2h-2zM16 8h2v2h-2zM8 10h8v2h-8zM4 12h16v2h-16zM2 14h2v2h-2zM20 14h2v2h-2zM0 16h2v2h-2zM22 16h2v2h-2zM0 18h2v2h-2zM22 18h2v2h-2zM0 20h24v2h-24z','M8 4h8v2h-8zM8 6h8v2h-8zM8 8h8v2h-8zM4 14h16v2h-16zM2 16h20v2h-20zM2 18h20v2h-20z'],
+  amigos:['<circle class="a" cx="9" cy="8.5" r="3.7"/><path class="a" d="M2.5 20c.5-4 3-5.8 6.5-5.8s6 1.8 6.5 5.8z"/><path class="l" d="M15.5 5.2a3.4 3.4 0 0 1 0 6.6M18 14.8c2 .8 3.200 2.500 3.500 5.200"/>','M8 2h4v2h-4zM6 4h2v2h-2zM12 4h2v2h-2zM16 4h4v2h-4zM6 6h2v2h-2zM12 6h4v2h-4zM20 6h2v2h-2zM6 8h2v2h-2zM12 8h4v2h-4zM20 8h2v2h-2zM8 10h4v2h-4zM16 10h4v2h-4zM4 12h12v2h-12zM18 12h4v2h-4zM2 14h2v2h-2zM16 14h2v2h-2zM22 14h2v2h-2zM0 16h2v2h-2zM18 16h2v2h-2zM22 16h2v2h-2zM0 18h2v2h-2zM18 18h2v2h-2zM22 18h2v2h-2zM0 20h24v2h-24z','M8 4h4v2h-4zM8 6h4v2h-4zM16 6h4v2h-4zM8 8h4v2h-4zM16 8h4v2h-4zM4 14h12v2h-12zM18 14h4v2h-4zM2 16h16v2h-16zM20 16h2v2h-2zM2 18h16v2h-16zM20 18h2v2h-2z'],
   lupa:['<circle class="a" cx="10.5" cy="10.5" r="6.5"/><path class="l" d="m15.5 15.5 5 5"/>','M6 0h8v2h-8zM4 2h2v2h-2zM14 2h2v2h-2zM2 4h2v2h-2zM16 4h2v2h-2zM2 6h2v2h-2zM16 6h2v2h-2zM2 8h2v2h-2zM16 8h2v2h-2zM2 10h2v2h-2zM16 10h2v2h-2zM4 12h2v2h-2zM14 12h2v2h-2zM6 14h12v2h-12zM14 16h6v2h-6zM16 18h6v2h-6zM18 20h4v2h-4z','M6 2h8v2h-8zM4 4h12v2h-12zM4 6h12v2h-12zM4 8h12v2h-12zM4 10h12v2h-12zM6 12h8v2h-8z'],
   logros:['<path class="a" d="M7 4h10v6a5 5 0 0 1-10 0z"/><path class="l" d="M7 6H3.5v1.5A3.5 3.5 0 0 0 7 11M17 6h3.5v1.5A3.5 3.5 0 0 1 17 11M12 15v5M8 20.5h8"/>','M8 2h8v2h-8zM4 4h16v2h-16zM2 6h6v2h-6zM16 6h6v2h-6zM2 8h6v2h-6zM16 8h6v2h-6zM4 10h4v2h-4zM16 10h4v2h-4zM6 12h4v2h-4zM14 12h4v2h-4zM8 14h8v2h-8zM10 16h4v2h-4zM10 18h4v2h-4zM8 20h8v2h-8z','M8 6h8v2h-8zM8 8h8v2h-8zM8 10h8v2h-8zM10 12h4v2h-4z'],
   diana:['<circle class="a" cx="12" cy="12" r="9"/><circle class="d" cx="12" cy="12" r="4.6"/><path class="d p" d="M12 12v.01"/>','M8 2h8v2h-8zM4 4h4v2h-4zM16 4h4v2h-4zM4 6h2v2h-2zM10 6h4v2h-4zM18 6h2v2h-2zM2 8h2v2h-2zM8 8h2v2h-2zM14 8h2v2h-2zM20 8h2v2h-2zM2 10h2v2h-2zM6 10h2v2h-2zM16 10h2v2h-2zM20 10h2v2h-2zM2 12h2v2h-2zM6 12h2v2h-2zM16 12h2v2h-2zM20 12h2v2h-2zM2 14h2v2h-2zM8 14h2v2h-2zM14 14h2v2h-2zM20 14h2v2h-2zM4 16h2v2h-2zM10 16h4v2h-4zM18 16h2v2h-2zM4 18h4v2h-4zM16 18h4v2h-4zM8 20h8v2h-8z','M8 4h8v2h-8zM6 6h4v2h-4zM14 6h4v2h-4zM4 8h4v2h-4zM10 8h4v2h-4zM16 8h4v2h-4zM4 10h2v2h-2zM8 10h8v2h-8zM18 10h2v2h-2zM4 12h2v2h-2zM8 12h8v2h-8zM18 12h2v2h-2zM4 14h4v2h-4zM10 14h4v2h-4zM16 14h4v2h-4zM6 16h4v2h-4zM14 16h4v2h-4zM8 18h8v2h-8z'],
@@ -5796,7 +5797,7 @@ const practItems=()=>[{h:'Practicar'},
 // --- barra de íconos (computadora)
 window.TI=TI;
 const R=document.createElement('nav');R.id='rail';R.setAttribute('aria-label','Menú');
-const RI=[['inicio','Inicio'],['partidas','Partidas'],['jugar','Jugar'],['practicar','Practicar'],['progreso','Progreso'],['logros','Logros'],['cuenta','Cuenta'],null,['modo',''],['estilo','Estilo'],['ajustes','Ajustes']];
+const RI=[['inicio','Inicio'],['partidas','Partidas'],['jugar','Jugar'],['amigos','Amigos'],['practicar','Practicar'],['progreso','Progreso'],['logros','Logros'],['cuenta','Cuenta'],null,['modo',''],['estilo','Estilo'],['ajustes','Ajustes']];
 R.innerHTML=`<div class="lg" title="Jaque y Mate"><img alt="Jaque y Mate" src="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAxMDAgMTAwIj48cmVjdCB3aWR0aD0iMTAwIiBoZWlnaHQ9IjEwMCIgcng9IjIyIiBmaWxsPSIjMGIwYjBjIi8+PHBhdGggZD0iTTI0IDcwVjMybDEzIDIwIDEzLTI2IDEzIDI2IDEzLTIwdjM4eiIgZmlsbD0ibm9uZSIgc3Ryb2tlPSIjZmZmIiBzdHJva2Utd2lkdGg9IjgiIHN0cm9rZS1saW5lam9pbj0icm91bmQiLz48ZyBmaWxsPSIjZmZmIj48Y2lyY2xlIGN4PSIyNCIgY3k9IjI3IiByPSI1Ii8+PGNpcmNsZSBjeD0iNTAiIGN5PSIyMCIgcj0iNSIvPjxjaXJjbGUgY3g9Ijc2IiBjeT0iMjciIHI9IjUiLz48L2c+PHBhdGggZD0iTTIyIDgwaDU2IiBzdHJva2U9IiNmZmYiIHN0cm9rZS13aWR0aD0iOCIgc3Ryb2tlLWxpbmVjYXA9InJvdW5kIi8+PC9zdmc+"></div>`+RI.map(x=>x?`<button type="button" class="ri" data-rail="${x[0]}"><b>${TI[x[0]]||''}</b><span>${x[1]}</span><i></i></button>`:'<div class="sp"></div>').join('');
 document.body.append(R);
 document.body.insertAdjacentHTML('beforeend','<svg width="0" height="0" style="position:absolute" aria-hidden="true"><filter id="ti-mano" x="-10%" y="-10%" width="120%" height="120%"><feTurbulence type="fractalNoise" baseFrequency=".09" numOctaves="2" seed="4"/><feDisplacementMap in="SourceGraphic" scale="2.6" xChannelSelector="R" yChannelSelector="G"/></filter></svg>');
@@ -5808,20 +5809,20 @@ R.addEventListener('click',e=>{const b=e.target.closest('[data-rail]');if(!b)ret
 function railTitles(){const s=B.classList.contains('simple');const m=R.querySelector('[data-rail="modo"]');
   m.querySelector('b').innerHTML=TI[s?'simple':'completo'];m.querySelector('span').textContent=s?'Simple':'Completo';
   m.title=s?'Modo simple: solo lo necesario. Pulsa para ver todos los botones (modo completo).':'Modo completo: todos los botones. Pulsa para volver al modo simple.';
-  const t={inicio:'Pantalla de inicio',partidas:'Tus partidas de Chess.com / Lichess o pegar un PGN',jugar:lbl('playbtn')?'Jugar contra la máquina con el entrenador':'',practicar:'Puzzles, entrenamiento diario, finales y maestros',aperturas:'Aperturas de la partida y tu repertorio',progreso:'Estadísticas y progreso',logros:'Tus logros guardados y los que te faltan',cuenta:'Tu cuenta, para no perder el progreso',estilo:'Colores, tablero y piezas',ajustes:'Ajustes y sonidos'};
+  const t={inicio:'Pantalla de inicio',partidas:'Tus partidas de Chess.com / Lichess o pegar un PGN',jugar:lbl('playbtn')?'Jugar contra la máquina con el entrenador':'',amigos:'Tus amigos: quién está en línea, su Elo y sus logros',practicar:'Puzzles, entrenamiento diario, finales y maestros',aperturas:'Aperturas de la partida y tu repertorio',progreso:'Estadísticas y progreso',logros:'Tus logros guardados y los que te faltan',cuenta:'Tu cuenta, para no perder el progreso',estilo:'Colores, tablero y piezas',ajustes:'Ajustes y sonidos'};
   for(const [k,v] of Object.entries(t)){const b=R.querySelector(`[data-rail="${k}"]`);if(b&&v)b.title=v}}
 function badges(){const n=R.querySelector('[data-rail="partidas"] i'),p=R.querySelector('[data-rail="practicar"] i');
   const nw=(lbl('dtab').match(/(\d+)\s*nueva/)||[])[1]||'';if(n.textContent!==nw)n.textContent=nw;
   const d=dueN()?String(dueN()):'';if(p.textContent!==d)p.textContent=d;
   const l=R.querySelector('[data-rail="logros"] i'),ln=String(window.achNew()||'');if(l.textContent!==ln)l.textContent=ln;
-  const on=!$('logros').classList.contains('hid')?'logros':B.classList.contains('home-on')?'inicio':$('drawer').classList.contains('open')?'partidas':$('odrawer').classList.contains('open')?'aperturas':'';
+  const on=document.getElementById('amigos')?'amigos':!$('logros').classList.contains('hid')?'logros':B.classList.contains('home-on')?'inicio':$('drawer').classList.contains('open')?'partidas':$('odrawer').classList.contains('open')?'aperturas':'';
   R.querySelectorAll('.ri').forEach(b=>b.classList.toggle('on',b.dataset.rail===on))}
 
 // --- celular: botón ☰ en la franja de arriba
 const H=document.createElement('button');H.type='button';H.id='mkham';H.innerHTML='☰ Menú';
 document.querySelector('header').append(H);
 H.onclick=e=>{e.stopPropagation();const s=B.classList.contains('simple');menu(H,[
-  {i:'inicio',t:'Inicio',f:A.inicio},{i:'partidas',t:'Mis partidas',f:A.partidas},{i:'jugar',t:'Jugar contra la máquina',f:A.jugar},
+  {i:'inicio',t:'Inicio',f:A.inicio},{i:'partidas',t:'Mis partidas',f:A.partidas},{i:'jugar',t:'Jugar contra la máquina',f:A.jugar},{i:'amigos',t:'Amigos',f:A.amigos},
   ...practItems(),{h:'Mi progreso'},{i:'progreso',t:'Estadísticas',f:A.progreso},{i:'logros',t:'Mis logros',s:window.achNew()?`${window.achNew()} ${window.achNew()>1?'nuevos':'nuevo'}`:'',f:A.logros},...(window.cuentaMenu?[{i:'cuenta',t:'Mi cuenta',f:()=>window.cuentaMenu()}]:[]),
   {h:'Ajustes'},{i:'estilo',t:'Colores, tablero y piezas',f:()=>themeMenu('tema')},{i:'ajustes',t:'Ajustes y sonidos',f:()=>themeMenu('aj')},
   {i:s?'completo':'simple',t:s?'Pasar a modo completo':'Pasar a modo simple',s:s?'ver todos los botones':'solo lo necesario',f:A.modo}])};
@@ -5873,7 +5874,7 @@ document.addEventListener('click',e=>{if(e.target.closest('#livenote [data-ln="g
 // el análisis automático actualiza el estado de las partidas copiadas aquí y abre la partida lista
 window.uxPick=pick;window.uxRefreshHome=()=>{if(B.classList.contains('home-on'))fillHome();else if(B.classList.contains('st-empty')&&!$('stf'))startCard()};
 document.addEventListener('click',e=>{if(!B.classList.contains('st-empty'))return;
-  if(e.target.closest('[data-oc],#oexb')){exitEmpty();return}if(e.target.closest('#startc,#drawer,#odrawer,#mktip,#home,#themes,#mkmenu,#rail,#mkham,#stats,#logros,#toast,#livenote'))return;
+  if(e.target.closest('[data-oc],#oexb')){exitEmpty();return}if(e.target.closest('#startc,#drawer,#odrawer,#mktip,#home,#themes,#mkmenu,#rail,#mkham,#mkami,#stats,#logros,#amigos,#cuentam,#toast,#livenote'))return;
   if(e.target.closest('button,#board'))exitEmpty()},true);
 
 // --- estado: sin partida / cargada / analizada
@@ -5928,7 +5929,7 @@ function fillHome(){
   const revBt=g0?'<button type="button" class="pri" data-h="rev">Revisar esta partida</button><button type="button" class="lnk" data-h="otra">Elegir otra partida</button>':loaded?'<button type="button" class="pri" data-h="rev2">Revisar esta partida</button><button type="button" class="lnk" data-h="otra">Elegir otra partida</button>':'<button type="button" class="pri" data-h="empezar">Empezar</button>';
   const due=dueN(),nBot=(J('partidasBot',[])||[]).filter(x=>x&&x.res!=='aband').length||0;
   HM.innerHTML=`<div class="hero"><button type="button" class="x" data-h="close" title="Tablero vacío, sin ninguna partida cargada"><span class="xt">Ir al tablero vacío</span>${sv(IC.x)}</button>${crown}<h1>Jaque y Mate</h1><p>${me?'Hola, '+esc(me)+'. ':'¡Hola! '}¿Qué hacemos hoy?</p><span class="hver" title="Versión de la app">${esc((document.getElementById('ver')||{}).textContent||'')}</span></div>
-  <div class="wrap">${(()=>{try{return window.eloBox?window.eloBox():''}catch(e){return ''}})()}<div class="tri">
+  <div class="wrap">${(()=>{try{return window.eloBox?window.eloBox():''}catch(e){return ''}})()}${window.amigosBox?window.amigosBox():''}<div class="tri">
    <div class="t on"><span class="i">${sv(IC.rev)}</span><h3>Revisar mi partida</h3>${revBody}<span class="sp"></span>${revBt}</div>
    <div class="t"><span class="i">${sv(IC.play)}</span><h3>Jugar con entrenador</h3><p>Contra la máquina a tu nivel. Te aviso al momento si una jugada es mala.</p>${(()=>{try{const N=window.nivelJugador&&window.nivelJugador();return N&&!N.need?`<p class="hniv">📈 Rival sugerido: <b>Elo ${N.sug}</b></p>`:''}catch(e){return ''}})()}<span class="sp"></span>${live?'<button type="button" class="pri" data-h="seguir">Seguir mi partida a medias</button><button type="button" class="lnk" data-h="jugar">Empezar una nueva</button>':'<button type="button" class="pri2" data-h="jugar">Jugar</button>'}${nBot?`<button type="button" class="lnk" data-h="bhist">📜 Mis partidas anteriores (${nBot})</button>`:''}</div>
    <div class="t"><span class="i">${sv(IC.puz)}</span><h3>Practicar</h3><p>Ejercicios hechos con tus propios errores.</p><div class="lk"><button type="button" data-h="puzzles">Puzzles${due?` <small>· ${due} para hoy</small>`:''}</button><button type="button" data-h="entrenar">Entrenamiento diario</button><button type="button" data-h="finales">Finales</button><button type="button" data-h="aperturas">Aperturas</button><button type="button" data-h="maestros">Maestros</button></div></div>
@@ -5949,7 +5950,7 @@ function showHome(){closeMenu();['drawer','odrawer'].forEach(id=>{const d=$(id);
 function hideHome(){if(!B.classList.contains('home-on'))return;B.classList.remove('home-on');badges();guide()}
 
 // cerrar los paneles al hacer clic fuera (ya no hay pestañas a los lados en la computadora)
-document.addEventListener('pointerdown',e=>{if(!desk())return;if(e.target.closest('#drawer,#odrawer,#rail,#mkmenu,#themes,#startc,#home,#stats,#logros'))return;
+document.addEventListener('pointerdown',e=>{if(!desk())return;if(e.target.closest('#drawer,#odrawer,#rail,#mkmenu,#themes,#startc,#home,#stats,#logros,#amigos,#cuentam'))return;
   ['drawer','odrawer'].forEach(id=>{const d=$(id);if(d&&d.classList.contains('open')&&!d.classList.contains('pinned'))d.classList.remove('open')})});
 
 railTitles();if(B.classList.contains('home-on'))fillHome();state();fixCoach();badges();
@@ -6269,7 +6270,7 @@ const unzip=async t=>JSON.parse(new TextDecoder().decode(await pasar(Uint8Array.
 // --- servidor
 const MSG={'sin-configurar':'Las cuentas todavía no están activadas. Prueba más tarde.','usuario-invalido':'El usuario lleva de 3 a 20 letras o números, sin espacios.','usuario-ocupado':'Ese usuario ya existe. Elige otro o entra con tu contraseña.',
   'clave-incorrecta':'El usuario o la contraseña no coinciden.','codigo-incorrecto':'El usuario o el código no coinciden.','muchos-intentos':'Demasiados intentos. Espera 15 minutos y prueba otra vez.',
-  'usuario-no-existe':'No hay ninguna cuenta con ese usuario. Revisa cómo se escribe.','no-eres-dueno':'Solo el dueño de la página puede hacer esto.',
+  'eres-tu':'Ese usuario eres tú.','lista-llena':'La lista de amigos está llena.','sin-solicitud':'Esa solicitud ya no está. Puede que la haya cancelado.','sin-sesion':'Tu sesión se cerró. Entra otra vez.','usuario-no-existe':'No hay ninguna cuenta con ese usuario. Revisa cómo se escribe.','no-eres-dueno':'Solo el dueño de la página puede hacer esto.',
   'cupo-lleno':'Ya no hay cupo para cuentas nuevas.','red':'No pude conectar. Revisa tu internet y prueba otra vez.','muy-grande':'Tu progreso no cabe en la cuenta. Aquí sigue completo; descarga una copia con Exportar datos.'};
 const msg=e=>MSG[e&&e.message]||'Algo falló en el servidor. Prueba otra vez en un rato.';
 async function api(ruta,cuerpo,tok){let r;
@@ -6319,7 +6320,7 @@ async function siCambio(){if(!C||andando)return;const B=await leerBase();if(!mis
 setInterval(()=>{if(document.visibilityState==='visible'&&navigator.onLine!==false)siCambio()},20000);
 document.addEventListener('visibilitychange',()=>{if(!C)return;if(document.visibilityState==='hidden')siCambio();else if(Date.now()-ultima>60000)callado()});
 addEventListener('online',()=>{if(C)callado()});
-addEventListener('storage',e=>{if(e.key==='cuenta'){C=jp(e.newValue,null);BASE=null;pinta(C?'ok':'')}});
+addEventListener('storage',e=>{if(e.key==='cuenta'){C=jp(e.newValue,null);BASE=null;pinta(C?'ok':'');window.amigosPide&&window.amigosPide()}});
 
 // --- cuadro en el inicio
 const NUBE='<svg class="ci" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 18.5a4.5 4.5 0 0 1-.6-8.96 6 6 0 0 1 11.5 1.2A3.9 3.9 0 0 1 17.5 18.5z"/><path d="M12 16v-5M9.8 13l2.2-2.2 2.2 2.2"/></svg>';
@@ -6415,6 +6416,145 @@ window.cuentaUsuario=()=>C?C.u:null;
 window.cuentaApi=(ruta,cuerpo)=>C?api(ruta,cuerpo||{},C.t):Promise.reject(Error('sin-sesion'));
 window.cuentaMsg=msg;
 refresca();if(C)callado();
+})();
+</script>
+<style id="ami-css">
+#amigos{position:fixed;inset:0;z-index:110;background:rgba(0,0,0,.55);display:flex;align-items:center;justify-content:center;padding:16px}
+#amigos .sbox{background:var(--card);color:var(--ink);border-radius:var(--rc);padding:18px;width:min(720px,100%);max-height:100%;overflow:auto;box-sizing:border-box}
+#amigos .lgh{display:flex;align-items:center;justify-content:space-between;gap:10px}#amigos h2{margin:0}
+#amigos h3{margin:20px 0 8px;font-size:17px}#amigos p{margin:8px 0;line-height:1.45}#amigos .sub{color:var(--mute);font-size:14px}
+#amigos form{display:flex;gap:8px;flex-wrap:wrap;margin:14px 0 0}#amigos form input{flex:1 1 180px;min-width:0;min-height:44px;box-sizing:border-box;font-size:16px}
+#amigos button{min-height:40px}#amigos form button{min-height:44px}
+#amigos .av{min-height:1.4em;margin:8px 0 0;font-size:14px;font-weight:600}#amigos .av.mal{color:var(--bad,#e5534b)}#amigos .av.ok{color:var(--ok,#3fa45b)}
+.amf{border:1px solid var(--line);border-radius:min(var(--rc),12px);margin:0 0 8px}
+.amf.yo{border-color:var(--rm);background:color-mix(in srgb,var(--rm) 9%,transparent)}
+.amr{display:grid;grid-template-columns:26px minmax(0,1fr) 64px 78px 84px;align-items:center;gap:10px;padding:8px 12px}
+.amr .n{color:var(--mute);font-weight:700;text-align:center}.amr .q{min-width:0}.amr .q b{display:block;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.amr .q small{color:var(--mute);font-size:13px;display:flex;align-items:center;gap:6px}
+.ampt{flex:none;width:9px;height:9px;border-radius:50%;box-sizing:border-box;border:1.5px solid var(--mute)}.ampt.si{background:var(--ok,#3fa45b);border-color:var(--ok,#3fa45b)}
+.amr .e{text-align:right}.amr .e b{font-size:18px;font-variant-numeric:tabular-nums}.amcab{padding:0 13px 4px;color:var(--mute);font-size:13px}.amcab span{text-align:right}.amcab .q{text-align:left}
+#amigos .amr .lgb{min-height:36px;padding:0 8px;display:inline-flex;align-items:center;justify-content:flex-end;gap:5px;background:none;border-color:transparent;box-shadow:none;color:inherit;font-weight:700}
+.amr .lgb::after{content:"";width:7px;height:7px;border:solid currentColor;border-width:0 2px 2px 0;transform:translateY(-2px) rotate(45deg);opacity:.6}.amr .lgb[aria-expanded=true]::after{transform:translateY(2px) rotate(225deg)}
+.amd{border-top:1px solid var(--line);padding:10px 12px 12px}.amd ul{list-style:none;margin:0 0 10px;padding:0;display:flex;flex-wrap:wrap;gap:6px}
+.amd li{display:inline-flex;align-items:center;gap:6px;border:1px solid var(--line);border-radius:min(var(--rb),16px);padding:3px 10px 3px 6px;font-size:14px}.amd li .ti{width:20px;height:20px;--ic:var(--rm);--ib:var(--card)}
+.ams{display:flex;align-items:center;gap:8px;flex-wrap:wrap;border:1px solid var(--line);border-radius:min(var(--rc),12px);padding:8px 12px;margin:0 0 8px}.ams b{flex:1 1 140px;min-width:0;overflow:hidden;text-overflow:ellipsis}
+.ams.amv{border-color:var(--rm);margin-top:14px}
+#home .amib{background:var(--card);color:var(--ink);border:1px solid var(--line);border-radius:14px;padding:12px 20px;display:flex;align-items:center;gap:10px 18px;flex-wrap:wrap;text-align:left}
+#home .amib .ami-t{display:flex;align-items:center;gap:10px;flex:1 1 200px;min-width:0;line-height:1.35}.amib .ami-t>.ti{width:28px;height:28px;flex:none;--ic:var(--rm);--ib:var(--card)}
+#home .amib small{display:block;color:var(--mute);font-size:13px}#home .amib .bs{display:flex;gap:8px;flex-wrap:wrap}#home .amib button{min-height:40px}
+#home .amib .ls{flex:1 1 100%;display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:8px}
+#home .amib .it{display:flex;align-items:center;gap:8px;border:1px solid var(--line);border-radius:10px;padding:6px 6px 6px 12px;min-height:40px}#home .amib .it span.w{flex:1;min-width:0;line-height:1.25}.amib .it b{display:block;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+#rail .ri i.li{background:var(--ok,#3fa45b);color:var(--hdr)}
+#mkami{display:none}
+@media(min-width:900px) and (max-height:720px){#rail .ri{padding:5px 0 3px!important}}
+@media(max-width:899px){#mkbar{display:flex;gap:8px}#mkbar button{flex:1 1 auto;white-space:nowrap}#mkami{display:inline-flex;align-items:center;justify-content:center;gap:6px;min-height:40px;font-size:15px}#mkami .ti{width:20px;height:20px}#mkami i{font:700 12px/18px system-ui,sans-serif;min-width:18px;border-radius:9px;background:var(--acc);color:var(--accfg);padding:0 4px;box-sizing:border-box}#mkami i:empty{display:none}
+ #home .amib{padding:12px 14px}#amigos{padding:0}#amigos .sbox{border-radius:0;height:100%;padding:14px}
+ .amr{grid-template-columns:18px minmax(0,1fr) 48px 50px 70px;gap:6px;padding:8px}.amcab{padding:0 9px 4px}#amigos .amr .lgb{padding:0 2px}#amigos .amr .jg{padding:0 8px}}
+@media(max-width:380px){.amcab .g{visibility:hidden}}
+</style>
+<script id="ami-js">
+// ---------- amigos: solicitudes, tabla con Elo y logros, y quién está en línea (functions/api, rutas amigo*) ----------
+(function(){
+if(!window.cuentaApi)return; // navegador sin cuentas
+const ls=localStorage,esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const RXU=/^[\p{L}\p{N}_.-]{3,20}$/u,yo=()=>window.cuentaUsuario(),ti=k=>(window.TI||{})[k]||'',id=n=>n.toLowerCase();
+let D=null,deQuien=null,falla='',mandada='',andando=null,W=null,antes=null,abierto='',ultima=0,conocidas=null;
+// lo que ven tus amigos: solo esto
+function ficha(){let elo=null,logros=[];try{const N=window.eloEstimado();if(!N.need&&N.est)elo=Math.round(N.est)}catch(e){}
+  try{logros=Object.keys(JSON.parse(ls.getItem('logros'))||{}).sort()}catch(e){}return {elo,logros}}
+const nadie=()=>!D||!(D.amigos.length+D.recibidas.length+D.enviadas.length);
+function pide(){return andando||(andando=traer().finally(()=>{andando=null}))}
+async function traer(){const u=yo();if(u!==deQuien){D=null;mandada='';conocidas=null;deQuien=u}
+  if(!u){falla='';pinta();return}
+  ultima=Date.now();
+  try{let f=ficha(),s=JSON.stringify(f),manda=!nadie()&&s!==mandada;
+    let r=await window.cuentaApi('amigos',manda?{ficha:f}:{});if(yo()!==u)return;D=r;
+    // la ficha solo se sube si hay alguien que pueda llegar a verla
+    if(!manda&&s!==mandada&&!nadie()){r=await window.cuentaApi('amigos',{ficha:f});if(yo()!==u)return;D=r;manda=true}
+    if(manda)mandada=s;falla='';avisa()}
+  catch(e){falla=window.cuentaMsg(e)}
+  pinta()}
+function avisa(){const n=D.recibidas.filter(x=>conocidas&&!conocidas.includes(x));conocidas=D.recibidas;
+  if(n.length&&!W&&window.toast){window.toast(`<button type="button" class="achn" data-am="abre">${ti('amigos')}<span><b>${esc(n[0])}</b> quiere ser tu amigo. Pulsa para responder.</span></button>`);
+    const t=document.getElementById('toast');if(t){t.style.pointerEvents='auto';setTimeout(()=>{t.style.pointerEvents=''},3200)}}}
+const visto=a=>{if(a.enLinea)return 'En línea';if(!a.visto)return 'Sin conectarse aún';const m=Math.max(1,Math.round((Date.now()-a.visto)/6e4));
+  return m<60?`Hace ${m} min`:m<1440?`Hace ${Math.round(m/60)} h`:m<2880?'Ayer':m<43200?`Hace ${Math.round(m/1440)} días`:'Hace más de un mes'};
+const punto=on=>`<span class="ampt${on?' si':''}" aria-hidden="true"></span>`;
+// partidas en línea: retarAmigo abre el reto (o la partida que ya hay) y partidaCon dice si hay una en juego
+const jugar=n=>{if(!window.retarAmigo)return '';const p=window.partidaCon&&window.partidaCon(n);return `<button type="button" class="pri jg" data-am="jugar" data-n="${esc(n)}">${p?'Seguir':'Jugar'}</button>`};
+// --- cuadro del inicio
+function caja(){const u=yo(),A=D?[...D.amigos].sort((a,b)=>b.enLinea-a.enLinea||(b.visto||0)-(a.visto||0)):[],on=A.filter(a=>a.enLinea).length,R=D?D.recibidas:[];
+  const sub=!u?'Mira quién está en línea, su Elo y sus logros.':!D?(falla||'Buscando a tus amigos…'):!A.length?'Agrega a alguien con su usuario o mándale tu link.':on?`${on} en línea ahora`:'Ninguno en línea ahora';
+  const it=R.map(n=>`<div class="it"><span class="w"><b>${esc(n)}</b><small>Quiere ser tu amigo</small></span><button type="button" class="pri" data-am="aceptar" data-n="${esc(n)}">Aceptar</button></div>`)
+    .concat(A.map(a=>`<div class="it">${punto(a.enLinea)}<span class="w"><b>${esc(a.nombre)}</b><small>${visto(a)}${a.elo?` · Elo ${a.elo}`:''}</small></span>${jugar(a.nombre)}</div>`)).slice(0,4);
+  return `<div class="amib"><div class="ami-t">${ti('amigos')}<div><b>Amigos</b><small>${esc(sub)}</small></div></div>
+    <div class="bs">${A.length?'<button type="button" data-am="abre">Ver la tabla</button>':''}<button type="button"${A.length?'':' class="pri"'} data-am="agregar">Agregar amigo</button></div>${it.length?`<div class="ls">${it.join('')}</div>`:''}</div>`}
+window.amigosBox=caja;
+// --- ventana
+const fila=(a,i)=>{const L=a.logros.map(x=>window.achDe&&window.achDe(x)).filter(Boolean),ab=!a.yo&&abierto===id(a.nombre)||a.yo&&abierto==='*';
+  return `<div class="amf${a.yo?' yo':''}"><div class="amr"><span class="n">${i+1}</span><div class="q"><b>${esc(a.nombre)}</b><small>${a.yo?'Tú':punto(a.enLinea)+visto(a)}</small></div>
+    <span class="e"><b>${a.elo||'?'}</b></span><span class="e"><button type="button" class="lgb" data-am="ver" data-n="${a.yo?'*':esc(id(a.nombre))}" aria-expanded="${ab}" aria-label="${L.length} logros de ${esc(a.nombre)}">${L.length}</button></span><span class="e">${a.yo?'':jugar(a.nombre)}</span></div>
+    ${ab?`<div class="amd">${L.length?`<ul>${L.map(x=>`<li title="${esc(x[3])}">${ti(x[1])}${esc(x[2])}</li>`).join('')}</ul>`:`<p class="sub">Todavía no ${a.yo?'tienes':'tiene'} logros.</p>`}${a.yo?'':`<button type="button" data-am="quitar" data-n="${esc(a.nombre)}">Quitar de mis amigos</button>`}</div>`:''}</div>`};
+function lista(){
+  if(!D)return `<p class="sub">${esc(falla||'Buscando a tus amigos…')}</p>`;
+  const T=[...D.amigos,{nombre:yo(),yo:true,...ficha()}].sort((a,b)=>(b.elo||0)-(a.elo||0)||b.logros.length-a.logros.length);
+  return `${falla?`<p class="sub">${esc(falla)}</p>`:''}${D.recibidas.length?`<h3>Quieren ser tus amigos</h3>${D.recibidas.map(n=>`<div class="ams"><b>${esc(n)}</b><button type="button" class="pri" data-am="aceptar" data-n="${esc(n)}">Aceptar</button><button type="button" data-am="rechazar" data-n="${esc(n)}">Rechazar</button></div>`).join('')}`:''}
+    ${D.amigos.length?`<h3>Tabla de amigos</h3><div class="amr amcab"><span></span><span class="q">Jugador</span><span>Elo</span><span class="g">Logros</span><span></span></div>${T.map(fila).join('')}<p class="sub">El Elo es el estimado de la app. Tus amigos solo ven tu usuario, tu Elo, tus logros y si estás en línea.</p>`
+      :D.recibidas.length?'':'<p class="sub">Todavía no tienes amigos aquí. Cuando alguien acepte, verás su Elo, sus logros y si está en línea.</p>'}
+    ${D.enviadas.length?`<h3>Esperando respuesta</h3>${D.enviadas.map(n=>`<div class="ams"><b>${esc(n)}</b><button type="button" data-am="cancelar" data-n="${esc(n)}">Cancelar</button></div>`).join('')}`:''}`}
+const invitado=()=>{const n=ls.getItem('cuentaAmigo');return n&&RXU.test(n)?n:null};
+function armar(){const u=yo(),inv=invitado();
+  W.innerHTML=`<div class="sbox" role="dialog" aria-modal="true" aria-labelledby="amt"><div class="lgh"><h2 id="amt">Amigos</h2><button type="button" data-am="cierra">Cerrar</button></div>
+   ${u?`${inv&&id(inv)!==id(u)?`<div class="ams amv"><b>${esc(inv)} te invitó a ser amigos</b><button type="button" class="pri" data-am="invsi">Agregar</button><button type="button" data-am="invno">No, gracias</button></div>`:''}
+    <form><input name="u" aria-label="Usuario de tu amigo" placeholder="Usuario de tu amigo" autocomplete="off" autocapitalize="none" spellcheck="false" maxlength="20" required><button class="pri">Agregar</button><button type="button" data-am="link">Invitar con un link</button></form>
+    <p class="av" role="status"></p><div class="aml">${lista()}</div>`
+   :`<p>${inv?`<b>${esc(inv)}</b> te invitó a ser amigos. `:''}Con una cuenta puedes agregar amigos, ver quién está en línea y comparar su Elo y sus logros. No pedimos correo.</p><div class="ams" style="border:0;padding:0"><button type="button" class="pri" data-cta="crear">Crear cuenta</button><button type="button" data-cta="entrar">Ya tengo cuenta</button></div>`}</div>`;
+  const f=W.querySelector('form');if(f)f.onsubmit=e=>{e.preventDefault();pedir(f.u.value,f.u)}}
+function abrir(foco){if(!W){antes=document.activeElement;W=document.createElement('div');W.id='amigos';document.body.append(W);
+    W.addEventListener('pointerdown',e=>{if(e.target===W)cerrar()})}
+  armar();const b=W.querySelector(foco&&yo()?'input':'[data-am="cierra"]');if(b)b.focus({preventScroll:true});if(yo())pide()}
+function cerrar(){if(!W)return;W.remove();W=null;abierto='';if(antes&&antes.isConnected)antes.focus({preventScroll:true})}
+function aviso(t,mal){const p=W&&W.querySelector('.av');if(p){p.textContent=t;p.className='av '+(mal?'mal':'ok')}}
+function pinta(){
+  if(W){const l=W.querySelector('.aml');if(!!l!==!!yo())armar();else if(l){const a=document.activeElement,k=l.contains(a)&&a.dataset.am,n=k&&a.dataset.n,h=lista();
+    if(l._h!==h){l.innerHTML=l._h=h;if(k){const b=[...l.querySelectorAll('[data-am]')].find(x=>x.dataset.am===k&&x.dataset.n===n);if(b)b.focus({preventScroll:true})}}}}
+  document.querySelectorAll('#home .amib').forEach(x=>{const d=document.createElement('div');d.innerHTML=caja();x.replaceWith(d.firstChild)});
+  const R=D?D.recibidas.length:0,on=D?D.amigos.filter(a=>a.enLinea).length:0,t=String(R||on||''),w=R?'Solicitudes sin responder':on?'En línea ahora':'';
+  document.querySelectorAll('#rail [data-rail="amigos"] i,#mkami i').forEach(i=>{if(i.textContent!==t)i.textContent=t;i.title=w;i.classList.toggle('li',!R&&on>0)})}
+async function pedir(n,campo){n=n.normalize('NFC').trim();if(!RXU.test(n))return aviso(window.cuentaMsg(Error('usuario-invalido')),true);
+  aviso('Un momento…');
+  try{const r=await window.cuentaApi('amigo-pedir',{usuario:n});
+    aviso(r.ya?`${r.nombre} ya es tu amigo.`:r.aceptada?`¡Listo! ${r.nombre} y tú ya son amigos.`:`Solicitud enviada a ${r.nombre}. Cuando acepte, aparecerá en tu tabla.`);if(campo&&campo.isConnected)campo.value='';await despues();return true}
+  catch(e){aviso(window.cuentaMsg(e),true)}}
+// si justo había una consulta en camino, sus datos son de antes del cambio: se espera y se pide otra vez
+async function despues(){if(andando)await andando;await pide()}
+async function hacer(ruta,n,ok,b){if(b)b.disabled=true;try{const r=await window.cuentaApi(ruta,{usuario:n});if(ok)aviso(ok(r.nombre))}catch(e){aviso(window.cuentaMsg(e),true);falla=W?'':window.cuentaMsg(e)}
+  await despues();if(b&&b.isConnected)b.disabled=false}
+async function link(b){const url='https://jaqueymate.pages.dev/#amigo='+encodeURIComponent(yo()),texto=`Agrégame en Jaque y Mate, soy ${yo()}:`;
+  if(navigator.share&&matchMedia('(pointer:coarse)').matches){try{await navigator.share({text:texto,url});return}catch(e){if(e.name==='AbortError')return}}
+  try{await navigator.clipboard.writeText(`${texto} ${url}`);aviso('Link copiado. Mándaselo a tu amigo por donde quieras.')}catch(e){aviso(url)}}
+const H={abre:()=>abrir(),agregar:()=>abrir(true),cierra:cerrar,
+  jugar:n=>{cerrar();window.retarAmigo(n)},ver:n=>{abierto=abierto===n?'':n;pinta()},
+  aceptar:(n,b)=>hacer('amigo-aceptar',n,x=>`¡Listo! ${x} y tú ya son amigos.`,b),rechazar:(n,b)=>hacer('amigo-quitar',n,()=>'Solicitud rechazada.',b),cancelar:(n,b)=>hacer('amigo-quitar',n,()=>'Solicitud cancelada.',b),
+  quitar:(n,b)=>{if(!b.dataset.si){b.dataset.si=1;b.textContent=`¿Seguro? Pulsa otra vez para quitar a ${n}`;return}abierto='';hacer('amigo-quitar',n,x=>`${x} ya no está en tus amigos.`,b)},
+  link:(n,b)=>link(b),invsi:async()=>{if(await pedir(invitado())){ls.removeItem('cuentaAmigo');const x=W&&W.querySelector('.amv');if(x)x.remove()}},invno:()=>{ls.removeItem('cuentaAmigo');armar()}};
+document.addEventListener('click',e=>{const b=e.target.closest&&e.target.closest('[data-am]');if(!b)return;e.stopPropagation();H[b.dataset.am](b.dataset.n,b)},true);
+document.addEventListener('keydown',e=>{if(!W||document.getElementById('cuentam'))return; // las flechas no deben mover la partida de atrás
+  if(e.key==='Escape'){e.stopImmediatePropagation();cerrar()}else if(e.key.startsWith('Arrow'))e.stopImmediatePropagation();
+  else if(e.key==='Tab'){const F=[...W.querySelectorAll('button,input')].filter(x=>!x.disabled&&x.offsetParent),a=F[0],z=F[F.length-1];
+    if(e.shiftKey&&document.activeElement===a){e.preventDefault();z.focus()}else if(!e.shiftKey&&document.activeElement===z){e.preventDefault();a.focus()}}},true);
+window.showAmigos=window.abrirAmigos=()=>abrir();document.addEventListener('partidas-cambio',()=>pinta());window.amigosPinta=pinta;window.amigosPide=pide;window.amigosLista=()=>D?D.amigos:[];
+// --- botón en el celular, siempre a la vista
+const mh=document.getElementById('mkham');if(mh){const b=document.createElement('button');b.type='button';b.id='mkami';b.dataset.am='abre';b.innerHTML=ti('amigos')+'Amigos<i></i>';const w=document.createElement('div');w.id='mkbar';mh.before(w);w.append(b,mh)}
+// --- link de invitación (#amigo=usuario): se recuerda mientras crea su cuenta
+function deLink(){const m=/^#amigo=(.+)$/.exec(location.hash);if(!m)return;let n='';try{n=decodeURIComponent(m[1]).normalize('NFC')}catch(e){}
+  history.replaceState(null,'',location.pathname+location.search);if(RXU.test(n)){ls.setItem('cuentaAmigo',n);abrir()}}
+addEventListener('hashchange',deLink);deLink();
+if(!W&&invitado()&&yo()&&id(invitado())!==id(yo()))abrir();
+// con la ventana abierta se actualiza cada 45 s; si no, cada 2 min. Con la página oculta, nada
+setInterval(()=>{if(document.visibilityState==='visible'&&navigator.onLine!==false&&yo()&&Date.now()-ultima>(W?45e3:12e4)-2e3)pide()},5000);
+document.addEventListener('visibilitychange',()=>{if(document.visibilityState==='visible'&&yo()&&Date.now()-ultima>3e4)pide()});
+window.uxRefreshHome&&window.uxRefreshHome();pide();
 })();
 </script>
 <!-- Íconos de la app: Lucide (https://lucide.dev), licencia ISC, Copyright (c) Lucide Icons and Contributors -->
