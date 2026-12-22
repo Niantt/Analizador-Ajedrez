@@ -542,7 +542,23 @@ button.pri,#moves button.on,.tabs button[aria-selected=true],.nb,#opan .eco{colo
 #opan .ostar{vertical-align:middle;margin-left:4px}#opan .ocfh{margin-top:12px}#opan .ocmore{font-size:12.5px;margin:6px 0 0}
 #opan .ocsw{display:flex;gap:4px}#opan .ocsw button{min-height:36px;padding:0 8px;opacity:.5}#opan .ocsw button.on{opacity:1;outline:2px solid var(--acc)}
 #opan #ocr:not(:empty){margin-top:6px}
-#opan #ocsub{border:1px solid var(--line);border-radius:10px;padding:4px 10px 8px;margin:0 0 12px}
+#opan #opnew{display:flex;width:100%;justify-content:center;align-items:center;gap:8px;margin:0 0 10px;min-height:42px}
+/* pantalla "Aperturas": todas a la vista, para elegir una y practicarla */
+#aper{position:fixed;inset:0;z-index:190;background:rgba(0,0,0,.55);display:flex;align-items:center;justify-content:center;padding:16px}#aper.hid{display:none}
+#aper .sbox{background:var(--card);color:var(--ink);border-radius:var(--rc);width:min(1080px,100%);height:100%;max-height:900px;display:flex;flex-direction:column;overflow:hidden}
+#aper .aph{flex:none;padding:16px 18px 12px;border-bottom:1px solid var(--line);display:grid;gap:12px}
+#aper .apt{display:flex;align-items:center;justify-content:space-between;gap:10px}#aper h2{margin:0}
+#aper .apb{display:flex;gap:8px}#aper .apb input{flex:1;min-width:0;min-height:42px;font-size:16px}#aper .apb button{flex:none;min-height:42px}
+#aper .apg{display:flex;gap:6px;flex-wrap:wrap}#aper .apg button{min-height:36px;padding:0 12px;font-size:14.5px}#aper .apg button.on{background:var(--acc);color:var(--accfg);border-color:var(--acc)}
+#apbody{flex:1;min-height:0;overflow:auto;padding:4px 18px 18px}#apbody h3{margin:18px 0 10px}#apbody>.msg{margin:14px 0 0}
+.apG{display:grid;grid-template-columns:repeat(auto-fill,minmax(310px,1fr));gap:12px}
+.apC{display:flex;gap:12px;border:1px solid var(--line);border-radius:min(var(--rc),12px);padding:12px;min-width:0}
+.apC .mb{width:112px;height:112px}.apC .apx{flex:1;min-width:0;display:flex;flex-direction:column;gap:4px}
+.apC .apn{display:flex;align-items:flex-start;justify-content:space-between;gap:6px}.apC b{font-size:16px;line-height:1.25}.apC p{margin:0;font-size:13.5px;line-height:1.4}.apC small{color:var(--mute);font-size:12.5px;line-height:1.35}
+.apC .row{gap:6px;margin-top:auto;padding-top:4px}.apC .row button{min-height:34px;padding:0 12px;font-size:14px}
+.apC .ocst{flex:none;background:none;border:0;box-shadow:none;min-height:0;min-width:0;width:30px;height:26px;padding:0;margin:-3px -4px 0 0;font-size:21px;line-height:1;color:var(--mute);cursor:pointer}.apC .ocst.on{color:var(--rm)}
+.apC.sor{border-color:var(--acc);box-shadow:0 0 0 2px var(--acc)}
+@media(max-width:899px){#aper{padding:0}#aper .sbox{border-radius:0;max-height:none}#aper .aph{padding:12px;gap:10px}#aper .apg{flex-wrap:nowrap;overflow-x:auto;margin:0 -12px;padding:0 12px 2px;scrollbar-width:none}#aper .apg button{flex:none}#apbody{padding:0 12px 16px}.apG{grid-template-columns:1fr}}
 /* ---- pantalla más simple ---- */
 #rail,#home,#startc,#mkspot,#mktip,#mkham{display:none}
 #mkmenu{position:fixed;z-index:80;min-width:230px;max-width:min(320px,94vw);max-height:calc(100vh - 16px);overflow:auto;background:var(--card);color:var(--ink);border:1px solid var(--line);border-radius:12px;box-shadow:0 12px 40px rgba(0,0,0,.45);padding:6px}
@@ -628,6 +644,13 @@ body.cargando #rail:empty{background:var(--bg)}
 #home .el-t summary{cursor:pointer;color:var(--mute);font-size:13.5px;text-decoration:underline;text-underline-offset:3px;width:max-content}#home .el-t ul{margin:6px 0 2px;padding-left:18px}#home .el-t li{margin:3px 0}
 #home .el-g{flex:none;width:220px;height:60px}#home .el-g polyline{fill:none;stroke:var(--rm);stroke-width:2;stroke-linejoin:round;stroke-linecap:round}#home .el-g circle{fill:var(--rm)}
 @media(max-width:899px){#home .el-w{float:none;display:block;margin:2px 0 4px}#home .elob{flex-wrap:wrap;gap:8px 18px;padding:14px}#home .el-t{flex:1 1 190px}#home .el-g{width:100%;height:56px}}
+#home .apH{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:18px 20px;text-align:left}
+#home .apHt{display:flex;align-items:center;justify-content:space-between;gap:16px;margin-bottom:14px}#home .apHt h3{margin:0 0 3px;font-size:19px}#home .apHt p{margin:0;color:var(--mute);font-size:14.5px;line-height:1.45}
+#home .apHt .pri2{flex:none;font-size:16px;font-weight:700;min-height:42px;padding:0 22px;background:transparent;color:var(--ink);border:1.5px solid var(--ink)}
+#home .apHg{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}
+#home .apHg button{display:flex;gap:12px;align-items:center;text-align:left;background:none;color:var(--ink);border:1px solid var(--line);border-radius:min(var(--rc),12px);box-shadow:none;padding:10px;min-width:0;min-height:0;white-space:normal}
+#home .apHg button:hover{border-color:var(--acc)}#home .apHg .mb{width:84px;height:84px}#home .apHg small{display:block;color:var(--mute);font-size:12.5px;line-height:1.35}#home .apHg b{display:block;font-size:15.5px;line-height:1.25;margin:2px 0 4px}#home .apHg i{font-style:normal;color:var(--rm);font-size:13.5px;font-weight:600}
+@media(max-width:899px){#home .apH{padding:14px}#home .apHt{flex-wrap:wrap;gap:10px}#home .apHt .pri2{width:100%}#home .apHg{grid-template-columns:1fr;gap:8px}#home .apHg .mb{width:68px;height:68px}}
 #home .strip{display:grid;grid-template-columns:1.2fr 1fr;gap:16px;align-items:start}
 #home .strip .acct{margin:0}
 #home .st{display:flex;flex-wrap:wrap;gap:14px 26px;align-items:center;padding:12px 6px;color:var(--mute)}
@@ -1090,6 +1113,7 @@ try{(function(){var ls=localStorage,b=document.body,m=ls.getItem('modo');
 <h1><svg class="jlogo" viewBox="0 0 100 100" aria-hidden="true"><rect width="100" height="100" rx="22" fill="#0b0b0c"/><path d="M24 70V32l13 20 13-26 13 26 13-20v38z" fill="none" stroke="#fff" stroke-width="8" stroke-linejoin="round"/><g fill="#fff"><circle cx="24" cy="27" r="5"/><circle cx="50" cy="20" r="5"/><circle cx="76" cy="27" r="5"/></g><path d="M22 80h56" stroke="#fff" stroke-width="8" stroke-linecap="round"/></svg>Jaque y Mate</h1>
 <p>Carga tu partida desde el panel "Partidas" de la izquierda, analízala con Stockfish y entiende cada jugada.</p>
 </div><nav class="hb"><button type="button" id="finbtn" title="Finales y patrones de mate, paso a paso y con dibujos">Finales</button><button type="button" id="puzbtn">Puzzles</button><button type="button" id="mastbtn" title="Adivina las jugadas de partidas famosas">Maestros</button><button type="button" id="trainbtn" title="Puzzles por tema, Puzzle Rush, amenazas, visión y metas diarias">Entrenar</button><button type="button" id="statbtn">Estadísticas</button></nav></header>
+<div id="aper" class="hid" role="dialog" aria-modal="true" aria-label="Aperturas"><div class="sbox"><div class="aph"><div class="apt"><h2>Aperturas</h2><button type="button" id="apclose">Cerrar</button></div><div class="apb"><input id="apq" type="search" aria-label="Buscar una apertura" autocomplete="off"><button type="button" id="apsor" title="Elijo una al azar para que la pruebes">🎲 Sorpréndeme</button></div><div class="apg" role="group" aria-label="Qué aperturas ver"></div></div><div id="apbody"></div></div></div>
 <div id="logros" class="hid" role="dialog" aria-label="Mis logros"><div class="sbox"><div class="lgh"><h2>Mis logros</h2><button type="button" id="lgclose">Cerrar</button></div><div id="lgbody"></div></div></div>
 <div id="stats" class="hid" role="dialog" aria-label="Estadísticas"><div class="sbox"><div class="row" style="justify-content:space-between"><h2 style="margin:0">Tus estadísticas</h2><button type="button" id="sclose">Cerrar</button></div><div id="sbody"></div></div></div>
 <main>
@@ -2024,6 +2048,7 @@ $('coach').onclick=e=>{const b=e.target.closest('button');if(!b)return;if(b.data
   if(c==='zsol'&&trySt&&trySt.puzzle){const w=trySt.steps[trySt.step]||trySt.best;view.arrows=arrow(w,'#5b9e3a');draw();$('coach').querySelector('.say p').innerHTML=`La solución es <b>${esc(es(uciToSan(trySt.fen,w)))}</b> (flecha verde). Juégala en el tablero.`;return}
   if(c==='xundo'&&trySt&&trySt.explore){const f=exStack.pop();if(f){trySt={fen:f,best:'',sel:null,fails:0,explore:true};view={fen:f,hl:null,trying:true,marks:{},arrows:''};draw();evalExplore()}return}
   if(c==='pagain'&&prac){startPractice(prac.d,prac.learn);return}
+  if(c==='potra'){showAper();return}
   if(c==='ptest'&&prac){startPractice(prac.d,false);return}
   if(c==='plearn'&&prac){startPractice(prac.d,true);return}
   if(c==='phint'&&prac){const u=pracNext();if(u){const m=moveIdea(prac.fen,u).mv;view.arrows=arrow(u,'#5b9e3a');view.marks={[u.slice(0,2)]:'sel'};draw();$('coach').querySelector('.say p').innerHTML=`Pista: mueve ${pz(m.piece)} de ${u.slice(0,2)} (flecha verde).`.replace(/ a el /g,' al ')}return}
@@ -2570,8 +2595,8 @@ function pracDone(force){
   if(!end)return false;
   trySt=null;view.trying=false;view.arrows='';draw();setTimeout(()=>sfx('ok'),200);
   const nm=esc(esName(prac.t.name||prac.name));
-  if(prac.learn)pracSay(`🎉 ¡Muy bien! Te aprendiste la línea completa de la <b>${nm}</b>. ¿Te la sabes sin ayuda?`,'<button class="pri" data-c="ptest">Ponerme a prueba</button><button data-c="pagain">Repasar otra vez</button>');
-  else pracSay(`🎉 ¡Completaste la línea! Llegaste a: <b>${nm}</b>.`,'<button class="pri" data-c="pagain">Otra vez</button><button data-c="plearn">Repasar con flechas</button>');
+  if(prac.learn)pracSay(`🎉 ¡Muy bien! Te aprendiste la línea completa de la <b>${nm}</b>. ¿Te la sabes sin ayuda?`,'<button class="pri" data-c="ptest">Ponerme a prueba</button><button data-c="potra">Elegir otra apertura</button><button data-c="pagain">Repasar otra vez</button>');
+  else pracSay(`🎉 ¡Completaste la línea! Llegaste a: <b>${nm}</b>.`,'<button class="pri" data-c="pagain">Otra vez</button><button data-c="potra">Elegir otra apertura</button><button data-c="plearn">Repasar con flechas</button>');
   return true}
 function pracReply(){
   if(pracDone())return;
@@ -5632,13 +5657,14 @@ function aprHtml(){const {n,R}=aprCalc();let h='<div id="apr"><h3>🧭 Aperturas
       (mas.length?`<div class="row msg" style="margin-top:10px"><span>También te quedan cerca:</span>${mas.slice(0,2).map(x=>aprBtn(x,'l',esc(esName(x.n)))).join('')}</div>`:'')+'</div></div>'}
   const no=Object.keys(LS.get('apNo',{})).length;
   return h+(no?`<p class="msg">Descartaste ${plur(no,'apertura','aperturas')}. <button type="button" class="small" data-apr="reset">Volver a mostrarlas</button></p>`:'')+'</div>'}
-$('sbody').addEventListener('click',e=>{const b=e.target.closest('[data-apr]');if(!b)return;const a=b.dataset.apr,n=b.dataset.n,c=b.dataset.col;
+function aprClic(e){const b=e.target.closest('[data-apr]');if(!b)return;const a=b.dataset.apr,n=b.dataset.n,c=b.dataset.col;
   if(a==='l'||a==='t'){apStart(ocFind(n),c,a);return}
   if(a==='fav')toast(favToggle(n,c)?'⭐ Guardada en tus favoritas':'Quitada de tus favoritas');
   else if(a==='no'){const N=LS.get('apNo',{});N[n]=1;LS.set('apNo',N)}
   else if(a==='reset')LS.set('apNo',{});
   if(a==='fav'){const fb=$('ocfav');if(fb)fb.outerHTML=favHtml()}
-  const X=$('apr');if(X)X.outerHTML=aprHtml()});
+  const X=b.closest('#apr');if(X)X.outerHTML=aprHtml()}
+$('sbody').addEventListener('click',aprClic);
 
 // ================= Mis aperturas en números =================
 var APF={tc:'',per:0};
@@ -5681,8 +5707,8 @@ function openTab(){const {G:G0,H,src}=apGames();
   return h+(recs.length?`<div class="aptip"><b>Qué hacer</b>${recs.join('')}</div>`:'')+body}
 function apLearn(fam,col){apStart(famEntry(fam),col,'l')}
 function apStart(o,col,modo){if(!o)return;const path=o[2].split(' ');let t=OT;for(const u of path)t=t&&t.ch[u];if(!t)return;
-  if(hist.length){window.open(location.pathname+location.search+'#ap='+modo+'.'+col+'.'+encodeURIComponent(o[1]),'_blank');return}
-  $('stats').classList.add('hid');try{window.uxExit&&window.uxExit()}catch(e){}startPractice({named:{name:o[1],eco:o[0]},path,color:col==='b'?'b':'w',node:t,dev:-1},modo==='l')}
+  if(hist.length||(game&&!game.over)){window.open(location.pathname+location.search+'#ap='+modo+'.'+col+'.'+encodeURIComponent(o[1]),'_blank');return}
+  $('stats').classList.add('hid');hideAper();if(!$('odrawer').classList.contains('pinned'))$('odrawer').classList.remove('open');try{window.uxHideHome&&window.uxHideHome();window.uxExit&&window.uxExit()}catch(e){}startPractice({named:{name:o[1],eco:o[0]},path,color:col==='b'?'b':'w',node:t,dev:-1},modo==='l')}
 STABS.splice(1,0,['ape','📖 Mis aperturas',openTab],['rel','⏱ Mi reloj',clockTab]);
 $('sbody').addEventListener('change',e=>{const s=e.target.closest('[data-apf]');if(!s)return;APF[s.dataset.apf]=s.dataset.apf==='per'?+s.value:s.value;const X=$('sbody').querySelector('[data-p="x"]');if(X)X.innerHTML=openTab()});
 $('sbody').addEventListener('click',e=>{const b=e.target.closest('[data-apl]');if(b)apLearn(b.dataset.apl,b.dataset.col)});
@@ -6130,13 +6156,14 @@ function ocItem(o,color){if(!o)return '';const path=o[2].split(' ');let t=OT;for
   return `<div class="ocit">${favBtn(o[1],color)}<div><b>${esc(esName(o[1]))}</b><small>${esc(pv.join(' '))}${path.length>6?' …':''}</small></div><span><button type="button" class="small pri" data-oc="l" data-n="${esc(o[1])}" data-col="${color}" title="Te enseño cada jugada con una flecha">Aprender</button><button type="button" class="small" data-oc="t" data-n="${esc(o[1])}" data-col="${color}" title="Juegas tú, sin flechas">Probar</button></span></div>`}
 const ocFind=n=>OPENINGS.find(o=>o[1]===n);
 // buscador: sin importar tildes ni mayúsculas, todas las palabras en cualquier orden; primero las favoritas y los nombres más cortos (la apertura principal)
-function ocResults(){const q=ocNorm(ocQ).split(/\s+/).filter(Boolean);if(q.join('').length<2)return '';
+function ocBusca(txt){const q=ocNorm(txt).split(/\s+/).filter(Boolean);if(q.join('').length<2)return null;
   const F=FAV(),seen=new Set(),out=[];
   for(const o of OPENINGS){if(seen.has(o[1]))continue;seen.add(o[1]);const es1=ocNorm(esName(o[1])),en=ocNorm(o[1]),txt=es1+' '+en+' '+o[0].toLowerCase();
     if(!q.every(w=>txt.includes(w)))continue;
     const fam=ocNorm(esName(o[1]).split(' · ')[0]+' '+o[1].split(':')[0]),r=(o[1] in F?0:4)+(q.every(w=>fam.includes(w))?0:2)+(o[1].includes(':')?1:0);out.push([r,o[1].length,o])}
-  out.sort((a,b)=>a[0]-b[0]||a[1]-b[1]);const n=out.length;
-  return n?out.slice(0,40).map(x=>ocItem(x[2],F[x[2][1]]||ocC)).join('')+(n>40?`<p class="msg ocmore">Muestro 40 de ${n.toLocaleString('es')}. Escribe más palabras para afinar (por ejemplo "siciliana dragon").</p>`:''):'<p class="msg">No encontré aperturas con ese nombre. Prueba con otra palabra, en español o en inglés.</p>'}
+  return out.sort((a,b)=>a[0]-b[0]||a[1]-b[1]).map(x=>x[2])}
+function ocResults(){const out=ocBusca(ocQ);if(!out)return '';const F=FAV(),n=out.length;
+  return n?out.slice(0,40).map(x=>ocItem(x,F[x[1]]||ocC)).join('')+(n>40?`<p class="msg ocmore">Muestro 40 de ${n.toLocaleString('es')}. Escribe más palabras para afinar (por ejemplo "siciliana dragon").</p>`:''):'<p class="msg">No encontré aperturas con ese nombre. Prueba con otra palabra, en español o en inglés.</p>'}
 function ocHtml(){return `<div class="ocat"><p style="margin:4px 0 6px">Elige una apertura y practícala: con <b>Aprender</b> te guío jugada a jugada; con <b>Probar</b> juegas tú solo.</p>
   <p class="msg" style="margin:0 0 10px;font-size:13px">Todas vienen guardadas en la app y funcionan sin internet. Al aprender te muestro también qué se juega más en cada posición.</p>
   <div class="ocs"><input id="ocq" placeholder="Buscar entre ${new Set(OPENINGS.map(o=>o[1])).size.toLocaleString('es')} aperturas…" value="${esc(ocQ)}" autocomplete="off"><span class="ocsw" role="group" aria-label="Color para la búsqueda"><button type="button" data-occ="w" class="${ocC==='w'?'on':''}" title="Practicar con blancas">⚪</button><button type="button" data-occ="b" class="${ocC==='b'?'on':''}" title="Practicar con negras">⚫</button></span></div>
@@ -6145,25 +6172,63 @@ function ocHtml(){return `<div class="ocat"><p style="margin:4px 0 6px">Elige un
   ${OCAT.map(([t,c,L])=>`<h3>${t}</h3>${L.map(n=>ocItem(ocFind(n),c)).join('')}`).join('')}</div>`}
 function ocTrain(){return !game&&!!(prac||(trySt&&(trySt.puzzle||trySt.lp||trySt.thr||trySt.vis||trySt.practice)))}
 function openCat(){const P=$('opan');if(!P)return;const S=OSRC(),has=S.h.length>0&&!ocTrain();
-  if(has){if(!$('opnew')){const h=P.querySelector('h2');if(h)h.insertAdjacentHTML('afterend','<div class="row" style="margin:6px 0 10px"><button type="button" class="small pri" id="opnew" aria-expanded="false" title="Elige una apertura; se abre en otra pestaña para no perder esta partida">🎯 Practicar aperturas ▾</button></div><div id="ocsub" class="hid"></div>')}return}
+  const h=P.querySelector('h2');if(h&&!$('opnew'))h.insertAdjacentHTML('afterend','<button type="button" class="pri" id="opnew">📖 Ver todas las aperturas</button>');
+  if(has)return;
   if(S.odd&&S.h.length)return;
-  const rb=P.querySelector('.repbox');[...P.children].forEach(c=>{if(c.tagName!=='H2'&&c.id!=='oexb')c.remove()});
+  const rb=P.querySelector('.repbox');[...P.children].forEach(c=>{if(c.tagName!=='H2'&&c.id!=='oexb'&&c.id!=='opnew')c.remove()});
   if(prac&&prac.name)P.insertAdjacentHTML('beforeend',`<div class="dev">🎯 Estás practicando: <b>${esc(esName(prac.name))}</b> con ${prac.myC==='b'?'negras':'blancas'}.${ocFind(prac.name)?' '+favBtn(prac.name,prac.myC,'ostar'):''}</div>`);
   P.insertAdjacentHTML('beforeend',ocHtml());if(rb)P.append(rb)}
 window.uxClearGame=function(){try{game=null;trySt=null;prac=null;view=null;an=null;meta={};hist=[];fens=[new Chess().fen()];idx=0;$('sum').innerHTML='';$('movc').classList.remove('done');drawGraph();$('amsg').textContent='Carga una partida y pulsa "Analizar partida".';list();draw();renderOpenings()}catch(e){console.error(e)}};
 $('opan').addEventListener('click',e=>{
-  const nb=e.target.closest('#opnew');if(nb){const sb=$('ocsub'),op=sb.classList.contains('hid');if(op){sb.innerHTML=ocHtml().replace('Elige una apertura y practícala: con','Elige una apertura: se abre en <b>otra pestaña</b>, así no pierdes esta partida. Con')}else sb.innerHTML='';
-    sb.classList.toggle('hid',!op);nb.setAttribute('aria-expanded',op);nb.textContent='🎯 Practicar aperturas '+(op?'▴':'▾');return}
+  if(e.target.closest('#opnew')){showAper();return}
   const fv=e.target.closest('[data-fav]');if(fv){const n=fv.dataset.fav,on=favToggle(n,fv.dataset.col);
     $('opan').querySelectorAll('[data-fav]').forEach(x=>{if(x.dataset.fav!==n)return;x.classList.toggle('on',on);x.textContent=on?'★':'☆';x.setAttribute('aria-pressed',on);x.title=on?'Quitar de favoritas':'Marcar como favorita'});
     const fb=$('ocfav');if(fb)fb.outerHTML=favHtml();toast(on?'⭐ Guardada en tus favoritas':'Quitada de tus favoritas');return}
   const c=e.target.closest('[data-occ]');if(c){ocC=c.dataset.occ;$('opan').querySelectorAll('[data-occ]').forEach(x=>x.classList.toggle('on',x===c));$('ocr').innerHTML=ocResults();return}
   const b=e.target.closest('[data-oc]');if(!b)return;const o=ocFind(b.dataset.n);if(!o)return;
   const path=o[2].split(' ');let t=OT;for(const u of path)t=t&&t.ch[u];if(!t)return;
-  if(b.closest('#ocsub')){window.open(location.pathname+location.search+'#ap='+b.dataset.oc+'.'+b.dataset.col+'.'+encodeURIComponent(o[1]),'_blank');return}
   if(!$('odrawer').classList.contains('pinned'))$('odrawer').classList.remove('open');
   startPractice({named:{name:o[1],eco:o[0]},path,color:b.dataset.col,node:t,dev:-1},b.dataset.oc==='l')});
 $('opan').addEventListener('input',e=>{if(e.target.id!=='ocq')return;ocQ=e.target.value;$('ocr').innerHTML=ocResults()});
+// --- pantalla "Aperturas": las del catálogo con su tablero y una frase, buscador de todas y "Para ti"
+const APFR={"Italian Game":"Desarrollas rápido y apuntas a f7. La mejor para empezar.","Ruy Lopez":"Presionas al caballo que defiende e5. Un clásico para toda la vida.","Scotch Game":"Abres el centro enseguida y tus piezas salen con facilidad.","Vienna Game":"Preparas f4 para atacar al rey, con menos riesgo que el Gambito de Rey.","Queen's Pawn Game: London System":"Casi siempre haces las mismas jugadas, responda lo que responda.","Queen's Gambit":"Ofreces un peón de costado para dominar el centro.","King's Gambit":"Das un peón para atacar desde el principio. Partidas muy abiertas.","Italian Game: Evans Gambit":"Una Italiana agresiva: das un peón a cambio de tiempo para atacar.","Danish Gambit":"Das hasta dos peones por tener los alfiles apuntando al rey.","Bishop's Opening":"Sacas primero el alfil hacia f7 y dejas libre el peón de f.","Four Knights Game":"Los cuatro caballos salen al centro. Sólida y fácil de entender.","Ponziani Opening":"Preparas d4 con c3. Poco vista, así que suele sorprender.","English Opening":"Controlas el centro desde un costado. Partidas tranquilas y de maniobra.","Catalan Opening":"Tu alfil en g2 presiona toda la diagonal larga. Muy posicional.","Réti Opening":"Esperas a que el rival ocupe el centro y lo atacas desde los costados.","King's Indian Attack":"Montas siempre el mismo esquema y luego empujas en el centro.","Trompowsky Attack":"Sacas el alfil en la segunda jugada y evitas mucha teoría.","Queen's Pawn Game: Colle System":"Armas una posición sólida y preparas el avance e4.","Bird Opening":"Empiezas con el peón de f para controlar e5. Poco común y algo arriesgada.",
+"Sicilian Defense":"Peleas el centro desde el costado y buscas ganar con negras.","Sicilian Defense: Najdorf Variation":"La Siciliana más famosa. Muy rica, pero con mucha teoría.","Sicilian Defense: Dragon Variation":"Tu alfil en g7 domina la diagonal larga. Ataques en lados opuestos.","French Defense":"Muy sólida: cierras el centro y luego lo atacas con c5.","Caro-Kann Defense":"Sólida como la Francesa, pero tu alfil de casillas claras sale antes.","Scandinavian Defense":"Atacas el centro en la primera jugada. Fácil de aprender.","Pirc Defense":"Dejas que ocupe el centro y lo atacas después con tus piezas.","Alekhine Defense":"Provocas a sus peones para que avancen y luego los atacas.","Russian Game":"En vez de defender e5, atacas su peón de e4. Muy firme.","Italian Game: Two Knights Defense":"Contra la Italiana: respondes atacando e4. Partidas muy vivas.","Ruy Lopez: Berlin Defense":"Contra la Española: tan sólida que la llaman el Muro de Berlín.","Philidor Defense":"Defiendes e5 con un peón. Compacta y algo pasiva.","Elephant Gambit":"Das un peón en la segunda jugada para sorprender. Arriesgada.","Latvian Gambit":"Atacas con f5 desde el principio. Divertida, pero muy arriesgada.",
+"Queen's Gambit Declined":"Defiendes tu peón del centro y quedas muy sólido.","Queen's Gambit Accepted":"Aceptas el peón, lo devuelves y sacas las piezas con facilidad.","Slav Defense":"Defiendes el centro sin encerrar tu alfil de casillas claras.","Semi-Slav Defense":"Mezcla de la Eslava y el Rehusado. Sólida y con contraataque.","King's Indian Defense":"Dejas el centro al rival y luego atacas a su rey.","Nimzo-Indian Defense":"Clavas su caballo para controlar el centro con las piezas.","Grünfeld Defense":"Le dejas un centro grande para atacarlo con tu alfil de g7.","Dutch Defense":"Controlas e4 con el peón de f y buscas atacar a su rey.","Benoni Defense":"Rompes el centro con c5 y consigues juego en el lado de la dama.","Benko Gambit":"Das un peón y presionas por las columnas a y b toda la partida.","Queen's Indian Defense":"Tu alfil en b7 vigila el centro. Muy sólida.","Bogo-Indian Defense":"Das jaque con el alfil y te desarrollas sin problemas.","Modern Defense":"Alfil en g7 y a esperar: sirve contra casi todo.","Englund Gambit":"Das un peón y tiendes trampas. Si el rival las conoce, quedas mal."};
+const APT=[['todas','Todas'],['0','Con blancas'],['1','Contra 1.e4'],['2','Contra 1.d4'],['ti','Para ti'],['fav','Favoritas']];
+let apTab='todas',apBack=null,apFen={};
+// posición de la apertura y sus jugadas en texto
+function apPos(o){if(apFen[o[1]])return apFen[o[1]];let f=new Chess().fen();const pv=[],P=o[2].split(' ');P.forEach((u,k)=>{const [san,nf]=sanOf(f,u);if(k<8)pv.push((k%2?'':(k/2+1)+'.')+es(san));f=nf});return apFen[o[1]]={fen:f,pv:pv.join(' ')+(P.length>8?' …':''),last:P[P.length-1]}}
+const apCol=n=>{const g=OCAT.find(x=>x[2].includes(n)),o=ocFind(n);return FAV()[n]||(g?g[1]:o&&o[2].split(' ').length%2===0?'b':'w')};
+function apCard(n){const o=ocFind(n);if(!o)return '';const p=apPos(o),c=apCol(n),d=`data-n="${esc(n)}"`;
+  return `<div class="apC" ${d}>${miniBoard(p.fen,p.last,c)}<div class="apx"><div class="apn"><b>${esc(tiAp(n))}</b>${favBtn(n,c)}</div>${APFR[n]?`<p>${esc(APFR[n])}</p>`:n.includes(':')?`<small>${esc(esName(n))}</small>`:''}<small>${esc(p.pv)}</small><div class="row"><button type="button" class="pri" data-apm="l" ${d} title="Te enseño cada jugada con una flecha">Aprender</button><button type="button" data-apm="t" ${d} title="Juegas tú, sin flechas">Probar</button></div></div></div>`}
+const apGrid=L=>`<div class="apG">${L.map(apCard).join('')}</div>`;
+function apPinta(arriba){const q=$('apq').value,R=ocBusca(q),t=R?'':apTab;
+  $('aper').querySelector('.apg').innerHTML=APT.map(([k,x])=>`<button type="button" data-apt="${k}" class="${k===t?'on':''}" aria-pressed="${k===t}">${x}</button>`).join('');
+  let h;
+  if(R)h=R.length?`<h3>${R.length===1?'1 apertura':`${R.length.toLocaleString('es')} aperturas`}</h3>${apGrid(R.slice(0,24).map(o=>o[1]))}${R.length>24?'<p class="msg">Muestro las 24 primeras. Escribe más palabras para afinar, por ejemplo "siciliana dragon".</p>':''}`:'<p class="msg">No encontré aperturas con ese nombre. Prueba con otra palabra, en español o en inglés.</p>';
+  else if(apTab==='ti')h=aprHtml();
+  else if(apTab==='fav'){const F=Object.keys(FAV()).filter(ocFind).sort((a,b)=>tiAp(a).localeCompare(tiAp(b),'es'));h=F.length?'<h3>Mis favoritas</h3>'+apGrid(F):'<p class="msg">Toca la ☆ de cualquier apertura para guardarla aquí.</p>'}
+  else h=OCAT.map(([x,,L],i)=>apTab==='todas'||apTab===String(i)?`<h3>${x}</h3>${apGrid(L)}`:'').join('');
+  $('apbody').innerHTML=h;if(arriba)$('apbody').scrollTop=0}
+function showAper(tab){apBack=document.activeElement;apTab=tab||'todas';$('apq').value='';$('apq').placeholder=`Buscar entre ${new Set(OPENINGS.map(o=>o[1])).size.toLocaleString('es')} aperturas…`;
+  $('stats').classList.add('hid');if(!$('odrawer').classList.contains('pinned'))$('odrawer').classList.remove('open');$('aper').classList.remove('hid');apPinta(true);$('apclose').focus({preventScroll:true})}
+function hideAper(){if($('aper').classList.contains('hid'))return;$('aper').classList.add('hid');$('apbody').innerHTML='';if(apBack&&apBack.isConnected)apBack.focus({preventScroll:true});apBack=null}
+$('apclose').onclick=hideAper;$('apq').oninput=()=>apPinta(true);
+$('apsor').onclick=()=>{$('apq').value='';if(!/^[012]$/.test(apTab))apTab='todas';apPinta();const C=[...$('apbody').querySelectorAll('.apC')],c=C[Math.floor(Math.random()*C.length)];c.classList.add('sor');c.scrollIntoView({block:'center'});c.querySelector('.pri').focus({preventScroll:true})};
+$('aper').addEventListener('click',e=>{if(e.target.id==='aper'){hideAper();return}
+  const t=e.target.closest('[data-apt]');if(t){$('apq').value='';apTab=t.dataset.apt;apPinta(true);return}
+  const m=e.target.closest('[data-apm]');if(m){apStart(ocFind(m.dataset.n),apCol(m.dataset.n),m.dataset.apm);return}
+  const f=e.target.closest('[data-fav]');if(f){const on=favToggle(f.dataset.fav,f.dataset.col);toast(on?'⭐ Guardada en tus favoritas':'Quitada de tus favoritas');
+    if(apTab==='fav'&&!$('apq').value)apPinta();else f.outerHTML=favBtn(f.dataset.fav,f.dataset.col);const fb=$('ocfav');if(fb)fb.outerHTML=favHtml();return}
+  aprClic(e)});
+document.addEventListener('keydown',e=>{if($('aper').classList.contains('hid'))return;
+  if(e.key==='Escape'){e.stopImmediatePropagation();hideAper()}else if(e.key.startsWith('Arrow'))e.stopImmediatePropagation()},true);
+window.showAper=showAper;
+window.aperAprende=n=>apStart(ocFind(n),apCol(n),'l');
+// Inicio: tres para probar, una de cada grupo, que cambian cada día (sin los gambitos más arriesgados)
+window.aperBox=()=>{const dia=Math.floor((Date.now()-new Date().getTimezoneOffset()*6e4)/864e5),G=['Con blancas','Contra 1.e4','Contra 1.d4'];
+  return `<div class="apH"><div class="apHt"><div><h3>Prueba una apertura nueva</h3><p>Te la enseño jugada a jugada. Estas tres cambian cada día.</p></div><button type="button" class="pri2" data-h="aperturas">Ver todas las aperturas</button></div><div class="apHg">${OCAT.map(([,c,L],i)=>{const S=L.filter(n=>(APR_RARA[n]||1)>.2),n=S[dia*5%S.length],p=apPos(ocFind(n));
+    return `<button type="button" data-h="apl" data-n="${esc(n)}">${miniBoard(p.fen,p.last,c)}<span><small>${G[i]}</small><b>${esc(tiAp(n))}</b><i>Aprender</i></span></button>`}).join('')}</div></div>`};
 try{renderOpenings()}catch(e){}
 if(/^#ap=/.test(location.hash)){const [m,c,...n]=location.hash.slice(4).split('.');const o=ocFind(decodeURIComponent(n.join('.')));try{history.replaceState(null,'',location.pathname+location.search)}catch(e){}
   if(o){const path=o[2].split(' ');let t=OT;for(const u of path)t=t&&t.ch[u];if(t)setTimeout(()=>{try{window.uxExit&&window.uxExit()}catch(e){}startPractice({named:{name:o[1],eco:o[0]},path,color:c==='b'?'b':'w',node:t,dev:-1},m==='l')},400)}}
@@ -6175,7 +6240,7 @@ $('opan').addEventListener('click',e=>{const b=e.target.closest('#olearn,#opract
   e.preventDefault();e.stopImmediatePropagation();window.open(location.pathname+location.search+'#apx='+encodeURIComponent(JSON.stringify(spec)),'_blank')},true);
 if(/^#apx=/.test(location.hash)){let sp=null;try{sp=JSON.parse(decodeURIComponent(location.hash.slice(5)))}catch(e){}try{history.replaceState(null,'',location.pathname+location.search)}catch(e){}
   if(sp&&sp.n&&Array.isArray(sp.line))setTimeout(()=>{try{window.uxExit&&window.uxExit()}catch(e){}startPractice({named:{name:sp.n},line:sp.line,color:sp.c==='b'?'b':'w'},sp.m==='l')},400)}
-if(location.hash==='#aperturas'){try{history.replaceState(null,'',location.pathname+location.search)}catch(e){}setTimeout(()=>{$('odrawer').classList.add('open')},300)}
+if(location.hash==='#aperturas'){try{history.replaceState(null,'',location.pathname+location.search)}catch(e){}setTimeout(()=>showAper(),300)}
 // resultados del explorador de Lichess guardados en el navegador: sirven sin token o sin internet
 function exPGet(k){try{const D=JSON.parse(localStorage.getItem('exGuardado')||'{}');return D[k]?D[k].j:null}catch(e){return null}}
 function exPPut(k,j){try{const D=JSON.parse(localStorage.getItem('exGuardado')||'{}');D[k]={t:Date.now(),j:{white:j.white,draws:j.draws,black:j.black,opening:j.opening,moves:(j.moves||[]).slice(0,12).map(m=>({uci:m.uci,san:m.san,white:m.white,draws:m.draws,black:m.black,averageRating:m.averageRating}))}};
@@ -6417,6 +6482,7 @@ let tiUlt='';
 function seccion(){const B=document.body,co=$('coach'),en=q=>co.querySelector(q),ab=id=>{const d=$(id);return d.classList.contains('open')&&!d.classList.contains('pinned')};
   if($('amigos'))return $('amigos').dataset.tab==='torneos'?'Torneos':'Mis amigos';
   if(!$('logros').classList.contains('hid'))return 'Mis logros';
+  if(!$('aper').classList.contains('hid'))return 'Aperturas';
   if(!$('stats').classList.contains('hid'))return 'Mis estadísticas';
   if(B.classList.contains('home-on'))return 'Inicio';
   const t=trySt;
@@ -6465,7 +6531,7 @@ function tituloPon(){try{const s=seccion(),n=TIAV.length;if(s!=='Inicio')tiUlt=s
   const c=n?null:document.querySelector('#avisos .av-c.nue'),a=n?TIAV[n-1].t:c?tiTxt(c):'',t=a?`${n>1?`(${n})`:'●'} ${a} · Jaque y Mate`:'Jaque y Mate: '+s;if(document.title!==t)document.title=t}catch(e){console.error(e)}}
 function titulo(){if(tiPend)return;tiPend=true;setTimeout(()=>{tiPend=false;tituloPon()},0)}
 {const O=new MutationObserver(titulo);for(const id of ['coach','board','moves'])O.observe($(id),{childList:true,subtree:true});
-  for(const e of [document.body,$('stats'),$('logros'),$('drawer'),$('odrawer')])O.observe(e,{attributes:true,attributeFilter:['class'],childList:e===document.body}); // la ventana de amigos se agrega y se quita del body
+  for(const e of [document.body,$('stats'),$('logros'),$('aper'),$('drawer'),$('odrawer')])O.observe(e,{attributes:true,attributeFilter:['class'],childList:e===document.body}); // la ventana de amigos se agrega y se quita del body
   document.addEventListener('visibilitychange',()=>{if(!document.hidden)TIAV=[];titulo()});window.tituloYa=titulo;window.tiAviso=tiAviso;titulo()}
 
 if(!fens.length){fens=[new Chess().fen()];list();draw()}
@@ -6531,7 +6597,6 @@ const encima=()=>matchMedia('(min-width:900px) and (max-width:1150px)').matches;
 function drawer(id,on){const d=$(id);if(!d)return;if(d.classList.contains('pinned')&&!encima())return;const o=on??!d.classList.contains('open');
   const other=$(id==='drawer'?'odrawer':'drawer');if(o&&other&&(!other.classList.contains('pinned')||encima()))other.classList.remove('open');d.classList.toggle('open',o)}
 const openGames=()=>{hideHome();desk()?drawer('drawer',true):($('drawer').classList.add('open'))};
-const openOpen=()=>{hideHome();exitEmpty();desk()?drawer('odrawer'):click('otab')};
 function themeMenu(tab,anchor){hideHome();setTimeout(()=>{const m=$('themes');if(m.classList.contains('hid'))$('theme').click();
   m.dataset.modo=tab==='aj'?'aj':'estilo'; // Estilo y Ajustes son menús separados
   if(tab){const t=m.querySelector(`[data-tab="${tab}"]`);if(t)t.click()}
@@ -6544,7 +6609,7 @@ const A={
   jugar:go(()=>click('playbtn')),
   puzzles:go(()=>click('puzbtn')),entrenar:go(()=>click('trainbtn')),finales:go(()=>click('finbtn')),maestros:go(()=>click('mastbtn')),
   explorar:go(()=>click('explore')),
-  aperturas:()=>openOpen(),
+  aperturas:()=>window.showAper(),
   progreso:go(()=>click('statbtn')),logros:()=>window.showLogros(),amigos:()=>window.showAmigos&&window.showAmigos(),
   modo:()=>setModo(B.classList.contains('simple')?'completo':'simple'),
   guia:()=>{put('guia','0');hideHome();state()}
@@ -6583,6 +6648,7 @@ const TI=(d=>Object.fromEntries(Object.entries(d).map(([k,[v,p,q]])=>[k,`<svg cl
   candado:['<path class="a" d="M5 11h14v9.500H5z"/><path class="l" d="M8 11V7.500a4 4 0 0 1 8 0V11"/><path class="d" d="M12 14.500v2.5"/>','M10 2h4v2h-4zM8 4h2v2h-2zM14 4h2v2h-2zM8 6h2v2h-2zM14 6h2v2h-2zM6 8h4v2h-4zM14 8h4v2h-4zM4 10h16v2h-16zM4 12h2v2h-2zM18 12h2v2h-2zM4 14h2v2h-2zM10 14h4v2h-4zM18 14h2v2h-2zM4 16h2v2h-2zM18 16h2v2h-2zM4 18h2v2h-2zM18 18h2v2h-2zM4 20h16v2h-16z','M6 12h12v2h-12zM6 14h4v2h-4zM14 14h4v2h-4zM6 16h12v2h-12zM6 18h12v2h-12z']});
 window.TI=TI;
 const practItems=()=>[{h:'Practicar'},
+  {i:'libro',t:'Aperturas',s:'ver y probar',f:A.aperturas},
   {i:'practicar',t:'Puzzles de mis errores',s:dueN()?`${dueN()} para hoy`:'',f:A.puzzles},
   {i:'fuego',t:'Entrenamiento diario',s:strk()?`racha ${strk()}`:'',f:A.entrenar,title:$('trainbtn')&&$('trainbtn').title},
   {i:'bandera',t:'Finales',f:A.finales},{i:'corona',t:'Maestros',f:A.maestros},{i:'lupa',t:'Explorar posición',f:A.explorar}];
@@ -6602,7 +6668,7 @@ R.addEventListener('click',e=>{const b=e.target.closest('[data-rail]');if(!b)ret
 function railTitles(){const s=B.classList.contains('simple');const m=R.querySelector('[data-rail="modo"]');
   m.querySelector('b').innerHTML=TI[s?'simple':'completo'];m.querySelector('span').textContent=s?'Simple':'Completo';
   m.title=s?'Modo simple: solo lo necesario. Pulsa para ver todos los botones (modo completo).':'Modo completo: todos los botones. Pulsa para volver al modo simple.';
-  const t={inicio:'Pantalla de inicio',partidas:'Tus partidas de Chess.com / Lichess o pegar un PGN',jugar:lbl('playbtn')?'Jugar contra la máquina con el entrenador':'',amigos:'Tus amigos: quién está en línea, su Elo y sus logros',practicar:'Puzzles, entrenamiento diario, finales y maestros',aperturas:'Aperturas de la partida y tu repertorio',progreso:'Estadísticas y progreso',logros:'Tus logros guardados y los que te faltan',cuenta:'Tu cuenta, para no perder el progreso',estilo:'Colores, tablero y piezas',ajustes:'Ajustes y sonidos'};
+  const t={inicio:'Pantalla de inicio',partidas:'Tus partidas de Chess.com / Lichess o pegar un PGN',jugar:lbl('playbtn')?'Jugar contra la máquina con el entrenador':'',amigos:'Tus amigos: quién está en línea, su Elo y sus logros',practicar:'Aperturas, puzzles, entrenamiento diario, finales y maestros',aperturas:'Aperturas de la partida y tu repertorio',progreso:'Estadísticas y progreso',logros:'Tus logros guardados y los que te faltan',cuenta:'Tu cuenta, para no perder el progreso',estilo:'Colores, tablero y piezas',ajustes:'Ajustes y sonidos'};
   for(const [k,v] of Object.entries(t)){const b=R.querySelector(`[data-rail="${k}"]`);if(b&&v)b.title=v}}
 function badges(){const n=R.querySelector('[data-rail="partidas"] i'),p=R.querySelector('[data-rail="practicar"] i');
   const nw=(lbl('dtab').match(/(\d+)\s*nueva/)||[])[1]||'';if(n.textContent!==nw)n.textContent=nw;
@@ -6647,7 +6713,7 @@ function startCard(){
   const form=me&&gs.length?'':`<form id="stf"><select id="sts" aria-label="Sitio"><option value="cc">Chess.com</option><option value="li">Lichess</option></select><input id="stu" autocomplete="off" placeholder="Tu usuario" value="${esc(me)}"><button class="pri go">Buscar mis partidas</button></form>`;
   const step=B.classList.contains('st-empty')?1:B.classList.contains('st-loaded')?2:3;
   S.innerHTML=`<div class="hi"><div class="av"><img alt="" src="${knight()}"></div><div>${head}</div></div>${form}${list}
-   <p class="alt">${me&&gs.length?'<a data-st="otra">Buscar otra partida</a> · ':''}¿Tienes el PGN? <a data-st="pgn">Pégalo aquí</a> · ¿Solo quieres jugar? <a data-st="jugar">Juega contra mí</a> · ¿Practicar aperturas? <a data-st="ap">Ábrelas aquí</a></p>
+   <p class="alt">${me&&gs.length?'<a data-st="otra">Buscar otra partida</a> · ':''}¿Tienes el PGN? <a data-st="pgn">Pégalo aquí</a> · ¿Solo quieres jugar? <a data-st="jugar">Juega contra mí</a> · ¿Probar una apertura? <a data-st="ap">Ver todas</a></p>
    <div class="steps"><span class="${step===1?'on':''}">① Elegir partida</span><span class="${step===2?'on':''}">② Analizar</span><span class="${step===3?'on':''}">③ Aprender</span></div>`;
   const f=$('stf');if(f){$('sts').value=$('site').value;f.onsubmit=e=>{e.preventDefault();const u=$('stu').value.trim();if(!u)return;
     $('site').value=$('sts').value;$('site').dispatchEvent(new Event('change'));$('user').value=u;
@@ -6667,7 +6733,7 @@ document.addEventListener('click',e=>{if(e.target.closest('#livenote [data-ln="g
 // el análisis automático actualiza el estado de las partidas copiadas aquí y abre la partida lista
 window.uxHideHome=hideHome;window.uxPick=pick;window.uxRefreshHome=()=>{if(B.classList.contains('home-on'))fillHome();else if(B.classList.contains('st-empty')&&!$('stf'))startCard()};
 document.addEventListener('click',e=>{if(!B.classList.contains('st-empty'))return;
-  if(e.target.closest('[data-oc],#oexb')){exitEmpty();return}if(e.target.closest('#startc,#drawer,#odrawer,#mktip,#home,#themes,#mkmenu,#rail,#mkham,#mkami,#stats,#logros,#amigos,#cuentam,#toast,#livenote,#avisos,#retom,#dbg,#dbgb'))return;
+  if(e.target.closest('[data-oc],#oexb')){exitEmpty();return}if(e.target.closest('#startc,#drawer,#odrawer,#mktip,#home,#themes,#mkmenu,#rail,#mkham,#mkami,#stats,#logros,#aper,#amigos,#cuentam,#toast,#livenote,#avisos,#retom,#dbg,#dbgb'))return;
   if(e.target.closest('button,#board'))exitEmpty()},true);
 
 // --- estado: sin partida / cargada / analizada
@@ -6743,14 +6809,16 @@ function fillHome(){
   <div class="wrap">${(()=>{try{return window.eloBox?window.eloBox():''}catch(e){return ''}})()}${window.amigosBox?window.amigosBox():''}<div class="tri">
    <div class="t on"><span class="i">${sv(IC.rev)}</span><h3>Revisar mi partida</h3>${revBody}<span class="sp"></span>${revBt}</div>
    <div class="t"><span class="i">${sv(IC.play)}</span><h3>Jugar con entrenador</h3><p>Contra la máquina a tu nivel. Te aviso al momento si una jugada es mala.</p>${(()=>{try{const N=window.nivelJugador&&window.nivelJugador();return N&&!N.need?`<p class="hniv">📈 Rival sugerido: <b>Elo ${N.sug}</b></p>`:''}catch(e){return ''}})()}<span class="sp"></span>${live?'<button type="button" class="pri" data-h="seguir">Seguir mi partida a medias</button><button type="button" class="lnk" data-h="jugar">Empezar una nueva</button>':'<button type="button" class="pri2" data-h="jugar">Jugar</button>'}${nBot?`<button type="button" class="lnk" data-h="bhist">📜 Mis partidas anteriores (${nBot})</button>`:''}</div>
-   <div class="t"><span class="i">${sv(IC.puz)}</span><h3>Practicar</h3><p>Ejercicios hechos con tus propios errores.</p><div class="lk"><button type="button" data-h="puzzles">Puzzles${due?` <small>· ${due} para hoy</small>`:''}</button><button type="button" data-h="entrenar">Entrenamiento diario</button><button type="button" data-h="finales">Finales</button><button type="button" data-h="aperturas">Aperturas</button><button type="button" data-h="maestros">Maestros</button></div></div>
+   <div class="t"><span class="i">${sv(IC.puz)}</span><h3>Practicar</h3><p>Ejercicios hechos con tus propios errores.</p><div class="lk"><button type="button" data-h="puzzles">Puzzles${due?` <small>· ${due} para hoy</small>`:''}</button><button type="button" data-h="aperturas">Aperturas</button><button type="button" data-h="entrenar">Entrenamiento diario</button><button type="button" data-h="finales">Finales</button><button type="button" data-h="maestros">Maestros</button></div></div>
   </div>
+  ${(()=>{try{return window.aperBox?window.aperBox():''}catch(e){return ''}})()}
   ${window.cuentaBox?window.cuentaBox():''}
   <div class="strip">${window.acctBox?window.acctBox():''}<div class="st"><div><small>Racha</small><b>${sk} ${sk===1?'día':'días'}</b></div><div><small>Hoy</small><b>${Math.min(dd.puz||0,5)}/5 puzzles · ${Math.min(dd.game||0,1)}/1 partida</b></div><button type="button" class="lnk" data-h="progreso">Mi progreso ${sv(IC.chev)}</button><button type="button" class="lnk" data-h="logros">Mis logros ${sv(IC.chev)}</button><button type="button" class="lnk" data-h="guia">Ver la guía ${sv(IC.chev)}</button><label><input type="checkbox" data-h="show"${get('inicio','si')!=='no'?' checked':''}> Mostrar esta pantalla al abrir</label></div></div></div>`}
 HM.addEventListener('click',e=>{const b=e.target.closest('[data-h]');if(!b)return;const k=b.dataset.h;
   if(k==='show'){put('inicio',b.checked?'si':'no');return}
   if(k==='close'){try{window.uxClearGame&&window.uxClearGame()}catch(e){}exited=false;hideHome();state();return}
   if(k==='rev2'){hideHome();return}
+  if(k==='apl'){window.aperAprende(b.dataset.n);return}
   if(k==='rev'){pick('0');return}
   if(k==='otra')return openGames();
   if(k==='empezar'){hideHome();exited=false;state();return}
@@ -6761,7 +6829,7 @@ function showHome(){closeMenu();['drawer','odrawer'].forEach(id=>{const d=$(id);
 function hideHome(){if(!B.classList.contains('home-on'))return;B.classList.remove('home-on');badges();guide()}
 
 // cerrar los paneles al hacer clic fuera (ya no hay pestañas a los lados en la computadora)
-document.addEventListener('pointerdown',e=>{if(!desk())return;if(e.target.closest('#drawer,#odrawer,#rail,#mkmenu,#themes,#startc,#home,#stats,#logros,#amigos,#cuentam'))return;
+document.addEventListener('pointerdown',e=>{if(!desk())return;if(e.target.closest('#drawer,#odrawer,#rail,#mkmenu,#themes,#startc,#home,#stats,#logros,#aper,#amigos,#cuentam'))return;
   ['drawer','odrawer'].forEach(id=>{const d=$(id);if(d&&d.classList.contains('open')&&(!d.classList.contains('pinned')||encima()))d.classList.remove('open')})});
 
 railTitles();if(B.classList.contains('home-on'))fillHome();state();fixCoach();badges();
