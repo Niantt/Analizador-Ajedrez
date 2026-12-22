@@ -1191,7 +1191,7 @@ const $=id=>document.getElementById(id);
 const PIECES={"wP": "data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSI0NSIgaGVpZ2h0PSI0NSI+PHBhdGggZD0iTTIyLjUgOWMtMi4yMSAwLTQgMS43OS00IDQgMCAuODkuMjkgMS43MS43OCAyLjM4QzE3LjMzIDE2LjUgMTYgMTguNTkgMTYgMjFjMCAyLjAzLjk0IDMuODQgMi40MSA1LjAzLTMgMS4wNi03LjQxIDUuNTUtNy40MSAxMy40N2gyM2MwLTcuOTItNC40MS0xMi40MS03LjQxLTEzLjQ3IDEuNDctMS4xOSAyLjQxLTMgMi40MS01LjAzIDAtMi40MS0xLjMzLTQuNS0zLjI4LTUuNjIuNDktLjY3Ljc4LTEuNDkuNzgtMi4zOCAwLTIuMjEtMS43OS00LTQtNHoiIGZpbGw9IiNmZmYiIHN0cm9rZT0iIzAwMCIgc3Ryb2tlLXdpZHRoPSIxLjUiIHN0cm9rZS1saW5lY2FwPSJyb3VuZCIvPjwvc3ZnPg==", "wB": "data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSI0NSIgaGVpZ2h0PSI0NSI+PGcgZmlsbD0ibm9uZSIgZmlsbC1ydWxlPSJldmVub2RkIiBzdHJva2U9IiMwMDAiIHN0cm9rZS13aWR0aD0iMS41IiBzdHJva2UtbGluZWNhcD0icm91bmQiIHN0cm9rZS1saW5lam9pbj0icm91bmQiPjxnIGZpbGw9IiNmZmYiIHN0cm9rZS1saW5lY2FwPSJidXR0Ij48cGF0aCBkPSJNOSAzNmMzLjM5LS45NyAxMC4xMS40MyAxMy41LTIgMy4zOSAyLjQzIDEwLjExIDEuMDMgMTMuNSAyIDAgMCAxLjY1LjU0IDMgMi0uNjguOTctMS42NS45OS0zIC41LTMuMzktLjk3LTEwLjExLjQ2LTEzLjUtMS0zLjM5IDEuNDYtMTAuMTEuMDMtMTMuNSAxLTEuMzU0LjQ5LTIuMzIzLjQ3LTMtLjUgMS4zNTQtMS45NCAzLTIgMy0yeiIvPjxwYXRoIGQ9Ik0xNSAzMmMyLjUgMi41IDEyLjUgMi41IDE1IDAgLjUtMS41IDAtMiAwLTIgMC0yLjUtMi41LTQtMi41LTQgNS41LTEuNSA2LTExLjUtNS0xNS41LTExIDQtMTAuNSAxNC01IDE1LjUgMCAwLTIuNSAxLjUtMi41IDQgMCAwLS41LjUgMCAyeiIvPjxwYXRoIGQ9Ik0yNSA4YTIuNSAyLjUgMCAxIDEtNSAwIDIuNSAyLjUgMCAxIDEgNSAweiIvPjwvZz48cGF0aCBkPSJNMTcuNSAyNmgxME0xNSAzMGgxNW0tNy41LTE0LjV2NU0yMCAxOGg1IiBzdHJva2UtbGluZWpvaW49Im1pdGVyIi8+PC9nPjwvc3ZnPg==", "wN": "data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSI0NSIgaGVpZ2h0PSI0NSI+PGcgZmlsbD0ibm9uZSIgZmlsbC1ydWxlPSJldmVub2RkIiBzdHJva2U9IiMwMDAiIHN0cm9rZS13aWR0aD0iMS41IiBzdHJva2UtbGluZWNhcD0icm91bmQiIHN0cm9rZS1saW5lam9pbj0icm91bmQiPjxwYXRoIGQ9Ik0yMiAxMGMxMC41IDEgMTYuNSA4IDE2IDI5SDE1YzAtOSAxMC02LjUgOC0yMSIgZmlsbD0iI2ZmZiIvPjxwYXRoIGQ9Ik0yNCAxOGMuMzggMi45MS01LjU1IDcuMzctOCA5LTMgMi0yLjgyIDQuMzQtNSA0LTEuMDQyLS45NCAxLjQxLTMuMDQgMC0zLTEgMCAuMTkgMS4yMy0xIDItMSAwLTQuMDAzIDEtNC00IDAtMiA2LTEyIDYtMTJzMS44OS0xLjkgMi0zLjVjLS43My0uOTk0LS41LTItLjUtMyAxLTEgMyAyLjUgMyAyLjVoMnMuNzgtMS45OTIgMi41LTNjMSAwIDEgMyAxIDMiIGZpbGw9IiNmZmYiLz48cGF0aCBkPSJNOS41IDI1LjVhLjUuNSAwIDEgMS0xIDAgLjUuNSAwIDEgMSAxIDB6bTUuNDMzLTkuNzVhLjUgMS41IDMwIDEgMS0uODY2LS41LjUgMS41IDMwIDEgMSAuODY2LjV6IiBmaWxsPSIjMDAwIi8+PC9nPjwvc3ZnPg==", "wR": "data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSI0NSIgaGVpZ2h0PSI0NSI+PGcgZmlsbD0iI2ZmZiIgZmlsbC1ydWxlPSJldmVub2RkIiBzdHJva2U9IiMwMDAiIHN0cm9rZS13aWR0aD0iMS41IiBzdHJva2UtbGluZWNhcD0icm91bmQiIHN0cm9rZS1saW5lam9pbj0icm91bmQiPjxwYXRoIGQ9Ik05IDM5aDI3di0zSDl2M3ptMy0zdi00aDIxdjRIMTJ6bS0xLTIyVjloNHYyaDVWOWg1djJoNVY5aDR2NSIgc3Ryb2tlLWxpbmVjYXA9ImJ1dHQiLz48cGF0aCBkPSJNMzQgMTRsLTMgM0gxNGwtMy0zIi8+PHBhdGggZD0iTTMxIDE3djEyLjVIMTRWMTciIHN0cm9rZS1saW5lY2FwPSJidXR0IiBzdHJva2UtbGluZWpvaW49Im1pdGVyIi8+PHBhdGggZD0iTTMxIDI5LjVsMS41IDIuNWgtMjBsMS41LTIuNSIvPjxwYXRoIGQ9Ik0xMSAxNGgyMyIgZmlsbD0ibm9uZSIgc3Ryb2tlLWxpbmVqb2luPSJtaXRlciIvPjwvZz48L3N2Zz4=", "wQ": "data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSI0NSIgaGVpZ2h0PSI0NSI+PGcgZmlsbD0iI2ZmZiIgZmlsbC1ydWxlPSJldmVub2RkIiBzdHJva2U9IiMwMDAiIHN0cm9rZS13aWR0aD0iMS41IiBzdHJva2UtbGluZWNhcD0icm91bmQiIHN0cm9rZS1saW5lam9pbj0icm91bmQiPjxwYXRoIGQ9Ik04IDEyYTIgMiAwIDEgMS00IDAgMiAyIDAgMSAxIDQgMHptMTYuNS00LjVhMiAyIDAgMSAxLTQgMCAyIDIgMCAxIDEgNCAwek00MSAxMmEyIDIgMCAxIDEtNCAwIDIgMiAwIDEgMSA0IDB6TTE2IDguNWEyIDIgMCAxIDEtNCAwIDIgMiAwIDEgMSA0IDB6TTMzIDlhMiAyIDAgMSAxLTQgMCAyIDIgMCAxIDEgNCAweiIvPjxwYXRoIGQ9Ik05IDI2YzguNS0xLjUgMjEtMS41IDI3IDBsMi0xMi03IDExVjExbC01LjUgMTMuNS0zLTE1LTMgMTUtNS41LTE0VjI1TDcgMTRsMiAxMnoiIHN0cm9rZS1saW5lY2FwPSJidXR0Ii8+PHBhdGggZD0iTTkgMjZjMCAyIDEuNSAyIDIuNSA0IDEgMS41IDEgMSAuNSAzLjUtMS41IDEtMS41IDIuNS0xLjUgMi41LTEuNSAxLjUuNSAyLjUuNSAyLjUgNi41IDEgMTYuNSAxIDIzIDAgMCAwIDEuNS0xIDAtMi41IDAgMCAuNS0xLjUtMS0yLjUtLjUtMi41LS41LTIgLjUtMy41IDEtMiAyLjUtMiAyLjUtNC04LjUtMS41LTE4LjUtMS41LTI3IDB6IiBzdHJva2UtbGluZWNhcD0iYnV0dCIvPjxwYXRoIGQ9Ik0xMS41IDMwYzMuNS0xIDE4LjUtMSAyMiAwTTEyIDMzLjVjNi0xIDE1LTEgMjEgMCIgZmlsbD0ibm9uZSIvPjwvZz48L3N2Zz4=", "wK": "data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSI0NSIgaGVpZ2h0PSI0NSI+PGcgZmlsbD0ibm9uZSIgZmlsbC1ydWxlPSJldmVub2RkIiBzdHJva2U9IiMwMDAiIHN0cm9rZS13aWR0aD0iMS41IiBzdHJva2UtbGluZWNhcD0icm91bmQiIHN0cm9rZS1saW5lam9pbj0icm91bmQiPjxwYXRoIGQ9Ik0yMi41IDExLjYzVjZNMjAgOGg1IiBzdHJva2UtbGluZWpvaW49Im1pdGVyIi8+PHBhdGggZD0iTTIyLjUgMjVzNC41LTcuNSAzLTEwLjVjMCAwLTEtMi41LTMtMi41cy0zIDIuNS0zIDIuNWMtMS41IDMgMyAxMC41IDMgMTAuNSIgZmlsbD0iI2ZmZiIgc3Ryb2tlLWxpbmVjYXA9ImJ1dHQiIHN0cm9rZS1saW5lam9pbj0ibWl0ZXIiLz48cGF0aCBkPSJNMTEuNSAzN2M1LjUgMy41IDE1LjUgMy41IDIxIDB2LTdzOS00LjUgNi0xMC41Yy00LTYuNS0xMy41LTMuNS0xNiA0VjI3di0zLjVjLTMuNS03LjUtMTMtMTAuNS0xNi00LTMgNiA1IDEwIDUgMTBWMzd6IiBmaWxsPSIjZmZmIi8+PHBhdGggZD0iTTExLjUgMzBjNS41LTMgMTUuNS0zIDIxIDBtLTIxIDMuNWM1LjUtMyAxNS41LTMgMjEgMG0tMjEgMy41YzUuNS0zIDE1LjUtMyAyMSAwIi8+PC9nPjwvc3ZnPg==", "bP": "data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSI0NSIgaGVpZ2h0PSI0NSI+PHBhdGggZD0iTTIyLjUgOWMtMi4yMSAwLTQgMS43OS00IDQgMCAuODkuMjkgMS43MS43OCAyLjM4QzE3LjMzIDE2LjUgMTYgMTguNTkgMTYgMjFjMCAyLjAzLjk0IDMuODQgMi40MSA1LjAzLTMgMS4wNi03LjQxIDUuNTUtNy40MSAxMy40N2gyM2MwLTcuOTItNC40MS0xMi40MS03LjQxLTEzLjQ3IDEuNDctMS4xOSAyLjQxLTMgMi40MS01LjAzIDAtMi40MS0xLjMzLTQuNS0zLjI4LTUuNjIuNDktLjY3Ljc4LTEuNDkuNzgtMi4zOCAwLTIuMjEtMS43OS00LTQtNHoiIHN0cm9rZT0iIzAwMCIgc3Ryb2tlLXdpZHRoPSIxLjUiIHN0cm9rZS1saW5lY2FwPSJyb3VuZCIvPjwvc3ZnPg==", "bB": "data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSI0NSIgaGVpZ2h0PSI0NSI+PGcgZmlsbD0ibm9uZSIgZmlsbC1ydWxlPSJldmVub2RkIiBzdHJva2U9IiMwMDAiIHN0cm9rZS13aWR0aD0iMS41IiBzdHJva2UtbGluZWNhcD0icm91bmQiIHN0cm9rZS1saW5lam9pbj0icm91bmQiPjxnIGZpbGw9IiMwMDAiIHN0cm9rZS1saW5lY2FwPSJidXR0Ij48cGF0aCBkPSJNOSAzNmMzLjM5LS45NyAxMC4xMS40MyAxMy41LTIgMy4zOSAyLjQzIDEwLjExIDEuMDMgMTMuNSAyIDAgMCAxLjY1LjU0IDMgMi0uNjguOTctMS42NS45OS0zIC41LTMuMzktLjk3LTEwLjExLjQ2LTEzLjUtMS0zLjM5IDEuNDYtMTAuMTEuMDMtMTMuNSAxLTEuMzU0LjQ5LTIuMzIzLjQ3LTMtLjUgMS4zNTQtMS45NCAzLTIgMy0yeiIvPjxwYXRoIGQ9Ik0xNSAzMmMyLjUgMi41IDEyLjUgMi41IDE1IDAgLjUtMS41IDAtMiAwLTIgMC0yLjUtMi41LTQtMi41LTQgNS41LTEuNSA2LTExLjUtNS0xNS41LTExIDQtMTAuNSAxNC01IDE1LjUgMCAwLTIuNSAxLjUtMi41IDQgMCAwLS41LjUgMCAyeiIvPjxwYXRoIGQ9Ik0yNSA4YTIuNSAyLjUgMCAxIDEtNSAwIDIuNSAyLjUgMCAxIDEgNSAweiIvPjwvZz48cGF0aCBkPSJNMTcuNSAyNmgxME0xNSAzMGgxNW0tNy41LTE0LjV2NU0yMCAxOGg1IiBzdHJva2U9IiNlY2VjZWMiIHN0cm9rZS1saW5lam9pbj0ibWl0ZXIiLz48L2c+PC9zdmc+", "bN": "data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSI0NSIgaGVpZ2h0PSI0NSI+PGcgZmlsbD0ibm9uZSIgZmlsbC1ydWxlPSJldmVub2RkIiBzdHJva2U9IiMwMDAiIHN0cm9rZS13aWR0aD0iMS41IiBzdHJva2UtbGluZWNhcD0icm91bmQiIHN0cm9rZS1saW5lam9pbj0icm91bmQiPjxwYXRoIGQ9Ik0yMiAxMGMxMC41IDEgMTYuNSA4IDE2IDI5SDE1YzAtOSAxMC02LjUgOC0yMSIgZmlsbD0iIzAwMCIvPjxwYXRoIGQ9Ik0yNCAxOGMuMzggMi45MS01LjU1IDcuMzctOCA5LTMgMi0yLjgyIDQuMzQtNSA0LTEuMDQyLS45NCAxLjQxLTMuMDQgMC0zLTEgMCAuMTkgMS4yMy0xIDItMSAwLTQuMDAzIDEtNC00IDAtMiA2LTEyIDYtMTJzMS44OS0xLjkgMi0zLjVjLS43My0uOTk0LS41LTItLjUtMyAxLTEgMyAyLjUgMyAyLjVoMnMuNzgtMS45OTIgMi41LTNjMSAwIDEgMyAxIDMiIGZpbGw9IiMwMDAiLz48cGF0aCBkPSJNOS41IDI1LjVhLjUuNSAwIDEgMS0xIDAgLjUuNSAwIDEgMSAxIDB6bTUuNDMzLTkuNzVhLjUgMS41IDMwIDEgMS0uODY2LS41LjUgMS41IDMwIDEgMSAuODY2LjV6IiBmaWxsPSIjZWNlY2VjIiBzdHJva2U9IiNlY2VjZWMiLz48cGF0aCBkPSJNMjQuNTUgMTAuNGwtLjQ1IDEuNDUuNS4xNWMzLjE1IDEgNS42NSAyLjQ5IDcuOSA2Ljc1UzM1Ljc1IDI5LjA2IDM1LjI1IDM5bC0uMDUuNWgyLjI1bC4wNS0uNWMuNS0xMC4wNi0uODgtMTYuODUtMy4yNS0yMS4zNC0yLjM3LTQuNDktNS43OS02LjY0LTkuMTktNy4xNmwtLjUxLS4xeiIgZmlsbD0iI2VjZWNlYyIgc3Ryb2tlPSJub25lIi8+PC9nPjwvc3ZnPg==", "bR": "data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSI0NSIgaGVpZ2h0PSI0NSI+PGcgZmlsbC1ydWxlPSJldmVub2RkIiBzdHJva2U9IiMwMDAiIHN0cm9rZS13aWR0aD0iMS41IiBzdHJva2UtbGluZWNhcD0icm91bmQiIHN0cm9rZS1saW5lam9pbj0icm91bmQiPjxwYXRoIGQ9Ik05IDM5aDI3di0zSDl2M3ptMy41LTdsMS41LTIuNWgxN2wxLjUgMi41aC0yMHptLS41IDR2LTRoMjF2NEgxMnoiIHN0cm9rZS1saW5lY2FwPSJidXR0Ii8+PHBhdGggZD0iTTE0IDI5LjV2LTEzaDE3djEzSDE0eiIgc3Ryb2tlLWxpbmVjYXA9ImJ1dHQiIHN0cm9rZS1saW5lam9pbj0ibWl0ZXIiLz48cGF0aCBkPSJNMTQgMTYuNUwxMSAxNGgyM2wtMyAyLjVIMTR6TTExIDE0VjloNHYyaDVWOWg1djJoNVY5aDR2NUgxMXoiIHN0cm9rZS1saW5lY2FwPSJidXR0Ii8+PHBhdGggZD0iTTEyIDM1LjVoMjFtLTIwLTRoMTltLTE4LTJoMTdtLTE3LTEzaDE3TTExIDE0aDIzIiBmaWxsPSJub25lIiBzdHJva2U9IiNlY2VjZWMiIHN0cm9rZS13aWR0aD0iMSIgc3Ryb2tlLWxpbmVqb2luPSJtaXRlciIvPjwvZz48L3N2Zz4=", "bQ": "data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSI0NSIgaGVpZ2h0PSI0NSI+PGcgZmlsbC1ydWxlPSJldmVub2RkIiBzdHJva2U9IiMwMDAiIHN0cm9rZS13aWR0aD0iMS41IiBzdHJva2UtbGluZWNhcD0icm91bmQiIHN0cm9rZS1saW5lam9pbj0icm91bmQiPjxnIHN0cm9rZT0ibm9uZSI+PGNpcmNsZSBjeD0iNiIgY3k9IjEyIiByPSIyLjc1Ii8+PGNpcmNsZSBjeD0iMTQiIGN5PSI5IiByPSIyLjc1Ii8+PGNpcmNsZSBjeD0iMjIuNSIgY3k9IjgiIHI9IjIuNzUiLz48Y2lyY2xlIGN4PSIzMSIgY3k9IjkiIHI9IjIuNzUiLz48Y2lyY2xlIGN4PSIzOSIgY3k9IjEyIiByPSIyLjc1Ii8+PC9nPjxwYXRoIGQ9Ik05IDI2YzguNS0xLjUgMjEtMS41IDI3IDBsMi41LTEyLjVMMzEgMjVsLS4zLTE0LjEtNS4yIDEzLjYtMy0xNC41LTMgMTQuNS01LjItMTMuNkwxNCAyNSA2LjUgMTMuNSA5IDI2eiIgc3Ryb2tlLWxpbmVjYXA9ImJ1dHQiLz48cGF0aCBkPSJNOSAyNmMwIDIgMS41IDIgMi41IDQgMSAxLjUgMSAxIC41IDMuNS0xLjUgMS0xLjUgMi41LTEuNSAyLjUtMS41IDEuNS41IDIuNS41IDIuNSA2LjUgMSAxNi41IDEgMjMgMCAwIDAgMS41LTEgMC0yLjUgMCAwIC41LTEuNS0xLTIuNS0uNS0yLjUtLjUtMiAuNS0zLjUgMS0yIDIuNS0yIDIuNS00LTguNS0xLjUtMTguNS0xLjUtMjcgMHoiIHN0cm9rZS1saW5lY2FwPSJidXR0Ii8+PHBhdGggZD0iTTExIDM4LjVhMzUgMzUgMSAwIDAgMjMgMCIgZmlsbD0ibm9uZSIgc3Ryb2tlLWxpbmVjYXA9ImJ1dHQiLz48cGF0aCBkPSJNMTEgMjlhMzUgMzUgMSAwIDEgMjMgMG0tMjEuNSAyLjVoMjBtLTIxIDNhMzUgMzUgMSAwIDAgMjIgMG0tMjMgM2EzNSAzNSAxIDAgMCAyNCAwIiBmaWxsPSJub25lIiBzdHJva2U9IiNlY2VjZWMiLz48L2c+PC9zdmc+", "bK": "data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSI0NSIgaGVpZ2h0PSI0NSI+PGcgZmlsbD0ibm9uZSIgZmlsbC1ydWxlPSJldmVub2RkIiBzdHJva2U9IiMwMDAiIHN0cm9rZS13aWR0aD0iMS41IiBzdHJva2UtbGluZWNhcD0icm91bmQiIHN0cm9rZS1saW5lam9pbj0icm91bmQiPjxwYXRoIGQ9Ik0yMi41IDExLjYzVjYiIHN0cm9rZS1saW5lam9pbj0ibWl0ZXIiLz48cGF0aCBkPSJNMjIuNSAyNXM0LjUtNy41IDMtMTAuNWMwIDAtMS0yLjUtMy0yLjVzLTMgMi41LTMgMi41Yy0xLjUgMyAzIDEwLjUgMyAxMC41IiBmaWxsPSIjMDAwIiBzdHJva2UtbGluZWNhcD0iYnV0dCIgc3Ryb2tlLWxpbmVqb2luPSJtaXRlciIvPjxwYXRoIGQ9Ik0xMS41IDM3YzUuNSAzLjUgMTUuNSAzLjUgMjEgMHYtN3M5LTQuNSA2LTEwLjVjLTQtNi41LTEzLjUtMy41LTE2IDRWMjd2LTMuNWMtMy41LTcuNS0xMy0xMC41LTE2LTQtMyA2IDUgMTAgNSAxMFYzN3oiIGZpbGw9IiMwMDAiLz48cGF0aCBkPSJNMjAgOGg1IiBzdHJva2UtbGluZWpvaW49Im1pdGVyIi8+PHBhdGggZD0iTTMyIDI5LjVzOC41LTQgNi4wMy05LjY1QzM0LjE1IDE0IDI1IDE4IDIyLjUgMjQuNWwuMDEgMi4xLS4wMS0yLjFDMjAgMTggOS45MDYgMTQgNi45OTcgMTkuODVjLTIuNDk3IDUuNjUgNC44NTMgOSA0Ljg1MyA5IiBzdHJva2U9IiNlY2VjZWMiLz48cGF0aCBkPSJNMTEuNSAzMGM1LjUtMyAxNS41LTMgMjEgMG0tMjEgMy41YzUuNS0zIDE1LjUtMyAyMSAwbS0yMSAzLjVjNS41LTMgMTUuNS0zIDIxIDAiIHN0cm9rZT0iI2VjZWNlYyIvPjwvZz48L3N2Zz4="};
 // la explicación detallada vive dentro del globo del entrenador, debajo de su mensaje
 // número de versión (lo pone tools/build_web.py en cada actualización)
-const APPVER='1.2.12';
+const APPVER='1.2.13';
 document.body.insertAdjacentHTML('beforeend',`<div id="ver" title="Versión de la app">v${APPVER}</div>`);
 const CUR=document.createElement('div');CUR.id='cur';
 CUR.addEventListener('click',e=>{if(!e.target.closest('.jtog'))return;e.stopPropagation();JERGA=!JERGA;try{localStorage.setItem('jerga',JERGA?'1':'0')}catch(x){}drawAnalysis();if(!view&&an&&idx>0&&!(an.ia&&an.ia[idx-1]))coach()});
@@ -2001,7 +2001,7 @@ function showBest(fenIdx,bestUci,pv){
   const why=fenIdx<hist.length?whyBest(fenIdx):[];
   $('coach').innerHTML=`<div class="av">${AV}</div><div class="tx"><div class="say"><p>La mejor jugada era <b>${esc(es(mv.san))}</b>${why.length?' porque '+why.join(', y ').replace(/ a el /g,' al '):''}.</p>${line?`<p class="line">La idea continúa así: ${esc(line)}</p>`:''}</div><div class="row">${fenIdx<hist.length&&pv?`<button class="pri" data-c="sidea" data-k="${fenIdx}:${new Chess(fens[fenIdx]).turn()}">▶ Ver la idea paso a paso</button>`:''}<button data-c="back">Volver a la partida</button><button data-c="next">Seguir</button></div></div>`;
 }
-$('coach').onclick=e=>{const b=e.target.closest('button');if(!b)return;if(b.dataset.c==='gsinp'){e.stopImmediatePropagation();sinpToggle();return}const c=b.dataset.c,i=idx-1,m=an&&an.moves[i];if(game&&game.paused&&/^(gundo|gcont|ghint|gresign|gana)$/.test(c))clkPausa(false);
+$('coach').onclick=e=>{const b=e.target.closest('button');if(!b)return;if(b.dataset.c==='gsinp'){e.stopImmediatePropagation();sinpToggle();return}const c=b.dataset.c,i=idx-1,m=an&&an.moves[i];if(game&&game.paused&&/^(gundo|gcont|ghint|gmate|gresign|gana)$/.test(c))clkPausa(false);
   if(c==='pback'){PZN='';prac=null;trySt=null;view=null;game=null;gs=null;draw();return}
   if(c==='gresume'){const S=liveSaved();if(S)restoreGame(S);return}
   if(c==='bhist'){showBotHistory();return}
@@ -2853,7 +2853,7 @@ function startGame(o){PRE=null;PREQ=[];PZN='';{const n=document.getElementById('
 }
 function gameBtns(end){const G=game,L=G&&G.lesson;if(G&&G.online)return onBtns(G,end);
   if(end)return `<div class="gch"><button class="pri big" data-c="gagain">${GI.again} ${L?'Otra vez':'Volver a jugar'}</button>${!L&&G&&!G.retry?sugBtn('gsugb',G.elo):''}${G&&G.retry&&G.retry.back!=null?`<button class="big" data-c="rback">⟵ Volver a mi partida</button>`:G&&!L&&G.sans.length>1?`<button class="big" data-c="gana">${GI.search} Analizar juntos</button>`:''}${L?'<button class="big" data-c="lessons">Otros finales</button>':''}<span class="sp"></span>${L?'':botHistBtn()}<button class="gh" data-c="cpgn" title="Copia la partida en formato PGN">📋 PGN</button><button class="gh" data-c="pback">${GI.exit} Salir</button></div>`;
-  return `<div class="gtiles">${L&&L.aid?`<button data-c="gaid" title="Dibuja sobre el tablero lo que hay que ver">${GI.eye}<span>${aidOn?'Ocultar ayuda':'Ver ayuda'}</span></button>`:''}<button data-c="ghint" title="Te marco la mejor jugada con una flecha">${GI.bulb}<span>Pista</span></button><button data-c="gundo" title="Vuelve atrás tu última jugada para probar otra">${GI.rew}<span>Rebobinar</span></button>${G&&!L?velBtn():''}${G&&!L&&G.sans.length>=8?`<button data-c="gana" title="Termina aquí y analizamos juntos la partida">${GI.search}<span>Analizar</span></button>`:''}${G&&!L&&G.sans.length>=2?`<button class="warn" data-c="gresign" title="Rendirse">${GI.flag}<span>Rendirse</span></button>`:''}</div><div class="gfoot">${G&&!L?sinpBtn('Seguir sin parar en los errores'):'<span></span>'}<span style="display:flex;gap:6px"><button class="gh" data-c="cpgn" title="Copia la partida tal como va, en formato PGN">📋 PGN</button><button class="gh" data-c="pback" title="Salir de la partida">${GI.exit} Salir</button></span></div>`}
+  return `<div class="gtiles">${L&&L.aid?`<button data-c="gaid" title="Dibuja sobre el tablero lo que hay que ver">${GI.eye}<span>${aidOn?'Ocultar ayuda':'Ver ayuda'}</span></button>`:''}<button data-c="ghint" title="Te marco la mejor jugada con una flecha">${GI.bulb}<span>Pista</span></button>${G&&!L?`<button data-c="gmate" title="¿Cómo le doy mate? Te explico el plan antes de decirte la jugada">${GI.crown}<span>Mate</span></button>`:''}<button data-c="gundo" title="Vuelve atrás tu última jugada para probar otra">${GI.rew}<span>Rebobinar</span></button>${G&&!L?velBtn():''}${G&&!L&&G.sans.length>=8?`<button data-c="gana" title="Termina aquí y analizamos juntos la partida">${GI.search}<span>Analizar</span></button>`:''}${G&&!L&&G.sans.length>=2?`<button class="warn" data-c="gresign" title="Rendirse">${GI.flag}<span>Rendirse</span></button>`:''}</div><div class="gfoot">${G&&!L?sinpBtn('Seguir sin parar en los errores'):'<span></span>'}<span style="display:flex;gap:6px"><button class="gh" data-c="cpgn" title="Copia la partida tal como va, en formato PGN">📋 PGN</button><button class="gh" data-c="pback" title="Salir de la partida">${GI.exit} Salir</button></span></div>`}
 async function evalPos(fen,depth,ms){const es_=await getEngines();const x=await es_[0].eval(fen,depth,ms);const wtm=new Chess(fen).turn()==='w';
   return {cp:toCp(x.sc,wtm),sc:x.sc&&{t:x.sc.t,v:wtm?x.sc.v:-x.sc.v},best:x.best&&x.best!=='(none)'?x.best:null,pv:x.pv}}
 // 💡 Pista: flecha verde + por qué esa jugada es buena aquí (antes de que la juegues)
@@ -2869,6 +2869,7 @@ async function gameHint(){const G=game;if(!G||G.over||G.online)return;
   const prev=G.lastR&&G.lastR.fen&&G.lastR.n===G.sans.length?(()=>{try{return new Chess(G.lastR.fen).move(G.lastR.san)}catch(e){return null}})():null;
   let why='';try{why=explainMove(fen,u,'me',G.color,next,prev,ev.cp)}catch(e){}
   if(!why){const t=moveIdea(fen,u).txt;why=t?t[0].toUpperCase()+t.slice(1)+'.':''}
+  if(G.mtP&&G.mtP.fen===fen&&mtUci(G.mtP.ms[0])===u)why=mtTras(G.mtP);
   const base=(G.say&&G.say[0]||'').replace(/<div class="ghint">[\s\S]*?<\/div>/g,'');
   gameSay(`${base}<div class="ghint">💡 <b>Pista:</b> juega <b>${esc(es(mv.san))}</b> (la flecha verde).${why?` <b>¿Por qué?</b> ${why}`:''}</div>`,gameBtns())}
 // evalúa la posición en tu turno (sirve para comentar tu siguiente jugada y para la pista)
@@ -4323,8 +4324,8 @@ function weekly(){
   h+=`<h4>Qué practicar</h4><ol>${semPlan(top,wk).map(([t,s,io,bt,k],i)=>`<li><span>${t}<small>${s}</small></span><button type="button"${i?'':' class="pri"'} data-io="${io}"${k?` data-k="${k}"`:''}>${bt}</button></li>`).join('')}</ol>`;
   return h+'</div>'}
 // exportar / importar los datos guardados en este navegador
-const SAVE_KEYS=['historial','puzzles','miPerfil','perfiles','site','tema','tabColor','piezas','jerga','mute','tablero','pinL','pinR','repertorio','finales','partidasBot','apFav','apNo','logros','logrosVistos','brillantes','racha','lpr','lprH','ratingReal','rushBest','pdia','camino','duelo','bots','tacticas','habilidades'];
-const PROG_KEYS=['racha','lpr','lprH','ratingReal','rushBest','pdia','camino','duelo','bots','tacticas','finales'];
+const SAVE_KEYS=['historial','puzzles','miPerfil','perfiles','site','tema','tabColor','piezas','jerga','mute','tablero','pinL','pinR','repertorio','finales','partidasBot','apFav','apNo','logros','logrosVistos','brillantes','racha','lpr','lprH','ratingReal','rushBest','pdia','camino','duelo','bots','tacticas','mates','habilidades'];
+const PROG_KEYS=['racha','lpr','lprH','ratingReal','rushBest','pdia','camino','duelo','bots','tacticas','mates','finales'];
 // une dos avances quedándose siempre con lo mejor de cada uno, para no perder nada
 function mergeBest(a,b){if(a==null)return b;if(b==null)return a;if(typeof a==='number'&&typeof b==='number')return Math.max(a,b);if(typeof a==='boolean')return a||b;
   if(typeof a==='object'&&typeof b==='object'&&!Array.isArray(a)){const o={...a};for(const k in b)o[k]=mergeBest(a[k],b[k]);return o}return a}
@@ -4836,7 +4837,7 @@ const bar=(v,m)=>`<span class="gbar"><span style="width:${Math.min(100,v/m*100)}
 function showTrain(){game=null;gs=null;prac=null;trySt=null;view=null;draw();
   const d=dgGet(),s=streak(),r=LS.get('racha',{});
   puzSay(`<b>🔥 Racha: ${s} ${s===1?'día':'días'}</b>${r.best?` <span class="line">(récord ${r.best})</span>`:''}<br>Hoy: 🧩 puzzles ${bar(d.puz,GOAL.puz)} · ♟ partida ${bar(d.game,GOAL.game)}
-  <div class="lessons tgrid"><button class="pri" data-c="tplay">🎓 Jugar con el entrenador (en vivo)</button><button data-c="ttemas">🧩 Puzzles por tema</button><button data-c="tdia">📅 Puzzle del día</button><button data-c="tpath">🗺 Camino de puzzles</button><button data-c="tduel">⚔ Duelo de puzzles</button><button data-c="tles">📘 Lecciones de táctica</button><button data-c="trush">⏱ Puzzle Rush (3 min)</button><button data-c="tthr">🛡 ¿Qué amenaza?</button><button data-c="tvis">📍 Encuentra la casilla</button><button data-c="tblind">🙈 A ciegas</button><button data-c="tcoaches">🎭 Elegir entrenador</button></div>`,'')}
+  <div class="lessons tgrid"><button class="pri" data-c="tplay">🎓 Jugar con el entrenador (en vivo)</button><button data-c="ttemas">🧩 Puzzles por tema</button><button data-c="tdia">📅 Puzzle del día</button><button data-c="tpath">🗺 Camino de puzzles</button><button data-c="tduel">⚔ Duelo de puzzles</button><button data-c="mates">👑 Prepara el mate</button><button data-c="tles">📘 Lecciones de táctica</button><button data-c="trush">⏱ Puzzle Rush (3 min)</button><button data-c="tthr">🛡 ¿Qué amenaza?</button><button data-c="tvis">📍 Encuentra la casilla</button><button data-c="tblind">🙈 A ciegas</button><button data-c="tcoaches">🎭 Elegir entrenador</button></div>`,'')}
 
 // --- puzzles de Lichess (base de datos libre CC0 de lichess.org)
 const LPT={mateIn1:['Mate en 1','🎯','Hay jaque mate en una jugada: revisa todos tus jaques.'],mateIn2:['Mate en 2','🎯','Mate en dos: el primer jaque obliga al rival y el segundo es mate.'],mateIn3:['Mate en 3','🎯','Mate en tres: jaques que no le dejan respirar al rey.'],
@@ -4876,6 +4877,7 @@ function lpMove(from,to){
   if(from+to===want.slice(0,4)||g.in_checkmate()){
     st.fen=g.fen();L.k++;st.sel=null;view={fen:st.fen,hl:mv,trying:true,marks:{[mv.to]:'ok'},arrows:''};draw();animate(mv.from,mv.to,mv);
     if(L.k>=L.mv.length||g.in_checkmate())return lpSolved(st,mv);
+    if(LPH[L.mode]&&LPH[L.mode].paso&&LPH[L.mode].paso(st,mv))return;
     st.busy=true;setTimeout(()=>sfx('ok'),120);
     const u=L.mv[L.k];setTimeout(()=>{if(trySt!==st)return;const g2=new Chess(st.fen),r=g2.move({from:u.slice(0,2),to:u.slice(2,4),promotion:u[4]||'q'});
       st.fen=g2.fen();L.k++;st.best=L.mv[L.k]||'';st.busy=false;view={fen:st.fen,hl:r,trying:true,marks:{},arrows:''};draw();animate(r.from,r.to,r);
@@ -5483,10 +5485,174 @@ function tactEnd(){const T=TL;const D=LS.get('tacticas',{});if(T.ok>=2)D[T.k]=Ma
   puzSay(`🏁 <b>${L[1]} ${L[0]}</b>: ${T.ok} de ${T.list.length} a la primera. ${T.ok>=2?'¡Lección superada! ✅':'Repítela cuando quieras para afianzarla.'}`,`<button class="pri" data-c="tlp" data-t="${T.k}">Más puzzles de este tema</button><button data-c="tles">Otras lecciones</button><button data-c="tmenu">Volver</button>`);TL=null}
 
 Object.assign(TRAIN_C,{tdia:()=>dayOpen(),pdarch:dayArchive,tpath:()=>pathMap(),pthmap:()=>pathMap(),tduel:duelMenu,duelend:duelEnd,tles:tactMenu,tlplay:tactPlay,tlnext:tactNext,tlex:()=>{trySt=null;tactExample()}});
+
+// --- 👑 Prepara el mate: cada lección es un final que se repite. Se aprende al revés: primero cómo termina, luego qué falta
+// y al final la jugada que lo prepara. Posiciones de partidas reales de la base libre de Lichess (CC0): [id, fen, jugadas, puntos]
+const MTEX={"peon":[["b6NsO","r4rk1/pp3p1p/1qp2Pp1/3p4/3P2b1/5N2/PP1Q1PPP/R4RK1 b - - 0 16","g4f3 d2h6 c6c5 h6g7",969],["vJg8D","5rk1/pp3ppp/1q2pP2/2n3Q1/2P5/8/PP3PPP/4N1K1 b - - 0 20","g7g6 g5h6 e6e5 h6g7",1034],["1tQDd","3r1rk1/pb3p1p/2q1pPp1/2p5/2PB4/1P1P1P2/P2Q2PP/R3R1K1 b - - 0 23","d8d4 d2h6 e6e5 h6g7",1087],["OMhah","1nkr3r/Bpp5/5p2/1P1pp1p1/2P1PPqp/Q2P4/P4PbP/R3NRK1 w - - 0 19","e1g2 h4h3 f2f3 g4g2",1038],["8kd88","1b6/k1p5/1pBp4/1P1P4/p5q1/P4p2/1Q3PP1/2R3K1 w - - 2 40","g2g3 g4h3 g3g4 h3g2",1093],["cbHL1","4bk2/p6p/3Q3P/6P1/p2Pp1p1/P1r5/1r4P1/6K1 b - - 11 44","f8f7 d6f6 f7g8 f6g7",962]],"alfil":[["rvLK9","r2q1rk1/ppp2p1p/4np2/b7/6Q1/2P5/P4PPP/RNB2RK1 b - - 2 15","e6g7 c1h6 f6f5 g4g7",1022],["evO9X","3q1rk1/p2bppbp/3r1p2/1B6/8/6Q1/PPP2PPP/R1B2RK1 b - - 9 16","d7b5 c1h6 f6f5 g3g7",1044],["rmBB7","rn3rk1/pp1q1pbp/2p1pp2/5N2/2PP4/6Q1/PP3PPP/R1B1R1K1 b - - 1 14","e6f5 c1h6 f5f4 g3g7",1057],["jwD6g","r4rk1/p1p2ppp/2pp1q2/8/1PP1b3/P3P1P1/3PNP1P/R2QK2R w KQ - 2 14","e1g1 f6f3 d2d3 f3h1",1109],["MFprb","5rk1/3q1p1p/6pn/p3p3/P1PB4/2QP1bP1/R4P1P/1N2R1K1 w - - 0 23","d4e5 d7h3 d3d4 h3g2",1117],["rMQRk","r1bk1Q2/ppq1np1r/2pb2p1/3p2B1/3P4/8/PPP2PP1/RN2RK2 b - - 1 16","d8d7 e1e7 d6e7 f8e7",1116]],"caballo":[["Hl2Jh","r1n1qr2/3bnppk/4p3/3pP1N1/1b1P3P/8/2P1QPP1/2BR1RK1 b - - 1 22","h7g8 e2h5 f7f6 h5h7",1102],["nIB9p","5rk1/2pp2pp/4pnp1/7q/2NP4/4P3/2Q2PPK/4BR2 w - - 1 24","h2g1 f6g4 f2f3 h5h2",1069],["mZWWI","r4r1k/pp1b2pB/1q2pn2/3p4/1n1P3Q/5NN1/PP3PPP/R4RK1 b - - 0 17","f6h7 f3g5 e6e5 h4h7",1126],["UZJK0","8/1p3pk1/5npp/3P4/2P2P2/1P2q1P1/7P/R2R1K1B w - - 5 39","h1g2 f6g4 h2h3 e3f2",1116],["9SvBy","2k4r/ppp2Q2/6pp/3Pp3/5nq1/3P4/PPP2P1P/R4R1K w - - 3 23","f1g1 g4f3 g1g2 f3g2",1083],["4VobG","2rqr1k1/1p2bp2/p4R1Q/2p1p1N1/4P3/3P3P/PPP3P1/R5K1 b - - 0 18","e7f6 h6h7 g8f8 h7f7",951]],"torre":[["e14zb","r2q1r2/ppp2ppk/4np2/7Q/P7/R7/2PP1PPP/5RK1 b - - 1 17","h7g8 a3h3 f6f5 h5h7",979],["pqKFg","8/1QP2pk1/1P3pp1/p6p/8/P7/4rqPP/3R3K w - - 1 33","d1g1 e2e1 g2g3 f2g1",1047],["BLnw0","r4r2/p4ppk/4bp2/7Q/1R6/q7/2P2PPP/4R1K1 b - - 1 21","h7g8 b4h4 f6f5 h5h7",1182],["EW2ua","r2q2k1/pp3ppp/2p4r/3p4/3Pn3/PPNQP3/1B3PPK/2R2R2 w - - 1 18","h2g1 d8h4 f2f3 h4h2",1154],["fdBE0","4r1k1/1R3pp1/7p/3Q4/q3r3/7P/5PP1/5R1K b - - 0 28","e4e2 d5f7 g8h8 f7g7",956],["0IGp2","r4rk1/5Rpp/p7/1p6/8/5Q2/q5PP/5R1K b - - 0 29","f8f7 f3a8 f7f8 a8f8",1152]],"pasillo":[["dCgPh","r1br2k1/1p3ppp/p7/4n1q1/3pQ3/PN1B4/1PP2PPP/R3R1K1 b - - 10 20","e5d3 e4e8 d8e8 e1e8",859],["YcZrp","3r2k1/2Q2pp1/pp6/7p/4b3/5B2/3q1PPP/2R3K1 w - - 4 32","f3e4 d2d1 c1d1 d8d1",1072],["v4DMn","5rk1/ppp2ppp/6n1/4p2Q/8/1B5P/Pq3PP1/3R2K1 b - - 4 24","g6f4 h5f7 f8f7 d1d8",1526],["fTpkE","2kr2R1/4bQ2/p2p4/2pP2P1/1qn2P2/2N5/PPP2B2/2K5 w - - 1 27","c3d1 b4d2 c1b1 d2d1",1164],["y3hzh","3R3k/p3r1pp/8/2Q1r3/8/1P2p1qP/P1P1RbP1/7K b - - 2 33","e7e8 c5f8 e8f8 d8f8",1276],["iUds3","3r1k2/2R3R1/p3p1p1/1p3b2/5n2/1B6/PP3P2/2K5 w - - 7 38","b3c2 f4e2 c1b1 d8d1",1392]],"escalera":[["9AtVN","1k4r1/8/4p3/2b2p2/Q1P2P1p/3R1K1P/2P5/5r2 w - - 4 41","f3e2 f1f2 e2d1 g8g1",1165],["tBK3e","rr3k2/2pb1p2/4p1BR/ppnpP3/8/2P1P3/PP3PP1/2K4R b - - 4 22","f7g6 h6h8 f8e7 h1h7",963],["4BUmb","4r3/p4p1k/7p/R2R4/3P1P1p/7P/6P1/1r5K w - - 3 41","h1h2 e8e1 g2g3 e1e2",1452],["SFXNj","2kr1br1/1p6/p1n2p1p/3P1p2/3P4/PB1NB1q1/1P6/R2Q1R1K w - - 0 23","d1f3 g3h4 f3h3 h4h3",1272],["w1k31","r1b5/5p2/p3p2k/2qpP3/2p5/2Pp2R1/PPB2PK1/R7 b - - 3 35","c5e7 a1h1 e7h4 h1h4",1363],["UbW8g","3r1r1k/1p3pp1/2np1R1n/q3p3/P3R3/2pB4/2P4K/6Q1 b - - 0 31","g7f6 e4h4 e5e4 h4h6",1278]],"torrecab":[["87Sz1","r6k/p2R2pp/n7/3N3b/8/1P6/P5PP/7K b - - 7 27","g7g6 d5f6 g6g5 d7h7",1274],["bnTUP","r6k/p4R1p/b1p1p2p/1p1nP2N/8/1PP5/P5PP/7K b - - 0 26","d5c3 h5f6 b5b4 f7h7",1328],["YcU7f","3r3k/pb1pR2p/1p1P2p1/8/3p2N1/8/P4PPP/6K1 b - - 1 27","d4d3 g4f6 d3d2 e7h7",1238],["fEzYD","6k1/p1p3pp/2B1p3/2n5/8/2P5/PPK1r2P/R6R w - - 3 20","c2b1 c5d3 a2a3 e2b2",1074],["3jdSU","8/1pr4k/p6p/5p1N/1q2p3/4PP2/K5RP/8 b - - 3 37","c7d7 h5f6 h7h8 g2g8",1380],["xZvee","5br1/ppp2p1k/2b1qprp/4pN1Q/4P3/3P3R/PPPN2PP/5R1K b - - 13 21","g6g5 h5h6 f8h6 h3h6",914]],"coz":[["43C5C","8/R4pk1/4p1pp/8/1r3Pn1/7N/2r3PP/1R5K w - - 0 32","b1b4 c2c1 h3g1 g4f2",1052],["IkDM3","r3nr1k/pp3Nbp/6p1/2PQpb2/3q4/5PP1/P2B3P/3RK1NR b K - 3 20","h8g8 f7h6 g8h8 d5g8 f8g8 h6f7",1176],["9u7BR","r4rnk/pp2b1pp/3p4/q3p1P1/1n2P3/1PN1BP2/1PPQB3/2KR3R w - - 1 17","g5g6 a5a1 c3b1 b4a2",1155],["S9y6i","4Q3/6pk/8/1p1pP3/2rP4/4q3/P4nPP/R4R1K w - - 3 35","h1g1 f2h3 g1h1 e3g1 f1g1 h3f2",1339],["d2m8c","5q1k/5r1p/1p6/p2p2p1/3Pn2Q/4B3/PP4PP/4R2K w - - 0 30","h4g4 f7f1 e1f1 f8f1 e3g1 e4f2",1249],["BmCm6","Q7/5ppk/1q5p/3p4/4n3/1P3N2/P4RPP/6K1 w - - 1 27","a8d5 b6f2 g1h1 f2f1 f3g1 e4f2",1560]]};
+const MATES=[
+  {k:'peon',n:'Dama y peón',d:'La dama se pega al rey y un peón la cuida.'},
+  {k:'alfil',n:'Dama y alfil',d:'El alfil apunta desde lejos a la casilla donde entra la dama.'},
+  {k:'caballo',n:'Dama y caballo',d:'El caballo cuida la casilla donde la dama da el mate.'},
+  {k:'torre',n:'Dama y torre',d:'La torre abre camino por una columna y la dama entra protegida.'},
+  {k:'pasillo',n:'El pasillo',d:'Sus propios peones encierran al rey: falta un jaque en su última fila.'},
+  {k:'escalera',n:'Una corta, la otra da jaque',d:'Una pieza le quita una fila o columna entera y la otra da el mate.'},
+  {k:'torrecab',n:'Torre y caballo',d:'El caballo tapa las salidas y la torre da el mate.'},
+  {k:'coz',n:'La coz del caballo',d:'El rey queda rodeado por sus propias piezas y el caballo salta por encima.'}];
+let MT=null;
+const mtY=a=>a.length<2?a.join(''):a.slice(0,-1).join(', ')+' y '+a[a.length-1];
+const mtMv=(g,u)=>g.move({from:u.slice(0,2),to:u.slice(2,4),promotion:u[4]||'q'});
+const mtUci=m=>m.from+m.to+(m.promotion||'');
+const mtVec=sq=>{const [r,c]=rcOf(sq),o=[];for(let a=-1;a<=1;a++)for(let b=-1;b<=1;b++)if((a||b)&&onB(r+a,c+b))o.push(SQN(r+a,c+b));return o};
+const mtEn=(b,sq)=>{const [r,c]=rcOf(sq);return b[r][c]};
+// piezas de un bando que atacan una casilla
+function mtAtac(b,white,sq,xr){const o=[];for(let r=0;r<8;r++)for(let c=0;c<8;c++){const p=b[r][c];if(p&&(p===p.toUpperCase())===white&&attackSet(b,white,xr||null,SQN(r,c)).has(sq))o.push(SQN(r,c))}return o}
+// por qué una posición es mate: qué salidas tapan sus piezas, cuáles cubres tú y quién ayuda a la pieza que da el jaque
+function mtFinal(fen,S){
+  const b=parseFen(fen),me=new Chess(fen).turn()==='w'?'b':'w',W=me==='w',K=kingSq(fen,W?'b':'w'),t=mtEn(b,S).toLowerCase();
+  const own=[],mias=[];for(const q of mtVec(K)){const p=mtEn(b,q);if(p&&(p===p.toUpperCase())!==W)own.push(q);else mias.push(q)}
+  const Q={};for(const q of mias)Q[q]=mtAtac(b,W,q,K);
+  const cub=[{s:S,q:mias.filter(q=>Q[q].includes(S))}];let rest=mias.filter(q=>!Q[q].includes(S));
+  while(rest.length){const C={};for(const q of rest)for(const s of Q[q])C[s]=(C[s]||0)+1;const s=Object.keys(C).sort((x,y)=>C[y]-C[x])[0];if(!s)break;cub.push({s,q:rest.filter(q=>Q[q].includes(s))});rest=rest.filter(q=>!Q[q].includes(s))}
+  return {b,me,K,S,t,own,cub,pega:mtVec(K).includes(S)}}
+const mtNom=(b,s)=>`${NAME[mtEn(b,s).toLowerCase()]} de ${s}`;
+function mtFinSvg(F){let h=ring(F.K,'#c0392b');for(const q of F.own)h+=xmark(q,'#888');for(const c of F.cub)for(const q of c.q)if(q!==F.S)h+=xmark(q,'#d0473c');
+  for(const c of F.cub)if(c.s!==F.S){h+=shade(c.s,'#2f9e4f',.45);if(c.q.includes(F.S))h+=arrow(c.s+F.S,'#2f9e4f')}
+  return h}
+function mtFinTxt(F){const o=[],la='qr'.includes(F.t)?'la':'lo',Y=F.cub[0].q;
+  if(F.own.length)o.push(`<b>Cruces grises</b>: ahí están sus propias piezas, que le estorban.`);
+  const R=[];if(Y.length)R.push(`${mtY(Y)} ${Y.length>1?'las':'la'} ataca tu ${mtNom(F.b,F.S)}`);
+  for(const c of F.cub.slice(1)){const q=c.q.filter(x=>x!==F.S);if(q.length)R.push(`${mtY(q)} ${q.length>1?'las':'la'} ataca tu ${mtNom(F.b,c.s)}`)}
+  if(R.length)o.push(`<b>Cruces rojas</b>: ${R.join('; ')}.`);
+  const p=F.cub.find(c=>c.s!==F.S&&c.q.includes(F.S));
+  if(F.pega&&p)o.push(`<b>Flecha verde</b>: su rey no puede comerse ${pz(F.t)}, porque ${la} protege tu ${mtNom(F.b,p.s)}.`);
+  else if(F.t==='n')o.push('El jaque de un caballo no se puede tapar, y nadie se lo puede comer.');
+  else o.push(`Nadie puede comerse ${pz(F.t)} ni ponerse en medio.`);
+  return o.map(x=>'<br>• '+x).join('')}
+// compara la posición de ahora con el mate en el que acaba la línea
+function mtPlan(fen,pv){
+  const g=new Chess(fen),me=g.turn(),ms=[];for(const u of (pv||'').split(' ').filter(Boolean)){const m=mtMv(g,u);if(!m)break;ms.push(m);if(g.in_checkmate())break}
+  if(!g.in_checkmate()||ms[ms.length-1].color!==me)return null;
+  const S=ms[ms.length-1].to,F=mtFinal(g.fen(),S),W=me==='w',b=parseFen(fen);
+  const de=q=>{for(let i=ms.length-1;i>=0;i--)if(ms[i].color===me&&ms[i].to===q)q=ms[i].from;return q};
+  const o=de(S),opp=W?'b':'w',K0=kingSq(fen,opp);
+  const est=mtAtac(b,!W,S).filter(q=>q!==K0),g1=new Chess(fen),m0=mtMv(g1,mtUci(ms[0]));
+  return {fen,ms,F,S,o,K0,est,b,me,ffin:g.fen(),n:(ms.length+1)/2,ayu:F.cub.slice(1).map(c=>({s:c.s,de:de(c.s)})),jaque:g1.in_check(),resp:g1.moves({verbose:true}),m0,f1:g1.fen(),t0:mtEn(b,o).toLowerCase()}}
+function mtSvg(P){let h=ring(P.K0,'#c0392b')+star(P.S,'#e0a020')+ring(P.o,'#2d7fd0');
+  for(const a of P.ayu)if(a.s===a.de)h+=shade(a.s,'#2f9e4f',.45);
+  for(const q of P.est)if(q!==P.S)h+=xmark(q,'#d0473c');return h}
+function mtFalta(P){const L=[];
+  for(const a of P.ayu)L.push(a.s===a.de?`✅ Tu ${mtNom(P.F.b,a.s)} ya está en su sitio.`:`❌ Tu ${NAME[mtEn(P.F.b,a.s).toLowerCase()]} tiene que llegar a ${a.s} (ahora está en ${a.de}).`);
+  if(P.F.K===P.K0&&P.F.own.length>=2&&P.F.own.every(q=>mtEn(P.b,q)))L.push('✅ Sus propias piezas ya le tapan salidas a su rey.');
+  else if(P.F.K!==P.K0)L.push(`❌ Su rey tiene que acabar en ${P.F.K} (ahora está en ${P.K0}).`);
+  if(P.o===P.S)L.push(`❌ Tu ${NAME[P.F.t]} sale de la <b>estrella</b> (${P.S}) y tiene que volver a ella para dar el mate.`);
+  else L.push(`❌ Falta tu ${NAME[P.F.t]} en la <b>estrella</b> (${P.S}). Ahora ${P.t0==='p'&&P.F.t!=='p'?`es el peón de ${P.o}`:`está en ${P.o}, con el círculo azul`}.`);
+  if(P.est.length)L.push(`❌ Estorba${P.est.length>1?'n':''} su ${mtY(P.est.map(q=>mtNom(P.b,q)))}: cuida${P.est.length>1?'n':''} la estrella (cruz roja).`);
+  return L.join('<br>')}
+function mtPreg(P){const m=P.ms[0],r=P.ms[1];if(!r)return '¿Cuál es el jaque que ya es mate?';
+  if(!P.jaque)return m.from===P.o?`<b>¿A qué casilla llevas tu ${NAME[P.t0]} para que en la siguiente entre en la estrella?</b>`:'<b>¿Qué otra pieza tienes que mover primero para que el mate sea imparable?</b>';
+  if(P.resp.length===1&&r.to===m.to)return '<b>¿Qué pieza puedes entregar con jaque, para que el rival esté obligado a comerla?</b>';
+  if(r.piece==='k')return '<b>¿Qué jaque obliga a su rey a moverse justo a donde lo quieres?</b>';
+  return '<b>¿Con qué jaque empiezas, para que el rival casi no pueda elegir?</b>'}
+// ¿después de cualquier respuesta hay mate en una?
+function mtTodas(f1){const g=new Chess(f1);for(const r of g.moves()){g.move(r);const ok=g.moves().some(x=>x.includes('#'));g.undo();if(!ok)return false}return true}
+// qué consigue la jugada que prepara el mate
+function mtTras(P){const m=P.ms[0],r=P.ms[1],X=`<b>${esc(es(m.san))}</b>`;if(!r)return `${X} es jaque mate.`;
+  const N=P.resp.length,fin=esc(es(P.ms[2].san.replace('#',''))),todas=P.n===2&&mtTodas(P.f1);
+  if(P.jaque){
+    if(N===1&&r.to===m.to)return `${X} entrega ${pz(m.piece)} a propósito. Es jaque y la única jugada del rival es comerla con ${pz(r.piece)}. ${P.n===2?`Entonces <b>${fin}</b> es mate.`:'Así queda como tú quieres.'}`;
+    return `${X} es jaque y el rival solo tiene ${N===1?'una jugada':N+' jugadas'}.${todas?` ${N===1?'Después':'Haga la que haga,'} le das mate.`:' Así decides tú lo que pasa.'}`}
+  let am='';try{const f=P.f1.split(' ');f[1]=P.me;f[3]='-';const g=new Chess();if(g.load(f.join(' '))){const q=g.moves().filter(x=>x.includes('#'));if(q.length)am=` Pero ahora amenazas <b>${esc(es(q.find(x=>x===P.ms[2].san)||q[0]).replace('#',''))} mate</b>.`}}catch(e){}
+  return `${X} no da jaque${m.captured?'':' ni come nada'}, y por eso cuesta verla.${am}${todas?` El rival tiene ${N} ${N>1?'jugadas posibles y <b>ninguna evita el mate</b>':'jugada posible y no evita el mate'}.`:''}`}
+// por qué un jaque todavía no es mate
+function mtNoMate(fen){const g=new Chess(fen);if(!g.in_check())return g.in_stalemate()?'Su rey se queda sin jugadas pero sin jaque: es <b>tablas por ahogado</b>.':'No da jaque, así que todavía no es mate.';
+  const M=g.moves({verbose:true}),kc=M.find(m=>m.piece==='k'&&m.captured),k=[...new Set(M.filter(m=>m.piece==='k').map(m=>m.to))],c=M.find(m=>m.captured&&m.piece!=='k'),t=M.find(m=>m.piece!=='k'&&!m.captured);
+  if(kc)return `Es jaque, pero su rey se come tu ${NAME[kc.captured]} en ${kc.to}: nadie ${'qr'.includes(kc.captured)?'la':'lo'} protege.`;
+  if(k.length)return `Es jaque, pero su rey se escapa a <b>${mtY(k)}</b>.`;
+  if(c)return `Es jaque, pero se la come ${pz(c.piece,c.from)}.`;
+  return t?`Es jaque, pero lo tapa con ${pz(t.piece,t.from)}.`:''}
+// --- pantallas
+window.showMates=showMates;
+function showMates(){const D=LS.get('mates',{});MT=null;PZN='';flipped=false;game=null;gs=null;prac=null;trySt=null;view=null;draw();
+  puzSay(`<b>👑 Prepara el mate</b> <span class="line">Ves cómo termina el mate, qué te falta, y haces tú la jugada que lo prepara.</span><div class="lessons">${MATES.map(l=>{const n=(D[l.k]||[]).length,T=MTEX[l.k].length;return `<button data-c="mtlec" data-k="${l.k}"><b>${n>=T?'✅ ':''}${l.n}</b> · ${n} de ${T}<span class="line">${l.d}</span></button>`}).join('')}</div>`,'<button data-c="lessons">Mates básicos y finales</button>')}
+const mtHead=()=>{const l=MATES.find(x=>x.k===MT.k);return `<b>👑 ${l.n}</b> · ${MT.i+1} de ${MTEX[MT.k].length} · mate en ${MT.P.n}<br>`};
+function mtStart(k,i){const D=LS.get('mates',{})[k]||[],L=MTEX[k];if(!L)return;
+  if(i==null){i=L.findIndex(p=>!D.includes(p[0]));if(i<0)i=0}
+  const p=L[i],g=new Chess(p[1]);mtMv(g,p[2].split(' ')[0]);
+  MT={k,i,p,P:mtPlan(g.fen(),p[2].split(' ').slice(1).join(' ')),ayuda:0};
+  if(i<2)mtFin();else mtPlay(0)}
+function mtFin(){const P=MT.P;solTok++;trySt=null;game=null;gs=null;prac=null;flipped=P.me==='b';
+  view={fen:P.ffin,hl:null,trying:false,marks:{},arrows:''};view.arrows=mtFinSvg(P.F);draw();
+  puzSay(`${mtHead()}<b>1 de 3 · Así va a terminar.</b> Esto es <b>jaque mate</b>, y su rey no puede hacer nada:${mtFinTxt(P.F)}`,'<button class="pri" data-c="mtver">Ya lo veo, siguiente</button><button data-c="mates">Lecciones</button>')}
+const mtBtns=()=>`<button data-c="mtpista">Pista</button><button data-c="mtfin">Ver cómo termina</button><button data-c="mates">Lecciones</button>`;
+// nivel 0: solo la posición · 1: qué falta · 2: qué pieza mover · 3: la jugada
+function mtPlay(nv){const P=MT.P,st=lpStart(MT.p,'mate');PZN='Tu rival';MT.ayuda=nv;st.svg='';st.pp=P;
+  if(nv){st.svg=mtSvg(P);setTimeout(()=>{if(trySt===st&&!st.fails&&st.lp.k===1){view.arrows=st.svg;draw()}},480)}
+  LPH.mate.say(nv?`<b>2 de 3 · ¿Qué te falta?</b> La partida, un poco antes:<br>${mtFalta(P)}<br>${mtPreg(P)} Muévela tú.`
+    :`Juegan ${P.me==='w'?'blancas':'negras'} y hay un mate en ${P.n}. Antes de mover, piensa: ¿cómo terminaría y qué pieza te falta?`)}
+function mtPista(){const st=trySt;if(!st||!st.lp||st.lp.mode!=='mate'||st.busy)return;const L=st.lp,P=st.pp,u=L.mv[L.k];if(!P)return;st.pn=(st.pn||0)+1;L.hint++;
+  if(L.k===1&&!MT.ayuda){MT.ayuda=1;st.pn=0;st.svg=mtSvg(P);view.arrows=st.svg;draw();LPH.mate.say(`${mtFalta(P)}<br>${mtPreg(P)}`);return}
+  if(st.pn===1){view.marks={[u.slice(0,2)]:'sel'};draw();LPH.mate.say(`Mueve ${pz(new Chess(st.fen).get(u.slice(0,2)).type,u.slice(0,2))}. ¿A dónde?`);return}
+  view.marks={[u.slice(0,2)]:'sel'};view.arrows=arrow(u,'#5b9e3a');draw();LPH.mate.say(`La jugada es <b>${esc(es(uciToSan(st.fen,u)||''))}</b> (flecha verde). Hazla y te explico por qué.`)}
+function mtResp(){const st=trySt;if(!st||!st.lp||st.lp.mode!=='mate'||!st.espera)return;st.espera=false;const L=st.lp,u=L.mv[L.k],g=new Chess(st.fen),r=mtMv(g,u);if(!r)return;
+  st.fen=g.fen();L.k++;st.best=L.mv[L.k]||'';st.sel=null;st.pn=0;st.pp=mtPlan(st.fen,L.mv.slice(L.k).join(' '));st.busy=false;
+  st.svg='';view={fen:st.fen,hl:r,trying:true,marks:{},arrows:''};draw();animate(r.from,r.to,r);
+  LPH.mate.say(`El rival juega <b>${esc(es(r.san))}</b>. ${st.pp&&st.pp.n===1?'<b>¡Ahora da el mate!</b>':'¿Y ahora?'}`)}
+LPH.mate={say(t,b){if(MT)puzSay(mtHead()+t,b||mtBtns())},
+  // jugada correcta que todavía no es mate: se explica con calma y el rival responde cuando tú quieras
+  paso(st,mv){const L=st.lp,P=st.pp;st.busy=true;st.espera=true;setTimeout(()=>sfx('ok'),120);
+    view.arrows=(P.jaque?'':P.ms[2]?ring(P.K0,'#c0392b')+star(P.S,'#e0a020'):'')||'';draw();
+    this.say(`${L.k===2&&MT.i<2?'<b>3 de 3 · ¡Mate preparado!</b> ':CO().s.ok+' '}${mtTras(P)}`,'<button class="pri" data-c="mtresp">Que responda el rival</button><button data-c="mates">Lecciones</button>');return true},
+  fail(st,mv,g){const L=st.lp,S=`<b>${esc(es(mv.san))}</b>`,ult=L.k===L.mv.length-1,fen=g.fen(),P=st.pp;L.fail=true;
+    st.fails++;st.busy=true;view={fen,hl:mv,trying:true,marks:{},arrows:''};draw();animate(mv.from,mv.to,mv);
+    setTimeout(()=>{if(trySt!==st)return;view={fen:st.fen,hl:null,trying:true,marks:{},arrows:st.svg||''};draw();animate(mv.to,mv.from,null);flash(mv.from);st.busy=false},1100);
+    const n=st.fails,no=mtNoMate(fen);this.say(`${S}: ${no} Prueba otra.`);
+    if(!ult)evalPos(fen,12,600).then(e=>{if(trySt!==st||st.fails!==n||st.lp.k!==L.k||st.espera||!e||!e.sc)return;
+      if(e.sc.t==='mate'&&(e.sc.v>0)===(P.me==='w')){this.say(`${S} también gana, pero tarda más. Hay un mate en ${P.n}: búscalo.`);return}
+      const r=e.best&&mtMv(new Chess(fen),e.best);if(!r)return;const b2=(()=>{const x=new Chess(fen);mtMv(x,e.best);return parseFen(x.fen())})();
+      const q=r.captured?` y se come tu ${NAME[r.captured]}`:r.piece==='k'?' y su rey se escapa':mtAtac(b2,P.me!=='w',P.S).includes(r.to)&&MT.ayuda?' y ahora cuida la estrella':'';
+      this.say(`${S} no basta: el rival responde <b>${esc(es(r.san))}</b>${q}, y ya no hay mate en ${P.n}. Prueba otra.`)}).catch(()=>{});
+    return true},
+  ok(st,mv){const L=st.lp,F=mtFinal(st.fen,mv.to),D=LS.get('mates',{}),l=D[MT.k]=D[MT.k]||[],T=MTEX[MT.k].length,nuevo=!l.includes(MT.p[0]);
+    if(nuevo){l.push(MT.p[0]);LS.set('mates',D);if(!L.fail&&!L.hint)dg('puz')}
+    trySt=null;view.trying=false;view.badge=null;view.arrows=mtFinSvg(F);draw();
+    const sig=MATES[MATES.findIndex(x=>x.k===MT.k)+1],fin=MT.i===T-1;
+    this.say(`<b>¡Jaque mate!</b> ${L.fail||L.hint?'Lo lograste con ayuda.':'¡A la primera!'} ¿Por qué no se salva?${mtFinTxt(F)}${fin?`<br>🏁 Terminaste esta lección (${l.length} de ${T}).`:''}`,
+      `${fin?(sig?`<button class="pri" data-c="mtlec" data-k="${sig.k}">Siguiente: ${sig.n}</button>`:'')+'<button data-c="tlp" data-t="mateIn2">Más mates en 2</button>':`<button class="pri" data-c="mtsig">Siguiente</button>`}<button data-c="mtotra">Repetir</button><button data-c="mates">Lecciones</button>`)}};
+// --- en tus partidas con el entrenador: ¿cómo le doy mate?
+// sin mate a la vista: por dónde escapa su rey, quién ataca ya y quién falta
+function mtZona(fen,me){const b=parseFen(fen),W=me==='w',K=kingSq(fen,W?'b':'w'),V=mtVec(K),att=attackSet(b,W,K),Z=[K,...V];
+  const lib=V.filter(q=>{const p=mtEn(b,q);return !att.has(q)&&!(p&&(p===p.toUpperCase())!==W)}),ya=[],no=[];let solo=true;
+  for(let r=0;r<8;r++)for(let c=0;c<8;c++){const p=b[r][c],s=SQN(r,c);if(!p)continue;const mio=(p===p.toUpperCase())===W,t=p.toLowerCase();if(!mio){if(t!=='k')solo=false;continue}
+    const A=attackSet(b,W,null,s);if(Z.some(q=>A.has(q))){if(t!=='k')ya.push(s)}else if('qrbn'.includes(t))no.push(s)}
+  return {b,K,lib,ya,no,solo}}
+async function mtVivo(){const G=game;if(!G||G.over||G.online)return;const fen=G.fen,s=G.color==='w'?1:-1;
+  let ev=G.evFen===fen?G.ev:null;if(!ev&&G.evFen===fen&&G.evP){try{ev=await G.evP}catch(e){}}
+  if(game!==G||G.fen!==fen||G.busy||new Chess(fen).turn()!==G.color)return;
+  if(!ev){toast('Espera a que te toque mover');return}
+  const mio=ev.sc&&ev.sc.t==='mate'&&ev.sc.v*s>0;let P=mio?mtPlan(fen,ev.pv):null;
+  if(mio&&!P){try{const e2=await evalPos(fen,20,2500);if(game!==G||G.fen!==fen)return;P=mtPlan(fen,e2.pv)}catch(e){}if(game!==G||G.fen!==fen)return}
+  let t,h='';
+  const Z=mtZona(fen,G.color),caja=Z.solo&&/[qr]/i.test(Z.b.flat().filter(p=>p&&(p===p.toUpperCase())===(s>0)).join(''))?AIDS.box(fen,s>0):null;
+  if(P&&P.n>4)P=null;
+  if(P){h=mtSvg(P);G.mtP=P;
+    t=P.n===1?`<b>Tienes mate en una jugada.</b> Busca un jaque con tu ${NAME[P.t0]} de ${P.o} que no le deje salida.`
+      :`<b>Aquí hay un mate en ${P.n}.</b> Terminaría con tu ${NAME[P.F.t]} en ${P.S}${P.F.K!==P.K0?` y su rey en ${P.F.K}`:''}.<br>${mtFalta(P)}<br>${mtPreg(P)}`}
+  else if(caja){h=caja.svg;t=`<b>Su rey está solo: ya puedes ir a por él.</b> Enciérralo contra un borde y acerca tu rey.<br>${caja.txt}`}
+  else if(mio)t='<b>Hay un mate, pero es largo.</b> Pide la jugada y ve paso a paso: después de cada una vuelve a pulsar «Mate».';
+  else{const cp=(ev.cp||0)*s,nm=L=>mtY([...L.slice(0,L.length>4?3:4).map(q=>'tu '+mtNom(Z.b,q)),...(L.length>4?[`${L.length-3} piezas más`]:[])]);
+    if(ev.sc&&ev.sc.t==='mate')t='<b>Ahora no: es el rival quien amenaza darte mate.</b> Primero defiende a tu rey. Pide la jugada y te digo cómo.';
+    else{h=ring(Z.K,'#c0392b')+Z.lib.map(q=>dot(q,'#2f9e4f',.2)).join('')+Z.ya.map(q=>shade(q,'#2f9e4f',.45)).join('');
+        t=`<b>Todavía no hay un mate seguro.</b> Para prepararlo mira tres cosas:<br>1. <b>Por dónde escapa su rey</b>: ${Z.lib.length?`${mtY(Z.lib)} (círculos verdes)`:'por ningún lado, ya está encerrado. Falta un jaque que no pueda parar'}.<br>2. <b>Quién lo ataca ya</b>: ${Z.ya.length?`${nm(Z.ya)} (en verde)`:'ninguna de tus piezas'}.<br>3. <b>Quién falta</b>: ${Z.no.length?nm(Z.no):'nadie, todas tus piezas ayudan'}.<br>${cp<=-300?'Ojo: vas perdiendo material. Antes de atacar, cuida lo tuyo.':Z.ya.length>=2?'Ya tienes varias piezas cerca: quítale salidas y busca un jaque protegido.':'Con una sola pieza casi nunca hay mate: una da el jaque y otra la protege. Trae otra antes de dar jaques sueltos.'}`}}
+  view.arrows=h;view.marks={};draw();
+  const base=(G.say&&G.say[0]||'').replace(/<div class="ghint">[\s\S]*?<\/div>/g,'');
+  gameSay(`${base}<div class="ghint">👑 ${t}<br><button type="button" class="small" data-c="ghint">Dime la jugada</button></div>`,gameBtns());
+  // que se lea desde el principio del plan, no desde el final
+  const sy=$('coach').querySelector('.say'),bx=sy&&sy.querySelector('.ghint');if(bx)sy.scrollTop+=bx.getBoundingClientRect().top-sy.getBoundingClientRect().top-6}
+Object.assign(TRAIN_C,{mates:showMates,mtver:()=>MT&&mtPlay(1),mtfin:()=>{if(MT){MT.vio=1;mtFin()}},mtpista:mtPista,mtresp:mtResp,mtsig:()=>MT&&mtStart(MT.k,MT.i+1),mtotra:()=>MT&&mtStart(MT.k,MT.i),gmate:mtVivo});
 $('coach').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;const c=b.dataset.c;
   if(c==='pdgo')dayOpen(b.dataset.d);else if(c==='pdshare'){try{navigator.clipboard.writeText(b.dataset.t)}catch(x){}b.textContent='✓ Copiado'}
   else if(c==='pthgo')pathStart(+b.dataset.l);else if(c==='pthw')pathMap(+b.dataset.w);
-  else if(c==='duelgo')duelStart(b.dataset.k);else if(c==='tlgo')tactStart(b.dataset.k);
+  else if(c==='duelgo')duelStart(b.dataset.k);else if(c==='tlgo')tactStart(b.dataset.k);else if(c==='mtlec')mtStart(b.dataset.k);
   if(['pback','tmenu'].includes(c)){PATH=null;TL=null;if(DUEL){clearInterval(DUEL.tick);DUEL=null}}});
 
 // ================= Extras: logros, brillantes, tu año, bots con personalidad, variantes y ajustes de juego =================
@@ -6571,6 +6737,7 @@ function seccion(){const B=document.body,co=$('coach'),en=q=>co.querySelector(q)
   if(en('[data-c="tlp"]'))return 'Puzzles por tema';
   if(en('[data-c="tplay"]'))return 'Entrenamiento';
   if(en('[data-c="duelgo"]'))return 'Duelo de puzzles';
+  if(en('[data-c="mtlec"]')||(t&&t.lp&&t.lp.mode==='mate')||en('[data-c^="mt"]'))return 'Prepara el mate';
   if(en('[data-c="tlgo"]'))return 'Lecciones de táctica';
   if(en('[data-c="pdgo"],[data-c="pdshare"]'))return 'Puzzle del día';
   if(en('[data-c="pthgo"]'))return 'Camino de puzzles';
@@ -6699,7 +6866,7 @@ const A={
   inicio:()=>showHome(),
   partidas:()=>openGames(),
   jugar:go(()=>click('playbtn')),
-  puzzles:go(()=>click('puzbtn')),entrenar:go(()=>click('trainbtn')),finales:go(()=>click('finbtn')),maestros:go(()=>click('mastbtn')),
+  puzzles:go(()=>click('puzbtn')),entrenar:go(()=>click('trainbtn')),finales:go(()=>click('finbtn')),mates:go(()=>window.showMates()),maestros:go(()=>click('mastbtn')),
   explorar:go(()=>click('explore')),
   aperturas:()=>window.showAper(),
   progreso:go(()=>click('statbtn')),logros:()=>window.showLogros(),amigos:()=>window.showAmigos&&window.showAmigos(),
@@ -6743,6 +6910,7 @@ const practItems=()=>[{h:'Practicar'},
   {i:'libro',t:'Aperturas',s:'ver y probar',f:A.aperturas},
   {i:'practicar',t:'Puzzles de mis errores',s:dueN()?`${dueN()} para hoy`:'',f:A.puzzles},
   {i:'fuego',t:'Entrenamiento diario',s:strk()?`racha ${strk()}`:'',f:A.entrenar,title:$('trainbtn')&&$('trainbtn').title},
+  {i:'diana',t:'Prepara el mate',s:'lecciones',f:A.mates},
   {i:'bandera',t:'Finales',f:A.finales},{i:'corona',t:'Maestros',f:A.maestros},{i:'lupa',t:'Explorar posición',f:A.explorar}];
 
 // --- barra de íconos (computadora)
@@ -6901,7 +7069,7 @@ function fillHome(){
   <div class="wrap">${(()=>{try{return window.eloBox?window.eloBox():''}catch(e){return ''}})()}${window.amigosBox?window.amigosBox():''}<div class="tri">
    <div class="t on"><span class="i">${sv(IC.rev)}</span><h3>Revisar mi partida</h3>${revBody}<span class="sp"></span>${revBt}</div>
    <div class="t"><span class="i">${sv(IC.play)}</span><h3>Jugar con entrenador</h3><p>Contra la máquina a tu nivel. Te aviso al momento si una jugada es mala.</p>${(()=>{try{const N=window.nivelJugador&&window.nivelJugador();return N&&!N.need?`<p class="hniv">📈 Rival sugerido: <b>Elo ${N.sug}</b></p>`:''}catch(e){return ''}})()}<span class="sp"></span>${live?'<button type="button" class="pri" data-h="seguir">Seguir mi partida a medias</button><button type="button" class="lnk" data-h="jugar">Empezar una nueva</button>':'<button type="button" class="pri2" data-h="jugar">Jugar</button>'}${nBot?`<button type="button" class="lnk" data-h="bhist">📜 Mis partidas anteriores (${nBot})</button>`:''}</div>
-   <div class="t"><span class="i">${sv(IC.puz)}</span><h3>Practicar</h3><p>Ejercicios hechos con tus propios errores.</p><div class="lk"><button type="button" data-h="aperturas">Aperturas <small>· ver y probar</small></button><button type="button" data-h="puzzles">Puzzles${due?` <small>· ${due} para hoy</small>`:''}</button><button type="button" data-h="entrenar">Entrenamiento diario</button><button type="button" data-h="finales">Finales</button><button type="button" data-h="maestros">Maestros</button></div></div>
+   <div class="t"><span class="i">${sv(IC.puz)}</span><h3>Practicar</h3><p>Ejercicios hechos con tus propios errores.</p><div class="lk"><button type="button" data-h="aperturas">Aperturas <small>· ver y probar</small></button><button type="button" data-h="puzzles">Puzzles${due?` <small>· ${due} para hoy</small>`:''}</button><button type="button" data-h="entrenar">Entrenamiento diario</button><button type="button" data-h="mates">Prepara el mate <small>· lecciones</small></button><button type="button" data-h="finales">Finales</button><button type="button" data-h="maestros">Maestros</button></div></div>
   </div>
   ${(()=>{try{return window.aperBox?window.aperBox():''}catch(e){return ''}})()}
   ${window.cuentaBox?window.cuentaBox():''}
@@ -7205,7 +7373,7 @@ const ESPECIAL={
   rushBest:(b,l,r)=>Math.max(l||0,r||0),lpdone:(b,l,r)=>junta(b,l,r).slice(-1500),
   partidasBot:(b,l,r)=>junta(b,l,r).sort((x,y)=>(y.t||0)-(x.t||0)).slice(0,60)};
 const SUMA=/^(duelo|habilidades)$/;
-const PROG=/^(historial|puzzles|partidasBot|repertorio|finales|todas|variantes|notas|brillantes|racha|diario|pdia|camino|duelo|bots|tacticas|habilidades|logros|logrosVistos|lpdone|apFav|apNo|maestros|perfiles|torneosVistos|estadoP|rebobinados|gfav|lprH|ratingReal)$/;
+const PROG=/^(historial|puzzles|partidasBot|repertorio|finales|todas|variantes|notas|brillantes|racha|diario|pdia|camino|duelo|bots|tacticas|mates|habilidades|logros|logrosVistos|lpdone|apFav|apNo|maestros|perfiles|torneosVistos|estadoP|rebobinados|gfav|lprH|ratingReal)$/;
 // cada clave de localStorage llega como texto; devuelve el texto que debe quedar
 function juntaClave(k,b,l,r){
   if(l===r&&(b===undefined||!SUMA.test(k))||r===b&&l!==undefined)return l;
