@@ -719,7 +719,8 @@ body:not(.lay-E) :is(#rtabs,#ropen,#rinfo){display:none}
  body.rail:is(.pinL,.pinR) main:not(#_){padding-left:16px;padding-right:52px}
  body.rail #split{display:none}
  /* aquí un panel fijado no cabe al lado del tablero: se abre encima con su botón y se vuelve a esconder */
- body.rail #odrawer.pinned:not(.open){transform:translateX(calc(100% - 40px))}
+ body.rail #odrawer.pinned:not(.open,:hover){transform:translateX(calc(100% - 40px));pointer-events:none}
+ body.rail #odrawer.pinned :is(#otab,.pin){pointer-events:auto}
  body.rail #drawer.pinned:not(.open){transform:translateX(calc(-100% - 80px))}
  body.rail.pinL.pinR #odrawer.pinned #otab{display:block}
  body.rail main>section:first-child{width:calc(var(--bs) + 28px);max-width:100%;justify-self:center}
