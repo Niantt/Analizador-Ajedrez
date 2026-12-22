@@ -1012,7 +1012,7 @@ body.rail #amigos{left:76px}
 /* torneos: segunda pestaña del panel de Amigos */
 #amigos .amt{display:grid;grid-template-columns:1fr 1fr;gap:6px;margin:10px 0 0}#amigos .amt button[aria-selected=true]{background:var(--acc);color:var(--accfg);border-color:var(--acc)}
 #amigos .amt i{font:700 12px/18px system-ui,sans-serif;display:inline-block;min-width:18px;border-radius:9px;background:var(--acc);color:var(--accfg);margin-left:6px;box-sizing:border-box;padding:0 4px}#amigos .amt [aria-selected=true] i{background:var(--accfg);color:var(--acc)}
-#amigos .to-av{margin:6px 0 0}#amigos .to-av:empty{display:none}
+#amigos .amt i[hidden]{display:none}#amigos .to-av{margin:9px 0 5px}#amigos .to-av:empty{display:none}
 #amigos .to-b{display:flex;flex-wrap:wrap;gap:8px;margin:10px 0}#amigos .to-b button{min-height:40px;flex:1 1 auto}
 #amigos .to-n{white-space:normal;overflow-wrap:anywhere;line-height:1.25}#amigos .to-n small{display:flex;align-items:center;gap:6px;color:var(--mute);font-weight:400;font-size:13px}
 #amigos .to-h{font-size:19px;overflow-wrap:anywhere;margin-bottom:0}#amigos .to-h+.sub{margin-top:2px}
@@ -6171,7 +6171,7 @@ function titulo(){if(tiPend)return;tiPend=true;setTimeout(()=>{tiPend=false;if(d
   try{const s=seccion();if(s!=='Inicio')tiUlt=s;const t='Jaque y Mate: '+s;if(document.title!==t)document.title=t}catch(e){console.error(e)}},0)}
 {const O=new MutationObserver(titulo);for(const id of ['coach','board','moves'])O.observe($(id),{childList:true,subtree:true});
   for(const e of [document.body,$('stats'),$('logros'),$('drawer'),$('odrawer')])O.observe(e,{attributes:true,attributeFilter:['class'],childList:e===document.body}); // la ventana de amigos se agrega y se quita del body
-  document.addEventListener('visibilitychange',titulo);titulo()}
+  document.addEventListener('visibilitychange',titulo);window.tituloYa=titulo;titulo()}
 
 if(!fens.length){fens=[new Chess().fen()];list();draw()}
 prof();
@@ -6973,7 +6973,7 @@ function lista(){
     ${D.enviadas.length?`<h3>Esperando respuesta</h3>${D.enviadas.map(n=>`<div class="ams"><b>${esc(n)}</b><button type="button" data-am="cancelar" data-n="${esc(n)}">Cancelar</button></div>`).join('')}`:''}`}
 const invitado=()=>{const n=ls.getItem('cuentaAmigo');return n&&RXU.test(n)?n:null};
 function armar(){const u=yo(),inv=invitado();
-  if(!u)tab='amigos';W.dataset.tab=tab;const pt=(k,t,h)=>`<button type="button" role="tab" aria-selected="${tab===k}" ${h}>${t}</button>`;
+  if(!u)tab='amigos';W.dataset.tab=tab;if(window.tituloYa)window.tituloYa();const pt=(k,t,h)=>`<button type="button" role="tab" aria-selected="${tab===k}" ${h}>${t}</button>`;
   W.innerHTML=`<div class="sbox"><div class="lgh"><h2 id="amt">Amigos</h2><button type="button" data-am="cierra">Cerrar</button></div>
    ${u?`<div class="amt" role="tablist">${pt('amigos','Amigos','data-am="tab"')}${pt('torneos','Torneos<i hidden></i>','data-to="lista"')}</div>`:''}
    ${tab==='torneos'?`<p class="av to-av" role="status"></p><div class="aml">${pone()}</div>`:u?`${inv&&id(inv)!==id(u)?`<div class="ams amv"><b>${esc(inv)} te invitó a ser amigos</b><button type="button" class="pri" data-am="invsi">Agregar</button><button type="button" data-am="invno">No, gracias</button></div>`:''}
@@ -6987,7 +6987,7 @@ function numT(){const i=W&&W.querySelector('.amt i'),n=window.torneosPend?window
 function abrir(foco,cual){tab=cual||(!foco&&D&&!D.recibidas.length&&window.torneosPend&&window.torneosPend()?'torneos':'amigos');if(!W){antes=document.activeElement;W=document.createElement('div');W.id='amigos';W.tabIndex=-1;W.setAttribute('role','dialog');W.setAttribute('aria-labelledby','amt');document.body.append(W);
     const d=document.getElementById('drawer');if(d&&!d.classList.contains('pinned'))d.classList.remove('open')}
   const rb=document.querySelector('#rail [data-rail="amigos"]'),y=rb?rb.getBoundingClientRect().top:0;
-  W.style.setProperty('--amy',Math.max(8,Math.min(y-6,innerHeight-560))+'px'); // a la altura de su botón, si cabe
+  W.style.setProperty('--amy',Math.max(8,Math.min(y-6,innerHeight-(tab==='torneos'?740:560)))+'px'); // a la altura de su botón, si cabe
   armar();(foco&&W.querySelector('form input')||W).focus({preventScroll:true});if(yo())pide()}
 function cerrar(){if(!W)return;W.remove();W=null;abierto='';if(antes&&antes.isConnected)antes.focus({preventScroll:true})}
 function aviso(t,mal){const p=W&&W.querySelector('.av');if(p){p.textContent=t;p.className='av '+(mal?'mal':'ok')}}
