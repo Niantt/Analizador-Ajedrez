@@ -55,6 +55,18 @@ body.tabimg:not(.b3d) #board .sq{background:transparent}
 .pcg{position:absolute;left:4%;top:4%;width:92%;height:92%;pointer-events:none}
 .co{position:absolute;font-size:11px;font-weight:600;z-index:1}
 .co.f{right:3px;bottom:1px}.co.r{left:3px;top:1px}
+/* coordenadas afuera del tablero (Estilo > Tablero): van en el hueco junto a la barra de evaluación y sobre la fila de abajo, así el tablero no se achica */
+#cout{display:none;position:absolute;inset:0;pointer-events:none;font:600 12px/1 var(--font);color:color-mix(in srgb,var(--ink) 80%,transparent)}
+#cout div{position:absolute;display:flex}#cout i{flex:1;display:flex;align-items:center;justify-content:center;font-style:normal}
+#cout .r{right:100%;top:0;bottom:0;width:16px;padding-right:3px;flex-direction:column}#cout .f{top:100%;left:0;right:0;height:14px;padding-top:3px}
+body:is(.co-out,.co-no) #board .co{display:none}body.co-out #cout{display:block}#board.nocoord~#cout{visibility:hidden}
+body.co-out:not(.b3d){--eb:38px}
+body.co-out:not(.b3d) #bwrap{margin-left:10px}body.co-out:not(.b3d) #bw{margin-bottom:12px}
+body.co-out:not(.b3d) :is(#top,#bot):not(#_){padding-top:3px;padding-bottom:3px}
+@media(max-width:899px){
+ #cout{font-size:10px}#cout .r{width:12px;padding-right:2px}#cout .f{height:13px;padding-top:2px}
+ body.co-out:not(.b3d) #bw{margin-left:-6px;margin-bottom:9px}body.co-out:not(.b3d) #bwrap{margin-left:6px}
+}
 .sq.l .co{color:var(--dk)}.sq.d .co{color:var(--lt)}
 .pl{display:flex;justify-content:space-between;font-weight:600;padding:6px 2px}
 .pl span:last-child{color:var(--mute);font-weight:400}
@@ -231,7 +243,7 @@ progress{width:100%;height:8px;margin-top:6px;display:block}
  #coach .row{overflow-x:auto;scrollbar-width:none}#coach .row button{flex:none}
 }
 @media(min-width:900px){
- main{--bs:clamp(280px,min(calc(100vh - 260px),calc(100vw - 860px)),600px);max-width:1500px;grid-template-columns:calc(var(--bs) + 28px) 12px minmax(0,1fr);column-gap:6px;height:calc(100vh - 80px);padding-top:12px;padding-bottom:12px}
+ main{--bs:clamp(280px,min(calc(100vh - 260px),calc(100vw - 860px)),600px);max-width:1500px;grid-template-columns:calc(var(--bs) + var(--eb,28px)) 12px minmax(0,1fr);column-gap:6px;height:calc(100vh - 80px);padding-top:12px;padding-bottom:12px}
  #split{display:block}
  main>section:first-child{position:static}
  #side{height:100%}
@@ -731,7 +743,7 @@ body:not(.lay-E) :is(#rtabs,#ropen,#rinfo){display:none}
  body.rail #odrawer.pinned :is(#otab,.pin){pointer-events:auto}
  body.rail #drawer.pinned:not(.open){transform:translateX(calc(-100% - 80px))}
  body.rail.pinL.pinR #odrawer.pinned #otab{display:block}
- body.rail main>section:first-child{width:calc(var(--bs) + 28px);max-width:100%;justify-self:center}
+ body.rail main>section:first-child{width:calc(var(--bs) + var(--eb,28px));max-width:100%;justify-self:center}
  body.rail #side:not(#_){height:auto;overflow:visible}
  body.rail #side>#coach:not(#_){flex:none!important;height:max(210px,calc(100vh - var(--bs) - 185px))!important}
  body.rail:not(.engame) #side>#coach:not(#_){height:max(300px,calc(100vh - var(--bs) - 185px))!important}
@@ -873,6 +885,10 @@ body.b3d .sq.d:has(>.pc){background-image:radial-gradient(ellipse 38% 16% at 50%
 body.b3d .pc{rotate:x calc(-1 * var(--b3a));position:absolute;left:3%;bottom:15%;transform-origin:50% 96%;width:94%;height:94%;pointer-events:auto;-webkit-user-drag:none;filter:drop-shadow(0 3px 2px rgba(0,0,0,.3))}
 body.b3d .badge,body.b3d .ebadge{rotate:x calc(-1 * var(--b3a));transform-origin:50% 100%}
 body.b3d .co{opacity:.8}
+/* en 3D van escritas sobre el marco, con la misma inclinación */
+body.b3d #cout{transform:perspective(var(--b3p,1500px)) translateY(-3%) rotateX(36deg) scale(var(--b3s,.84));color:var(--b3n,#f3e2c0);font-size:clamp(9px,calc(var(--b3p,1500px)*.0095),17px);font-weight:700}
+body.b3d #cout .r{width:4.2%;padding:0}body.b3d #cout .f{height:4.2%;padding:0}
+body[data-b3="marmol"]{--b3n:#3d2c05}body[data-b3="hielo"]{--b3n:#17567e}body[data-b3="ojitos"]{--b3n:#5a1030}body.b3d[data-b3="ojitos"] #cout{text-shadow:0 0 2px #fff,0 0 3px #fff,0 0 4px #fff}body[data-b3="galaxia"]{--b3n:#c9f9ff}
 body.b3d #board::before{content:"";position:absolute;inset:-4.2%;border-radius:7px;background:var(--b3f,#5a3a22);transform:translateZ(-2px);box-shadow:0 40px 60px -10px rgba(0,0,0,.5),inset 0 0 0 1px rgba(255,255,255,.12)}
 body.b3d #board::after{content:"";position:absolute;left:-4.2%;right:-4.2%;top:104.2%;height:4.5%;border-radius:0 0 7px 7px;background:var(--b3e,#3a2414);transform-origin:50% 0;transform:rotateX(-90deg)}
 /* temáticas */
@@ -899,12 +915,15 @@ body.pz-oj .ghost{animation:pcjelly .32s ease-in-out infinite alternate}
 #themes .v3w i u{display:block}
 #themes .v3g{display:block}#themes .v3h{margin:8px 2px 4px;font-size:13px;color:var(--mute);font-weight:700;text-transform:uppercase;letter-spacing:.04em}#themes .v3h:first-child{margin-top:0}
 #themes .v3row{display:grid;grid-template-columns:repeat(5,1fr);gap:6px}#themes .v3vista{grid-template-columns:repeat(2,1fr)}#themes .v3pzr{grid-template-columns:repeat(6,1fr)}#themes .v3vista button{flex-direction:row;justify-content:center;gap:10px;font-weight:700}#themes .v3vista .v3w{width:54px;height:38px}#themes .v3vista .v3w i{width:32px;height:32px}
+#themes .v3co{grid-column:1/-1;grid-template-columns:repeat(3,1fr)}#themes .cosw{position:relative;display:grid;place-items:center;width:54px;height:54px;background:var(--bg);color:var(--ink)}#themes .cosw .bsw{width:46px;height:46px}
+#themes .cosw b{position:static;all:unset;position:absolute;font:700 10px/1 var(--font)}#themes .co-in b{color:var(--dk);left:6px;top:6px}#themes .co-in b+b{color:var(--dk);left:auto;top:auto;right:6px;bottom:6px}
+#themes .co-out .bsw{width:36px;height:36px;margin:-10px 0 0 10px}#themes .co-out b{left:5px;top:28px}#themes .co-out b+b{left:20px;top:auto;bottom:2px}
 #themes .v3t{display:flex;height:100%;align-items:center;justify-content:center;font-style:normal;font-weight:800}
 #themes .v3pzw{background:linear-gradient(#3a4a44,#1f2725)}#themes .v3pzw img{display:block;width:100%;height:100%;object-fit:contain}
 #themes .v3cw{display:flex;align-items:center;justify-content:center;gap:5px}#themes .v3cw b{position:static;width:22px;height:22px;border-radius:50%;box-shadow:inset -3px -3px 5px rgba(0,0,0,.3),0 0 0 1px rgba(0,0,0,.35)}
 body.b3css #themes [data-g="v3pz"],body.b3css #themes [data-g="v3col"]{opacity:.5}
 @media(max-width:899px){#themes .v3row,#themes .v3pzr{grid-template-columns:repeat(3,1fr)}#themes .v3vista{grid-template-columns:repeat(2,1fr)}}
-@media(max-width:899px){body.b3d #board,body.b3d #arrows,body.b3d #uarrows{--b3s:.8}}
+@media(max-width:899px){body.b3d #board,body.b3d #arrows,body.b3d #uarrows,body.b3d #cout{--b3s:.8}}
 </style>
 <style id="b3gl-css">
 /* tablero 3D de verdad: el dibujo WebGL va detrás y el tablero normal queda transparente encima (clics, flechas y marcas) */
@@ -1044,7 +1063,7 @@ try{(function(){var ls=localStorage,b=document.body,m=ls.getItem('modo');
 <main>
 <section>
 <div class="pl" id="top"><span>Negras</span><span></span></div>
-<div id="bw"><div id="ebar"><div id="efill"></div><span id="etxt"></span></div><div id="bwrap"><div id="board" aria-label="Tablero"></div><svg id="arrows" viewBox="0 0 8 8"></svg><svg id="uarrows" viewBox="0 0 8 8"></svg></div></div>
+<div id="bw"><div id="ebar"><div id="efill"></div><span id="etxt"></span></div><div id="bwrap"><div id="board" aria-label="Tablero"></div><div id="cout" aria-hidden="true"></div><svg id="arrows" viewBox="0 0 8 8"></svg><svg id="uarrows" viewBox="0 0 8 8"></svg></div></div>
 <div class="pl" id="bot"><span>Blancas</span><span></span></div>
 <div class="nav">
 <button id="first" title="Inicio">⏮</button>
@@ -1155,6 +1174,10 @@ function matBars(fen){const cnt={w:{p:0,n:0,b:0,r:0,q:0},b:{p:0,n:0,b:0,r:0,q:0}
 // posición en la que se está viendo la jugada del rival: hasta que termina, el tablero no adelanta los premovimientos
 // (si ibas a recapturar, tu pieza ya estaba en la casilla de llegada y la del rival nunca se veía moverse)
 var VERIV='';
+// letras y números de afuera: solo cambian al girar el tablero
+let coutK=null;
+function coordsOut(){if(coutK===flipped)return;coutK=flipped;const L=s=>[...s].map(x=>`<i>${x}</i>`).join(''),g=s=>flipped?[...s].reverse().join(''):s;
+  $('cout').innerHTML=`<div class="r">${L(g('87654321'))}</div><div class="f">${L(g('abcdefgh'))}</div>`}
 function draw(){document.body.classList.toggle('enlinea',!!(game&&game.online&&!game.over));
   if(!view&&!game)flippedGame=flipped;
   try{if(LASTBAR)setBar(...LASTBAR);else{$('efill').style.top=flipped?'0':'auto';$('efill').style.bottom=flipped?'auto':'0'}}catch(e){}
@@ -1182,6 +1205,7 @@ function draw(){document.body.classList.toggle('enlinea',!!(game&&game.online&&!
     if(p)h+=`<img class="pc${tip}" draggable="false" alt="${p}" src="${PIECES[(p===p.toUpperCase()?'w':'b')+p.toUpperCase()]}">`;
     h+='</div>';
   }
+  coordsOut();
   $('board').innerHTML=h;if(typeof RAA!=='undefined'&&RAA)raNota('tablero redibujado');if(SLIDES.length)resumeSlides();if(endB&&endB.lose)tipped=endB.key;
   if(bdg&&bKey!==shownBadge&&(bdg.cat==='brill'||bdg.cat==='great'))brillFx(bdg.sq,bdg.cat);
   shownBadge=bKey;shownEnd=endB?endB.key:'';
@@ -3533,11 +3557,15 @@ function set3D(k,quiet){if(!B3D[k])k='no';LSk.set('b3d',k);if(k!=='no')LSk.set('
   document.body.classList.toggle('b3d',k!=='no');document.body.dataset.b3=k;
   size3D();markMenu();if(!quiet&&typeof draw==='function')try{draw()}catch(e){}}
 // la perspectiva depende del tamaño del tablero (en el celular y en la PC se ve igual)
-function size3D(){const b=document.getElementById('board');if(b)b.style.setProperty('--b3p',Math.round(Math.max(600,b.clientWidth*2.4))+'px')}
+function size3D(){const b=document.getElementById('board');if(b)b.parentElement.style.setProperty('--b3p',Math.round(Math.max(600,b.clientWidth*2.4))+'px')}
 try{new ResizeObserver(size3D).observe(document.getElementById('board'))}catch(e){}
 function applyBoard(){const k=LSk.get('tabColor','tema'),b=BOARDS[k],c=SKINS[curSkin].c,r=document.documentElement.style;
   r.setProperty('--lt',b&&b[1]?b[1]:c[7]);r.setProperty('--dk',b&&b[2]?b[2]:c[8]);
   const im=boardImg(k);if(im)r.setProperty('--bimg',`url("${im}")`);document.body.classList.toggle('tabimg',!!im);markMenu()}
+// dónde van las coordenadas: adentro de las casillas, afuera del tablero o en ningún lado
+const COORDS={in:'Adentro',out:'Afuera',no:'Sin coordenadas'};
+function setCoords(k){if(!COORDS[k])k='in';LSk.set('coords',k);applyCoords()}
+function applyCoords(){const k=LSk.get('coords','in');for(const c of ['out','no'])document.body.classList.toggle('co-'+c,k===c);markMenu()}
 function setBoard(k){LSk.set('tabColor',BOARDS[k]?k:'tema');applyBoard()}
 const PIECES0=Object.assign({},PIECES);
 const psrc=svg=>'data:image/svg+xml;charset=utf-8,'+encodeURIComponent(svg);
@@ -3558,7 +3586,7 @@ PSETS.ojitos={n:'Con ojitos',s:mkOjitos(PIECES0)};const OJSURP=mkOjitos(PIECES0,
 function setPieces(k,quiet){if(k!=='cburnett'&&!PSETS[k])k='cburnett';else LSk.set('piezas',k);// si no cargaron, se ven las clásicas pero no se pierde tu elección
   document.body.classList.toggle('pz-oj',k==='ojitos');
   for(const p in PIECES0)PIECES[p]=k==='cburnett'?PIECES0[p]:psrc(PSETS[k].s[p]);markMenu();if(!quiet&&typeof draw==='function')try{draw()}catch(e){}}
-function markMenu(){const v={tema:curSkin,tab:LSk.get('tabColor','tema'),pz:LSk.get('piezas','cburnett'),v3:LSk.get('b3d','no'),v3v:LSk.get('b3d','no')==='no'?'no':'si',v3pz:LSk.get('b3pz','clasicas'),v3col:LSk.get('b3col','tablero')};
+function markMenu(){const v={tema:curSkin,tab:LSk.get('tabColor','tema'),pz:LSk.get('piezas','cburnett'),v3:LSk.get('b3d','no'),v3v:LSk.get('b3d','no')==='no'?'no':'si',v3pz:LSk.get('b3pz','clasicas'),v3col:LSk.get('b3col','tablero'),co:LSk.get('coords','in')};
   document.querySelectorAll('#themes button[data-k]').forEach(b=>b.classList.toggle('on',v[b.dataset.g]===b.dataset.k))}
 // ---------- Temas (aspecto completo de la app) ----------
 // c: colores [fondo, tarjetas, texto, texto suave, líneas, acento, texto sobre acento, casilla clara, casilla oscura, cabecera, texto cabecera, barra/gráfico]
@@ -3704,12 +3732,17 @@ navidad:['vela',`R{--rjf:'Mulish';font-weight:800;color:#a4161a;border:2px solid
     +'\nbody .pl .rlj.rlj.low:not(.on){color:var(--bad);background:var(--card)}body .pl .rlj.rlj.low.on{color:#fff;background:#c62828;border-color:#c62828;text-shadow:none}';document.head.appendChild(st)})();
 const setTheme=setSkin;
 (function(){const st=document.createElement('style');st.id='skinx';
-  st.textContent=Object.entries(SKINS).map(([k,s])=>(s.x||'').replace(/(^|[},])S /g,`$1body[data-skin="${k}"] `)).join('\n');document.head.appendChild(st)})();
+  st.textContent=Object.entries(SKINS).map(([k,s])=>(s.x||'').replace(/(^|[},])S /g,`$1body[data-skin="${k}"] `)).join('\n')
+    // con las coordenadas afuera, los marcos gruesos se afinan a 3px para que las letras no queden encima (el brillo se conserva)
+    +'\n'+Object.entries(SKINS).map(([k,s])=>{const m=/S #board\{[^}]*box-shadow:([^;}]+)/.exec(s.x||'');if(!m)return '';
+      const L=m[1].split(/,(?![^(]*\))/),R=L.map(x=>/^0 0 0 ([\d.]+)px (.+)$/.exec(x)).filter(Boolean),R0=R[R.length-1];if(!R0||+R0[1]<=3)return '';
+      return `body[data-skin="${k}"].co-out:not(.b3d) #board{box-shadow:${[`0 0 0 3px ${R0[2]}`,...L.filter(x=>/^0 0 \d{2}px/.test(x))].join()}}`}).join('\n');document.head.appendChild(st)})();
 let cargaPiezas;
 (function(){const sw=(a,b)=>`<span style="background:${a}"></span><span style="background:${b}"></span><span style="background:${b}"></span><span style="background:${a}"></span>`;
   const T=Object.entries(SKINS).map(([k,s])=>{const c=s.c;return `<button type="button" data-g="tema" data-k="${k}" role="menuitem"><span class="sw" style="background:${c[0]};border-color:${c[4]}"><i style="background:${c[9]}"></i><span class="mb">${sw(c[7],c[8])}</span><b style="background:${c[5]}"></b></span>${s.n}</button>`}).join('');
   const nR=Object.keys(BREAL).length,Br=Object.entries(BREAL).map(([k,b],i)=>`<button type="button" data-g="tab" data-k="${k}" role="menuitem" title="${b[3]}"><span class="sw bsw brw" style="background-position:${i/(nR-1)*100}% 0"></span>${b[0]}</button>`).join('');
   const B=Object.entries(BOARDS).filter(([k])=>!BREAL[k]).map(([k,b])=>`<button type="button" data-g="tab" data-k="${k}" role="menuitem"><span class="sw bsw">${b[1]?sw(b[1],b[2]):'<em>🎨</em>'}</span>${b[0]}</button>`).join('');
+  const Co=Object.entries(COORDS).map(([k,n])=>`<button type="button" data-g="co" data-k="${k}" role="menuitem"><span class="sw cosw co-${k}"><span class="bsw">${sw('var(--lt)','var(--dk)')}</span>${k==='no'?'':'<b>1</b><b>a</b>'}</span>${n}</button>`).join('');
   const pc=(n,a,b)=>`<button type="button" data-g="pz" data-k="${n}" role="menuitem"><span class="sw psw"><img src="${a}" alt=""><img src="${b}" alt=""></span>${n==='cburnett'?'Clásicas':PSETS[n].n}</button>`;
   const mkPz=()=>pc('cburnett',PIECES0.wN,PIECES0.bQ)+Object.keys(PSETS).sort((a,b)=>(a==='ojitos')-(b==='ojitos')).map(k=>pc(k,psrc(PSETS[k].s.wN),psrc(PSETS[k].s.bQ))).join('');
   let pzP=null;const pzListo=()=>Object.keys(PSETS).length>1;
@@ -3721,14 +3754,15 @@ let cargaPiezas;
     `<h4 class="v3h">Piezas 3D</h4><div class="v3row v3pzr">${Object.entries(B3PZ).map(([k,t])=>`<button type="button" data-g="v3pz" data-k="${k}" role="menuitem" title="${t[1]}"><span class="sw v3w v3pzw"><img src="${B3IMG[k]}" alt=""></span>${t[0]}</button>`).join('')}</div>`+
     `<h4 class="v3h">Color de las piezas 3D</h4><div class="v3row">${Object.entries(B3COL).map(([k,t])=>`<button type="button" data-g="v3col" data-k="${k}" role="menuitem"><span class="sw v3w v3cw">${t[1]?`<b style="background:${t[1]}"></b><b style="background:${t[2]}"></b>`:'<em class="v3t" style="font-size:20px">🎨</em>'}</span>${t[0]}</button>`).join('')}</div>`+
     `<p class="thn v3nota">El tablero 3D, el modelo de piezas y su color se eligen por separado. Las piezas 2D se cambian en la pestaña Piezas.</p>`;
-  $('themes').innerHTML=`<div class="thd" role="tablist"><button type="button" data-tab="tema" class="on">Tema de la app</button><button type="button" data-tab="tab">Tablero</button><button type="button" data-tab="pz">Piezas</button><button type="button" data-tab="v3">3D</button></div><div class="tgr" data-p="tema">${T}</div><div class="tgr hid" data-p="tab"><h4 class="v3h">Realistas</h4>${Br}<h4 class="v3h">Colores lisos</h4>${B}</div><div class="tgr hid" data-p="pz"><div class="pzl" style="display:contents">${mkPz()}</div><p class="thn pzcred">Piezas de Lichess y sus autores: cburnett, Merida, sadsnake1, Maurizio Monge, cham y michael1241, Randall Munroe (xkcd), avi, fejfar, ChessboArt (Michał Fudalej), blunder_reign, James Faure y otros. Licencias libres (GPL, MIT, CC BY, CC BY-NC-SA).</p></div><div class="tgr v3g hid" data-p="v3">${V3}</div><p class="thn">El tablero y las piezas se quedan como los elijas aunque cambies de tema.</p>`})();
+  $('themes').innerHTML=`<div class="thd" role="tablist"><button type="button" data-tab="tema" class="on">Tema de la app</button><button type="button" data-tab="tab">Tablero</button><button type="button" data-tab="pz">Piezas</button><button type="button" data-tab="v3">3D</button></div><div class="tgr" data-p="tema">${T}</div><div class="tgr hid" data-p="tab"><h4 class="v3h">Coordenadas</h4><div class="v3row v3co">${Co}</div><h4 class="v3h">Realistas</h4>${Br}<h4 class="v3h">Colores lisos</h4>${B}</div><div class="tgr hid" data-p="pz"><div class="pzl" style="display:contents">${mkPz()}</div><p class="thn pzcred">Piezas de Lichess y sus autores: cburnett, Merida, sadsnake1, Maurizio Monge, cham y michael1241, Randall Munroe (xkcd), avi, fejfar, ChessboArt (Michał Fudalej), blunder_reign, James Faure y otros. Licencias libres (GPL, MIT, CC BY, CC BY-NC-SA).</p></div><div class="tgr v3g hid" data-p="v3">${V3}</div><p class="thn">El tablero y las piezas se quedan como los elijas aunque cambies de tema.</p>`})();
 $('theme').onclick=e=>{cargaPiezas().catch(()=>{});const m=$('themes');m.classList.toggle('hid');if(!m.classList.contains('hid')){if(e.isTrusted){m.dataset.modo='estilo';const a=m.querySelector('[data-tab="aj"].on'),t0=m.querySelector('[data-tab="tema"]');if(a&&t0)t0.click()}const r=$('theme').getBoundingClientRect();m.style.left=Math.max(8,Math.min(r.left,innerWidth-m.offsetWidth-8))+'px';m.style.top=Math.max(8,r.top-m.offsetHeight-8)+'px'}e.stopPropagation()};
 $('themes').onclick=e=>{e.stopPropagation();const t=e.target.closest('button[data-tab]');if(t){$('themes').querySelectorAll('[data-tab]').forEach(x=>x.classList.toggle('on',x===t));$('themes').querySelectorAll('.tgr').forEach(g=>g.classList.toggle('hid',g.dataset.p!==t.dataset.tab));return}
-  const b=e.target.closest('button[data-k]');if(!b)return;const g=b.dataset.g;if(g==='tema')setSkin(b.dataset.k);else if(g==='tab')setBoard(b.dataset.k);else if(g==='v3')set3D(b.dataset.k);else if(g==='v3v')set3D(b.dataset.k==='no'?'no':LSk.get('b3last','madera'));else if(g==='v3pz')set3Dpz(b.dataset.k);else if(g==='v3col')set3Dcol(b.dataset.k);else setPieces(b.dataset.k)};
+  const b=e.target.closest('button[data-k]');if(!b)return;const g=b.dataset.g;if(g==='tema')setSkin(b.dataset.k);else if(g==='tab')setBoard(b.dataset.k);else if(g==='co')setCoords(b.dataset.k);else if(g==='v3')set3D(b.dataset.k);else if(g==='v3v')set3D(b.dataset.k==='no'?'no':LSk.get('b3last','madera'));else if(g==='v3pz')set3Dpz(b.dataset.k);else if(g==='v3col')set3Dcol(b.dataset.k);else setPieces(b.dataset.k)};
 document.addEventListener('click',e=>{if(!e.target.closest('#themes'))$('themes').classList.add('hid')});
 try{setSkin(localStorage.getItem('tema')||'noche')}catch(e){setSkin('noche')}
 setPieces(LSk.get('piezas','cburnett'),true);
 set3D(LSk.get('b3d','no'),true);
+applyCoords();
 // ---------- Gráfico de evaluación ----------
 function drawGraph(){
   const g=$('graph');if(!an||game){g.classList.add('hid');return}
@@ -4251,8 +4285,8 @@ new MutationObserver(attachCur).observe($('coach'),{childList:true});
   const setBs=v=>{bsv=v;mn.style.setProperty('--bs',`min(${v}px,max(260px,calc(100vw - 520px)))`)};
   try{const v=+localStorage.getItem('tablero');if(v)setBs(v)}catch(e){}
   sp.addEventListener('pointerdown',e=>{sp.setPointerCapture(e.pointerId);sp.classList.add('drag');
-    const x0=mn.getBoundingClientRect().left+parseFloat(getComputedStyle(mn).paddingLeft);
-    const mv=ev=>{const v=Math.round(Math.max(260,Math.min(innerHeight-200,ev.clientX-x0-28-3)));setBs(v)};
+    const x0=$('board').getBoundingClientRect().left;
+    const mv=ev=>{const v=Math.round(Math.max(260,Math.min(innerHeight-200,ev.clientX-x0-3)));setBs(v)};
     const up=()=>{sp.classList.remove('drag');sp.removeEventListener('pointermove',mv);sp.removeEventListener('pointerup',up);
       if(bsv)try{localStorage.setItem('tablero',bsv)}catch(e){}};
     sp.addEventListener('pointermove',mv);sp.addEventListener('pointerup',up)});
@@ -6646,7 +6680,7 @@ function kick(){if(!raf&&active)raf=requestAnimationFrame(step)}
 // la cámara copia la transformación CSS del tablero (perspective + translateY(-3%) + rotateX(36°) + scale)
 function layout(){const W=board.clientWidth;if(!W||!R)return;const m=.25,sz=Math.round(W*(1+2*m));
   if(cv.dataset.w!=sz+''){cv.dataset.w=sz;cv.style.left=cv.style.top=(-m*W)+'px';cv.style.width=cv.style.height=sz+'px';R.setPixelRatio(Math.min(2,devicePixelRatio||1));R.setSize(sz,sz,false)}
-  const Pp=parseFloat(board.style.getPropertyValue('--b3p'))||Math.max(600,W*2.4);const s=parseFloat(getComputedStyle(board).getPropertyValue('--b3s'))||.84;
+  const Pp=parseFloat(bwrap.style.getPropertyValue('--b3p'))||Math.max(600,W*2.4);const s=parseFloat(getComputedStyle(board).getPropertyValue('--b3s'))||.84;
   cam.fov=2*Math.atan(sz/2/Pp)/RAD;cam.aspect=1;cam.near=Pp*.3;cam.far=Pp*3;cam.position.set(0,0,Pp);cam.lookAt(0,0,0);cam.updateProjectionMatrix();
   G.scale.setScalar(s*W/8);G.position.set(0,.03*board.clientHeight,0);G.rotation.set(-ANG,0,0)}
 function init(){THREE=window.THREE;if(THREE.ColorManagement)THREE.ColorManagement.legacyMode=false;cv=document.createElement('canvas');cv.id='b3gl';bwrap.insertBefore(cv,board);
