@@ -1916,7 +1916,7 @@ function accionesPartidas({ Falla: Falla2, json: json2, cuerpo: cuerpo2, sesion:
     },
     // Estado de una partida. Con "rev" espera a que haya algo más nuevo
     async "partida-ver"({ db, request }) {
-      const s = await sesion2(db, request), { id, rev } = await cuerpo2(request);
+      const s = await sesion2(db, request), { id, rev, visto } = await cuerpo2(request);
       await marcarVisto2(db, s.cuenta);
       let p = await vigente(db, await leer(db, id, s.cuenta), s.cuenta);
       for (let i = 0; i < VUELTAS_VER && p.activa && p.rev === rev; i++) {
@@ -1926,7 +1926,7 @@ function accionesPartidas({ Falla: Falla2, json: json2, cuerpo: cuerpo2, sesion:
         if (r.rev !== p.rev || Date.now() >= bandera(p)) p = await vigente(db, await leer(db, id, s.cuenta), s.cuenta);
       }
       const mio = p.blancas === s.cuenta ? "visto_b" : "visto_n";
-      if (!p.activa && !p[mio]) await db.prepare(`UPDATE partidas SET ${mio} = 1 WHERE id = ?`).bind(id).run();
+      if (visto && !p.activa && !p[mio]) await db.prepare(`UPDATE partidas SET ${mio} = 1 WHERE id = ?`).bind(id).run();
       const v = await db.prepare("SELECT visto FROM presencia WHERE cuenta = ?").bind(p.blancas === s.cuenta ? p.negras : p.blancas).first();
       return json2({ ...vista(p, s.cuenta), rivalHace: v ? Date.now() - v.visto : null });
     },
@@ -2361,10 +2361,10 @@ var init_functionsRoutes_0_3267185325075914 = __esm({
   }
 });
 
-// ../.wrangler/tmp/bundle-SCydRD/middleware-loader.entry.ts
+// ../.wrangler/tmp/bundle-OS80TN/middleware-loader.entry.ts
 init_functionsRoutes_0_3267185325075914();
 
-// ../.wrangler/tmp/bundle-SCydRD/middleware-insertion-facade.js
+// ../.wrangler/tmp/bundle-OS80TN/middleware-insertion-facade.js
 init_functionsRoutes_0_3267185325075914();
 
 // ../../../../tmp/wr/node_modules/wrangler/templates/pages-template-worker.ts
@@ -2882,7 +2882,7 @@ var jsonError = /* @__PURE__ */ __name(async (request, env, _ctx, middlewareCtx)
 }, "jsonError");
 var middleware_miniflare3_json_error_default = jsonError;
 
-// ../.wrangler/tmp/bundle-SCydRD/middleware-insertion-facade.js
+// ../.wrangler/tmp/bundle-OS80TN/middleware-insertion-facade.js
 var __INTERNAL_WRANGLER_MIDDLEWARE__ = [
   middleware_ensure_req_body_drained_default,
   middleware_miniflare3_json_error_default
@@ -2915,7 +2915,7 @@ function __facade_invoke__(request, env, ctx, dispatch, finalMiddleware) {
 }
 __name(__facade_invoke__, "__facade_invoke__");
 
-// ../.wrangler/tmp/bundle-SCydRD/middleware-loader.entry.ts
+// ../.wrangler/tmp/bundle-OS80TN/middleware-loader.entry.ts
 var __Facade_ScheduledController__ = class ___Facade_ScheduledController__ {
   constructor(scheduledTime, cron, noRetry) {
     this.scheduledTime = scheduledTime;

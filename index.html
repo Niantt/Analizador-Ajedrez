@@ -749,7 +749,7 @@ body.enlinea #odrawer,body.enlinea #otab{display:none!important}body.enlinea #eb
 /* ventana de partida nueva */
 .gsu{display:flex;flex-direction:column;gap:9px}
 .gsu-t{font:700 19px/1.2 var(--hfont);color:var(--ink)}
-.gsu-s{margin-top:-5px;font-size:13px;color:var(--mute)}
+.gsu-h{display:flex;justify-content:space-between;align-items:center;gap:10px}.gsu-h button{flex:none}.gsu-s{margin-top:-5px;font-size:13px;color:var(--mute)}
 .gfg{display:grid;grid-template-columns:auto 1fr;gap:8px 14px;align-items:center}
 .gfg>.gl{font-size:12px;font-weight:700;color:var(--mute);text-transform:uppercase;letter-spacing:.04em;white-space:nowrap}
 .gfg>.gl.gx,.gfg>.gtw.gx{display:none}.gsu.more .gfg>.gx{display:flex}.gsu.more .gfg>.gl.gx{display:block}
@@ -2451,7 +2451,7 @@ function showPlaySetup(){
   const fen=hereFen(),here=fen!==new Chess().fen(),col=LS.get('gcol','w'),cur=LS.get('coach','peon');
   game=null;gs=null;prac=null;trySt=null;view={fen:new Chess().fen(),hl:null,marks:{},arrows:'',preview:true};flipped=col==='b';draw();
   const vk=velKey(),sty=LS.get('gstyle',''),fav=LS.get('gfav',''),vr=LS.get('gvar','');
-  gameSay(`<span class="gsu${sty||fav||vr?' more':''}"><b class="gsu-t">Partida nueva con el entrenador</b><span class="gsu-s">Después de cada jugada te digo si está bien o mal y por qué.</span>${nivelSetup()}
+  gameSay(`<span class="gsu${sty||fav||vr?' more':''}"><span class="gsu-h"><b class="gsu-t">Partida nueva con el entrenador</b>${window.abrirAmigos?'<button type="button" class="small" data-c="gamigo">Contra un amigo</button>':''}</span><span class="gsu-s">Después de cada jugada te digo si está bien o mal y por qué.</span>${nivelSetup()}
     <span class="gfg"><span class="gl">Rival</span><span class="gtw"><select id="glevel" aria-label="Nivel del rival">${ELOS.map(e=>`<option value="${e}"${e===lv?' selected':''}>${e>=3200?'Máximo (Stockfish)':'Elo '+e+' · '+eloName(e)}</option>`).join('')}</select></span>
     <span class="gl">Juegas con</span><span class="seg colpick"><input type="hidden" id="gcolor" value="${col}">${[['w','Blancas',`<img src="${PIECES.wK}" alt="">`],['r','Al azar','<span class="cq">?</span>'],['b','Negras',`<img src="${PIECES.bK}" alt="">`]].map(([v,n,ic])=>`<button type="button" class="cpb cp-${v}${col===v?' on':''}" data-col="${v}" title="${n}" aria-pressed="${col===v}">${ic}${n}</button>`).join('')}</span>
     <span class="gl">Tiempo</span>${tcSetup()}
@@ -2460,7 +2460,7 @@ function showPlaySetup(){
     <span class="gl gx">Estilo</span><span class="gtw gx">${optSel('gstyle',STY,sty).replace('<select','<select aria-label="Estilo del rival"')}</span>
     <span class="gl gx">Apertura</span><span class="gtw gx">${optSel('gfav',FAVS,fav).replace('<select','<select aria-label="Apertura favorita del rival"')}</span>
     <span class="gl gx">Modalidad</span><span class="gtw gx">${optSel('gvar',VARS,vr).replace('<select','<select aria-label="Modalidad"')}</span></span></span>`,
-    `<div class="gch">${liveSaved()?`<button class="pri big" data-c="gresume" title="Sigue la partida que dejaste a medias">${GI.play} Seguir mi partida (${esc(game0Txt(liveSaved().o))}, jugada ${Math.ceil(liveSaved().sans.length/2)})</button>`:''}<button class="pri big" data-c="gnew">${GI.play} Empezar partida</button>${window.abrirAmigos?'<button class="big" data-c="gamigo">Jugar contra un amigo</button>':''}${here?'<button data-c="ghere" title="Seguir jugando desde la posición que tenías en el tablero">Desde la posición anterior</button>':''}<span class="sp"></span><button type="button" class="gh gmore">${sty||fav||vr?'Menos opciones':'Más opciones'}</button>${botHistBtn()}<button class="gh" data-c="pback">Cancelar</button></div>`);
+    `<div class="gch">${liveSaved()?`<button class="pri big" data-c="gresume" title="Sigue la partida que dejaste a medias">${GI.play} Seguir mi partida (${esc(game0Txt(liveSaved().o))}, jugada ${Math.ceil(liveSaved().sans.length/2)})</button>`:''}<button class="pri big" data-c="gnew">${GI.play} Empezar partida</button>${here?'<button data-c="ghere" title="Seguir jugando desde la posición que tenías en el tablero">Desde la posición anterior</button>':''}<span class="sp"></span><button type="button" class="gh gmore">${sty||fav||vr?'Menos opciones':'Más opciones'}</button>${botHistBtn()}<button class="gh" data-c="pback">Cancelar</button></div>`);
   {const su=$('coach').querySelector('.gsu'),mb=$('coach').querySelector('.gmore');if(mb)mb.onclick=e=>{e.stopPropagation();const m=su.classList.toggle('more');mb.textContent=m?'Menos opciones':'Más opciones';if(m){const sy=su.closest('.say');if(sy)sy.scrollTo({top:sy.scrollHeight,behavior:'smooth'})}}}
   $('coach').querySelectorAll('#gvseg button').forEach(bt=>bt.onclick=e=>{e.stopPropagation();$('gvel').value=bt.dataset.v;LS.set('gvel',bt.dataset.v);
     $('coach').querySelectorAll('#gvseg button').forEach(x=>{x.classList.toggle('on',x===bt);x.setAttribute('aria-pressed',x===bt)})});
@@ -5770,7 +5770,9 @@ setInterval(async()=>{try{
 // El servidor (functions/api/_partidas.js) es el árbitro: valida las jugadas y lleva los relojes. Aquí la partida es un "game" normal
 // con game.online = {id, rival, rev, us: jugadas uci, S: último estado, pend: jugada que se está mandando}. No hay ayudas del
 // entrenador mientras se juega; al terminar se analiza como cualquier otra. En window: retarAmigo(nombre), partidaCon(nombre).
-var AVI={recibidos:[],enviados:[],partidas:[]},AVF='',AVON=false,AVERR=0,AVNO=new Set(),AVESP=new Set(),AVSON=new Set(),OCULTA=0;
+var AVI={recibidos:[],enviados:[],partidas:[]},AVF='',AVON=false,AVERR=0,AVNO=new Set(),AVESP=new Set(),AVSON=new Set(),OCULTA=0,AVISTA=new Set(),AVGEN=0,AVDESP=()=>{};
+// algo cambió aquí: la petición abierta ya es vieja y se pide otra al momento
+const avCambia=()=>{AVGEN++;AVF='';AVDESP()};
 const onEspera=ms=>new Promise(r=>setTimeout(r,ms)),onYo=()=>window.cuentaUsuario?window.cuentaUsuario():null;
 const onVivo=()=>!!(game&&game.online&&!game.over),onMsg=e=>window.cuentaMsg?window.cuentaMsg(e):'Algo falló. Prueba otra vez.';
 const onTc=o=>o.base?tcTxt({b:o.base,i:o.inc}):'Sin tiempo',igualN=(a,b)=>String(a).toLowerCase()===String(b).toLowerCase();
@@ -5779,7 +5781,8 @@ const onErr=e=>toast(esc(ONMSG[e&&e.message]||onMsg(e)));
 // --- avisos: una petición abierta mientras la app se ve (también marca "en línea")
 async function avBucle(){if(AVON||!onYo())return;AVON=true;
   try{while(onYo()&&!onVivo()&&(!document.hidden||AVESP.size&&Date.now()-OCULTA<600000)){
-    try{const o=await cuentaApi('partida-avisos',{firma:AVF});AVERR=0;if(onVivo())break;if(o.firma!==AVF){AVF=o.firma;avAplica(o)}}
+    try{const v=AVGEN,o=await Promise.race([cuentaApi('partida-avisos',{firma:AVF}),new Promise(k=>{AVDESP=k})]);AVERR=0;if(onVivo())break;if(v!==AVGEN)continue; // salió antes de mi último cambio: ya es vieja
+      if(o.firma!==AVF){AVF=o.firma;avAplica(o)}}
     catch(e){if(e.message==='sin-sesion')break;AVERR++;await onEspera(Math.min(300,5*2**AVERR)*1000)}}}
   finally{AVON=false}}
 setInterval(avBucle,3000);
@@ -5791,7 +5794,7 @@ function avAplica(o){const antes=AVI;AVI=o;
     const p=o.partidas.find(x=>x.activa&&x.rival===r.nombre);if(p){if(document.hidden)onTitulo(r.nombre+' aceptó');onAbrir(p.id);return}
     toast(`<b>${esc(r.nombre)}</b> no puede jugar ahora.`)}
   // una partida cancelada antes de empezar no necesita aviso
-  for(const p of o.partidas)if(!p.activa&&p.n<2)cuentaApi('partida-ver',{id:p.id}).catch(()=>{});
+  for(const p of o.partidas)if(!p.activa&&p.n<2)cuentaApi('partida-ver',{id:p.id,visto:true}).catch(()=>{});
   avPinta();document.dispatchEvent(new Event('partidas-cambio'))}
 function avPinta(){let c=$('avisos');const L=[];
   if(onYo()&&!onVivo()){
@@ -5799,7 +5802,7 @@ function avPinta(){let c=$('avisos');const L=[];
       L.push(`<div class="av-c nue" role="alert"><span><b>${esc(r.nombre)}</b> te invita a jugar<small>${onTc(r)} · ${mio}</small></span><span class="av-b"><button type="button" class="pri" data-on="si" data-n="${esc(r.nombre)}">Jugar</button><button type="button" data-on="no" data-n="${esc(r.nombre)}">Ahora no</button></span></div>`)}
     for(const r of AVI.enviados){if(!AVESP.has(r.nombre))continue;
       L.push(`<div class="av-c"><span><i class="av-g"></i>Esperando a <b>${esc(r.nombre)}</b><small>${onTc(r)}. Si no tiene la app abierta, la verá al entrar.</small></span><span class="av-b"><button type="button" data-on="cancela" data-n="${esc(r.nombre)}">Cancelar</button></span></div>`)}
-    for(const p of AVI.partidas){const k=p.id+p.n+p.activa;if(AVNO.has(k)||!p.activa&&p.n<2||p.activa&&!p.teToca&&!p.base&&p.n>=2)continue;
+    for(const p of AVI.partidas){const k=p.id+p.n+p.activa;if(AVNO.has(k)||!p.activa&&(p.n<2||AVISTA.has(p.id))||p.activa&&!p.teToca&&!p.base&&p.n>=2)continue;
       L.push(`<div class="av-c"><span>${p.activa?`Tu partida con <b>${esc(p.rival)}</b><small>${p.teToca?'Te toca jugar':'Le toca a '+esc(p.rival)} · ${onTc(p)}</small>`:`Terminó tu partida con <b>${esc(p.rival)}</b><small>Mira cómo acabó y analízala</small>`}</span><span class="av-b"><button type="button" class="pri" data-on="abre" data-id="${p.id}">${p.activa?'Seguir':'Ver'}</button><button type="button" class="av-x" data-on="x" data-k="${esc(k)}" aria-label="Cerrar aviso">✕</button></span></div>`)}}
   if(!L.length){if(c)c.remove();return}
   if(!c){c=document.createElement('div');c.id='avisos';document.body.append(c)}
@@ -5813,13 +5816,13 @@ document.addEventListener('click',async e=>{const b=e.target.closest&&e.target.c
     else if(k==='no'){await cuentaApi('reto-responder',{usuario:n});retoFuera('recibidos',n)}
     else if(k==='cancela'){AVESP.delete(n);await cuentaApi('reto-cancelar',{usuario:n});retoFuera('enviados',n);retoCierra()}}
   catch(x){if(x.message==='sin-reto')retoFuera('recibidos',n);onErr(x)}b.disabled=false},true);
-function retoFuera(l,n){AVI={...AVI,[l]:AVI[l].filter(x=>x.nombre!==n)};AVF='';avPinta();document.dispatchEvent(new Event('partidas-cambio'))}
+function retoFuera(l,n){AVI={...AVI,[l]:AVI[l].filter(x=>x.nombre!==n)};avCambia();avPinta();document.dispatchEvent(new Event('partidas-cambio'))}
 // --- invitar
 const ONTC=[[0,0],[1,0],[3,2],[5,0],[10,0],[15,10],[20,0],[30,0],[60,0]];
 function retoCierra(){const m=$('retom');if(m){const a=m._antes;m.remove();if(a&&a.isConnected)a.focus()}}
 async function retoManda(n,base,inc,color){const r=await cuentaApi('reto-crear',{usuario:n,base,inc,color});retoCierra();
   if(r.partida){await onAbrir(r.partida);return}
-  AVESP.add(r.nombre);AVI={...AVI,enviados:[...AVI.enviados.filter(x=>x.nombre!==r.nombre),{nombre:r.nombre,color,base,inc,fecha:Date.now()}]};AVF='';avPinta();avBucle()}
+  AVESP.add(r.nombre);AVI={...AVI,enviados:[...AVI.enviados.filter(x=>x.nombre!==r.nombre),{nombre:r.nombre,color,base,inc,fecha:Date.now()}]};avCambia();avPinta();avBucle()}
 function retarAmigo(nombre){const p=partidaCon(nombre);if(p){onAbrir(p.id);return}
   const rec=AVI.recibidos.find(x=>igualN(x.nombre,nombre)),env=AVI.enviados.find(x=>igualN(x.nombre,nombre));
   let T=String(LS.get('amTiempo','10+0')),C=LS.get('amColor','r');if(!ONTC.some(x=>x.join('+')===T))T='10+0';
@@ -5843,7 +5846,7 @@ window.retarAmigo=retarAmigo;window.partidaCon=partidaCon;
 // --- la partida
 let onAbriendo='';
 async function onAbrir(id){if(onAbriendo===id)return;onAbriendo=id;
-  try{const S=await cuentaApi('partida-ver',{id});if(!S.activa&&S.motivo==='cancelada'){AVF='';toast('Esa partida se canceló.');return}onEmpieza(S)}catch(e){onErr(e)}finally{onAbriendo=''}}
+  try{const S=await cuentaApi('partida-ver',{id});if(!S.activa&&S.motivo==='cancelada'){onFuera(id);avPinta();toast('Esa partida se canceló.');return}onEmpieza(S)}catch(e){onErr(e)}finally{onAbriendo=''}}
 function onEmpieza(S){if(game&&!game.over&&!game.lesson)saveLive();clearTimeout(reviewT);retoCierra();
   if(window.uxHideHome)window.uxHideHome();if(window.uxExit)window.uxExit();for(const i of ['stats','logros','themes']){const e=$(i);if(e)e.classList.add('hid')}
   for(const d of ['drawer','odrawer']){const e=$(d);if(e&&!e.classList.contains('pinned'))e.classList.remove('open')}{const n=$('livenote');if(n)n.remove()}
@@ -5909,7 +5912,9 @@ async function onBucle(G){const O=G.online;let mal=0;
   AVF='';avBucle()}
 const onPor=(S,r)=>r==='draw'?({ahogado:'Tablas por ahogado',material:'Tablas: no quedan piezas para dar mate',repeticion:'Tablas por repetición','50':'Tablas por 50 jugadas sin avances',acuerdo:'Tablas de común acuerdo','tiempo-tablas':'Tablas por tiempo'}[S.motivo]||'Tablas')
   :r==='win'?({mate:'Ganaste por jaque mate',tiempo:'Ganaste por tiempo',rendicion:'Ganaste: se rindió'}[S.motivo]||'Ganaste'):({mate:'Te dieron jaque mate',tiempo:'Perdiste por tiempo',rendicion:'Te rendiste'}[S.motivo]||'Perdiste');
-function onFin(G,S){const O=G.online;G.over=true;PRE=null;PREQ=[];lvDrop();if(G.pk!=null){view=G.liveV||view;G.pk=null;G.liveV=G.liveT=null}
+const onFuera=id=>{AVI={...AVI,partidas:AVI.partidas.filter(x=>x.id!==id)};avCambia()};
+function onFin(G,S){const O=G.online;G.over=true;onFuera(O.id);AVISTA.add(O.id);cuentaApi('partida-ver',{id:O.id,visto:true}).catch(()=>{}); // así el servidor sabe que ya la vi
+ PRE=null;PREQ=[];lvDrop();if(G.pk!=null){view=G.liveV||view;G.pk=null;G.liveV=G.liveT=null}
   trySt=null;view.trying=false;view.arrows='';AVF='';
   if(S.motivo==='cancelada'){draw();gameSay(`La partida con <b>${esc(O.rival)}</b> se canceló antes de empezar. No cuenta para nadie.`,`<div class="gch"><button class="pri big" data-c="gagain">${GI.again} Invitar otra vez</button><span class="sp"></span><button class="gh" data-c="pback">${GI.exit} Salir</button></div>`);document.dispatchEvent(new Event('partidas-cambio'));return}
   const r=S.res==='1/2-1/2'?'draw':(S.res==='1-0')===(G.color==='w')?'win':'lose',pierde=r==='win'?(G.color==='w'?'b':'w'):G.color;

@@ -170,7 +170,7 @@ export function accionesPartidas({ Falla, json, cuerpo, sesion, limite, leerUsua
 
     // Estado de una partida. Con "rev" espera a que haya algo más nuevo
     async 'partida-ver'({ db, request }) {
-      const s = await sesion(db, request), { id, rev } = await cuerpo(request);
+      const s = await sesion(db, request), { id, rev, visto } = await cuerpo(request);
       await marcarVisto(db, s.cuenta);
       let p = await vigente(db, await leer(db, id, s.cuenta), s.cuenta);
       for (let i = 0; i < VUELTAS_VER && p.activa && p.rev === rev; i++) {
@@ -180,7 +180,8 @@ export function accionesPartidas({ Falla, json, cuerpo, sesion, limite, leerUsua
         if (r.rev !== p.rev || Date.now() >= bandera(p)) p = await vigente(db, await leer(db, id, s.cuenta), s.cuenta);
       }
       const mio = p.blancas === s.cuenta ? 'visto_b' : 'visto_n';
-      if (!p.activa && !p[mio]) await db.prepare(`UPDATE partidas SET ${mio} = 1 WHERE id = ?`).bind(id).run();
+      // el navegador avisa cuando de verdad mostró el final (si ya se había salido, le llega como aviso)
+      if (visto && !p.activa && !p[mio]) await db.prepare(`UPDATE partidas SET ${mio} = 1 WHERE id = ?`).bind(id).run();
       const v = await db.prepare('SELECT visto FROM presencia WHERE cuenta = ?').bind(p.blancas === s.cuenta ? p.negras : p.blancas).first();
       return json({ ...vista(p, s.cuenta), rivalHace: v ? Date.now() - v.visto : null });
     },
