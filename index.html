@@ -6088,7 +6088,7 @@ function onGlobo(quien,abajo,t){const q=$(abajo?'bot':'top').querySelector('span
   g=document.createElement('div');g.id='globo';g.setAttribute('role','status');g.innerHTML=`<span class="gq">${esc(quien)}: </span>${esc(t)}`;document.body.append(g);
   const c=document.createRange();c.selectNodeContents(q);const x=Math.min(c.getBoundingClientRect().right+12,P.right-g.offsetWidth-4);g.style.left=x+scrollX+'px';g.style.top=P.top+scrollY+(P.height-g.offsetHeight)/2+'px';onDiT=setTimeout(()=>g.remove(),5000)}
 function onDicho(G,S){const O=G.online,d=S.dicho,antes=O.dicho;O.dicho=d?d.id:0;if(!d||d.id===antes||antes===undefined&&d.hace>15000||!ONDI[d.que])return;
-  try{play('premove')}catch(e){}if(game===G&&!document.body.classList.contains('home-on'))onGlobo(O.rival,false,ONDI[d.que]);else toast(`<b>${esc(O.rival)}</b>: ${ONDI[d.que]}`)}
+  if(game===G&&!document.body.classList.contains('home-on')){play('premove');onGlobo(O.rival,false,ONDI[d.que])}else toast(`<b>${esc(O.rival)}</b>: ${ONDI[d.que]}`)}
 async function onDice(G,k){const O=G.online;O.charla=false;if(!ONDI[k]||Date.now()-(O.dije||0)<1600){if(!G.over)onDi(G);return}O.dije=Date.now();
   onGlobo('Tú',true,ONDI[k]);if(G.over){O.dijoFin=1;const b=$('coach').querySelector('[data-c="on-di"]');if(b)b.remove()}else onDi(G);
   try{await cuentaApi('partida-decir',{id:O.id,que:k})}catch(e){toast('No se pudo mandar el mensaje.')}}
