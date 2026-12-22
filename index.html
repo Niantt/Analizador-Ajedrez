@@ -5686,6 +5686,52 @@ setInterval(async()=>{try{
   if(pxH){const s2=$('coach').querySelector('.say');if(s2&&!s2.querySelector('.pxst'))s2.insertAdjacentHTML('beforeend',`<p class="line pxst">${pxH}</p>`)}
 }catch(e){}},700);
 
+// ---------- título de la pestaña: "Jaque y Mate: lo que estás haciendo" ----------
+// una sección nueva solo necesita una línea en seccion()
+const TIADJ={Exchange:'del Cambio',Advance:'del Avance',Classical:'Clásica',Modern:'Moderna',Dragon:'del Dragón',Closed:'Cerrada',Open:'Abierta',Main:'Principal'};
+// "Queen's Pawn Game: Colle System" -> "Sistema Colle"; "Sicilian Defense: Najdorf Variation" -> "Defensa Siciliana, Variante Najdorf"
+function tiAp(n){const [f,...r]=String(n).split(':'),fam=esName(f.trim()),v=r.join(':').split(',')[0].trim();if(!v)return fam;
+  const m=v.match(/^([^\s']+) (System|Attack|Gambit|Variation|Defense)$/);
+  const t=FAM[v]||(m?{System:'Sistema',Attack:'Ataque',Gambit:'Gambito',Variation:'Variante',Defense:'Defensa'}[m[2]]+' '+(m[2]==='Variation'&&TIADJ[m[1]]||m[1]):v);
+  return /^(Queen's Pawn Game|King's Pawn Game|Indian Defense)$/.test(f.trim())?t:fam+', '+t}
+let tiUlt='';
+function seccion(){const B=document.body,co=$('coach'),en=q=>co.querySelector(q),ab=id=>{const d=$(id);return d.classList.contains('open')&&!d.classList.contains('pinned')};
+  if(!$('logros').classList.contains('hid'))return 'Mis logros';
+  if(!$('stats').classList.contains('hid'))return 'Mis estadísticas';
+  if(B.classList.contains('home-on'))return 'Inicio';
+  const t=trySt;
+  if(prac)return `${tiAp(prac.name)} (${prac.learn?'aprendiendo':'a prueba'})`;
+  if(game){if(game.lesson)return 'Final: '+game.lesson.name;if(game.retry)return 'Rejugando mi error';
+    return (game.over?'Partida contra la IA':'Jugando contra la IA')+(game.elo?game.elo>=3200?' (máximo)':` (Elo ${game.elo})`:'')}
+  if(en('#glevel'))return 'Nueva partida contra la IA';
+  if(en('[data-bh],[data-c="bhnew"]'))return 'Mis partidas contra la IA';
+  if(en('[data-c="edp"]'))return 'Editor de posición';
+  if(gs)return 'Adivina la jugada ('+gs.G[0]+')';
+  if(en('[data-c="mgame"]'))return 'Partidas de maestros';
+  if(en('[data-c="lesson"]'))return 'Finales';
+  if(en('[data-c="zgrp"]'))return 'Mis errores por tema';
+  if(en('[data-c="tlp"]'))return 'Puzzles por tema';
+  if(en('[data-c="tplay"]'))return 'Entrenamiento';
+  if(en('[data-c="duelgo"]'))return 'Duelo de puzzles';
+  if(en('[data-c="tlgo"]'))return 'Lecciones de táctica';
+  if(en('[data-c="pdgo"],[data-c="pdshare"]'))return 'Puzzle del día';
+  if(en('[data-c="pthgo"]'))return 'Camino de puzzles';
+  if(t&&t.lp){const m=t.lp.mode;return {rush:'Puzzle Rush',dia:'Puzzle del día',path:'Camino de puzzles',duel:'Duelo de puzzles',tles:'Lección de táctica'}[m]||
+    'Puzzles'+(LPG&&GRUPOS[LPG]?' de '+GRUPOS[LPG].n.toLowerCase():LPT[lpTema]?' de '+LPT[lpTema][0].toLowerCase():'')}
+  if(t&&t.puzzle)return 'Repasando mis errores';
+  if(t&&t.thr)return '¿Qué amenaza?';
+  if(t&&t.vis)return vis&&vis.mode==='blind'?'A ciegas':'Encuentra la casilla';
+  if(hist.length&&!(view&&en('.say.pz')&&!t)){const w=meta.White,b=meta.Black;return 'Analizando'+(w&&b&&w!=='?'&&b!=='?'?` ${w} vs ${b}`:' una partida')}
+  if(t&&t.explore)return 'Explorando jugadas';
+  if(en('.say.pz')&&tiUlt)return tiUlt; // entre un puzzle y el siguiente se queda el de antes
+  if(ab('odrawer'))return 'Aperturas';
+  if(ab('drawer'))return 'Mis partidas';
+  return 'Tablero'}
+let tiPend=false;
+function titulo(){if(tiPend)return;tiPend=true;setTimeout(()=>{tiPend=false;try{const s=seccion();if(s!=='Inicio')tiUlt=s;const t='Jaque y Mate: '+s;if(document.title!==t)document.title=t}catch(e){console.error(e)}},0)}
+{const O=new MutationObserver(titulo);for(const id of ['coach','board','moves'])O.observe($(id),{childList:true,subtree:true});
+  for(const e of [document.body,$('stats'),$('logros'),$('drawer'),$('odrawer')])O.observe(e,{attributes:true,attributeFilter:['class']});titulo()}
+
 if(!fens.length){fens=[new Chess().fen()];list();draw()}
 prof();
 mine();
@@ -5701,6 +5747,7 @@ try{if(navigator.storage&&navigator.storage.persist)navigator.storage.persisted(
 // nunca en el APK ni en el PC; sin internet simplemente no carga y la app sigue igual
 const GOATCOUNTER='analizador-niantt';
 if(GOATCOUNTER&&/\.(github\.io|pages\.dev)$/.test(location.hostname)&&navigator.onLine!==false)try{
+  window.goatcounter={title:'Jaque y Mate'}; // el título de la pestaña lleva nombres de jugadores: que no salga de aquí
   const s=document.createElement('script');s.async=true;s.src='https://gc.zgo.at/count.js';
   s.dataset.goatcounter=`https://${GOATCOUNTER}.goatcounter.com/count`;s.onerror=()=>s.remove();document.head.append(s)}catch(e){}
 </script>
