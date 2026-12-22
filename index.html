@@ -2126,8 +2126,59 @@ function detectOpening(S){const H=(S||OSRC()).h;
   return {named,namedPly,dev,path,node:t};
 }
 function mainLine(fen,t,max){const out=[];let f=fen;for(let k=0;k<max;k++){const ks=kids(t);if(!ks.length)break;const [u,c]=ks[0];const [san,nf]=sanOf(f,u);out.push({u,san,fen:f,name:c.name});t=c;f=nf}return out}
-// línea recomendada: la de la partida hasta el nombre de la apertura, y luego la más jugada (14 jugadas)
-function openingLine(d){let t=OT,f=new Chess().fen();const steps=[];
+// líneas típicas de las aperturas del catálogo, elegidas a mano y revisadas con Stockfish. Sin esto la línea seguiría por la
+// rama con más variantes con nombre, que muchas veces es una rareza (la Italiana acababa en el Gambito Evans)
+const LTIP={"Italian Game":"e4 e5 Nf3 Nc6 Bc4 Bc5 c3 Nf6 d3 d6 O-O O-O Re1 a6 Bb3",
+  "Ruy Lopez":"e4 e5 Nf3 Nc6 Bb5 a6 Ba4 Nf6 O-O Be7 Re1 b5 Bb3 d6 c3",
+  "Scotch Game":"e4 e5 Nf3 Nc6 d4 exd4 Nxd4 Bc5 Be3 Qf6 c3 Nge7 Bc4 Ne5 Be2",
+  "Vienna Game":"e4 e5 Nc3 Nf6 f4 d5 fxe5 Nxe4 Nf3 Be7 d4 O-O Bd3",
+  "Queen's Pawn Game: London System":"d4 d5 Nf3 Nf6 Bf4 e6 e3 c5 c3 Nc6 Nbd2 Bd6 Bg3 O-O Bd3",
+  "Queen's Gambit":"d4 d5 c4 e6 Nc3 Nf6 Bg5 Be7 e3 O-O Nf3 Nbd7 Rc1 c6 Bd3",
+  "King's Gambit":"e4 e5 f4 exf4 Nf3 d5 exd5 Nf6 Bc4 Nxd5 O-O Be7 Bxd5 Qxd5 Nc3",
+  "Italian Game: Evans Gambit":"e4 e5 Nf3 Nc6 Bc4 Bc5 b4 Bxb4 c3 Ba5 d4 exd4 O-O Nge7 cxd4 d5 exd5",
+  "Danish Gambit":"e4 e5 d4 exd4 c3 dxc3 Bc4 cxb2 Bxb2 d5 Bxd5 Nf6 Bxf7+ Kxf7 Qxd8 Bb4+ Qd2 Bxd2+ Nxd2",
+  "Bishop's Opening":"e4 e5 Bc4 Nf6 d3 c6 Nf3 d5 Bb3 Bd6 O-O O-O exd5",
+  "Four Knights Game":"e4 e5 Nf3 Nc6 Nc3 Nf6 Bb5 Bb4 O-O O-O d3 d6 Bg5 Bxc3 bxc3",
+  "Ponziani Opening":"e4 e5 Nf3 Nc6 c3 Nf6 d4 Nxe4 d5 Ne7 Nxe5 Ng6 Nxg6 hxg6 Qe2",
+  "English Opening":"c4 e5 Nc3 Nf6 Nf3 Nc6 g3 d5 cxd5 Nxd5 Bg2 Nb6 O-O Be7 d3",
+  "Catalan Opening":"d4 Nf6 c4 e6 g3 d5 Bg2 Be7 Nf3 O-O O-O dxc4 Qc2 a6 Qxc4",
+  "Réti Opening":"Nf3 d5 c4 e6 g3 Nf6 Bg2 Be7 O-O O-O b3 c5 Bb2",
+  "King's Indian Attack":"Nf3 Nf6 g3 d5 Bg2 e6 O-O Be7 d3 O-O Nbd2 c5 e4 Nc6 Re1",
+  "Trompowsky Attack":"d4 Nf6 Bg5 e6 e4 h6 Bxf6 Qxf6 Nf3 d6 Nc3 Nd7 Qd2",
+  "Queen's Pawn Game: Colle System":"d4 d5 Nf3 Nf6 e3 e6 Bd3 c5 c3 Nc6 Nbd2 Bd6 O-O O-O dxc5 Bxc5 e4",
+  "Bird Opening":"f4 d5 Nf3 g6 g3 Bg7 Bg2 Nf6 O-O O-O d3 c5 Nc3",
+  "Sicilian Defense":"e4 c5 Nf3 d6 d4 cxd4 Nxd4 Nf6 Nc3 Nc6 Bg5 e6 Qd2 Be7 O-O-O O-O",
+  "Sicilian Defense: Najdorf Variation":"e4 c5 Nf3 d6 d4 cxd4 Nxd4 Nf6 Nc3 a6 Be2 e5 Nb3 Be7 O-O O-O Be3 Be6",
+  "Sicilian Defense: Dragon Variation":"e4 c5 Nf3 d6 d4 cxd4 Nxd4 Nf6 Nc3 g6 Be3 Bg7 f3 O-O Qd2 Nc6 Bc4 Bd7",
+  "French Defense":"e4 e6 d4 d5 Nc3 Nf6 e5 Nfd7 f4 c5 Nf3 Nc6 Be3 cxd4 Nxd4 Bc5",
+  "Caro-Kann Defense":"e4 c6 d4 d5 Nc3 dxe4 Nxe4 Bf5 Ng3 Bg6 h4 h6 Nf3 Nd7",
+  "Scandinavian Defense":"e4 d5 exd5 Qxd5 Nc3 Qa5 d4 Nf6 Nf3 c6 Bc4 Bf5 Bd2 e6",
+  "Pirc Defense":"e4 d6 d4 Nf6 Nc3 g6 Nf3 Bg7 Be2 O-O O-O c6",
+  "Alekhine Defense":"e4 Nf6 e5 Nd5 d4 d6 Nf3 Bg4 Be2 e6 O-O Be7 c4 Nb6",
+  "Russian Game":"e4 e5 Nf3 Nf6 Nxe5 d6 Nf3 Nxe4 d4 d5 Bd3 Nc6 O-O Be7",
+  "Italian Game: Two Knights Defense":"e4 e5 Nf3 Nc6 Bc4 Nf6 Ng5 d5 exd5 Na5 Bb5+ c6 dxc6 bxc6 Be2 h6 Nf3 e4",
+  "Ruy Lopez: Berlin Defense":"e4 e5 Nf3 Nc6 Bb5 Nf6 O-O Nxe4 d4 Nd6 Bxc6 dxc6 dxe5 Nf5 Qxd8+ Kxd8",
+  "Philidor Defense":"e4 e5 Nf3 d6 d4 Nf6 Nc3 Nbd7 Bc4 Be7 O-O O-O Re1 c6",
+  "Elephant Gambit":"e4 e5 Nf3 d5 exd5 Bd6 d4 e4 Ne5 Nf6 Nc3 O-O",
+  "Latvian Gambit":"e4 e5 Nf3 f5 Nxe5 Qf6 d4 d6 Nc4 fxe4 Nc3 Qg6 f3 exf3 Qxf3 Nf6",
+  "Queen's Gambit Declined":"d4 d5 c4 e6 Nc3 Nf6 Bg5 Be7 e3 O-O Nf3 h6 Bh4 b6",
+  "Queen's Gambit Accepted":"d4 d5 c4 dxc4 Nf3 Nf6 e3 e6 Bxc4 c5 O-O a6",
+  "Slav Defense":"d4 d5 c4 c6 Nf3 Nf6 Nc3 dxc4 a4 Bf5 e3 e6 Bxc4 Bb4",
+  "Semi-Slav Defense":"d4 d5 c4 c6 Nf3 Nf6 Nc3 e6 e3 Nbd7 Bd3 dxc4 Bxc4 b5",
+  "King's Indian Defense":"d4 Nf6 c4 g6 Nc3 Bg7 e4 d6 Nf3 O-O Be2 e5 O-O Nc6 d5 Ne7",
+  "Nimzo-Indian Defense":"d4 Nf6 c4 e6 Nc3 Bb4 e3 O-O Bd3 d5 Nf3 c5 O-O Nc6",
+  "Grünfeld Defense":"d4 Nf6 c4 g6 Nc3 d5 cxd5 Nxd5 e4 Nxc3 bxc3 Bg7 Nf3 c5 Rb1 O-O",
+  "Dutch Defense":"d4 f5 c4 Nf6 g3 e6 Bg2 Be7 Nf3 O-O O-O d6 Nc3 Qe8",
+  "Benoni Defense":"d4 Nf6 c4 c5 d5 e6 Nc3 exd5 cxd5 d6 e4 g6 Nf3 Bg7 Be2 O-O",
+  "Benko Gambit":"d4 Nf6 c4 c5 d5 b5 cxb5 a6 bxa6 Bxa6 Nc3 d6 e4 Bxf1 Kxf1 g6",
+  "Queen's Indian Defense":"d4 Nf6 Nf3 b6 c4 e6 g3 Bb7 Bg2 Be7 O-O O-O Nc3 Ne4",
+  "Bogo-Indian Defense":"d4 Nf6 c4 e6 Nf3 Bb4+ Bd2 Qe7 g3 Nc6 Bg2 Bxd2+ Nbxd2 d6 O-O O-O",
+  "Modern Defense":"d4 g6 e4 Bg7 Nc3 d6 Be3 a6 Qd2 b5 f3 Nd7",
+  "Englund Gambit":"d4 e5 dxe5 Nc6 Nf3 Qe7 Bf4 Qb4+ Bd2 Qxb2 Nc3 Bb4"};
+const ltip=n=>{if(typeof LTIP[n]==='string'){const g=new Chess();LTIP[n]=LTIP[n].split(' ').map(x=>{const m=g.move(x);return m.from+m.to+(m.promotion||'')})}return LTIP[n]};
+// línea recomendada: la de la partida hasta el nombre de la apertura, y luego la típica o la rama con más teoría (14 jugadas)
+function openingLine(d){let t=OT,f=new Chess().fen();const steps=[],L=d.named&&ltip(d.named.name);
+  if(L&&d.path.every((u,i)=>L[i]===u)){for(const u of L){t=t&&t.ch[u];const [san,nf]=sanOf(f,u);steps.push({san,u,fen:f,name:t&&t.name});f=nf}return steps}
   for(const u of d.path){const [san,nf]=sanOf(f,u);steps.push({san,u,fen:f});t=t.ch[u];f=nf}
   return steps.concat(mainLine(f,t,Math.max(0,14-steps.length)))}
 function renderOpenings(){renderOpenings0();exBtn();const P=$('opan'),d=hist.length?detectOpening():null;
@@ -2445,10 +2496,12 @@ function reviewWhy(i){const h=hist[i],nx=an&&an.pos[i+1],user=flipped?'b':'w',wh
 const pzA=(t,sq)=>`${t==='q'||t==='r'?'la':'el'} ${NAME[t]} a ${sq}`;
 // modo práctica: tú juegas tu lado, el entrenador responde con jugadas de la teoría
 let prac=null;
+// árbol para practicar: el de la teoría más la línea elegida, que puede seguir donde la teoría con nombre se acaba (no toca OT)
+function pracTree(L){const R={...OT,ch:{...OT.ch}};let t=R;for(const u of L){const c=t.ch[u];t=t.ch[u]=c?{...c,ch:{...c.ch}}:{ch:{},n:1}}return R}
 function startPractice(d,learn){
   if(d.color)flipped=d.color==='b';game=null;
   const myC=d.color||(flipped?'b':'w'),line=d.line?d.line.map(u=>({u})):openingLine(d);
-  prac={t:OT,fen:new Chess().fen(),path:line.map(x=>x.u),ply:0,myC,fails:0,name:d.named.name,learn:!!learn,d,n:line.length,mine:line.filter((x,k)=>(k%2===0)===(myC==='w')).length,done:0};
+  prac={t:pracTree(line.map(x=>x.u)),fen:new Chess().fen(),path:line.map(x=>x.u),ply:0,myC,fails:0,name:d.named.name,learn:!!learn,d,n:line.length,mine:line.filter((x,k)=>(k%2===0)===(myC==='w')).length,done:0};
   trySt={fen:prac.fen,best:'',sel:null,fails:0,practice:true};
   view={fen:prac.fen,hl:null,trying:true,marks:{},arrows:''};draw();
   if(learn){
@@ -5020,9 +5073,16 @@ const fkey=f=>f.split(' ').slice(0,4).join(' ');
 function otByFen(){if(OTF)return OTF;OTF={};const walk=(t,g,d)=>{OTF[fkey(g.fen())]=OTF[fkey(g.fen())]||t;if(d>24)return;
     for(const [u,ch] of Object.entries(t.ch)){const m=g.move({from:u.slice(0,2),to:u.slice(2,4),promotion:u[4]||'q'});if(!m)continue;walk(ch,g,d+1);g.undo()}};
   walk(OT,new Chess(),0);return OTF}
-// --- explorador de aperturas (base de Lichess: necesita un token gratuito) y tus partidas
+// --- explorador de aperturas (en vivo con un token de Lichess; sin él, con los datos guardados) y tus partidas
+// datos/aperturas.json: lo más jugado en cada posición de la teoría, contado en partidas de la base libre de Lichess (CC0).
+// p = {posición: "ganan blancas,tablas,ganan negras;jugada,blancas,tablas,negras;…"}
+let APD=null;
+const apDatos=()=>APD=APD||fetch('datos/aperturas.json').then(r=>{if(!r.ok)throw 0;return r.json()}).catch(()=>{APD=null;return null});
+async function apLocal(fen){const D=await apDatos(),r=D&&D.p[fkey(fen)];if(!r)return null;
+  const [t,...M]=r.split(';').map(x=>x.split(','));
+  return {local:true,white:+t[0],draws:+t[1],black:+t[2],moves:M.map(([u,w,d,b])=>({uci:u,san:sanOf(fen,u)[0],white:+w,draws:+d,black:+b}))}}
 var exCache={};
-async function liExplorer(fen,db){const tok=LS.get('liToken','');const k=db+'|'+fen;if(exCache[k])return exCache[k];const PC=exPGet(k);if(!tok)return PC||{err:'token'};
+async function liExplorer(fen,db){const tok=LS.get('liToken','');const k=db+'|'+fen;if(exCache[k])return exCache[k];const PC=exPGet(k)||(db==='lichess'?await apLocal(fen):null);if(!tok)return PC||{err:'token'};
   const q=`fen=${encodeURIComponent(fen)}&moves=12&topGames=0&recentGames=0`;
   const url=db==='masters'?`https://explorer.lichess.ovh/masters?${q}`:`https://explorer.lichess.ovh/lichess?variant=standard&speeds=blitz,rapid,classical&ratings=${LS.get('exRatings','1200,1400,1600,1800')}&${q}`;
   try{const r=await fetch(url,{headers:{Authorization:'Bearer '+tok}});if(!r.ok)return PC||{err:String(r.status)};const j=await r.json();exPPut(k,j);return exCache[k]=j}catch(e){return PC||{err:'net'}}}
@@ -5053,11 +5113,11 @@ async function exTabHtml(fen,tab){const g=new Chess(fen);
   const theory=node?kids(node).slice(0,10).map(([u,ch])=>{const m=new Chess(fen).move({from:u.slice(0,2),to:u.slice(2,4),promotion:u[4]||'q'});return m?exRow(fen,u,m.san,'📖','',ch.name?esc(esName(ch.name)):''):''}).join(''):'';
   const db=LS.get('exDb','lichess'),sw=`<span class="xdb"><button class="small${db==='lichess'?' pri':''}" data-c="xdb" data-d="lichess">Jugadores como tú</button><button class="small${db==='masters'?' pri':''}" data-c="xdb" data-d="masters">Maestros</button></span>`;
   const x=await liExplorer(fen,db);
-  if(x.err){const why=x.err==='token'?'Para ver qué se juega más y cuánto gana cada jugada (millones de partidas), pega tu <b>token gratis de Lichess</b> en 🎨 → ⚙ Ajustes.':x.err==='401'?'Lichess no aceptó tu token: revísalo en 🎨 → ⚙ Ajustes.':x.err==='429'?'Lichess pide esperar un minuto.':'No pude conectar con el explorador de Lichess.';
+  if(x.err){const why=x.err==='token'?(db==='masters'?'Las partidas de maestros se piden a Lichess en vivo y necesitan un <b>token gratis de Lichess</b> (🎨 → ⚙ Ajustes).':'Aquí ya se juega muy poco y no tengo datos guardados de esta posición.'):x.err==='401'?'Lichess no aceptó tu token: revísalo en 🎨 → ⚙ Ajustes.':x.err==='429'?'Lichess pide esperar un minuto.':'No pude conectar con el explorador de Lichess.';
     return `${sw}<p class="line">${why}</p>${theory?`<p class="line">Mientras tanto, la teoría que conozco:</p>${theory}`:'<p class="line">Esta posición ya no está en mi libro de aperturas.</p>'}`}
   const tot=x.white+x.draws+x.black;
   if(!tot)return `${sw}<p class="line">Nadie ha llegado a esta posición en ${db==='masters'?'partidas de maestros':'esa base'}.</p>${theory}`;
-  return `${sw}${x.opening?`<p>📖 <b>${esc(esName(x.opening.name))}</b></p>`:''}<p class="line">${kfmt(tot)} partidas · blancas ${pct(x.white,tot)}% · tablas ${pct(x.draws,tot)}% · negras ${pct(x.black,tot)}%</p>`+
+  return `${sw}${x.opening?`<p>📖 <b>${esc(esName(x.opening.name))}</b></p>`:''}<p class="line">${kfmt(tot)} partidas · blancas ${pct(x.white,tot)}% · tablas ${pct(x.draws,tot)}% · negras ${pct(x.black,tot)}%${x.local?' · datos guardados de Lichess':''}</p>`+
     x.moves.map(m=>{const n=m.white+m.draws+m.black;return exRow(fen,m.uci,m.san,`${pct(n,tot)}%`,wdl(m.white,m.draws,m.black),`${kfmt(n)}${m.averageRating?` · ${m.averageRating}`:''}`)}).join('')}
 
 // --- modo explorar mejorado (motor + explorador + finales perfectos + guardar)
@@ -5130,7 +5190,7 @@ function pgnMoves(pgn){const body=pgn.replace(/\[[^\]]*\]/g,'').replace(/\{[^}]*
 // --- pestaña ⚙ Ajustes en el menú 🎨
 var SETTINGS=[];
 function settingsHtml(){return SETTINGS.map(f=>f()).join('')}
-SETTINGS.push(()=>`<h4>📊 Explorador de aperturas</h4><p class="line">El explorador de Lichess es gratis, pero pide un token. Créalo en <a href="https://lichess.org/account/oauth/token/create?description=Jaque%20y%20Mate" target="_blank" rel="noopener">lichess.org → Tokens</a> (no marques ningún permiso), cópialo y pégalo aquí.</p>
+SETTINGS.push(()=>`<h4>📊 Explorador de aperturas</h4><p class="line">Lo más jugado en cada apertura ya viene incluido: <b>no necesitas nada</b>. Un token gratis de Lichess solo agrega las partidas de maestros y los datos en vivo de cualquier posición. Si lo quieres, créalo en <a href="https://lichess.org/account/oauth/token/create?description=Jaque%20y%20Mate" target="_blank" rel="noopener">lichess.org → Tokens</a> (no marques ningún permiso), cópialo y pégalo aquí.</p>
   <div class="row"><input id="ajtok" type="password" autocomplete="off" placeholder="lip_…" value="${esc(LS.get('liToken',''))}"><button class="small" data-s="tok">Guardar</button></div>
   <label>Nivel de "Jugadores como tú": <select data-s="exr">${[['400,1000,1200','Hasta 1200'],['1200,1400,1600,1800','1200 a 1800'],['1600,1800,2000,2200','1600 a 2200'],['2000,2200,2500','2000 o más']].map(([v,n])=>`<option value="${v}"${LS.get('exRatings','1200,1400,1600,1800')===v?' selected':''}>${n}</option>`).join('')}</select></label>`);
 SETTINGS.push(()=>{const S=autoStops();return `<h4>▶ Reproducción automática</h4><label>Velocidad: <select data-s="ams">${[[900,'Rápida'],[1600,'Normal'],[2800,'Lenta']].map(([v,n])=>`<option value="${v}"${LS.get('autoMs',1600)==v?' selected':''}>${n}</option>`).join('')}</select></label>
@@ -5977,8 +6037,8 @@ function ocResults(){const q=ocNorm(ocQ).split(/\s+/).filter(Boolean);if(q.join(
     const fam=ocNorm(esName(o[1]).split(' · ')[0]+' '+o[1].split(':')[0]),r=(o[1] in F?0:4)+(q.every(w=>fam.includes(w))?0:2)+(o[1].includes(':')?1:0);out.push([r,o[1].length,o])}
   out.sort((a,b)=>a[0]-b[0]||a[1]-b[1]);const n=out.length;
   return n?out.slice(0,40).map(x=>ocItem(x[2],F[x[2][1]]||ocC)).join('')+(n>40?`<p class="msg ocmore">Muestro 40 de ${n.toLocaleString('es')}. Escribe más palabras para afinar (por ejemplo "siciliana dragon").</p>`:''):'<p class="msg">No encontré aperturas con ese nombre. Prueba con otra palabra, en español o en inglés.</p>'}
-function ocHtml(){const tok=!!LS.get('liToken','');return `<div class="ocat"><p style="margin:4px 0 6px">Elige una apertura y practícala: con <b>Aprender</b> te guío jugada a jugada; con <b>Probar</b> juegas tú solo.</p>
-  <p class="msg" style="margin:0 0 10px;font-size:13px">${tok?'📊 Tu token de Lichess está activo: al aprender te muestro qué se juega más en cada jugada (y lo guardo para cuando no tengas internet).':'Todas estas aperturas vienen guardadas en la app y funcionan sin internet. Con tu token de Lichess (🎨 → ⚙ Ajustes) además te muestro qué se juega más en cada jugada.'}</p>
+function ocHtml(){return `<div class="ocat"><p style="margin:4px 0 6px">Elige una apertura y practícala: con <b>Aprender</b> te guío jugada a jugada; con <b>Probar</b> juegas tú solo.</p>
+  <p class="msg" style="margin:0 0 10px;font-size:13px">Todas vienen guardadas en la app y funcionan sin internet. Al aprender te muestro también qué se juega más en cada posición.</p>
   <div class="ocs"><input id="ocq" placeholder="Buscar entre ${new Set(OPENINGS.map(o=>o[1])).size.toLocaleString('es')} aperturas…" value="${esc(ocQ)}" autocomplete="off"><span class="ocsw" role="group" aria-label="Color para la búsqueda"><button type="button" data-occ="w" class="${ocC==='w'?'on':''}" title="Practicar con blancas">⚪</button><button type="button" data-occ="b" class="${ocC==='b'?'on':''}" title="Practicar con negras">⚫</button></span></div>
   <div id="ocr">${ocResults()}</div>
   ${favHtml()}
@@ -6020,16 +6080,15 @@ if(location.hash==='#aperturas'){try{history.replaceState(null,'',location.pathn
 function exPGet(k){try{const D=JSON.parse(localStorage.getItem('exGuardado')||'{}');return D[k]?D[k].j:null}catch(e){return null}}
 function exPPut(k,j){try{const D=JSON.parse(localStorage.getItem('exGuardado')||'{}');D[k]={t:Date.now(),j:{white:j.white,draws:j.draws,black:j.black,opening:j.opening,moves:(j.moves||[]).slice(0,12).map(m=>({uci:m.uci,san:m.san,white:m.white,draws:m.draws,black:m.black,averageRating:m.averageRating}))}};
   const ks=Object.keys(D);if(ks.length>500)ks.sort((a,b)=>D[a].t-D[b].t).slice(0,ks.length-500).forEach(x=>delete D[x]);localStorage.setItem('exGuardado',JSON.stringify(D))}catch(e){}}
-// al aprender una apertura: qué se juega más en cada posición (con tu token de Lichess, o lo que quedó guardado)
-let pxF='',pxH='',pxTip=null;
+// al aprender una apertura: qué se juega más en cada posición (en vivo con token de Lichess; si no, los datos guardados)
+let pxF='',pxH='';
 setInterval(async()=>{try{
   if(!prac||!prac.learn||!view||!view.trying){pxF='';pxH='';return}
   const f=prac.fen,say=$('coach').querySelector('.say');if(!say)return;
   if(f===pxF){if(pxH&&!say.querySelector('.pxst'))say.insertAdjacentHTML('beforeend',`<p class="line pxst">${pxH}</p>`);return}
   pxF=f;pxH='';const r=await liExplorer(f,'lichess');if(pxF!==f||!prac)return;
-  if(r&&r.moves&&r.moves.length){const T=r.moves.reduce((s,m)=>s+m.white+m.draws+m.black,0)||1,wt=new Chess(f).turn()==='w';
+  if(r&&r.moves&&r.moves.length){const T=r.white+r.draws+r.black||1,wt=new Chess(f).turn()==='w';
     pxH='📊 <b>Lo más jugado aquí</b> en Lichess: '+r.moves.slice(0,3).map(m=>{const n=m.white+m.draws+m.black||1;return `<b>${esc(es(m.san))}</b> ${Math.round(n/T*100)}% <small>(gana ${Math.round((wt?m.white:m.black)/n*100)}%)</small>`}).join(' · ')}
-  else if(r&&r.err==='token'&&pxTip!==prac){pxTip=prac;pxH='💡 Si guardas tu token de Lichess (🎨 → ⚙ Ajustes), aquí te muestro qué se juega más y cuánto gana cada jugada.'}
   if(pxH){const s2=$('coach').querySelector('.say');if(s2&&!s2.querySelector('.pxst'))s2.insertAdjacentHTML('beforeend',`<p class="line pxst">${pxH}</p>`)}
 }catch(e){}},700);
 
