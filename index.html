@@ -2674,7 +2674,11 @@ function lvShow(el){const G=game;if(!G||!view)return;if(LV&&LV.v!==view)lvDrop()
 function lvDrop(){const L=LV;if(!L)return false;LV=null;L.el.classList.remove('cur');if(L.box)L.box.classList.remove('lvpin');
   document.querySelectorAll('#coach .lvback').forEach(b=>b.remove());if(view!==L.v)return false;view=L.saved;return true}
 function lvBack(){if(lvDrop()){SLIDES.length=0;draw()}}
-$('coach').addEventListener('mouseover',e=>{if(LV&&LV.pin&&LV.v===view)return;const box=e.target.closest('.lvb');if(!box)return;
+// solo cuando mueves el ratón de verdad: si el texto cambia debajo del ratón quieto, el navegador también avisa con mouseover,
+// y eso tapaba la jugada del rival a mitad de su animación. LVT: hasta cuándo se deja ver esa jugada antes de enseñar nada
+var LVT=0;
+$('coach').addEventListener('mousemove',e=>{if(!(e.movementX||e.movementY)||performance.now()<LVT)return;
+  if(LV&&LV.pin&&LV.v===view)return;const box=e.target.closest('.lvb');if(!box)return;
   const el=e.target.closest('[data-lv]')||(LV&&LV.box===box?null:box.querySelector('[data-lv]'));if(el)lvShow(el)});
 $('coach').addEventListener('mouseout',e=>{if(!LV||LV.pin||(e.relatedTarget&&LV.box.contains(e.relatedTarget)))return;lvBack()});
 $('coach').addEventListener('click',e=>{if(e.target.closest('.lvback')){e.stopPropagation();lvBack();return}
@@ -2763,7 +2767,7 @@ async function engineMove(pre){if(game&&game.online)return;if(game)game.preRival
   u=variantGuard(G,legal,u);
   const fenR=G.fen,mv=g.move({from:u.slice(0,2),to:u.slice(2,4),promotion:u[4]||'q'});
   lvDrop();G.pk=null;G.liveV=G.liveT=null;G.fen=g.fen();G.sans.push(mv.san);clkMoved(G,mv.color);G.lastR={fen:fenR,san:mv.san,n:G.sans.length};trySt={fen:G.fen,best:'',sel:null,fails:0,game:true};
-  view={fen:G.fen,hl:mv,trying:true,marks:{},arrows:'',badge:view&&view.badge};draw();animate(mv.from,mv.to,mv);
+  view={fen:G.fen,hl:mv,trying:true,marks:{},arrows:'',badge:view&&view.badge};draw();animate(mv.from,mv.to,mv);LVT=performance.now()+900;
   G.busy=false;
   if(gameOver()){PRE=null;PREQ=[];drawUser();return}
   runPremove(G);
