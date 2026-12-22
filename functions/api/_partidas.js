@@ -4,6 +4,7 @@
 // Límites gratis que mandan aquí: 50 consultas a D1 por petición, 100.000 peticiones y 100.000 filas escritas al día.
 // El servidor es el árbitro: comprueba cada jugada y lleva los relojes.
 import { Chess } from '../../chess.min.js';
+import { enlazar, retoDeTorneo, enMiTorneo } from './_torneos.js';
 
 const MIN = 60_000, HORA = 60 * MIN, DIA = 24 * HORA;
 const ESPERA = 23_000, VUELTAS = 42;           // cuánto se deja abierta una petición (lo que se cumpla primero)
@@ -64,10 +65,10 @@ function puedeMatar(fen, c) {
   return /[pqr]/.test(L) || n('b') > 1 || (n('b') > 0 && n('n') > 0) || n('n') > 2;
 }
 // Momento en que se cae la bandera de quien mueve (los relojes arrancan tras la primera jugada de cada uno)
-const turnoDe = p => p.n % 2 ? 'b' : 'w';
+export const turnoDe = p => p.n % 2 ? 'b' : 'w';
 const corre = p => p.activa && p.base > 0 && p.n >= 2;
-const bandera = p => corre(p) ? p.desde + (turnoDe(p) === 'w' ? p.reloj_b : p.reloj_n) + GRACIA : Infinity;
-const porTiempo = (fen, pierde) => puedeMatar(fen, otro(pierde)) ? { res: pierde === 'w' ? '0-1' : '1-0', motivo: 'tiempo' } : { res: '1/2-1/2', motivo: 'tiempo-tablas' };
+export const bandera = p => corre(p) ? p.desde + (turnoDe(p) === 'w' ? p.reloj_b : p.reloj_n) + GRACIA : Infinity;
+export const porTiempo = (fen, pierde) => puedeMatar(fen, otro(pierde)) ? { res: pierde === 'w' ? '0-1' : '1-0', motivo: 'tiempo' } : { res: '1/2-1/2', motivo: 'tiempo-tablas' };
 
 // yo = la cuenta que mira la partida desde su lado
 function vista(p, yo) {
@@ -90,11 +91,12 @@ function vistaMira(p, lado) {
   return { ...v, dicho: null, tablas: '', miran: [], nombres: { w: p.nombre_b, b: p.nombre_n } };
 }
 
-export function accionesPartidas({ Falla, json, cuerpo, sesion, limite, leerUsuario, sonAmigos, marcarVisto }) {
-  async function amigo(db, yo, usuario) {
+export function accionesPartidas({ Falla, json, cuerpo, sesion, limite, leerUsuario, sonAmigos, marcarVisto, torneos }) {
+  // torneo = también vale quien me llama a jugar una partida de un torneo, aunque no seamos amigos
+  async function amigo(db, yo, usuario, torneo) {
     const c = await db.prepare('SELECT id, nombre FROM cuentas WHERE usuario = ?').bind(leerUsuario(usuario).usuario).first();
     if (!c) throw new Falla(404, 'usuario-no-existe');
-    if (c.id === yo || !await sonAmigos(db, yo, c.id)) throw new Falla(403, 'no-son-amigos');
+    if (c.id === yo || !(await sonAmigos(db, yo, c.id) || (torneo && await retoDeTorneo(db, c.id, yo)))) throw new Falla(403, 'no-son-amigos');
     return c;
   }
   const activaEntre = (db, a, b) => db.prepare(`SELECT id FROM partidas WHERE blancas = ?1 AND negras = ?2 AND activa = 1
@@ -128,6 +130,7 @@ export function accionesPartidas({ Falla, json, cuerpo, sesion, limite, leerUsua
       WHERE NOT EXISTS (SELECT 1 FROM partidas WHERE activa = 1 AND blancas = ?2 AND negras = ?3) AND NOT EXISTS (SELECT 1 FROM partidas WHERE activa = 1 AND blancas = ?3 AND negras = ?2)
       RETURNING id`).bind(id, w ? r.de : r.para, w ? r.para : r.de, w ? r.de_nombre : r.para_nombre, w ? r.para_nombre : r.de_nombre,
       r.base, r.inc, inicio, JSON.stringify([clavePos(inicio)]), ms, ahora).first();
+    if (x) await enlazar(db, r, x.id);
     return x ? x.id : (await activaEntre(db, r.de, r.para))?.id;
   }
   // Quita el reto y crea la partida. El DELETE decide quién llegó primero, así dos clics no crean dos partidas
@@ -141,11 +144,12 @@ export function accionesPartidas({ Falla, json, cuerpo, sesion, limite, leerUsua
   async function avisos(db, yo) {
     const ahora = Date.now();
     const [R, P] = await db.batch([
-      db.prepare('SELECT * FROM retos WHERE para = ?1 UNION ALL SELECT * FROM retos WHERE de = ?1').bind(yo),
+      db.prepare(`SELECT r.*, (SELECT t.nombre FROM torneo_juegos j JOIN torneos t ON t.id = j.torneo WHERE j.reto_de = r.de AND j.reto_fecha = r.fecha) AS torneo
+        FROM (SELECT * FROM retos WHERE para = ?1 UNION ALL SELECT * FROM retos WHERE de = ?1) r`).bind(yo),
       db.prepare(`SELECT * FROM partidas WHERE blancas = ?1 AND (activa = 1 OR visto_b = 0) UNION ALL
         SELECT * FROM partidas WHERE negras = ?1 AND (activa = 1 OR visto_n = 0)`).bind(yo),
     ]);
-    const retos = R.results.filter(r => r.vence > ahora), dato = r => ({ color: r.color, base: r.base, inc: r.inc, fecha: r.fecha });
+    const retos = R.results.filter(r => r.vence > ahora), dato = r => ({ color: r.color, base: r.base, inc: r.inc, fecha: r.fecha, ...(r.torneo && { torneo: r.torneo }) });
     const o = {
       recibidos: retos.filter(r => r.para === yo).map(r => ({ nombre: r.de_nombre, ...dato(r) })),
       enviados: retos.filter(r => r.de === yo).map(r => ({ nombre: r.para_nombre, ...dato(r) })),
@@ -187,6 +191,28 @@ export function accionesPartidas({ Falla, json, cuerpo, sesion, limite, leerUsua
       return json({ nombre: c.nombre });
     },
 
+    // {id, usuario}: llama al rival a jugar la partida que les falta en ese torneo, con el tiempo y los colores que tocan
+    async 'torneo-jugar'({ db, request }) {
+      const s = await sesion(db, request), o = await cuerpo(request), ahora = Date.now();
+      await limite(db, `r:${s.cuenta}`, 60, HORA);
+      const j = await torneos.juego(db, s.cuenta, o.id, o.usuario);
+      if (j.partida) return json({ partida: j.partida });
+      // si él ya me había llamado para esta misma partida, empieza
+      if (j.reto_de === j.rival) {
+        const suyo = await db.prepare('SELECT fecha FROM retos WHERE de = ? AND para = ? AND vence > ?').bind(j.rival, s.cuenta, ahora).first();
+        const id = suyo && suyo.fecha === j.reto_fecha && await aceptar(db, j.rival, s.cuenta);
+        if (id) return json({ partida: id });
+      }
+      if (await activaEntre(db, s.cuenta, j.rival)) throw new Falla(409, 'otra-partida');
+      const yo = await db.prepare('SELECT nombre FROM cuentas WHERE id = ?').bind(s.cuenta).first(), color = j.blancas === s.cuenta ? 'w' : 'b';
+      await db.batch([
+        torneos.marcar(db, j, s.cuenta, ahora),
+        db.prepare('INSERT OR REPLACE INTO retos (de, para, de_nombre, para_nombre, color, base, inc, fecha, vence) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?)')
+          .bind(s.cuenta, j.rival, yo.nombre, j.rival_nombre, color, j.base, j.inc, ahora, ahora + HORA),
+      ]);
+      return json({ nombre: j.rival_nombre, color, base: j.base, inc: j.inc });
+    },
+
     async 'reto-cancelar'({ db, request }) {
       const s = await sesion(db, request), { usuario } = leerUsuario((await cuerpo(request)).usuario);
       await db.prepare('DELETE FROM retos WHERE de = ? AND para = (SELECT id FROM cuentas WHERE usuario = ?)').bind(s.cuenta, usuario).run();
@@ -199,7 +225,7 @@ export function accionesPartidas({ Falla, json, cuerpo, sesion, limite, leerUsua
         await db.prepare('DELETE FROM retos WHERE para = ? AND de = (SELECT id FROM cuentas WHERE usuario = ?)').bind(s.cuenta, leerUsuario(o.usuario).usuario).run();
         return json({ ok: true });
       }
-      const c = await amigo(db, s.cuenta, o.usuario), id = await aceptar(db, c.id, s.cuenta) || (await activaEntre(db, s.cuenta, c.id))?.id;
+      const c = await amigo(db, s.cuenta, o.usuario, true), id = await aceptar(db, c.id, s.cuenta) || (await activaEntre(db, s.cuenta, c.id))?.id;
       if (!id) throw new Falla(404, 'sin-reto');
       return json({ partida: id });
     },
@@ -234,7 +260,7 @@ export function accionesPartidas({ Falla, json, cuerpo, sesion, limite, leerUsua
       return json({ ...vista(p, s.cuenta), rivalHace: v ? Date.now() - v : null });
     },
 
-    // Mirar en vivo: solo amigos de alguno de los dos. {usuario} busca la partida de ese amigo; {id, rev} espera novedades
+    // Mirar en vivo: solo amigos de alguno de los dos, o quien juega el mismo torneo. {usuario} busca la partida de ese amigo; {id, rev} espera novedades
     async 'partida-mirar'({ db, request }) {
       const o = await cuerpo(request), hasta = Date.now() + ESPERA, s = await sesion(db, request), yo = s.cuenta;
       let id = o.id, lado = null;
@@ -249,9 +275,9 @@ export function accionesPartidas({ Falla, json, cuerpo, sesion, limite, leerUsua
       if (!p) throw new Falla(404, 'no-hay-partida');
       if (p.blancas === yo || p.negras === yo) throw new Falla(403, 'es-tu-partida'); // la suya se abre con partida-ver
       if (lado === null) {
-        const [b, n] = await Promise.all([sonAmigos(db, yo, p.blancas), sonAmigos(db, yo, p.negras)]);
-        if (!b && !n) throw new Falla(404, 'no-hay-partida');
-        lado = b ? p.blancas : p.negras;
+        const [b, n, t] = await Promise.all([sonAmigos(db, yo, p.blancas), sonAmigos(db, yo, p.negras), enMiTorneo(db, yo, p.id)]);
+        if (!b && !n && !t) throw new Falla(404, 'no-hay-partida');
+        lado = b || !n ? p.blancas : p.negras;
       }
       p = await vigente(db, p);
       await marcarVisto(db, yo);
