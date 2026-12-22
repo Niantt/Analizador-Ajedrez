@@ -144,6 +144,12 @@ main{padding-left:52px;padding-right:52px}
 @keyframes olp{50%{transform:translate(.15em,-50%)}}
 #opan .var{border-left:3px solid var(--line);padding:4px 0 4px 10px;margin:8px 0;font-size:15px}
 #opan .dev{background:color-mix(in srgb,var(--warn) 16%,var(--card));border-radius:8px;padding:8px 10px;font-size:15px}
+/* cerrado, el panel solo reacciona en su botón (con 12-16px de margen) y en la chincheta, no en todo el borde derecho */
+@media(min-width:900px){
+ #odrawer:not(:hover,.open,.pinned){pointer-events:none}
+ #odrawer #otab,#odrawer .pin{pointer-events:auto}
+ #otab::before{content:"";position:absolute;inset:-16px -12px}
+}
 @media(prefers-reduced-motion:reduce){#odrawer{transition:none}}
 @media(prefers-reduced-motion:reduce){#drawer{transition:none}}
 #bw{display:flex;gap:6px}
