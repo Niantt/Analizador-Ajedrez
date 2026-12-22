@@ -718,6 +718,34 @@ body[data-ico=pixel] .ti{width:24px;height:24px}body[data-ico=pixel] .ti .tv{dis
 body.enlinea #odrawer,body.enlinea #otab{display:none!important}body.enlinea #ebar,body.enlinea #rbig,body.enlinea #ctl{visibility:hidden}
 @media(max-width:600px){#avisos{left:8px;right:8px;top:8px;width:auto}}
 </style>
+<style id="media-css">
+/* ventana angosta (por ejemplo, media pantalla): el tablero va arriba, bien grande, y lo demás debajo; la página se desplaza */
+body:not(.lay-E) :is(#rtabs,#ropen,#rinfo){display:none}
+@media(min-width:900px) and (max-width:1150px){
+ body.rail main:not(#_){--av:calc(100vw - 184px);--bs:min(var(--av),max(460px,calc(100vh - 370px)))!important;
+  height:auto;min-height:100vh;grid-template-columns:minmax(0,1fr);align-content:start;row-gap:10px}
+ body.rail:is(.pinL,.pinR) main:not(#_){padding-left:16px;padding-right:52px}
+ body.rail #split{display:none}
+ /* aquí un panel fijado no cabe al lado del tablero: se abre encima con su botón y se vuelve a esconder */
+ body.rail #odrawer.pinned:not(.open,:hover){transform:translateX(calc(100% - 40px));pointer-events:none}
+ body.rail #odrawer.pinned :is(#otab,.pin){pointer-events:auto}
+ body.rail #drawer.pinned:not(.open){transform:translateX(calc(-100% - 80px))}
+ body.rail.pinL.pinR #odrawer.pinned #otab{display:block}
+ body.rail main>section:first-child{width:calc(var(--bs) + 28px);max-width:100%;justify-self:center}
+ body.rail #side:not(#_){height:auto;overflow:visible}
+ body.rail #side>#coach:not(#_){flex:none!important;height:max(210px,calc(100vh - var(--bs) - 185px))!important}
+ body.rail:not(.engame) #side>#coach:not(#_){height:max(300px,calc(100vh - var(--bs) - 185px))!important}
+ body.rail:not(#_) #side>#coach:has(.gsu):not(#_){height:auto!important}#coach:has(.gsu) .say{overflow:visible}
+ body.rail #side>#movc:not(#_){flex:none!important;height:auto!important}
+ body.rail #side>#movc #moves{max-height:260px}
+ .lay-E #side>.nav{order:1;border-bottom:1px solid var(--line)}.lay-E #side>#coach{order:2}.lay-E #side>#rctl{order:3;padding-bottom:10px;border-bottom:1px solid var(--line)}
+ .lay-E #side>#rtabs{order:4}.lay-E #side>#ropen{order:5}.lay-E #side>#movc{order:6}
+ .lay-E #rtabs .rbigc{display:none}
+}
+@media(min-width:600px) and (max-width:899px){
+ main>section:first-child{width:min(100%,max(420px,calc(100vh - 400px)));justify-self:center}
+}
+</style>
 
 <style id="mat-css">
 .pl>span:first-child{display:inline-flex;align-items:center;min-width:0;white-space:nowrap}
@@ -4206,13 +4234,15 @@ function attachCur(){const say=$('coach').querySelector('.say');if(!say||!an||sa
 new MutationObserver(attachCur).observe($('coach'),{childList:true});
 // divisor arrastrable entre el tablero y la columna derecha (el tamaño queda guardado)
 {const sp=$('split'),mn=document.querySelector('main');
-  const setBs=v=>{mn.style.setProperty('--bs',v+'px')};
+  let bsv=0;
+  // el tamaño elegido se respeta mientras quepa; en una ventana más chica el tablero se achica solo y no tapa el panel
+  const setBs=v=>{bsv=v;mn.style.setProperty('--bs',`min(${v}px,max(260px,calc(100vw - 520px)))`)};
   try{const v=+localStorage.getItem('tablero');if(v)setBs(v)}catch(e){}
   sp.addEventListener('pointerdown',e=>{sp.setPointerCapture(e.pointerId);sp.classList.add('drag');
     const x0=mn.getBoundingClientRect().left+parseFloat(getComputedStyle(mn).paddingLeft);
     const mv=ev=>{const v=Math.round(Math.max(260,Math.min(innerHeight-200,ev.clientX-x0-28-3)));setBs(v)};
     const up=()=>{sp.classList.remove('drag');sp.removeEventListener('pointermove',mv);sp.removeEventListener('pointerup',up);
-      try{localStorage.setItem('tablero',parseInt(mn.style.getPropertyValue('--bs')))}catch(e){}};
+      if(bsv)try{localStorage.setItem('tablero',bsv)}catch(e){}};
     sp.addEventListener('pointermove',mv);sp.addEventListener('pointerup',up)});
   sp.addEventListener('dblclick',()=>{mn.style.removeProperty('--bs');try{localStorage.removeItem('tablero')}catch(e){}})}
 // vuelve a la partida cargada, en la misma jugada, cerrando aperturas, puzzles, maestros, explorar…
@@ -5606,8 +5636,23 @@ function infoE(){const m=meta||{},row=(k,v)=>v?`<tr><td>${k}</td><td>${esc(Strin
   $('rinfo').innerHTML=hist.length?`<table>${row('Blancas',(m.White||'?')+(m.WhiteElo?' ('+m.WhiteElo+')':''))}${row('Negras',(m.Black||'?')+(m.BlackElo?' ('+m.BlackElo+')':''))}${row('Resultado',m.Result&&m.Result!=='*'?m.Result:'')}${row('Terminación',m.Termination)}${row('Jugada el',gameWhen(m))}${TIME?row('Tiempo usado',(()=>{const t=[0,0];TIME.spent.forEach((x,i)=>{if(x!=null)t[i%2]+=x});return `Blancas ${fmtS(t[0])} · Negras ${fmtS(t[1])}`})()):''}${row('Ritmo',m.TimeControl)}${row('Apertura',ap)}${row('Jugadas',Math.ceil(hist.length/2))}${row('Sitio',m.Site)}</table>`:'<p class="msg">Carga una partida para ver su información.</p>'}
 // estilo del panel de jugadas: A Lichess (por defecto), B pestañas, C barra compacta, D dos columnas
 const PEST=[['E','Como Chess.com: tablero grande y un panel a la derecha (recomendado)'],['A','Estilo Lichess: jugadas arriba, gráfico abajo'],['B','Pestañas: Jugadas / Resumen'],['C','Barra compacta: resumen y gráfico en una franja'],['D','Dos columnas: jugadas y tabla de símbolos']];
+const MQE=matchMedia('(min-width:900px)');
+// el panel tipo Chess.com solo va en ventanas anchas: al achicar o agrandar la ventana, cada pieza vuelve a su lugar
+function anchoE(k){const on=k==='E'&&MQE.matches,nav=document.querySelector('main .nav'),side=$('side'),mc=$('movc');
+  if(on&&!$('rtabs'))buildE();
+  else if($('rtabs')){mc.classList.remove('tabR','tabI');side.classList.remove('tabX');
+    document.querySelectorAll('#rtabs [data-rt],#movc .vtabs button').forEach(b=>b.classList.toggle('act',!(b.dataset.rt||+b.dataset.vt)));
+    if(on){side.append(mc,$('rctl'),nav);if(document.body.classList.contains('coachBig'))side.append(mc)}
+    else{$('coach').after($('rctl'));side.append(mc);$('themes').before(nav)}}
+  document.body.classList.toggle('lay-E',on)}
+// ventana angosta: los paneles van debajo del tablero, así que la página baja sola hasta lo que hay que llenar y vuelve al tablero al empezar
+const MQA=matchMedia('(min-width:600px) and (max-width:1150px)');
+{let cfg=false;new MutationObserver(()=>{const g=!!$('coach').querySelector('.gsu');if(g===cfg)return;cfg=g;if(!MQA.matches)return;
+  if(g)$('coach').scrollIntoView({block:$('coach').offsetHeight>innerHeight?'start':'end'});else window.scrollTo(0,0)}).observe($('coach'),{childList:true,subtree:true})}
+$('otab').addEventListener('click',()=>{const o=$('odrawer');if(MQA.matches&&MQE.matches&&o.classList.contains('pinned'))o.classList.toggle('open')});
+MQE.addEventListener('change',()=>anchoE(LS.get('panelV2','E')));
 function setPanel(k){if(!PEST.some(p=>p[0]===k))k='E';const was=LS.get('panelV2','E');LS.set('panelV2',k);if((was==='E')!==(k==='E')&&document.body.dataset.lay){location.reload();return}
-  document.body.dataset.lay='1';if(k==='E'&&matchMedia('(min-width:900px)').matches)buildE();document.body.classList.toggle('lay-E',k==='E'&&matchMedia('(min-width:900px)').matches);PEST.forEach(p=>document.body.classList.toggle('pl-'+p[0],p[0]===k||(k==='E'&&p[0]==='A')));
+  document.body.dataset.lay='1';anchoE(k);PEST.forEach(p=>document.body.classList.toggle('pl-'+p[0],p[0]===k||(k==='E'&&p[0]==='A')));
   setTimeout(()=>{const on=document.querySelector('#moves button.on');if(on)on.scrollIntoView({block:'nearest'})},0)}
 setPanel(LS.get('panelV2','E'));
 document.querySelector('#movc .vtabs').addEventListener('click',e=>{const b=e.target.closest('[data-vt]');if(!b)return;
@@ -6124,8 +6169,10 @@ document.addEventListener('keydown',e=>{if(e.key==='Escape'){closeMenu();if(B.cl
 // --- acciones (usan los botones de siempre, así todo sigue funcionando igual)
 const click=id=>{const b=$(id);if(b)b.click()};
 const lbl=id=>{const b=$(id);return b?b.textContent.replace(/\s+/g,' ').trim():''};
-function drawer(id,on){const d=$(id);if(!d)return;if(d.classList.contains('pinned'))return;const o=on??!d.classList.contains('open');
-  const other=$(id==='drawer'?'odrawer':'drawer');if(o&&other&&!other.classList.contains('pinned'))other.classList.remove('open');d.classList.toggle('open',o)}
+// ventana angosta: un panel fijado no va al lado sino encima, así que se abre y se cierra como los demás
+const encima=()=>matchMedia('(min-width:900px) and (max-width:1150px)').matches;
+function drawer(id,on){const d=$(id);if(!d)return;if(d.classList.contains('pinned')&&!encima())return;const o=on??!d.classList.contains('open');
+  const other=$(id==='drawer'?'odrawer':'drawer');if(o&&other&&(!other.classList.contains('pinned')||encima()))other.classList.remove('open');d.classList.toggle('open',o)}
 const openGames=()=>{hideHome();desk()?drawer('drawer',true):($('drawer').classList.add('open'))};
 const openOpen=()=>{hideHome();exitEmpty();desk()?drawer('odrawer'):click('otab')};
 function themeMenu(tab,anchor){hideHome();setTimeout(()=>{const m=$('themes');if(m.classList.contains('hid'))$('theme').click();
@@ -6340,7 +6387,7 @@ function hideHome(){if(!B.classList.contains('home-on'))return;B.classList.remov
 
 // cerrar los paneles al hacer clic fuera (ya no hay pestañas a los lados en la computadora)
 document.addEventListener('pointerdown',e=>{if(!desk())return;if(e.target.closest('#drawer,#odrawer,#rail,#mkmenu,#themes,#startc,#home,#stats,#logros,#amigos,#cuentam'))return;
-  ['drawer','odrawer'].forEach(id=>{const d=$(id);if(d&&d.classList.contains('open')&&!d.classList.contains('pinned'))d.classList.remove('open')})});
+  ['drawer','odrawer'].forEach(id=>{const d=$(id);if(d&&d.classList.contains('open')&&(!d.classList.contains('pinned')||encima()))d.classList.remove('open')})});
 
 railTitles();if(B.classList.contains('home-on'))fillHome();state();fixCoach();badges();
 setTimeout(()=>{const lg=R.querySelector('.lg img');if(lg&&!lg.getAttribute('src'))lg.src=knight();railTitles()},500);
