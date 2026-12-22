@@ -11,8 +11,16 @@ const PAUSA_RIVAL = 200, PAUSA_MIA = 500, PAUSA_LENTA = 900; // espera de jugada
 const PAUSA_AVISOS = 1550, PAUSA_RETADO = 600; // espera de retos; la corta, mientras espero que me acepten
 // La base puede estar en otro continente: cada consulta en fila suma un viaje. Por eso lo que se puede va en paralelo.
 const PARTIDA = `SELECT p.*, (SELECT visto FROM presencia WHERE cuenta = p.blancas) AS pres_b,
-  (SELECT visto FROM presencia WHERE cuenta = p.negras) AS pres_n FROM partidas p WHERE p.id = ?`;
-export const SIN_PREPARAR = new Set(['partida-ver', 'partida-mover']); // si hay partida, las tablas ya existen
+  (SELECT visto FROM presencia WHERE cuenta = p.negras) AS pres_n,
+  (SELECT que || ' ' || fecha FROM mensajes WHERE partida = p.id AND color = 'w') AS dice_b,
+  (SELECT que || ' ' || fecha FROM mensajes WHERE partida = p.id AND color = 'b') AS dice_n,
+  (SELECT group_concat(c.nombre, ' ') FROM miradas m JOIN cuentas c ON c.id = m.cuenta WHERE m.partida = p.id AND m.visto > unixepoch() * 1000 - 45000) AS miran
+  FROM partidas p WHERE p.id = ?`;
+export const SIN_PREPARAR = new Set(['partida-ver', 'partida-mover']); // si hay partida, las tablas ya existen (si falta una nueva, [accion].js las crea)
+const PAUSA_MIRA = 700;                        // quien mira no necesita tanta prisa
+// Mensajes rápidos: solo estas claves, nunca texto libre. El texto de cada una está en index.html (ONDI)
+const DICHOS = new Set(['suerte', 'buena', 'uf', 'ups', 'jaja', 'pienso', 'gracias', 'partida']);
+const ENTRE_DICHOS = 1500, MAX_DICHOS = 100;   // por jugador y partida
 const MAX_ACTIVAS = 30, MAX_JUGADAS = 600;
 const GRACIA = 1200;  // lo que tarda la red no se descuenta del reloj (como mucho esto por jugada)
 
@@ -28,8 +36,16 @@ export const TABLAS = [
     activa INTEGER NOT NULL, res TEXT NOT NULL, motivo TEXT NOT NULL, tablas TEXT NOT NULL, visto_b INTEGER NOT NULL, visto_n INTEGER NOT NULL, creada INTEGER NOT NULL)`,
   'CREATE INDEX IF NOT EXISTS partidas_b ON partidas (blancas)',
   'CREATE INDEX IF NOT EXISTS partidas_n ON partidas (negras)',
+  // para saber quién está jugando ahora sin recorrer las terminadas
+  'CREATE INDEX IF NOT EXISTS partidas_vb ON partidas (blancas) WHERE activa = 1',
+  'CREATE INDEX IF NOT EXISTS partidas_vn ON partidas (negras) WHERE activa = 1',
+  // el último mensaje rápido de cada jugador
+  'CREATE TABLE IF NOT EXISTS mensajes (partida TEXT NOT NULL, color TEXT NOT NULL, que TEXT NOT NULL, fecha INTEGER NOT NULL, n INTEGER NOT NULL, PRIMARY KEY (partida, color))',
+  // quién está mirando cada partida; los jugadores lo ven
+  'CREATE TABLE IF NOT EXISTS miradas (partida TEXT NOT NULL, cuenta INTEGER NOT NULL, visto INTEGER NOT NULL, PRIMARY KEY (partida, cuenta))',
 ];
-export const BORRAR = ['DELETE FROM retos WHERE de = ?1 OR para = ?1', 'DELETE FROM partidas WHERE blancas = ?1 OR negras = ?1'];
+export const BORRAR = ['DELETE FROM retos WHERE de = ?1 OR para = ?1', 'DELETE FROM miradas WHERE cuenta = ?1',
+  ...['mensajes', 'miradas'].map(t => `DELETE FROM ${t} WHERE partida IN (SELECT id FROM partidas WHERE blancas = ?1 OR negras = ?1)`), 'DELETE FROM partidas WHERE blancas = ?1 OR negras = ?1'];
 
 const espera = ms => new Promise(r => setTimeout(r, ms));
 const clavePos = fen => fen.split(' ').slice(0, 4).join(' ');
@@ -45,13 +61,25 @@ const corre = p => p.activa && p.base > 0 && p.n >= 2;
 const bandera = p => corre(p) ? p.desde + (turnoDe(p) === 'w' ? p.reloj_b : p.reloj_n) + GRACIA : Infinity;
 const porTiempo = (fen, pierde) => puedeMatar(fen, otro(pierde)) ? { res: pierde === 'w' ? '0-1' : '1-0', motivo: 'tiempo' } : { res: '1/2-1/2', motivo: 'tiempo-tablas' };
 
+// yo = la cuenta que mira la partida desde su lado
 function vista(p, yo) {
   const color = p.blancas === yo ? 'w' : 'b', t = turnoDe(p), usado = corre(p) ? Date.now() - p.desde : 0;
   return {
     id: p.id, rev: p.rev, color, rival: color === 'w' ? p.nombre_n : p.nombre_b, base: p.base, inc: p.inc,
     jugadas: p.jugadas, relojes: p.relojes, w: Math.max(0, p.reloj_b - (t === 'w' ? usado : 0)), b: Math.max(0, p.reloj_n - (t === 'b' ? usado : 0)),
     activa: !!p.activa, res: p.res, motivo: p.motivo, tablas: p.tablas, creada: p.creada,
+    dicho: dicho(color === 'w' ? p.dice_n : p.dice_b), miran: p.miran ? p.miran.split(' ') : [],
   };
+}
+function dicho(x) {
+  if (!x) return null;
+  const [que, fecha] = x.split(' ');
+  return { que, id: +fecha, hace: Date.now() - fecha };
+}
+// Lo que ve un amigo que mira, desde el lado de "lado". Los mensajes y las ofertas de tablas quedan entre los jugadores
+function vistaMira(p, lado) {
+  const v = vista(p, lado);
+  return { ...v, dicho: null, tablas: '', miran: [], nombres: { w: p.nombre_b, b: p.nombre_n } };
 }
 
 export function accionesPartidas({ Falla, json, cuerpo, sesion, limite, leerUsuario, sonAmigos, marcarVisto }) {
@@ -81,7 +109,7 @@ export function accionesPartidas({ Falla, json, cuerpo, sesion, limite, leerUsua
   async function vigente(db, p, yo) {
     if (Date.now() < bandera(p)) return p;
     const t = turnoDe(p), f = porTiempo(p.fen, t);
-    return await cambiar(db, p, fin(f.res, f.motivo, { [t === 'w' ? 'reloj_b' : 'reloj_n']: 0 })) || leer(db, p.id, yo);
+    return await cambiar(db, p, fin(f.res, f.motivo, { [t === 'w' ? 'reloj_b' : 'reloj_n']: 0 })) || (yo ? leer(db, p.id, yo) : traer(db, p.id));
   }
   async function nueva(db, r, blancas) {
     const inicio = new Chess().fen(), ahora = Date.now(), id = [...crypto.getRandomValues(new Uint8Array(8))].map(x => x.toString(16).padStart(2, '0')).join('');
@@ -140,6 +168,8 @@ export function accionesPartidas({ Falla, json, cuerpo, sesion, limite, leerUsua
       const yo = await db.prepare('SELECT nombre FROM cuentas WHERE id = ?').bind(s.cuenta).first();
       await db.batch([
         db.prepare('DELETE FROM retos WHERE vence < ?').bind(ahora),
+        ...['mensajes', 'miradas'].map(t => db.prepare(`DELETE FROM ${t} WHERE partida IN (SELECT id FROM partidas WHERE (blancas = ?1 OR negras = ?1) AND ((activa = 0 AND desde < ?2) OR desde < ?3))`)
+          .bind(s.cuenta, ahora - 30 * DIA, ahora - 60 * DIA)),
         // las terminadas ya están en el historial de cada uno; las abandonadas no se guardan para siempre
         db.prepare('DELETE FROM partidas WHERE (blancas = ?1 OR negras = ?1) AND ((activa = 0 AND desde < ?2) OR desde < ?3)').bind(s.cuenta, ahora - 30 * DIA, ahora - 60 * DIA),
         db.prepare('INSERT OR REPLACE INTO retos (de, para, de_nombre, para_nombre, color, base, inc, fecha, vence) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?)')
@@ -175,15 +205,15 @@ export function accionesPartidas({ Falla, json, cuerpo, sesion, limite, leerUsua
       return json(a);
     },
 
-    // Estado de una partida. Con "rev" espera a que haya algo más nuevo
+    // Estado de una partida. Con "rev" espera a que haya algo más nuevo; con "charla" también si ya terminó (por los mensajes)
     async 'partida-ver'({ db, request }) {
-      const { id, rev, visto } = await cuerpo(request), hasta = Date.now() + ESPERA;
+      const { id, rev, visto, charla } = await cuerpo(request), hasta = Date.now() + ESPERA;
       const [s, p0] = await Promise.all([sesion(db, request), traer(db, id)]);
       mia(p0, s.cuenta);
       const marca = marcarVisto(db, s.cuenta).catch(() => {}), yo = p0.blancas === s.cuenta ? 'w' : 'b';
       let p = await vigente(db, p0, s.cuenta);
-      for (let i = 0; i < VUELTAS && Date.now() < hasta && p.activa && p.rev === rev; i++) {
-        await espera(Date.now() - p.desde > 3 * MIN ? PAUSA_LENTA : turnoDe(p) === yo ? PAUSA_MIA : PAUSA_RIVAL);
+      for (let i = 0; i < VUELTAS && Date.now() < hasta && (p.activa || charla) && p.rev === rev; i++) {
+        await espera(!p.activa || Date.now() - p.desde > 3 * MIN ? PAUSA_LENTA : turnoDe(p) === yo ? PAUSA_MIA : PAUSA_RIVAL);
         // sin cambios no devuelve nada; con cambios trae la partida entera en la misma consulta
         const q = await db.prepare(PARTIDA + ' AND p.rev <> ?').bind(id, p.rev).first();
         if (q || Date.now() >= bandera(p)) p = await vigente(db, q || p, s.cuenta);
@@ -193,6 +223,52 @@ export function accionesPartidas({ Falla, json, cuerpo, sesion, limite, leerUsua
       if (visto && !p.activa && !p[mio]) await db.prepare(`UPDATE partidas SET ${mio} = 1 WHERE id = ?`).bind(id).run();
       await marca;
       return json({ ...vista(p, s.cuenta), rivalHace: v ? Date.now() - v : null });
+    },
+
+    // Mirar en vivo: solo amigos de alguno de los dos. {usuario} busca la partida de ese amigo; {id, rev} espera novedades
+    async 'partida-mirar'({ db, request }) {
+      const o = await cuerpo(request), hasta = Date.now() + ESPERA, s = await sesion(db, request), yo = s.cuenta;
+      let id = o.id, lado = null;
+      if (id === undefined) {
+        lado = (await amigo(db, yo, o.usuario)).id;
+        const x = await db.prepare(`SELECT id FROM (SELECT id, desde FROM partidas WHERE activa = 1 AND blancas = ?1 AND negras <> ?2
+          UNION ALL SELECT id, desde FROM partidas WHERE activa = 1 AND negras = ?1 AND blancas <> ?2) ORDER BY desde DESC LIMIT 1`).bind(lado, yo).first();
+        if (!x) throw new Falla(404, 'no-esta-jugando');
+        id = x.id;
+      }
+      let p = await traer(db, id);
+      if (!p) throw new Falla(404, 'no-hay-partida');
+      if (p.blancas === yo || p.negras === yo) throw new Falla(403, 'es-tu-partida'); // la suya se abre con partida-ver
+      if (lado === null) {
+        const [b, n] = await Promise.all([sonAmigos(db, yo, p.blancas), sonAmigos(db, yo, p.negras)]);
+        if (!b && !n) throw new Falla(404, 'no-hay-partida');
+        lado = b ? p.blancas : p.negras;
+      }
+      p = await vigente(db, p);
+      await marcarVisto(db, yo);
+      if (p.activa) await db.prepare(`INSERT INTO miradas (partida, cuenta, visto) VALUES (?1, ?2, ?3)
+        ON CONFLICT (partida, cuenta) DO UPDATE SET visto = excluded.visto WHERE visto < excluded.visto - 15000`).bind(id, yo, Date.now()).run();
+      for (let i = 0; i < VUELTAS - 8 && Date.now() < hasta && p.activa && p.rev === o.rev; i++) {
+        await espera(PAUSA_MIRA);
+        const q = await db.prepare(PARTIDA + ' AND p.rev <> ?').bind(id, p.rev).first();
+        if (q || Date.now() >= bandera(p)) p = await vigente(db, q || p);
+      }
+      return json(vistaMira(p, lado));
+    },
+
+    // Mensaje rápido al rival: {id, que}. Vale también un rato después de terminar
+    async 'partida-decir'({ db, request }) {
+      const s = await sesion(db, request), { id, que } = await cuerpo(request), p = await leer(db, id, s.cuenta), ahora = Date.now();
+      if (!DICHOS.has(que)) throw new Falla(400, 'datos-invalidos');
+      await db.batch([
+        db.prepare(`INSERT INTO mensajes (partida, color, que, fecha, n) VALUES (?1, ?2, ?3, ?4, 1)
+          ON CONFLICT (partida, color) DO UPDATE SET que = excluded.que, fecha = excluded.fecha, n = n + 1 WHERE fecha < ?4 - ${ENTRE_DICHOS} AND n < ${MAX_DICHOS}`)
+          .bind(id, p.blancas === s.cuenta ? 'w' : 'b', que, ahora),
+        // subir rev despierta a quien está esperando; si el mensaje no entró, no se toca nada
+        db.prepare('UPDATE partidas SET rev = rev + 1 WHERE id = ?1 AND EXISTS (SELECT 1 FROM mensajes WHERE partida = ?1 AND color = ?2 AND fecha = ?3)')
+          .bind(id, p.blancas === s.cuenta ? 'w' : 'b', ahora),
+      ]);
+      return json({ ok: true });
     },
 
     // {id, n: jugadas que ya había, jugada: "e2e4" o "e7e8q", uso: ms que pensó según su navegador}

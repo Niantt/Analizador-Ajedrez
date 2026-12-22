@@ -296,6 +296,8 @@ export async function onRequest({ request, env, params }) {
   } catch (e) {
     if (e instanceof Falla) return json({ error: e.message }, e.status);
     console.error(e);
+    // recién publicada una tabla nueva, estas rutas pueden llegar antes que nadie: se crea y el navegador reintenta
+    if (SIN_PREPARAR.has(params.accion) && /no such table/.test(e.message)) await preparar(env.DB).catch(() => {});
     return json({ error: 'servidor' }, 500);
   }
 }
