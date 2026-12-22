@@ -3,6 +3,8 @@
 // en una clave derivada (PBKDF2, 300 000 vueltas) y de esa clave solo se guarda un hash con sal.
 // El progreso es un texto opaco (JSON comprimido en base64) con un número de versión.
 
+import { TABLAS, BORRAR, accionesPartidas } from './_partidas.js';
+
 const MAX_DATOS = 1_900_000;   // D1 admite hasta 2 MB por valor
 const MAX_CUENTAS = 500;       // el sitio es público: así nadie llena la base gratis
 const DIAS_SESION = 180;
@@ -48,6 +50,7 @@ function preparar(db) {
     // Lo único que ven los amigos: Elo estimado y logros (los calcula el navegador de cada uno)
     db.prepare('CREATE TABLE IF NOT EXISTS fichas (cuenta INTEGER PRIMARY KEY, elo INTEGER, logros TEXT NOT NULL, fecha INTEGER NOT NULL)'),
     db.prepare('CREATE TABLE IF NOT EXISTS presencia (cuenta INTEGER PRIMARY KEY, visto INTEGER NOT NULL)'),
+    ...TABLAS.map(q => db.prepare(q)),
   ]).catch(e => { tablas = null; throw e; });
   return tablas;
 }
@@ -175,7 +178,7 @@ const ACCIONES = {
     const s = await sesion(db, request), o = await cuerpo(request), { usuario } = leerUsuario(o.usuario);
     const c = await comprobar(db, ip, usuario, leerClave(o.clave), 'clave');
     if (c.id !== s.cuenta) throw new Falla(403, 'datos-invalidos');
-    await db.batch(['DELETE FROM amistades WHERE x = ?1 OR y = ?1', 'DELETE FROM fichas WHERE cuenta = ?', 'DELETE FROM presencia WHERE cuenta = ?',
+    await db.batch([...BORRAR, 'DELETE FROM amistades WHERE x = ?1 OR y = ?1', 'DELETE FROM fichas WHERE cuenta = ?', 'DELETE FROM presencia WHERE cuenta = ?',
       'DELETE FROM progreso WHERE cuenta = ?', 'DELETE FROM sesiones WHERE cuenta = ?', 'DELETE FROM cuentas WHERE id = ?']
       .map(q => db.prepare(q).bind(c.id)));
     return json({ ok: true });
@@ -274,6 +277,8 @@ const ACCIONES = {
     return json({ nombre: c.nombre });
   },
 };
+
+Object.assign(ACCIONES, accionesPartidas({ Falla, json, cuerpo, sesion, limite, leerUsuario, sonAmigos, marcarVisto }));
 
 export async function onRequest({ request, env, params }) {
   if (request.method === 'OPTIONS') return new Response(null, { status: 204, headers: CORS });
