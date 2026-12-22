@@ -6,7 +6,9 @@
 const MAX_DATOS = 1_900_000;   // D1 admite hasta 2 MB por valor
 const MAX_CUENTAS = 500;       // el sitio es público: así nadie llena la base gratis
 const DIAS_SESION = 180;
+const MAX_AMIGOS = 100;       // amigos + solicitudes por cuenta
 const MIN = 60_000, DIA = 86_400_000;
+const EN_LINEA = 3 * MIN;     // cuánto dura el puntito verde sin noticias del navegador
 
 const CORS = {
   'Access-Control-Allow-Origin': '*', // sin cookies: cada petición lleva su propio token
@@ -39,6 +41,13 @@ function preparar(db) {
     db.prepare('CREATE INDEX IF NOT EXISTS sesiones_cuenta ON sesiones (cuenta)'),
     db.prepare('CREATE TABLE IF NOT EXISTS progreso (cuenta INTEGER PRIMARY KEY, rev INTEGER NOT NULL, datos TEXT NOT NULL, fecha INTEGER NOT NULL)'),
     db.prepare('CREATE TABLE IF NOT EXISTS intentos (quien TEXT PRIMARY KEY, n INTEGER NOT NULL, vence INTEGER NOT NULL)'),
+    // Una fila por pareja, con x < y. "pidio" es quien mandó la solicitud; hasta que la otra persona acepta no se ve nada
+    db.prepare(`CREATE TABLE IF NOT EXISTS amistades (x INTEGER NOT NULL, y INTEGER NOT NULL, pidio INTEGER NOT NULL,
+      aceptada INTEGER NOT NULL, fecha INTEGER NOT NULL, PRIMARY KEY (x, y))`),
+    db.prepare('CREATE INDEX IF NOT EXISTS amistades_y ON amistades (y)'),
+    // Lo único que ven los amigos: Elo estimado y logros (los calcula el navegador de cada uno)
+    db.prepare('CREATE TABLE IF NOT EXISTS fichas (cuenta INTEGER PRIMARY KEY, elo INTEGER, logros TEXT NOT NULL, fecha INTEGER NOT NULL)'),
+    db.prepare('CREATE TABLE IF NOT EXISTS presencia (cuenta INTEGER PRIMARY KEY, visto INTEGER NOT NULL)'),
   ]).catch(e => { tablas = null; throw e; });
   return tablas;
 }
@@ -105,6 +114,25 @@ async function comprobar(db, ip, usuario, valor, campo) {
   return c;
 }
 
+// --- amigos
+const pareja = (a, b) => a < b ? [a, b] : [b, a];
+async function sonAmigos(db, a, b) {
+  return !!await db.prepare('SELECT 1 AS si FROM amistades WHERE x = ? AND y = ? AND aceptada = 1').bind(...pareja(a, b)).first();
+}
+// "En línea": escribe como mucho una vez por minuto y cuenta, para no gastar las escrituras gratis
+async function marcarVisto(db, cuenta) {
+  const ahora = Date.now();
+  await db.prepare(`INSERT INTO presencia (cuenta, visto) VALUES (?1, ?2)
+    ON CONFLICT (cuenta) DO UPDATE SET visto = ?2 WHERE visto < ?3`).bind(cuenta, ahora, ahora - MIN).run();
+}
+async function buscarOtro(db, request, yo) {
+  const { usuario } = leerUsuario((await cuerpo(request)).usuario);
+  const c = await db.prepare('SELECT id, nombre FROM cuentas WHERE usuario = ?').bind(usuario).first();
+  if (!c) throw new Falla(404, 'usuario-no-existe');
+  if (c.id === yo) throw new Falla(400, 'eres-tu');
+  return c;
+}
+
 const ACCIONES = {
   async crear({ db, request, ip }) {
     const o = await cuerpo(request), { nombre, usuario } = leerUsuario(o.usuario), clave = leerClave(o.clave), recup = leerClave(o.recup);
@@ -147,7 +175,8 @@ const ACCIONES = {
     const s = await sesion(db, request), o = await cuerpo(request), { usuario } = leerUsuario(o.usuario);
     const c = await comprobar(db, ip, usuario, leerClave(o.clave), 'clave');
     if (c.id !== s.cuenta) throw new Falla(403, 'datos-invalidos');
-    await db.batch(['DELETE FROM progreso WHERE cuenta = ?', 'DELETE FROM sesiones WHERE cuenta = ?', 'DELETE FROM cuentas WHERE id = ?']
+    await db.batch(['DELETE FROM amistades WHERE x = ?1 OR y = ?1', 'DELETE FROM fichas WHERE cuenta = ?', 'DELETE FROM presencia WHERE cuenta = ?',
+      'DELETE FROM progreso WHERE cuenta = ?', 'DELETE FROM sesiones WHERE cuenta = ?', 'DELETE FROM cuentas WHERE id = ?']
       .map(q => db.prepare(q).bind(c.id)));
     return json({ ok: true });
   },
@@ -188,6 +217,61 @@ const ACCIONES = {
         .bind(datos, Date.now(), s.cuenta, base).first();
     if (!r) throw new Falla(409, 'hay-cambios');
     return json({ rev: r.rev });
+  },
+
+  // Mis amigos y solicitudes. Si llega mi ficha {elo, logros}, la guarda (solo si cambió)
+  async amigos({ db, request }) {
+    const s = await sesion(db, request), { ficha: f } = await cuerpo(request), ahora = Date.now();
+    await marcarVisto(db, s.cuenta);
+    if (f && typeof f === 'object') {
+      const elo = Number.isInteger(f.elo) && f.elo >= 100 && f.elo <= 3200 ? f.elo : null;
+      const logros = Array.isArray(f.logros) ? [...new Set(f.logros.filter(x => typeof x === 'string' && /^\w{1,12}$/.test(x)))].sort().slice(0, 200) : [];
+      await db.prepare(`INSERT INTO fichas (cuenta, elo, logros, fecha) VALUES (?, ?, ?, ?)
+        ON CONFLICT (cuenta) DO UPDATE SET elo = excluded.elo, logros = excluded.logros, fecha = excluded.fecha
+        WHERE elo IS NOT excluded.elo OR logros IS NOT excluded.logros`).bind(s.cuenta, elo, JSON.stringify(logros), ahora).run();
+    }
+    const { results } = await db.prepare(`SELECT c.nombre, a.aceptada, a.pidio = ?1 AS mia, f.elo, f.logros, p.visto
+      FROM (SELECT y AS otro, pidio, aceptada FROM amistades WHERE x = ?1 UNION ALL SELECT x, pidio, aceptada FROM amistades WHERE y = ?1) a
+      JOIN cuentas c ON c.id = a.otro LEFT JOIN fichas f ON f.cuenta = a.otro LEFT JOIN presencia p ON p.cuenta = a.otro
+      ORDER BY c.usuario`).bind(s.cuenta).all();
+    const sin = mia => results.filter(r => !r.aceptada && !!r.mia === mia).map(r => r.nombre);
+    return json({
+      amigos: results.filter(r => r.aceptada).map(r => ({
+        nombre: r.nombre, elo: r.elo, logros: r.logros ? JSON.parse(r.logros) : [], enLinea: !!r.visto && r.visto > ahora - EN_LINEA, visto: r.visto,
+      })),
+      recibidas: sin(false), enviadas: sin(true),
+    });
+  },
+
+  // Manda una solicitud. Si la otra persona ya me había mandado una, quedamos como amigos de una vez
+  async 'amigo-pedir'({ db, request }) {
+    const s = await sesion(db, request);
+    await limite(db, `a:${s.cuenta}`, 40, 60 * MIN); // antes de buscar, para que no sirva para adivinar usuarios
+    const c = await buscarOtro(db, request, s.cuenta), par = pareja(s.cuenta, c.id);
+    const v = await db.prepare('SELECT pidio, aceptada FROM amistades WHERE x = ? AND y = ?').bind(...par).first();
+    if (!v) {
+      const { mias, suyas } = await db.prepare(`SELECT (SELECT COUNT(*) FROM amistades WHERE x = ?1 OR y = ?1) AS mias,
+        (SELECT COUNT(*) FROM amistades WHERE x = ?2 OR y = ?2) AS suyas`).bind(s.cuenta, c.id).first();
+      if (mias >= MAX_AMIGOS || suyas >= MAX_AMIGOS) throw new Falla(403, 'lista-llena');
+    }
+    const r = await db.prepare(`INSERT INTO amistades (x, y, pidio, aceptada, fecha) VALUES (?1, ?2, ?3, 0, ?4)
+      ON CONFLICT (x, y) DO UPDATE SET aceptada = CASE WHEN pidio = ?3 THEN aceptada ELSE 1 END
+      RETURNING aceptada`).bind(...par, s.cuenta, Date.now()).first();
+    return json({ nombre: c.nombre, aceptada: !!r.aceptada, ya: !!(v && v.aceptada) });
+  },
+
+  async 'amigo-aceptar'({ db, request }) {
+    const s = await sesion(db, request), c = await buscarOtro(db, request, s.cuenta);
+    const r = await db.prepare('UPDATE amistades SET aceptada = 1 WHERE x = ? AND y = ? AND pidio = ? RETURNING x').bind(...pareja(s.cuenta, c.id), c.id).first();
+    if (!r) throw new Falla(404, 'sin-solicitud'); // la canceló antes
+    return json({ nombre: c.nombre });
+  },
+
+  // Sirve para quitar a un amigo, rechazar una solicitud o cancelar la mía
+  async 'amigo-quitar'({ db, request }) {
+    const s = await sesion(db, request), c = await buscarOtro(db, request, s.cuenta);
+    await db.prepare('DELETE FROM amistades WHERE x = ? AND y = ?').bind(...pareja(s.cuenta, c.id)).run();
+    return json({ nombre: c.nombre });
   },
 };
 
