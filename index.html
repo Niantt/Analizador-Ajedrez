@@ -428,6 +428,12 @@ button.pri,#moves button.on,.tabs button[aria-selected=true],.nb,#opan .eco{colo
 .pl-D #sum .legb{display:none}}
 @media(max-width:899px){.pl-D #movc.done #moves{order:1;flex:1}.pl-D #movc.done #graph{order:2;height:56px}.pl-D #movc.done #sum{order:3;padding:8px 12px}}
 
+/* qué apertura jugó cada uno (debajo del entrenador; en el celular, encima) */
+.opq{font-size:13px;line-height:1.5;margin:4px 0}.opq>div{overflow:hidden;text-overflow:ellipsis}
+.opq i{display:inline-block;width:10px;height:10px;border-radius:50%;border:1px solid #888;margin-right:6px;vertical-align:-1px}.opq i.w{background:#fff}.opq i.b{background:#222}
+.opq small{opacity:.7}.lay-E:not(.coachBig) #coach .opq{display:none}
+@media(max-width:899px){#coach .opq{display:none}#ropen{padding:0 4px 6px;color:var(--mute)}#ropen:empty{display:none}}#ropen .opq{margin:0}#ropen .opq>div{white-space:nowrap}#ropen .opq b{color:var(--ink)}
+
 /* E: diseño tipo Chess.com — tablero a la izquierda con nombres arriba/abajo, un solo panel a la derecha */
 @media(min-width:900px){
 .lay-E main{--bs:clamp(300px,min(calc(100vh - 195px),calc(100vw - 640px)),780px)}
@@ -508,7 +514,7 @@ button.pri,#moves button.on,.tabs button[aria-selected=true],.nb,#opan .eco{colo
 .lay-E.coachBig #side>#movc.done #graph{grid-column:2;grid-row:1;height:100%;border-top:0}
 .lay-E.coachBig #side>#movc #sum,.lay-E.coachBig #side>#movc #rinfo{grid-column:1/-1;grid-row:1}
 .lay-E.coachBig #side>#movc.tabR #sum{display:block}
-.lay-E.coachBig #ropen{display:none}
+.lay-E.coachBig:not(.engame) #ropen{display:none}
 .lay-E.coachBig #coach,.lay-E.coachBig #side.tabX #coach{flex:1 1 0!important;height:auto!important}
 .lay-E.coachBig #side.tabX>#movc{height:clamp(200px,40vh,360px)!important}
 .lay-E.coachBig #side>.nav{padding-bottom:8px}
@@ -738,7 +744,8 @@ body.enlinea #odrawer,body.enlinea #otab{display:none!important}body.enlinea #eb
 </style>
 <style id="media-css">
 /* ventana angosta (por ejemplo, media pantalla): el tablero va arriba, bien grande, y lo demás debajo; la página se desplaza */
-body:not(.lay-E) :is(#rtabs,#ropen,#rinfo){display:none}
+body:not(.lay-E) :is(#rtabs,#rinfo){display:none}
+@media(min-width:900px){body:not(.lay-E) #ropen{display:none}}
 @media(min-width:900px) and (max-width:1150px){
  body.rail main:not(#_){--av:calc(100vw - 184px);--bs:min(var(--av),max(460px,calc(100vh - 370px)))!important;
   height:auto;min-height:100vh;grid-template-columns:minmax(0,1fr);align-content:start;row-gap:10px}
@@ -1909,7 +1916,7 @@ function finalSummary(box){
     if(d.dev>=0){const ks=kids(d.node),bk=ks.length?sanOf(fens[d.dev],ks[0][0])[0]:'',who=hist[d.dev].color===(myW?'w':'b');
       opn+=` Se siguió la teoría hasta la jugada ${Math.floor(d.dev/2)+1}: ${!mineG?`se salieron ${nm(hist[d.dev].color==='w')}`:who?'<b>tú te saliste</b>':'tu rival se salió'} con <b>${esc(es(hist[d.dev].san))}</b>${bk?` (lo habitual era <b>${esc(es(bk))}</b>)`:''}.`}}}catch(e){}
   let rbl='';try{const RB=LS.get('rebobinados',{})[gameKey()]||[];if(RB.length&&mineG){const real=mine.filter(m=>['mist','blun'].includes(m.cat)).length;rbl=`<p class="line">↺ Rebobinaste ${RB.length} ${RB.length>1?'jugadas malas':'jugada mala'} y las cambiaste. Errores que se quedaron de verdad: <b>${real}</b>.</p>`}}catch(e){}
-  let extra=`${rbl}${opn?`<p class="line">${opn}</p>`:''}<p class="line">Errores por fase: apertura ${ph.apertura} · medio juego ${ph['medio juego']} · final ${ph.final}.${fast?` ⚡ ${fast} ${fast>1?'errores':'error'} por jugar demasiado rápido.`:''}</p>`;
+  let extra=`${rbl}${opn?`<p class="line">${opn}</p>${openingSidesHtml({h:hist})}`:''}<p class="line">Errores por fase: apertura ${ph.apertura} · medio juego ${ph['medio juego']} · final ${ph.final}.${fast?` ⚡ ${fast} ${fast>1?'errores':'error'} por jugar demasiado rápido.`:''}</p>`;
   box.innerHTML=`<div class="av">${AV}</div><div class="tx"><div class="say"><p><b>${head}</b> ${mineG?`Precisión ${acc.toFixed(1)}${gameElo(myW)?` · jugaste como un <b>Elo ~${gameElo(myW)}</b>`:''}.`:`Precisión: ${esc(meta.White||'Blancas')} ${(sideAcc(true)||0).toFixed(1)} · ${esc(meta.Black||'Negras')} ${(sideAcc(false)||0).toFixed(1)}.`} ${say}</p><p>${chips}</p>${extra}</div><div class="row">${firstErr>=0?`<button class="pri" data-c="err" data-to="${firstErr+1}">${mineG?'Repasar mis errores':'Repasar errores'}</button>`:''}${keyMoments().length?'<button data-c="kmom" title="Las jugadas que decidieron la partida">⭐ Momentos clave</button>':''}${idx===0?'<button data-c="next">Empezar revisión</button>':'<button data-c="restart">Ver desde el inicio</button>'}<button data-c="rinf" title="Notas por fase, conclusiones, habilidades, tu reloj y PGN">📋 Informe</button><button data-c="aplay" title="La partida avanza sola y se detiene en tus errores">▶ Auto</button></div></div>`;
 }
 function coach(){
@@ -2125,6 +2132,38 @@ function detectOpening(S){const H=(S||OSRC()).h;
     if(!t.ch[u]){dev=i;break}t=t.ch[u];path.push(u);if(t.name){named=t;namedPly=i+1}}
   return {named,namedPly,dev,path,node:t};
 }
+// --- qué apertura jugó cada uno: cada parte del nombre es de quien la eligió con su jugada
+const FAMQ={"King's Pawn":'Peón de Rey',"King's Pawn Game":'Peón de Rey',"King's Pawn Opening":'Peón de Rey',"Queen's Pawn Game":'Peón de Dama',"King's Knight Opening":'Apertura de Caballo de Rey','Giuoco Piano':'Giuoco Piano','Center Game Accepted':'Partida del Centro Aceptada','Danish Gambit Accepted':'Gambito Danés Aceptado','Danish Gambit Declined':'Gambito Danés Rehusado','Horwitz Defense':'Defensa Horwitz','Neo-Grünfeld Defense':'Defensa Neo-Grünfeld'};
+const VARQ={'Two Knights Defense':'Defensa de los Dos Caballos','Knight Variation':'Variante del Caballo','Open':'Variante Abierta','Closed':'Variante Cerrada','Exchange Variation':'Variante del Cambio','Dragon Variation':'Variante del Dragón','Advance Variation':'Variante del Avance','Classical Variation':'Variante Clásica','Modern Variation':'Variante Moderna','Berlin Defense':'Defensa Berlinesa','Four Knights Variation':'Variante de los Cuatro Caballos','Three Knights Variation':'Variante de los Tres Caballos','Wayward Queen Attack':'Ataque de Dama temprano (Wayward Queen)','Vienna Gambit':'Gambito Vienés','English Attack':'Ataque Inglés','Fried Liver Attack':'Ataque Fegatello (Fried Liver)','Symmetrical Variation':'Variante Simétrica','French Variation':'Variante Francesa','Scotch Gambit':'Gambito Escocés',"King's Knight Variation":'con el caballo de rey'};
+const NOMQ=/^(Main Line|Normal Variation|Normal Defense|Modern Variations|General)$/; // nombres que no dicen nada
+const famQ=n=>FAMQ[n]||FAM[n]||varQ(n);
+function varQ(n){if(VARQ[n]||FAM[n])return VARQ[n]||FAM[n];
+  const m=/^(.+) (Variation|Attack|Defense|Gambit|System|Opening)$/.exec(n);
+  return m?({Variation:'Variante',Attack:'Ataque',Defense:'Defensa',Gambit:'Gambito',System:'Sistema',Opening:'Apertura'})[m[2]]+' '+m[1]:n}
+// de quién es una apertura: las defensas son de las negras aunque el nombre se complete con una jugada blanca, y al revés
+function famDe(n,c){return /Defense|Countergambit/.test(n)?'b':/Attack|Opening|System|^Amar/.test(n)&&!/^Borg/.test(n)?'w':c}
+function openingSides(S){const H=(S||OSRC()).h,D=[{fam:'',v:'',f:''},{fam:'',v:'',f:''}];let t=OT,fam='',prev=[],own={};
+  for(let i=0;i<H.length&&i<40;i++){const h=H[i];t=t.ch[h.from+h.to+(h.promotion||'')];if(!t)break;if(!t.name)continue;
+    const k=t.name.indexOf(':'),f=(k<0?t.name:t.name.slice(0,k)).trim(),ps=k<0?[]:t.name.slice(k+1).split(',').map(x=>x.trim()).filter(Boolean),c=h.color;
+    if(f!==fam){const o=famDe(f,c);D[o==='w'?0:1].fam=f;fam=f;own={};prev=[]}
+    for(const x of ps)if(!prev.includes(x)&&!own[x]){own[x]=c;if(!NOMQ.test(x)){const d=D[c==='w'?0:1];d.v=x;d.f=f}}
+    prev=ps}
+  // si varias partes del nombre final son del mismo jugador, manda la primera (Najdorf antes que sus ramas)
+  for(const c of ['w','b']){const x=prev.find(x=>own[x]===c&&!NOMQ.test(x));if(x){D[c==='w'?0:1].v=x;D[c==='w'?0:1].f=fam}}
+  return ['w','b'].map((c,i)=>{const m=H[i],d=D[i];if(!m)return {c,t:'',first:''};
+    const first=(c==='w'?'1.':'1...')+es(m.san),v0=d.v&&d.f===fam?varQ(d.v):'',
+      // las negras no "abren" con peón de rey o de dama: responden
+      fm=d.fam&&!(c==='b'&&/^(King|Queen)'s Pawn/.test(d.fam))?famQ(d.fam):'',v=v0!==fm?v0:'';
+    const t=[fm,v].filter(Boolean).join(' · ');
+    return t?{c,first,t}:{c,first:'',t:(c==='w'?'Abrió con ':'Respondió con ')+first}})}
+// cómo llamar a cada jugador, y el texto de las dos líneas
+function openingWho(S){const live=S.live,mine=live||isMyGame(),my=live?S.my:(myWhite()?'w':'b');
+  return c=>{const n=((c==='w'?meta.White:meta.Black)||'').trim(),col=c==='w'?'Blancas':'Negras';
+    const seg=live||[meta.White,meta.Black].some(x=>{x=(x||'').trim().toLowerCase();return x==='yo'||myNamesAll().has(x)}); // sin saber quién es el usuario, van los nombres
+    return mine&&seg?(c===my?'Tú':live||!n||n==='?'?'Rival':n):n&&n!=='?'?n:col}}
+function openingSidesHtml(S){S=S||OSRC();const nm=openingWho(S),L=S.odd?[]:openingSides(S);if(!L.length||!L[0].t)return '';
+  return '<div class="opq">'+L.map(x=>{const w=nm(x.c),t=x.t||'todavía no movió';
+    return `<div title="${esc(`${w} (${x.c==='w'?'blancas':'negras'}): ${t}${x.first?' · '+x.first:''}`)}"><i class="${x.c}" role="img" aria-label="${x.c==='w'?'Blancas':'Negras'}"></i><b>${esc(w)}:</b> <span>${esc(t)}</span>${x.first?` <small>${esc(x.first)}</small>`:''}</div>`}).join('')+'</div>'}
 function mainLine(fen,t,max){const out=[];let f=fen;for(let k=0;k<max;k++){const ks=kids(t);if(!ks.length)break;const [u,c]=ks[0];const [san,nf]=sanOf(f,u);out.push({u,san,fen:f,name:c.name});t=c;f=nf}return out}
 // línea recomendada: la de la partida hasta el nombre de la apertura, y luego la más jugada (14 jugadas)
 function openingLine(d){let t=OT,f=new Chess().fen();const steps=[];
@@ -2140,7 +2179,7 @@ function renderOpenings0(){
   if(!S.h.length&&!S.live){P.innerHTML='<h2>Aperturas</h2><p class="msg">Carga una partida para ver qué apertura se jugó.</p>';return}
   const d=detectOpening(S),myC=S.my;
   if(!d.named&&!(S.live&&d.dev<0)){P.innerHTML='<h2>Aperturas</h2><p>No reconocí una apertura con nombre en esta partida.</p>';return}
-  let h=d.named?`<h2>Aperturas</h2><div><span class="eco">${esc(d.named.eco)}</span><span class="oname">${esc(esName(d.named.name))}</span>${ocFind(d.named.name)?favBtn(d.named.name,myC,'ostar'):''}</div><p class="msg" style="margin-top:4px">${esc(d.named.name)}</p>`:'<h2>Aperturas</h2><p class="msg">Todavía no tiene nombre: juega unas jugadas más.</p>';
+  let h=d.named?`<h2>Aperturas</h2><div><span class="eco">${esc(d.named.eco)}</span><span class="oname">${esc(esName(d.named.name))}</span>${ocFind(d.named.name)?favBtn(d.named.name,myC,'ostar'):''}</div><p class="msg" style="margin-top:4px">${esc(d.named.name)}</p>${openingSidesHtml(S)}`:'<h2>Aperturas</h2><p class="msg">Todavía no tiene nombre: juega unas jugadas más.</p>';
   // dónde se salió de la teoría
   if(d.dev>=0){const hd=S.h[d.dev],who=hd.color===myC?'Tú te saliste':'Tu rival se salió';
     const ks=kids(d.node).slice(0,3).map(([u])=>es(sanOf(S.f[d.dev],u)[0]));
@@ -4936,7 +4975,7 @@ function endCardHtml(){const myW=isMyGame()?myWhite():!flipped,me=myW?'w':'b';
   <h3>${head}</h3><div class="ecsub">${meN} vs ${riN}${res!=='*'?' · '+esc(res):''}</div>
   <div class="ecacc"><div class="ecme">${mineG?'Tu precisión':meN}<b>${acc(myW)}</b>${e?(mineG?`juegas como ~${e}`:`~${e}`):''}</div><div class="ecri">${riN}<b>${acc(!myW)}</b>${re?`~${re}`:''}</div></div>
   ${tiles?`<div class="ectl">${tiles}</div>`:''}
-  <div class="ecsay"><div class="av">${AV}</div><div class="bb">${P.map(x=>`<p>${x}</p>`).join('')}</div></div>
+  <div class="ecsay"><div class="av">${AV}</div><div class="bb">${P.map(x=>`<p>${x}</p>`).join('')}${(()=>{try{return detectOpening({h:hist}).named?openingSidesHtml({h:hist}):''}catch(x){return ''}})()}</div></div>
   ${tips.length?`<b>Para la próxima:</b><ul class="ectips">${tips.slice(0,3).map(([ic,t])=>`<li><span>${ic}</span><span>${t}</span></li>`).join('')}</ul>`:''}
   <div class="ecbt"><div class="ecsh"><button type="button" class="pri" data-ec="rev">★ Revisar la partida</button><button type="button" data-share="1">${SHICO} Compartir</button></div>${firstErr?`<button type="button" data-ec="err" data-to="${firstErr}">${mineG?'Repasar mis errores':'Repasar errores'}</button>`:''}${keyMoments().length?'<button type="button" data-ec="kmom">⭐ Momentos clave</button>':''}<button type="button" data-ec="rinf">📋 Informe</button><button type="button" data-ec="x">Cerrar</button></div></div>`}
 function showEndCard(){if(!an||!hist.length)return;let c=$('ecard');if(!c){c=document.createElement('div');c.id='ecard';$('bwrap').append(c);
@@ -5751,7 +5790,7 @@ SETCH.autoaviso=t=>{if(!t.checked)return LS.set('autoAviso',false);if(typeof Not
 function buildE(){if($('rtabs'))return;const side=$('side'),mc=$('movc');
   const tabs=document.createElement('div');tabs.className='rtabs';tabs.id='rtabs';tabs.setAttribute('role','tablist');
   tabs.innerHTML='<button type="button" class="act" data-rt="">♟ Jugadas</button><button type="button" data-rt="tabR">📊 Resumen</button><button type="button" data-rt="tabI">ℹ Información</button>';
-  side.prepend(tabs);$('coach').after(Object.assign(document.createElement('div'),{id:'ropen'}));
+  side.prepend(tabs);
   mc.insertAdjacentHTML('beforeend','<div id="rinfo"></div>');
   const wr=document.createElement('div');wr.id='rctl';mc.after(wr);const big=document.createElement('div');big.id='rbig';wr.append(big);big.append($('analyze'));wr.append($('ctl'));
   const nav=document.querySelector('main>section:first-child .nav');if(nav)side.append(nav);
@@ -5760,15 +5799,20 @@ function buildE(){if($('rtabs'))return;const side=$('side'),mc=$('movc');
   if(LS.get('coachBig',false))bigCoach(true);
   tabs.addEventListener('click',e=>{const b=e.target.closest('[data-rt]');if(!b)return;tabs.querySelectorAll('button').forEach(x=>x.classList.toggle('act',x===b));
     mc.classList.remove('tabR','tabI');if(b.dataset.rt)mc.classList.add(b.dataset.rt);side.classList.toggle('tabX',!!b.dataset.rt);if(b.dataset.rt==='tabI')infoE()});
-  setInterval(openE,700)}
+}
 function bigCoach(on){const mc=$('movc'),side=$('side');document.body.classList.toggle('coachBig',on);LS.set('coachBig',on);
   if(on)side.append(mc);else $('rctl').before(mc);
   const b=document.querySelector('#rtabs .rbigc');if(b)b.textContent=on?'⤡ Reducir':'⤢ Ampliar';
   setTimeout(()=>{const o=document.querySelector('#moves button.on');if(o)o.scrollIntoView({block:'nearest'});try{draw()}catch(e){}},50)}
-function openE(){document.body.classList.toggle('fl',!!flipped);const o=$('ropen');if(!o)return;let t='';try{const d=hist.length?detectOpening():null;const n=d&&d.named&&d.named.name;if(n)t='📖 '+(Array.isArray(n)?n.join(' · '):n)}catch(e){}
-  if(o.textContent!==t)o.textContent=t}
-function infoE(){const m=meta||{},row=(k,v)=>v?`<tr><td>${k}</td><td>${esc(String(v))}</td></tr>`:'';let ap='';try{const d=detectOpening(),n=d.named&&d.named.name;ap=n?(Array.isArray(n)?n.join(' · '):n):''}catch(e){}
-  $('rinfo').innerHTML=hist.length?`<table>${row('Blancas',(m.White||'?')+(m.WhiteElo?' ('+m.WhiteElo+')':''))}${row('Negras',(m.Black||'?')+(m.BlackElo?' ('+m.BlackElo+')':''))}${row('Resultado',m.Result&&m.Result!=='*'?m.Result:'')}${row('Terminación',m.Termination)}${row('Jugada el',gameWhen(m))}${TIME?row('Tiempo usado',(()=>{const t=[0,0];TIME.spent.forEach((x,i)=>{if(x!=null)t[i%2]+=x});return `Blancas ${fmtS(t[0])} · Negras ${fmtS(t[1])}`})()):''}${row('Ritmo',m.TimeControl)}${row('Apertura',ap)}${row('Jugadas',Math.ceil(hist.length/2))}${row('Sitio',m.Site)}</table>`:'<p class="msg">Carga una partida para ver su información.</p>'}
+// las dos líneas de aperturas van debajo del entrenador (en el celular, encima: abajo las tapan los botones)
+$('coach').after(Object.assign(document.createElement('div'),{id:'ropen'}));setInterval(()=>openE(),700);
+function openE(){document.body.classList.toggle('fl',!!flipped);const o=$('ropen');if(!o)return;let t='';
+  const ab=!MQE.matches,k=$('coach');if((ab?o.nextElementSibling:o.previousElementSibling)!==k)k[ab?'before':'after'](o);
+  try{const S=OSRC();if(S.live)t=S.odd?'':openingSidesHtml(S)||'<div class="opq"><div>📖 Aquí verás qué apertura juega cada uno</div><div>&nbsp;</div></div>';else if(S.h.length&&detectOpening(S).named)t=openingSidesHtml(S)}catch(e){}
+  if(o._t!==t){o._t=t;o.innerHTML=t}}
+function infoE(){const m=meta||{},row=(k,v)=>v?`<tr><td>${k}</td><td>${esc(String(v))}</td></tr>`:'';let ap='';try{const d=detectOpening(),n=d.named&&d.named.name;ap=n?esName(n):''}catch(e){}
+  const aq=(()=>{try{return ap?openingSides():[]}catch(e){return []}})();
+  $('rinfo').innerHTML=hist.length?`<table>${row('Blancas',(m.White||'?')+(m.WhiteElo?' ('+m.WhiteElo+')':''))}${row('Negras',(m.Black||'?')+(m.BlackElo?' ('+m.BlackElo+')':''))}${row('Resultado',m.Result&&m.Result!=='*'?m.Result:'')}${row('Terminación',m.Termination)}${row('Jugada el',gameWhen(m))}${TIME?row('Tiempo usado',(()=>{const t=[0,0];TIME.spent.forEach((x,i)=>{if(x!=null)t[i%2]+=x});return `Blancas ${fmtS(t[0])} · Negras ${fmtS(t[1])}`})()):''}${row('Ritmo',m.TimeControl)}${row('Apertura',ap)}${row('Apertura de las blancas',aq[0]&&aq[0].t)}${row('Apertura de las negras',aq[1]&&aq[1].t)}${row('Jugadas',Math.ceil(hist.length/2))}${row('Sitio',m.Site)}</table>`:'<p class="msg">Carga una partida para ver su información.</p>'}
 // estilo del panel de jugadas: A Lichess (por defecto), B pestañas, C barra compacta, D dos columnas
 const PEST=[['E','Como Chess.com: tablero grande y un panel a la derecha (recomendado)'],['A','Estilo Lichess: jugadas arriba, gráfico abajo'],['B','Pestañas: Jugadas / Resumen'],['C','Barra compacta: resumen y gráfico en una franja'],['D','Dos columnas: jugadas y tabla de símbolos']];
 const MQE=matchMedia('(min-width:900px)');
