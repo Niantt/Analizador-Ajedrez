@@ -291,7 +291,7 @@ select{font:inherit;font-size:16px;min-height:44px;border-radius:8px;border:1px 
 .bigsq{display:inline-block;font-size:30px;font-weight:800;min-width:2.2em;vertical-align:middle;color:var(--rm)}
 #board.nocoord .co{visibility:hidden}
 svg.clk{display:block;width:100%;height:70px;margin:6px 0;background:rgba(0,0,0,.04);border-radius:6px}
-.apf{display:flex;gap:10px;flex-wrap:wrap;align-items:center;margin:8px 0}.apf select{min-height:34px}.apres{display:flex;height:12px;width:110px;border-radius:4px;overflow:hidden;background:var(--line)}.apres i{display:block;height:100%}.apchip{display:inline-block;padding:1px 8px;border-radius:10px;font-size:12px;white-space:nowrap}.apchip.st{background:color-mix(in srgb,var(--bad) 14%,transparent);color:var(--bad)}.apchip.ok{background:color-mix(in srgb,var(--ok) 14%,transparent);color:var(--ok)}.aptip{border:1px solid var(--line);border-radius:8px;padding:8px 12px;margin:8px 0}.aptip p{margin:4px 0}#sbody td .small{white-space:nowrap}
+.apf{display:flex;gap:10px;flex-wrap:wrap;align-items:center;margin:8px 0}.apf select{min-height:34px}.apres{display:flex;height:12px;width:110px;border-radius:4px;overflow:hidden;background:var(--line)}.apres i{display:block;height:100%}.apchip{display:inline-block;padding:1px 8px;border-radius:10px;font-size:12px;white-space:nowrap}.apchip.st{background:color-mix(in srgb,var(--bad) 14%,transparent);color:var(--bad)}.apchip.ok{background:color-mix(in srgb,var(--ok) 14%,transparent);color:var(--ok)}.aptip{border:1px solid var(--line);border-radius:8px;padding:8px 12px;margin:8px 0}.aptip p{margin:4px 0}.apR{display:flex;gap:16px;border:1px solid var(--line);border-radius:12px;padding:14px;margin:10px 0;align-items:flex-start}.apR>.mb{width:176px;height:176px}.apRt{flex:1;min-width:0}.apRk{font-size:13px;color:var(--mute)}.apRn{display:block;font-size:20px;line-height:1.25;margin:4px 0 6px}.apRt ul{margin:0 0 10px;padding-left:18px;line-height:1.5}.apRt .row{gap:8px;flex-wrap:wrap}@media(max-width:560px){.apR{gap:10px;padding:10px}.apR>.mb{width:96px;height:96px}.apRn{font-size:18px}}#sbody td .small{white-space:nowrap}
 ol.thrl{margin:4px 0 4px 18px;padding:0}.blindl{display:inline-block;margin:4px 0;font-size:15px;letter-spacing:.3px}.cw-mist{color:var(--warn)}.cw-blun{color:var(--bad)}
 /* ---------- temas ---------- */
 :root{--accfg:#fff;--hdr:#1f3a2b;--hdrfg:#fff;--gbg:#403d39;--font:system-ui,-apple-system,"Segoe UI",sans-serif;--hfont:inherit;--rb:8px;--rc:10px}
@@ -4224,7 +4224,7 @@ function weekly(){
   h+=`<h4>Qué practicar</h4><ol>${semPlan(top,wk).map(([t,s,io,bt,k],i)=>`<li><span>${t}<small>${s}</small></span><button type="button"${i?'':' class="pri"'} data-io="${io}"${k?` data-k="${k}"`:''}>${bt}</button></li>`).join('')}</ol>`;
   return h+'</div>'}
 // exportar / importar los datos guardados en este navegador
-const SAVE_KEYS=['historial','puzzles','miPerfil','perfiles','site','tema','tabColor','piezas','jerga','mute','tablero','pinL','pinR','repertorio','finales','partidasBot','apFav','logros','logrosVistos','brillantes','racha','lpr','lprH','ratingReal','rushBest','pdia','camino','duelo','bots','tacticas','habilidades'];
+const SAVE_KEYS=['historial','puzzles','miPerfil','perfiles','site','tema','tabColor','piezas','jerga','mute','tablero','pinL','pinR','repertorio','finales','partidasBot','apFav','apNo','logros','logrosVistos','brillantes','racha','lpr','lprH','ratingReal','rushBest','pdia','camino','duelo','bots','tacticas','habilidades'];
 const PROG_KEYS=['racha','lpr','lprH','ratingReal','rushBest','pdia','camino','duelo','bots','tacticas','finales'];
 // une dos avances quedándose siempre con lo mejor de cada uno, para no perder nada
 function mergeBest(a,b){if(a==null)return b;if(b==null)return a;if(typeof a==='number'&&typeof b==='number')return Math.max(a,b);if(typeof a==='boolean')return a||b;
@@ -4314,9 +4314,9 @@ function allGamesHtml(){const T=LS.get('todas',null),H=Object.values(LS.get('his
   // aperturas que más pierdes
   const O={};for(const g of G)(O[g.op]||(O[g.op]=[])).push(g);
   const op=Object.entries(O).filter(([k,L])=>L.length>=3&&k!=='Sin nombre').map(([k,L])=>[k,cnt(L)]);
-  const lose=op.slice().sort((a,b)=>b[1].d/b[1].n-a[1].d/a[1].n||b[1].n-a[1].n).slice(0,6),best=op.slice().sort((a,b)=>b[1].v/b[1].n-a[1].v/a[1].n||b[1].n-a[1].n).slice(0,3);
+  const lose=op.slice().sort((a,b)=>b[1].d/b[1].n-a[1].d/a[1].n||b[1].n-a[1].n).slice(0,6);
   if(lose.length){h+='<h3>Aperturas donde más pierdes</h3>'+lose.map(([k,c])=>`<div class="bar" title="${c.v} ganadas / ${c.t} tablas / ${c.d} perdidas"><span>${esc(k)}</span><i style="width:${pc(c.d,c.n)*.6}%;background:var(--bad)"></i><span>pierdes ${pc(c.d,c.n)}% (${c.n} partidas)</span></div>`).join('');
-    h+=`<p>Tu apertura más difícil es <b>${esc(lose[0][0])}</b>. Repásala en el panel "Aperturas" o añade una línea a tu repertorio.${best.length?` Donde mejor te va: <b>${esc(best[0][0])}</b> (ganas el ${pc(best[0][1].v,best[0][1].n)}%).`:''}</p>`}
+    h+='<p class="msg">Con pocas partidas estos números cambian mucho. Para elegir qué aprender, mira la pestaña "Mis aperturas".</p>'}
   // por ritmo
   const TC={bullet:'Bala',blitz:'Blitz',rapid:'Rápida',daily:'Diaria',classical:'Clásica',correspondence:'Por correspondencia',ultraBullet:'Ultrabala'};const R={};for(const g of G)(R[g.tc]||(R[g.tc]=[])).push(g);
   h+='<h3>Por ritmo de juego</h3>'+Object.entries(R).sort((a,b)=>b[1].length-a[1].length).map(([k,L])=>{const c=cnt(L),last=L.filter(g=>g.me).slice(-1)[0];return `<div class="bar"><span>${esc(TC[k]||k||'?')}</span><i style="width:${pc(c.v,c.n)*.6}%"></i><span>ganas ${pc(c.v,c.n)}% de ${c.n}${last?` · elo ${last.me}`:''}</span></div>`}).join('');
@@ -5585,15 +5585,72 @@ function clockTab(){const H=Object.values(LS.get('historial',{})).filter(g=>g.cl
     :'Tus fallos no vienen tanto del reloj: entrena táctica con los puzzles de tus errores.';
   return h+`<div class="aptip"><p>${tip}</p></div>`}
 
+// ================= Aperturas para ti: se eligen por lo que ya juegas, no por el % de victorias (con pocas partidas ese número es casi azar) =================
+// De cada apertura del catálogo se cuenta en cuántas partidas estuviste a una jugada tuya de ella y qué jugaste en su lugar.
+const APR_MAX=500,APR_MIN=8; // partidas que se miran (las más nuevas) · mínimo por grupo para sugerir algo
+const APR_RARA={"Elephant Gambit":.2,"Latvian Gambit":.2,"Englund Gambit":.2,"Danish Gambit":.7,"Bird Opening":.6,"Ponziani Opening":.7,"King's Gambit":.8}; // más arriesgadas: solo si encajan muy bien
+const APR_FIA=["Catalan Opening","King's Indian Attack","Sicilian Defense: Dragon Variation","Pirc Defense","Modern Defense","King's Indian Defense","Grünfeld Defense","Benko Gambit","Queen's Indian Defense"];
+const APR_G=[['w','⚪ Con blancas',''],['e4','⚫ Con negras, contra 1.e4','e4'],['d4','⚫ Con negras, contra 1.d4','d4']];
+const sanLimpio=m=>m.replace(/[+#!?]/g,'');
+function aprPartidas(){const T=LS.get('todas',null),L=T&&T.g?Object.values(T.g).filter(g=>g.mv).map(g=>({t:g.t||0,c:g.c,m:g.mv.split(' ').map(sanLimpio)})):[],ini=new Chess().fen();
+  for(const g of botGames())if(!g.fen0||g.fen0===ini)if(!(g.o&&g.o.variant))L.push({t:(g.t||0)/1000,c:g.color,m:(g.sans||[]).slice(0,16).map(sanLimpio)});
+  return L.filter(g=>g.m.length>1).sort((a,b)=>b.t-a.t).slice(0,APR_MAX)}
+// nombres de apertura por los que pasó la partida (cada posición del árbol se calcula una sola vez)
+function aprNombres(m){let t=OT,f=new Chess().fen();const N=[];
+  for(const x of m){if(!t.san){t.san={};for(const u in t.ch){const [n,nf]=sanOf(t.f||f,u);t.ch[u].f=nf;t.san[sanLimpio(n)]=t.ch[u]}}
+    t=t.san[x];if(!t)break;if(t.name)N.push(t.name)}
+  return N}
+let APRC=null; // catálogo con sus jugadas en texto
+function aprCat(){return APRC||(APRC=OCAT.map(([,c,L],i)=>L.map(n=>{const o=ocFind(n);if(!o)return null;let f=new Chess().fen();const p=o[2].split(' ').map(u=>{const [x,nf]=sanOf(f,u);f=nf;return sanLimpio(x)});
+  let k=p.length-1;if((k%2===0)!==(c==='w'))k--;return {n,c,p,k,fen:f}}).filter(Boolean)))}
+function aprCalc(){const G=aprPartidas(),no=LS.get('apNo',{});for(const g of G)g.N=aprNombres(g.m);
+  return {n:G.length,R:APR_G.map(([id,tit,m0],i)=>{const L=G.filter(g=>id==='w'?g.c==='w':g.c==='b'&&g.m[0]===m0),tot=L.length,r={id,tit,m0,tot};if(tot<APR_MIN)return r;
+    const fia=L.filter(g=>g.m.some((x,j)=>(j%2===0)===(id==='w')&&/^B[bg][27]$/.test(x))).length,X=aprCat()[i].map((o,ord)=>{
+      const [fam,v]=o.n.split(': '),va=v||'',jug=L.filter(g=>g.N.some(n=>va?n===o.n||n.split(':').slice(1).join(':').includes(va):n.startsWith(fam))).length;
+      // si nunca empiezas así, lo que cambia es tu primera jugada, no la última de la línea
+      const j0=id==='w'?0:1,k=L.filter(g=>g.m[j0]===o.p[j0]).length<tot*.1?j0:o.k,A={};let cerca=0;for(const g of L)if(g.m.length>k&&o.p.slice(0,k).every((x,j)=>g.m[j]===x)){cerca++;A[g.m[k]]=(A[g.m[k]]||0)+1}
+      const alt=Object.entries(A).filter(([x])=>x!==o.p[k]).sort((a,b)=>b[1]-a[1])[0]||null,prev=Math.floor(k/2); // jugadas tuyas que ya coinciden
+      const conFia=APR_FIA.includes(o.n)&&fia/tot>=.3;
+      return {...o,k,ord,jug,cerca,alt,prev,conFia,fia,pts:cerca/tot*[.15,1,1.7][Math.min(2,prev)]*(APR_RARA[o.n]||1)*(conFia?1.3:1)}});
+    const fija=X.filter(o=>o.jug/tot>=.6&&(APR_RARA[o.n]||1)>.2).sort((a,b)=>b.p.length-a.p.length||b.jug-a.jug)[0];if(fija)return {...r,fija};
+    return {...r,C:X.filter(o=>!(o.n in no)&&o.alt&&o.cerca>=3&&o.jug<tot*.1).sort((a,b)=>b.pts-a.pts||a.ord-b.ord)}})}}
+const aprNum=(k,x)=>`${Math.floor(k/2)+1}${k%2?'…':'.'}${esc(es(x))}`;
+function aprBtn(o,a,txt,cls){return `<button type="button" class="small${cls||''}" data-apr="${a}" data-n="${esc(o.n)}" data-col="${o.c}">${txt}</button>`}
+function aprHtml(){const {n,R}=aprCalc();let h='<div id="apr"><h3>🧭 Aperturas para ti</h3>';
+  if(!R.some(r=>r.tot>=APR_MIN))return h+`<p>${n?`Tengo las jugadas de ${plur(n,'partida tuya','partidas tuyas')} y todavía son pocas para recomendarte algo.`:'Todavía no tengo las jugadas de tus partidas.'} Ve al Resumen y pulsa <b>"📥 Importar todas mis partidas"</b>, o juega algunas contra el entrenador.</p></div>`;
+  h+=`<p class="msg">Elegidas según lo que ya juegas en ${n===APR_MAX?`tus últimas ${n}`:n} partidas.</p>`;
+  for(const r of R){const donde=r.id==='w'?'con blancas':`contra 1.${r.m0}`;
+    if(r.tot<APR_MIN){h+=`<p class="msg">${r.tit}: ${r.tot?`solo tengo ${plur(r.tot,'partida','partidas')}`:'no tengo partidas'}. Con ${APR_MIN} ya puedo recomendarte algo.</p>`;continue}
+    if(r.fija){const o=r.fija;h+=`<div class="aptip"><b>✓ ${r.id==='w'?'Con blancas':`Contra 1.${r.m0}`} ya tienes la tuya</b><p>Jugaste la <b>${esc(esName(o.n))}</b> en ${o.jug} de ${r.tot} partidas. Te conviene profundizarla antes que cambiarla.</p><div class="row">${aprBtn(o,'l','Repasarla',' pri')}${aprBtn(o,'t','Probar')}</div></div>`;continue}
+    const [o,...mas]=r.C;if(!o){h+=`<p class="msg">${r.tit}: no encontré otra apertura que se parezca a lo que ya juegas.</p>`;continue}
+    const fav=o.n in FAV(),siempre=o.alt[1]===o.cerca;
+    h+=`<div class="apR">${miniBoard(o.fen,'',o.c)}<div class="apRt"><span class="apRk">${r.tit} · ${o.prev?'empieza como ya juegas':'cambia tu primera jugada'}</span><b class="apRn">${esc(esName(o.n))}</b><ul>`+
+      (o.k>1||r.id==='w'&&o.k?`<li>Estuviste a una jugada de esta apertura en <b>${o.cerca} de tus ${r.tot}</b> partidas ${donde}.</li>`:'')+
+      `<li>${siempre?'Siempre seguiste con':o.alt[1]/o.cerca>=.8?'Casi siempre seguiste con':'Lo que más jugaste ahí fue'} <b>${aprNum(o.k,o.alt[0])}</b>${siempre?'':` (${o.alt[1]} de ${o.cerca})`}. Aquí juegas <b>${aprNum(o.k,o.p[o.k])}</b>.</li>`+
+      (o.conFia?`<li>Sueles sacar un alfil por el costado (${o.fia} de ${r.tot} partidas), y aquí también se hace.</li>`:'')+
+      `</ul><div class="row">${aprBtn(o,'l','Aprender',' pri')}${aprBtn(o,'t','Probar')}${aprBtn(o,'fav',fav?'★ Guardada':'☆ Guardar')}${aprBtn(o,'no','No me interesa')}</div>`+
+      (mas.length?`<div class="row msg" style="margin-top:10px"><span>También te quedan cerca:</span>${mas.slice(0,2).map(x=>aprBtn(x,'l',esc(esName(x.n)))).join('')}</div>`:'')+'</div></div>'}
+  const no=Object.keys(LS.get('apNo',{})).length;
+  return h+(no?`<p class="msg">Descartaste ${plur(no,'apertura','aperturas')}. <button type="button" class="small" data-apr="reset">Volver a mostrarlas</button></p>`:'')+'</div>'}
+$('sbody').addEventListener('click',e=>{const b=e.target.closest('[data-apr]');if(!b)return;const a=b.dataset.apr,n=b.dataset.n,c=b.dataset.col;
+  if(a==='l'||a==='t'){apStart(ocFind(n),c,a);return}
+  if(a==='fav')toast(favToggle(n,c)?'⭐ Guardada en tus favoritas':'Quitada de tus favoritas');
+  else if(a==='no'){const N=LS.get('apNo',{});N[n]=1;LS.set('apNo',N)}
+  else if(a==='reset')LS.set('apNo',{});
+  if(a==='fav'){const fb=$('ocfav');if(fb)fb.outerHTML=favHtml()}
+  const X=$('apr');if(X)X.outerHTML=aprHtml()});
+
 // ================= Mis aperturas en números =================
 var APF={tc:'',per:0};
+// de quién es la apertura: del color que hace su última jugada
+const suya=fam=>{const o=famEntry(fam);return o&&o[2].split(' ').length%2===0?'b':'w'};
 function famEntry(fam){let best=null;for(const o of OPENINGS){if(esName(o[1].split(':')[0])!==fam)continue;const n=o[2].split(' ').length;if(!best||n<best[0]||(n===best[0]&&!o[1].includes(':')&&best[1][1].includes(':')))best=[n,o]}return best?best[1]:null}
 function apGames(){const T=LS.get('todas',null),H=Object.values(LS.get('historial',{}));let G,src;
   if(T&&Object.keys(T.g).length){G=Object.values(T.g).map(g=>({c:g.c,r:g.r,op:g.op,tc:g.tc||'',t:g.t||0,acc:g.acc}));src='todas'}
   else{G=H.filter(g=>g.color&&g.fam).map(g=>({c:g.color,r:g.r==='victoria'?'v':g.r==='tablas'?'t':g.r==='derrota'?'d':'',op:g.fam,tc:'',t:Date.parse(g.date)/1000||0,acc:g.acc})).filter(g=>g.r);src='hist'}
   return {G,H,src}}
 function openTab(){const {G:G0,H,src}=apGames();
-  let h='<h3>📖 Mis aperturas en números</h3>';
+  let h=aprHtml()+'<h3>📖 Mis aperturas en números</h3>';
   if(!G0.length)return h+'<p>Todavía no tengo partidas tuyas. Ve al Resumen y pulsa <b>"📥 Importar todas mis partidas"</b>: traigo tus partidas de Chess.com y Lichess y te digo con qué aperturas ganas y con cuáles pierdes.</p>';
   const tcs=[...new Set(G0.map(g=>g.tc).filter(Boolean))],TC={bullet:'Bala',blitz:'Blitz',rapid:'Rápida',daily:'Diaria',classical:'Clásica',correspondence:'Correspondencia',ultraBullet:'Ultrabala'};
   if(APF.tc&&!tcs.includes(APF.tc))APF.tc='';
@@ -5604,29 +5661,28 @@ function openTab(){const {G:G0,H,src}=apGames();
   if(!G.length)return h+'<p>No hay partidas con estos filtros.</p>';
   // datos de las partidas analizadas aquí: precisión y fallos en la apertura por apertura y color
   const A={};for(const g of H){if(!g.fam||!g.color)continue;const k=g.color+'|'+g.fam,a=A[k]||(A[k]={n:0,acc:0,eo:0});a.n++;a.acc+=g.acc||0;a.eo+=(g.errs&&g.errs.apertura)||0}
-  const pts=L=>L.reduce((s,g)=>s+(g.r==='v'?1:g.r==='t'?.5:0),0),pc=(a,b)=>b?Math.round(a/b*100):0,recs=[];
+  const pc=(a,b)=>b?Math.round(a/b*100):0,recs=[];
   let body='';
-  for(const c of ['w','b']){const L=G.filter(g=>g.c===c);if(!L.length)continue;const avg=pts(L)/L.length,O={};
+  for(const c of ['w','b']){const L=G.filter(g=>g.c===c);if(!L.length)continue;const O={};
     for(const g of L)(O[g.op]||(O[g.op]=[])).push(g);
-    const min=L.length>=60?5:L.length>=20?3:2;
-    const rows=Object.entries(O).filter(([k])=>k!=='Sin nombre').map(([k,M])=>{const v=M.filter(g=>g.r==='v').length,t=M.filter(g=>g.r==='t').length,d=M.length-v-t,sc=pts(M)/M.length,a=A[c+'|'+k];
+    const rows=Object.entries(O).filter(([k])=>k!=='Sin nombre').map(([k,M])=>{const v=M.filter(g=>g.r==='v').length,t=M.filter(g=>g.r==='t').length,d=M.length-v-t,a=A[c+'|'+k];
       const acc=M.filter(g=>g.acc!=null),accA=acc.length?acc.reduce((s,g)=>s+g.acc,0)/acc.length:null;
-      const st=M.length>=min&&(sc<=avg-.08||(a&&a.n>=2&&a.eo/a.n>=1.5&&sc<avg+.08))?'st':M.length>=min&&sc>=avg+.08?'ok':'';
-      return {k,n:M.length,v,t,d,sc,acc:accA,a,st,lostPts:M.length*(avg-sc)}}).sort((x,y)=>y.n-x.n);
-    const study=rows.filter(r=>r.st==='st').sort((x,y)=>y.lostPts-x.lostPts)[0],strong=rows.filter(r=>r.st==='ok').sort((x,y)=>(y.sc-avg)*y.n-(x.sc-avg)*x.n)[0];
-    if(study)recs.push(`<p>📚 Con ${c==='w'?'blancas':'negras'}, estudia primero la <b>${esc(study.k)}</b>: ganas el ${pc(study.v,study.n)}% y pierdes el ${pc(study.d,study.n)}% (${study.n} partidas), peor que tu media con ${c==='w'?'blancas':'negras'}.${study.a&&study.a.n?` En las que analizaste cometiste ${(study.a.eo/study.a.n).toFixed(1)} fallos de apertura por partida.`:''} ${famEntry(study.k)?`<button type="button" class="small pri" data-apl="${esc(study.k)}" data-col="${c}">Aprenderla</button>`:''}</p>`);
-    if(strong)recs.push(`<p>💪 Con ${c==='w'?'blancas':'negras'}, tu arma es la <b>${esc(strong.k)}</b>: ganas el ${pc(strong.v,strong.n)}% en ${strong.n} partidas. Sigue jugándola.</p>`);
+      const st=a&&a.n>=3&&a.eo/a.n>=1.5?'st':''; // solo tus fallos: el % de victorias por apertura cambia demasiado con pocas partidas
+      return {k,n:M.length,v,t,d,acc:accA,a,st}}).sort((x,y)=>y.n-x.n);
+    const study=rows.filter(r=>r.st==='st').sort((x,y)=>y.a.eo-x.a.eo)[0];
+    if(study)recs.push(`<p>📚 Con ${c==='w'?'blancas':'negras'}, ${suya(study.k)===c?'repasa':'repasa cómo jugar contra'} la <b>${esc(study.k)}</b>: en las ${study.a.n} partidas que analizaste cometiste ${(study.a.eo/study.a.n).toFixed(1).replace('.',',')} fallos de apertura por partida. ${famEntry(study.k)?`<button type="button" class="small pri" data-apl="${esc(study.k)}" data-col="${c}">${suya(study.k)===c?'Aprenderla':'Repasar'}</button>`:''}</p>`);
     const shown=rows.slice(0,12),rest=rows.length-shown.length,sinN=(O['Sin nombre']||[]).length;
     body+=`<h3>${c==='w'?'⚪ Con blancas':'⚫ Con negras'} · ${L.length} partidas · ganas el ${pc(L.filter(g=>g.r==='v').length,L.length)}%</h3>
       <div style="overflow-x:auto"><table><tr><th>Apertura</th><th class="n">Partidas</th><th>Resultados</th><th class="n">G / T / P</th><th class="n">% victorias</th><th class="n" title="Precisión media de las partidas analizadas">Precisión</th><th></th><th></th></tr>`+
       shown.map(r=>`<tr><td>${esc(r.k)}</td><td class="n">${r.n}</td><td><span class="apres" title="${r.v} ganadas · ${r.t} tablas · ${r.d} perdidas"><i style="width:${pc(r.v,r.n)}%;background:var(--ok)"></i><i style="width:${pc(r.t,r.n)}%;background:#9aa59b"></i><i style="width:${pc(r.d,r.n)}%;background:var(--bad)"></i></span></td><td class="n">${r.v} / ${r.t} / ${r.d}</td><td class="n">${pc(r.v,r.n)}%</td><td class="n">${r.acc!=null?r.acc.toFixed(1):r.a&&r.a.n?(r.a.acc/r.a.n).toFixed(1):'–'}</td>
-        <td>${r.st==='st'?'<span class="apchip st">📚 Estudiar</span>':r.st==='ok'?'<span class="apchip ok">💪 Tu fuerte</span>':r.n<min?'<span class="msg">pocas partidas</span>':''}</td>
+        <td>${r.st==='st'?'<span class="apchip st">📚 Repasar</span>':''}</td>
         <td>${famEntry(r.k)?`<button type="button" class="small" data-apl="${esc(r.k)}" data-col="${c}" title="Te enseño esta apertura jugada a jugada">Aprender</button>`:''}</td></tr>`).join('')+'</table></div>'+
-      `<p class="msg">${rest>0?`Y ${rest} aperturas más con pocas partidas. `:''}${sinN?`${sinN} partidas sin nombre de apertura. `:''}📚 = te va peor que tu media con ${c==='w'?'blancas':'negras'} (${pc(pts(L),L.length)}% de los puntos) · 💪 = te va mejor.</p>`}
+      `<p class="msg">${rest>0?`Y ${rest} aperturas más con pocas partidas. `:''}${sinN?`${sinN} partidas sin nombre de apertura. `:''}${study?'📚 = cometes varios fallos en la apertura. ':''}Con pocas partidas, el % de victorias cambia mucho.</p>`}
   return h+(recs.length?`<div class="aptip"><b>Qué hacer</b>${recs.join('')}</div>`:'')+body}
-function apLearn(fam,col){const o=famEntry(fam);if(!o)return;const path=o[2].split(' ');let t=OT;for(const u of path)t=t&&t.ch[u];if(!t)return;
-  if(hist.length){window.open(location.pathname+location.search+'#ap=l.'+col+'.'+encodeURIComponent(o[1]),'_blank');return}
-  $('stats').classList.add('hid');startPractice({named:{name:o[1],eco:o[0]},path,color:col==='b'?'b':'w',node:t,dev:-1},true)}
+function apLearn(fam,col){apStart(famEntry(fam),col,'l')}
+function apStart(o,col,modo){if(!o)return;const path=o[2].split(' ');let t=OT;for(const u of path)t=t&&t.ch[u];if(!t)return;
+  if(hist.length){window.open(location.pathname+location.search+'#ap='+modo+'.'+col+'.'+encodeURIComponent(o[1]),'_blank');return}
+  $('stats').classList.add('hid');try{window.uxExit&&window.uxExit()}catch(e){}startPractice({named:{name:o[1],eco:o[0]},path,color:col==='b'?'b':'w',node:t,dev:-1},modo==='l')}
 STABS.splice(1,0,['ape','📖 Mis aperturas',openTab],['rel','⏱ Mi reloj',clockTab]);
 $('sbody').addEventListener('change',e=>{const s=e.target.closest('[data-apf]');if(!s)return;APF[s.dataset.apf]=s.dataset.apf==='per'?+s.value:s.value;const X=$('sbody').querySelector('[data-p="x"]');if(X)X.innerHTML=openTab()});
 $('sbody').addEventListener('click',e=>{const b=e.target.closest('[data-apl]');if(b)apLearn(b.dataset.apl,b.dataset.col)});
@@ -6989,7 +7045,7 @@ const ESPECIAL={
   rushBest:(b,l,r)=>Math.max(l||0,r||0),lpdone:(b,l,r)=>junta(b,l,r).slice(-1500),
   partidasBot:(b,l,r)=>junta(b,l,r).sort((x,y)=>(y.t||0)-(x.t||0)).slice(0,60)};
 const SUMA=/^(duelo|habilidades)$/;
-const PROG=/^(historial|puzzles|partidasBot|repertorio|finales|todas|variantes|notas|brillantes|racha|diario|pdia|camino|duelo|bots|tacticas|habilidades|logros|logrosVistos|lpdone|apFav|maestros|perfiles|torneosVistos|estadoP|rebobinados|gfav|lprH|ratingReal)$/;
+const PROG=/^(historial|puzzles|partidasBot|repertorio|finales|todas|variantes|notas|brillantes|racha|diario|pdia|camino|duelo|bots|tacticas|habilidades|logros|logrosVistos|lpdone|apFav|apNo|maestros|perfiles|torneosVistos|estadoP|rebobinados|gfav|lprH|ratingReal)$/;
 // cada clave de localStorage llega como texto; devuelve el texto que debe quedar
 function juntaClave(k,b,l,r){
   if(l===r&&(b===undefined||!SUMA.test(k))||r===b&&l!==undefined)return l;
