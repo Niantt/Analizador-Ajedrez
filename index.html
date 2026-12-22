@@ -2054,8 +2054,15 @@ const OPOS={};for(const [eco,name,mv] of OPENINGS){} // (nombres por posición s
 function sanOf(fen,u){const g=new Chess(fen);const m=g.move({from:u.slice(0,2),to:u.slice(2,4),promotion:u[4]});return m?[m.san,g.fen()]:[u,fen]}
 // identifica la apertura de la partida cargada
 const START0=new Chess().fen();
+// jugadas de la partida en vivo, guardadas entre llamadas: esto se pide varias veces en cada redibujado, y rehacer la partida
+// entera cada vez congelaba la página más y más con cada jugada (medio segundo a las 15 jugadas)
+var LHC={s:[],g:null,M:[],F:[START0]};
+function liveHist(S){let k=0;while(k<LHC.s.length&&k<S.length&&LHC.s[k]===S[k])k++;
+  if(k<LHC.s.length||!LHC.g){const g=k?new Chess(LHC.F[Math.min(k,LHC.M.length)]):new Chess();LHC={s:S.slice(0,k),g,M:LHC.M.slice(0,k),F:LHC.F.slice(0,k+1)}}
+  if(S.length>k&&LHC.M.length===k){const M=LHC.M.slice(),F=LHC.F.slice();for(let i=k;i<S.length;i++){const m=LHC.g.move(S[i]);if(!m)break;M.push(m);F.push(LHC.g.fen())}LHC.M=M;LHC.F=F}
+  LHC.s=S.slice();return LHC}
 function OSRC(){if(game&&!game.lesson){if(game.fen0!==START0)return {h:[],f:[game.fen0],cur:0,my:game.color,live:true,odd:true};
-  const g=new Chess(),F=[g.fen()],M=[];for(const x of game.sans){const m=g.move(x);if(!m)break;M.push(m);F.push(g.fen())}return {h:M,f:F,cur:M.length,my:game.color,live:true}}
+  const C=liveHist(game.sans);return {h:C.M,f:C.F,cur:C.M.length,my:game.color,live:true}}
   return {h:hist,f:fens,cur:idx,my:flipped?'b':'w'}}
 function detectOpening(S){const H=(S||OSRC()).h;
   let t=OT,named=null,namedPly=0,dev=-1;const path=[];
@@ -4276,7 +4283,9 @@ function runSlide(S,img){const size=$('board').clientWidth/8,[x1,y1]=sqXY(S.f),[
   if(S.cap){const left=S.ms*TOQUE-(S.p||0),cc=left>0&&document.querySelector(`[data-sq="${S.cap.sq}"]`);
     if(cc){const g=document.createElement('img');g.className='pcg';g.alt='';g.src=S.cap.src;cc.appendChild(g);setTimeout(()=>g.remove(),left)}}
   const a=img.animate([{translate:`${(x1-x2)*size}px ${(y1-y2)*size}px`},{translate:'0px 0px'}],{duration:S.ms,easing:S.suave?'cubic-bezier(.4,0,.2,1)':'ease-out'});
-  a.currentTime=Math.min(S.ms,S.p||0);S.a=a;
+  // empieza a correr en el segundo cuadro: Firefox cuenta el tiempo desde el cuadro anterior, y si la página estaba ocupada
+  // daba por hecha parte de la animación (o toda) antes de mostrarla
+  a.pause();a.currentTime=Math.min(S.ms,S.p||0);S.a=a;requestAnimationFrame(()=>requestAnimationFrame(()=>{if(S.a===a)a.play()}));
   a.onfinish=()=>{if(S.a!==a)return;cell.style.zIndex='';const i=SLIDES.indexOf(S);if(i>=0)SLIDES.splice(i,1);if(img.isConnected&&!S.suave)settle(img)}}
 // S.p es lo que la animación alcanzó a avanzar en pantalla. No se mide con el reloj: si la computadora se queda pensando
 // justo después de la jugada, el reloj corre sin que se haya visto nada y la pieza aparecía de golpe
