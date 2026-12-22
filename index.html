@@ -1205,7 +1205,7 @@ function coordsOut(){if(coutK===flipped)return;coutK=flipped;const L=s=>[...s].m
   $('cout').innerHTML=`<div class="r">${L(g('87654321'))}</div><div class="f">${L(g('abcdefgh'))}</div>`}
 function draw(){document.body.classList.toggle('enlinea',!!(game&&game.online&&!game.over));
   if(!view&&!game)flippedGame=flipped;
-  try{if(LASTBAR)setBar(...LASTBAR);else{$('efill').style.top=flipped?'0':'auto';$('efill').style.bottom=flipped?'auto':'0'}}catch(e){}
+  try{if(game)liveBar();if(LASTBAR)setBar(...LASTBAR);else{$('efill').style.top=flipped?'0':'auto';$('efill').style.bottom=flipped?'auto':'0'}}catch(e){}
   try{drawUser()}catch(e){}
   const b=parseFen((view&&game&&view.fen===game.fen&&VERIV!==game.fen&&preFen())||(view?view.fen:(fens[idx]||new Chess().fen())));
   const mv=view?view.hl:(idx>0?hist[idx-1]:null);
@@ -1695,6 +1695,11 @@ function explain(i){
   const L=bad?[...Q,bestTxt,...P].filter(Boolean):[...P,praise,...Q,bestTxt].filter(Boolean);
   return {L,A,line,P,Q,K,B,bestTxt,praise,bad};
 }
+// partida con el entrenador: la barra sigue ESA partida. G.bar[n] = evaluación después de n jugadas (la guardan userTurn, gameMove y gameOver)
+function barNeutra(){LASTBAR=null;$('efill').style.height='50%';$('etxt').textContent=''}
+function liveBar(){const G=game,B=G.bar||[];let n=G.pk==null?G.sans.length:G.pk;while(n>=0&&!B[n])n--;
+  if(n<0)barNeutra();else setBar(B[n].cp,B[n].sc)}
+function barSave(G,x){if(!x||!x.sc)return;(G.bar=G.bar||[])[G.sans.length]={cp:x.cp,sc:x.sc};if(game===G)liveBar()}
 var LASTBAR=null;function setBar(cp,sc){LASTBAR=[cp,sc];
   const wp=winPct(cp);$('efill').style.height=wp+'%';
   $('efill').style.top=flipped?'0':'auto';$('efill').style.bottom=flipped?'auto':'0';
@@ -1830,10 +1835,10 @@ function rivalView(i){
 function drawAnalysis(){
   markGraph();
   const svg=$('arrows'),cur=CUR;
-  if(!an){svg.innerHTML='';cur.innerHTML='<p class="msg">'+(hist.length?'Pulsa "Analizar partida" y aquí verás la explicación de cada jugada.':'Aquí verás la explicación de cada jugada.')+'</p>';$('efill').style.height='50%';$('etxt').textContent='';return}
+  if(!an){svg.innerHTML='';cur.innerHTML='<p class="msg">'+(hist.length?'Pulsa "Analizar partida" y aquí verás la explicación de cada jugada.':'Aquí verás la explicación de cada jugada.')+'</p>';if(!game)barNeutra();return}
   const p=an.pos[idx];
   // barra de evaluación
-  setBar(p.cp,p.sc);
+  if(!game)setBar(p.cp,p.sc);
   let a='';
   if(idx>0){
     const m=an.moves[idx-1],h=hist[idx-1],c=CATS[dcat(m)];
@@ -2620,7 +2625,7 @@ function showPlaySetup(){
   if(game&&!game.lesson&&!game.over)saveLive();
   let lv=800;try{lv=+localStorage.getItem('elo')||800}catch(e){}
   const fen=hereFen(),here=fen!==new Chess().fen(),col=LS.get('gcol','w'),cur=LS.get('coach','peon');
-  game=null;gs=null;prac=null;trySt=null;view={fen:new Chess().fen(),hl:null,marks:{},arrows:'',preview:true};flipped=col==='b';draw();
+  game=null;gs=null;prac=null;trySt=null;view={fen:new Chess().fen(),hl:null,marks:{},arrows:'',preview:true};flipped=col==='b';barNeutra();draw();
   const vk=velKey(),sty=LS.get('gstyle',''),fav=LS.get('gfav',''),vr=LS.get('gvar','');
   gameSay(`<span class="gsu${sty||fav||vr?' more':''}"><span class="gsu-h"><b class="gsu-t">Partida nueva con el entrenador</b>${window.abrirAmigos?'<button type="button" class="small" data-c="gamigo">Contra un amigo</button>':''}</span><span class="gsu-s">Después de cada jugada te digo si está bien o mal y por qué.</span>${nivelSetup()}
     <span class="gfg"><span class="gl">Rival</span><span class="gtw"><select id="glevel" aria-label="Nivel del rival">${ELOS.map(e=>`<option value="${e}"${e===lv?' selected':''}>${e>=3200?'Máximo (Stockfish)':'Elo '+e+' · '+eloName(e)}</option>`).join('')}</select></span>
@@ -2680,6 +2685,7 @@ async function userTurn(pre){if(game&&game.online)return;
   const fen=game.fen,G=game;if(gameOver())return;
   G.ev=null;G.evFen=fen;G.evP=evalPos(fen,14,1000).catch(()=>null);G.ev=await G.evP;
   if(game!==G||G.fen!==fen)return;
+  barSave(G,G.ev);
   if(pre!=null&&pre!=='')gameSay(pre,gameBtns());
 }
 // por qué tu jugada fue mala, en una frase (mira la mejor respuesta del rival)
@@ -2817,6 +2823,8 @@ function gameOver(){
     else t=win?'Al rival se le acabó el tiempo.':'Intenta repartir mejor tu tiempo: gástalo en las jugadas difíciles.'}
   if(!t&&G.variant){const wv=variantWinner(G,g,G.sans);if(wv){win=wv===G.color;t=(win?'¡Ganaste! ':'Perdiste: ')+(G.variant==='koth'?(win?'tu rey llegó al centro. 👑':'el rey rival llegó al centro.'):(win?'diste tres jaques. ⚡':'te dieron tres jaques.'))}}
   if(!t)return false;
+  if(g.in_draw()||g.in_stalemate()||G.tdraw)barSave(G,{cp:0,sc:{t:'cp',v:0}});
+  else if(g.in_checkmate()||!G.lesson){const w=(win?G.color:G.color==='w'?'b':'w')==='w';barSave(G,{cp:w?10000:-10000,sc:{t:'mate',v:0}})}
   G.over=true;try{localStorage.removeItem('partidaViva')}catch(e){}saveBotGame(G,win?'win':g.in_draw()||g.in_stalemate()||G.tdraw?'draw':'lose');if(!G.lesson&&G.opts)LASTG=G.opts;
   trySt=null;view.trying=false;view.arrows='';if(G.resigned)view.endres={kind:'resign',lose:G.color};else if(G.flag&&!G.tdraw)view.endres={kind:'time',lose:G.flag};if(g.in_draw()||G.tdraw)view.enddraw=1;draw();setTimeout(()=>play(win?'win':g.in_checkmate()||G.resigned||G.flag&&!G.tdraw?'lose':'draw'),250);
   if(!G.lesson&&G.sans.length>=10)dg('game');
@@ -2873,7 +2881,7 @@ async function gameMove(from,to){lvDrop();if(game&&game.online)return onMueve(ga
   gameSay(`Tu jugada <b>${esc(es(mv.san))}</b>… <span class="line">mirando qué tal fue</span>`,gameBtns());
   let after=null;try{after=await evalPos(G.fen,14,1000)}catch(e){}
   if(game!==G||G.gen!==gen)return; // rebobinaste mientras lo miraba
-  G.rev=false;
+  G.rev=false;barSave(G,after);
   // ¿qué tal fue tu jugada?
   let msg='',cat='';
   if(before&&after){const s=G.color==='w'?1:-1,loss=Math.max(0,winPct(s*before.cp)-winPct(s*after.cp));
@@ -2971,7 +2979,7 @@ function gameUndo(){const G=game;if(!G||G.online||!G.stack.length)return;
         LS.set('puzzles',P);updPuzBtn();note=' Guardé tu jugada <b>'+esc(es(L.san))+'</b> en la lista y como puzzle para repasarla.'}
       else note=' Tu jugada <b>'+esc(es(L.san))+'</b> queda anotada en la lista.'}catch(e){}
     else note=' Tu jugada <b>'+esc(es(L.san))+'</b> queda anotada en la lista.'}
-  G.last=null;G.sans.splice(n);clkBack(G,n);G.fen=to;G.pk=null;G.liveV=G.liveT=null;saveLive();
+  G.last=null;G.sans.splice(n);if(G.bar)G.bar.length=Math.min(G.bar.length,n+1);clkBack(G,n);G.fen=to;G.pk=null;G.liveV=G.liveT=null;saveLive();
   trySt={fen:G.fen,best:'',sel:null,fails:0,game:true};view={fen:G.fen,hl:null,trying:true,marks:{},arrows:''};draw();
   const A=refreshAid();userTurn('');gameSay('⏪ Rebobinado. Prueba otra jugada.'+note+A,gameBtns())}
 // ---------- Reloj de la partida (opcional) ----------
