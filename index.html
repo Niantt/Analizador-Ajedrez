@@ -1051,6 +1051,10 @@ body.rail #amigos{left:76px}
 </head>
 <body>
 <script>
+// últimos errores de esta visita, para verlos en el modo debug (datos/debug.js). No salen de este navegador
+window.fallas=[];(function(){const F=window.fallas,n=t=>{F.push(new Date().toLocaleTimeString('es')+' '+String(t).slice(0,400));if(F.length>50)F.shift()};
+  addEventListener('error',e=>{const t=e.target;n(t&&t!==window&&(t.src||t.href)?'No cargó '+(t.src||t.href):`${e.message} (${String(e.filename||'').split('/').pop()||'página'}:${e.lineno||0})`)},true);
+  addEventListener('unhandledrejection',e=>n('Promesa: '+(e.reason&&e.reason.message||e.reason)))})();
 // pantalla más simple: barra de íconos, modo simple/completo, inicio y guía (ver el módulo "ux" al final)
 try{(function(){var ls=localStorage,b=document.body,m=ls.getItem('modo');
   if(!m){var old=ls.length>0;m=old?'completo':'simple';ls.setItem('modo',m);if(!ls.getItem('guia'))ls.setItem('guia',old?'hecha':'0')}
@@ -5331,7 +5335,10 @@ let lgBack=null;
 function showLogros(){checkAch(true);lgBack=document.activeElement;$('stats').classList.add('hid');const t=$('toast');if(t)t.classList.remove('show');$('lgbody').innerHTML=achHtml();$('logros').classList.remove('hid');$('logros').querySelector('.sbox').scrollTop=0;$('lgclose').focus({preventScroll:true});
   LS.set('logrosVistos',Object.keys(LS.get('logros',{})))}
 function hideLogros(){$('logros').classList.add('hid');if(lgBack&&lgBack.isConnected)lgBack.focus({preventScroll:true});lgBack=null}
-window.showLogros=showLogros;window.achNew=achNew;window.achDe=id=>ACH.find(a=>a[0]===id);
+window.showLogros=showLogros;window.achNew=achNew;
+// lo que usa el modo debug (datos/debug.js)
+window.debugPagina=()=>({v:APPVER,game,startGame,play,SEV,toast,achIco,ACH,today,raTexto,Chess});
+window.achDe=id=>ACH.find(a=>a[0]===id);
 $('lgclose').onclick=hideLogros;$('logros').onclick=e=>{if(e.target.id==='logros')hideLogros()};
 document.addEventListener('keydown',e=>{if($('logros').classList.contains('hid'))return;
   if(e.key==='Escape'){e.stopImmediatePropagation();hideLogros()}else if(e.key.startsWith('Arrow'))e.stopImmediatePropagation()},true);
@@ -6448,7 +6455,7 @@ document.addEventListener('click',e=>{if(e.target.closest('#livenote [data-ln="g
 // el análisis automático actualiza el estado de las partidas copiadas aquí y abre la partida lista
 window.uxHideHome=hideHome;window.uxPick=pick;window.uxRefreshHome=()=>{if(B.classList.contains('home-on'))fillHome();else if(B.classList.contains('st-empty')&&!$('stf'))startCard()};
 document.addEventListener('click',e=>{if(!B.classList.contains('st-empty'))return;
-  if(e.target.closest('[data-oc],#oexb')){exitEmpty();return}if(e.target.closest('#startc,#drawer,#odrawer,#mktip,#home,#themes,#mkmenu,#rail,#mkham,#mkami,#stats,#logros,#amigos,#cuentam,#toast,#livenote,#avisos,#retom'))return;
+  if(e.target.closest('[data-oc],#oexb')){exitEmpty();return}if(e.target.closest('#startc,#drawer,#odrawer,#mktip,#home,#themes,#mkmenu,#rail,#mkham,#mkami,#stats,#logros,#amigos,#cuentam,#toast,#livenote,#avisos,#retom,#dbg,#dbgb'))return;
   if(e.target.closest('button,#board'))exitEmpty()},true);
 
 // --- estado: sin partida / cargada / analizada
@@ -6865,6 +6872,7 @@ const limpiaCod=t=>t.toUpperCase().replace(/[^A-Z0-9]/g,'');
 let andando=null;
 function sync(){return andando||(andando=(navigator.locks?navigator.locks.request('cuenta-sync',vuelta):vuelta()).finally(()=>{andando=null}))}
 async function vuelta(){
+  if(ls.getItem('cuentaPrueba')==='libre'){pinta('prueba');return {cambios:0}} // modo de prueba: nada sube ni baja
   // otra pestaña pudo entrar o salir de la cuenta
   C=jp(ls.getItem('cuenta'),null);if(!C)return {cambios:0};
   const yo=C.t,sigue=()=>{const c=jp(ls.getItem('cuenta'),null);return !!c&&c.t===yo};let cambios=0;pinta('sync');
@@ -6902,7 +6910,7 @@ const NUBE='<svg class="ci" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 1
 let detalle='';
 function cuando(){if(!ultima)return 'Todavía sin guardar';const d=new Date(ultima),hoy=d.toDateString()===new Date().toDateString();
   return 'Guardado '+(hoy?'hoy':'el '+d.toLocaleDateString('es',{day:'numeric',month:'long'}))+' a las '+d.toLocaleTimeString('es',{hour:'numeric',minute:'2-digit'})}
-const linea=()=>estado==='sync'?'Guardando…':estado==='red'?'Sin conexión. Se guardará cuando vuelva internet.':estado==='mal'?detalle:cuando();
+const linea=()=>ls.getItem('cuentaPrueba')==='libre'?'Modo de prueba: nada se guarda.':estado==='sync'?'Guardando…':estado==='red'?'Sin conexión. Se guardará cuando vuelva internet.':estado==='mal'?detalle:cuando();
 function caja(){return C?`<div class="cta">${NUBE}<div class="ct"><b>Cuenta de ${esc(C.u)}</b><small class="cest">${esc(linea())}</small></div><div class="cb"><button type="button" data-cta="menu">Mi cuenta</button></div></div>`
   :`<div class="cta">${NUBE}<div class="ct"><b>No pierdas tu progreso</b><small>Con una cuenta sigues donde quedaste en cualquier equipo.</small></div><div class="cb"><button type="button" class="pri" data-cta="crear">Crear cuenta</button><button type="button" data-cta="entrar">Entrar</button></div></div>`}
 function pinta(e,err){estado=e;detalle=err?msg(err):'';document.querySelectorAll('.cest').forEach(x=>{x.textContent=linea()})}
@@ -6958,7 +6966,7 @@ async function abrir(r){C={u:r.nombre,t:r.token};BASE=null;
   escribir('cuentaDe',r.nombre.toLowerCase());ventana(`<h3 id="ctat">Hola, ${esc(r.nombre)}</h3><p>Estoy trayendo tu progreso…</p>`,true);
   try{await sync();location.reload()}catch(e){ventana(`<h3 id="ctat">Entraste, pero falta guardar</h3><p>${esc(msg(e))} Lo intento de nuevo solo; no tienes que hacer nada.</p><div class="bs"><button type="button" class="pri" data-cta="x">Entendido</button></div>`);refresca()}}
 function vMenu(){if(!C)return vEntrar();ventana(`<h3 id="ctat">Cuenta de ${esc(C.u)}</h3><p class="sub cest">${esc(linea())}</p>
-  <div class="bs"><button type="button" class="pri" data-cta="ya">Guardar ahora</button>${DUENO?'<button type="button" data-cta="amigo">Ayudar a alguien que olvidó su contraseña</button>':''}<button type="button" data-cta="salir">Cerrar sesión</button><button type="button" class="lk" data-cta="borrar">Borrar mi cuenta</button></div>`)}
+  <div class="bs"><button type="button" class="pri" data-cta="ya">Guardar ahora</button>${DUENO?'<button type="button" data-cta="amigo">Ayudar a alguien que olvidó su contraseña</button>':''}${DUENO||ls.getItem('cuentaPrueba')?'<button type="button" data-cta="debug">Modo debug</button>':''}<button type="button" data-cta="salir">Cerrar sesión</button><button type="button" class="lk" data-cta="borrar">Borrar mi cuenta</button></div>`)}
 function vSalir(){const w=ventana(`<h3 id="ctat">Cerrar sesión</h3><p>¿Dejamos tu progreso en este equipo? Si es prestado o lo comparten, mejor quítalo. En tu cuenta queda guardado.</p><p class="err" role="alert"></p>
   <div class="bs"><button type="button" class="pri de">Cerrar y dejarlo aquí</button><button type="button" class="qu">Cerrar y quitarlo de este equipo</button></div>`);
   const fin=async quitar=>{const bs=[...w.querySelectorAll('button')];bs.forEach(b=>{b.disabled=true});
@@ -6982,8 +6990,36 @@ function vBorrar(){const u=C.u;formulario(`<h3 id="ctat">Borrar mi cuenta</h3><p
   <div class="bs"><button class="pri">Borrar para siempre</button><button type="button" data-cta="menu">Mejor no</button></div></form>`,async o=>{
     await api('borrar',{usuario:u,clave:await derivar(u,o.clave)},C.t);['cuenta','cuentaFecha','cuentaDe'].forEach(k=>ls.removeItem(k));C=null;
     try{await idb('readwrite',s=>s.delete('base'))}catch(e){}location.reload()})}
+// --- modo debug: solo para el dueño (la acción "debug" del servidor lo comprueba cada vez que se abre). El panel está en datos/debug.js
+// Modo de prueba (LS 'cuentaPrueba'): 'libre' = con tus datos y sin sincronizar; 'nuevo' = como quien entra por primera vez.
+// Al empezar se copia todo a IndexedDB y al salir vuelve a quedar como estaba.
+let cargaDbg=null;
+function debugCarga(){return cargaDbg||(cargaDbg=new Promise((ok,ko)=>{const s=document.createElement('script');s.src='datos/debug.js?v='+document.getElementById('ver').textContent;s.onload=ok;s.onerror=()=>{s.remove();cargaDbg=null;ko(Error('red'))};document.body.append(s)}))}
+async function vDebug(){try{await debugCarga();cerrar();window.debugAbrir()}catch(e){const p=W&&W.querySelector('.cest');if(p)p.textContent=msg(e)}}
+const conLlave=f=>navigator.locks?navigator.locks.request('cuenta-sync',f):f();
+const QUEDA=/^(an2:.*|cuentaPrueba|cuentaDebug)$/; // no se copian ni se borran: análisis guardados y las marcas del propio modo
+const vaciar=()=>{for(const k of Object.keys(ls))if(!QUEDA.test(k))ls.removeItem(k)};
+// después de cambiar todo, que nada de la página vieja escriba encima mientras se recarga
+const recarga=()=>{window.uxSinFoto=true;Storage.prototype.setItem=()=>{};location.reload()};
+window.debugPrueba={
+  modo:()=>ls.getItem('cuentaPrueba')||'',
+  async entrar(m){if(ls.getItem('cuentaPrueba'))return;
+    if(C)await sync().catch(()=>{});
+    await conLlave(async()=>{const d={};for(const k of Object.keys(ls))if(!QUEDA.test(k)&&k!=='fotoInicio')d[k]=ls.getItem(k);
+      await idb('readwrite',s=>s.put({t:Date.now(),d},'prueba')); // si esto falla, no se toca nada
+      if(!escribir('cuentaPrueba',m))throw Error('sin-espacio');
+      if(m==='nuevo'){vaciar();ls.setItem('modo','simple');ls.setItem('guia','0')}});
+    if(m==='nuevo')recarga();else pinta('prueba')},
+  async salir(){await conLlave(async()=>{const m=ls.getItem('cuentaPrueba');if(!m)return;
+      const s=await idb('readonly',s=>s.get('prueba'));
+      // sin la copia (el navegador la borró): se queda la sesión y el progreso baja otra vez de la cuenta
+      const d=s?s.d:m==='libre'&&C?{cuenta:S(C)}:{};
+      if(!s)await idb('readwrite',s=>s.delete('base'));
+      vaciar();for(const k in d)if(!escribir(k,d[k]))throw Error('sin-espacio');
+      ls.removeItem('cuentaPrueba');await idb('readwrite',s=>s.delete('prueba')).catch(()=>{})});
+    recarga()}};
 function refresca(){try{window.uxRefreshHome&&window.uxRefreshHome()}catch(e){}}
-const V={crear:vCrear,entrar:vEntrar,olvido:vOlvido,menu:vMenu,salir:vSalir,amigo:vAmigo,borrar:vBorrar,x:cerrar,ya:callado};
+const V={crear:vCrear,entrar:vEntrar,olvido:vOlvido,menu:vMenu,salir:vSalir,amigo:vAmigo,borrar:vBorrar,debug:vDebug,x:cerrar,ya:callado};
 document.addEventListener('click',e=>{const b=e.target.closest&&e.target.closest('[data-cta]');if(b){e.stopPropagation();V[b.dataset.cta]()}},true);
 window.cuentaMenu=()=>C?vMenu():vCrear();
 // para amigos y partidas en línea
@@ -6991,6 +7027,7 @@ window.cuentaUsuario=()=>C?C.u:null;
 window.cuentaApi=(ruta,cuerpo)=>C?api(ruta,cuerpo||{},C.t):Promise.reject(Error('sin-sesion'));
 window.cuentaMsg=msg;
 refresca();if(C)callado();
+if(ls.getItem('cuentaPrueba')||C&&ls.getItem('cuentaDebug'))debugCarga().catch(()=>{});
 })();
 </script>
 <script id="ami-js">
