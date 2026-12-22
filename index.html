@@ -172,7 +172,12 @@ main{padding-left:52px;padding-right:52px}
 .wlist .wx b{font-size:13px}.wlist .wx .line{font-size:12px;margin:0}.wlist .wbar{width:34px;height:5px;border-radius:3px;background:rgba(127,127,127,.25);overflow:hidden;flex:none}.wlist .wbar span{display:block;height:100%;background:var(--bad)}
 .lessons.wtop{flex-direction:row;gap:4px}.lessons.wtop button{flex:1;width:auto;padding:5px 8px}
 .lessons h4{margin:8px 0 2px;font-size:14px;color:var(--mute)}
-.week{background:var(--bg2,rgba(47,125,79,.08));border:1px solid var(--line);border-radius:10px;padding:12px 14px;margin:10px 0}
+.week{background:var(--bg2,rgba(47,125,79,.08));border:1px solid var(--line);border-radius:10px;padding:14px 16px;margin:10px 0}
+#stats .week h3{margin:0 0 10px}.week h3 small{font-weight:400;color:var(--mute);font-size:13px;margin-left:6px}.week h4{margin:14px 0 4px;font-size:15px}.week p{margin:4px 0}
+.week .wk{display:grid;grid-template-columns:repeat(3,1fr);gap:10px 18px}.week .wk>div{min-width:0}.week .wk small{display:block;color:var(--mute);font-size:13px}.week .wk b{display:block;font-size:28px;line-height:1.2;font-variant-numeric:tabular-nums}
+.week .wk span{font-size:13.5px}.week .up{color:var(--ok)}.week .dn{color:var(--bad)}.week .eldi{width:11px;height:11px;fill:currentColor;vertical-align:-1px}
+.week ol{list-style:none;margin:6px 0 0;padding:0}.week li{display:flex;align-items:center;gap:14px;padding:9px 0;border-top:1px solid var(--line)}.week li>span{flex:1;min-width:0}.week li small{display:block;color:var(--mute);font-size:13px}.week li button{flex:none}
+@media(max-width:600px){.week .wk{gap:10px}.week .wk b{font-size:23px}.week .wk span{font-size:12.5px;line-height:1.35;display:block}.week li{gap:10px}}
 .io{gap:8px;flex-wrap:wrap;align-items:center;margin:6px 0 4px}.io .msg{margin:0}
 #cur{position:relative}#cur .verd{font-weight:600;margin:4px 0 6px}#cur .sec{margin:6px 0}#cur .ok{color:var(--ok)}
 #cur .jtog{position:absolute;top:0;right:0;font-size:11px;padding:2px 7px;min-height:0;opacity:.45;background:transparent;border:1px solid var(--line);border-radius:10px;color:var(--mute);cursor:pointer}
@@ -589,11 +594,12 @@ body.home-on #home{display:block}
 #home .el-n b{font-size:44px;line-height:1.05;color:var(--rm);font-variant-numeric:tabular-nums}#home .el-n span{font-size:13px;color:var(--mute)}
 #home .el-t{flex:1;min-width:0;font-size:14.5px;line-height:1.45}#home .el-t p{margin:0 0 3px;color:var(--mute)}#home .el-t p b{color:var(--ink)}
 #home .el-t .el-d{font-size:16.5px}#home .el-t .up,#home .el-t .up b{color:var(--ok)}#home .el-t .dn,#home .el-t .dn b{color:var(--bad)}
+#home .el-w{float:right;margin:0 0 0 12px;padding:0;min-height:0;font-size:13.5px}
 #home .elob:has(details[open]){align-items:flex-start}
 #home .eldi{width:12px;height:12px;fill:currentColor;vertical-align:-1px}
 #home .el-t summary{cursor:pointer;color:var(--mute);font-size:13.5px;text-decoration:underline;text-underline-offset:3px;width:max-content}#home .el-t ul{margin:6px 0 2px;padding-left:18px}#home .el-t li{margin:3px 0}
 #home .el-g{flex:none;width:220px;height:60px}#home .el-g polyline{fill:none;stroke:var(--rm);stroke-width:2;stroke-linejoin:round;stroke-linecap:round}#home .el-g circle{fill:var(--rm)}
-@media(max-width:899px){#home .elob{flex-wrap:wrap;gap:8px 18px;padding:14px}#home .el-t{flex:1 1 190px}#home .el-g{width:100%;height:56px}}
+@media(max-width:899px){#home .el-w{float:none;display:block;margin:2px 0 4px}#home .elob{flex-wrap:wrap;gap:8px 18px;padding:14px}#home .el-t{flex:1 1 190px}#home .el-g{width:100%;height:56px}}
 #home .strip{display:grid;grid-template-columns:1.2fr 1fr;gap:16px;align-items:start}
 #home .strip .acct{margin:0}
 #home .st{display:flex;flex-wrap:wrap;gap:14px 26px;align-items:center;padding:12px 6px;color:var(--mute)}
@@ -2017,7 +2023,7 @@ function olArrow(){const old=document.getElementById('olarr');if(old)old.remove(
   $('arrows').insertAdjacentHTML('beforeend',`<g id="olarr">${arrow(now.u,'#3fae49')}</g>`)}
 ['mouseenter','mouseleave','transitionend','click'].forEach(ev=>$('odrawer').addEventListener(ev,()=>setTimeout(()=>{try{olArrow()}catch(e){}},30)));
 // partida contra el rival: volver a ella sin perderla, y guardarla por si se recarga la página
-function saveLive(){const G=game;if(!G||G.lesson||!G.opts||G.over||G.online)return;try{LS.set('partidaViva',{o:G.opts,t0:G.t0||0,sans:G.sans,tried:G.tried||[],cnt:G.cnt,cpl:G.cpl||{},errs:G.errs,hints:G.hints,clk:clkCopia(G),t:Date.now()})}catch(e){}}
+function saveLive(){const G=game;if(!G||G.lesson||!G.opts||G.over||G.online)return;try{LS.set('partidaViva',{o:G.opts,t0:G.t0||0,sans:G.sans,tried:G.tried||[],cnt:G.cnt,cpl:G.cpl||{},kin:G.kin||{},errs:G.errs,hints:G.hints,clk:clkCopia(G),t:Date.now()})}catch(e){}}
 function resumeGame(){const G=game;if(!G)return;{const n=document.getElementById('livenote');if(n)n.remove()}G.paused=false;olTok++;PRE=null;PREQ=[];prac=null;idea=null;
   for(const d of ['drawer','odrawer']){const e=$(d);if(e&&!e.classList.contains('pinned'))e.classList.remove('open')}
   const g=new Chess(G.fen0);let hl=null;for(const x of G.sans)hl=g.move(x)||hl;
@@ -2030,7 +2036,7 @@ function resumeGame(){const G=game;if(!G)return;{const n=document.getElementById
   else if(!G.ev||G.evFen!==G.fen){G.busy=false;userTurn('')}}
 function restoreGame(S){if(!S||!S.o)return;PRE=null;PREQ=[];prac=null;exStack=[];const o=S.o,g=new Chess(o.fen),stack=[];
   for(const x of S.sans){if(g.turn()===o.color)stack.push(g.fen());if(!g.move(x))break}
-  game={t0:S.t0||0,opts:o,style:o.style||'',fav:o.fav||'',variant:o.variant||'',fen0:o.fen,fen:g.fen(),color:o.color,level:o.level||8,elo:o.elo||0,lesson:null,sans:g.history(),stack,ev:null,busy:false,hints:S.hints||0,errs:S.errs||0,cnt:S.cnt||{inac:0,mist:0,blun:0},cpl:S.cpl||{},tried:S.tried||[],clk:clkNew(o.tc,S.clk,S.sans.length),say:[`Recuperé tu partida contra el rival (${game0Txt(o)}), jugada ${Math.ceil(S.sans.length/2)||1}. Seguimos.`,'']};
+  game={t0:S.t0||0,opts:o,style:o.style||'',fav:o.fav||'',variant:o.variant||'',fen0:o.fen,fen:g.fen(),color:o.color,level:o.level||8,elo:o.elo||0,lesson:null,sans:g.history(),stack,ev:null,busy:false,hints:S.hints||0,errs:S.errs||0,cnt:S.cnt||{inac:0,mist:0,blun:0},cpl:S.cpl||{},kin:S.kin||{},tried:S.tried||[],clk:clkNew(o.tc,S.clk,S.sans.length),say:[`Recuperé tu partida contra el rival (${game0Txt(o)}), jugada ${Math.ceil(S.sans.length/2)||1}. Seguimos.`,'']};
   resumeGame()}
 function game0Txt(o){return o.elo?eloTxt(o.elo):'nivel '+LVN[(o.level||8)-1]}
 function liveSaved(){const S=LS.get('partidaViva',null);return S&&S.o&&S.sans&&S.sans.length&&Date.now()-(S.t||0)<14*864e5?S:null}
@@ -2717,7 +2723,7 @@ async function gameMove(from,to){lvDrop();if(game&&game.online)return onMueve(ga
       const xs=X.notes.filter(x=>!(x.k==='pin'&&/clavada/.test(W))&&!(x.k==='disc'&&/descubierto/.test(W))).slice(0,2).map(x=>x.t).join(' ');
       const LK=(()=>{try{const b=after.best;return b?lossWhy(fenB,G.fen,new Chess(G.fen).move({from:b.slice(0,2),to:b.slice(2,4),promotion:b[4]||'q'}),mv):null}catch(e){return null}})();
       const kind=X.notes.length?X.notes[0].k:/mate/.test(W)?'mateAllow':LK?(LK.k==='free'?'hang':'matLoss'):/se come tu (caballo|alfil|torre|dama)/.test(W)?'matLoss':/pierdes/.test(W)?'matLoss':cat==='inac'?'slow':'worse';
-      const rp=cat!=='inac'?repeatNote(kind):'';if(['mist','blun'].includes(cat))noteKind(kind);
+      const rp=cat!=='inac'?repeatNote(kind):'';if(['mist','blun'].includes(cat))noteKind(kind);if(kind){G.kin=G.kin||{};G.kin[kind]=(G.kin[kind]||0)+1;G.lastKind=kind}
       // al pasar el ratón por esta parte, el tablero enseña el error (lvShow); con clic se queda fijo
       const uM=mv.from+mv.to+(mv.promotion||''),rS=after.best?es(uciToSan(G.fen,after.best)||''):'';
       const lvW=t=>rS?t.replace(`<b>${esc(rS)}</b>`,()=>lvMove(fenB,[uM,after.best],rS)):t;
@@ -2726,7 +2732,7 @@ async function gameMove(from,to){lvDrop();if(game&&game.online)return onMueve(ga
       msg=`Tu jugada <b>${esc(es(mv.san))}</b>: <b class="cw-ok">${CO().s[cat]}</b>${I?` ${I}`:''}`}
     if(G.retry&&G.retry.san&&G.sans.length===1)msg=retryNote(G.retry,mv,cat)+msg;
     if(['mist','blun'].includes(cat))G.errs++;
-    G.last={n:G.sans.length,san:mv.san,cat,fenB,best:before.best&&!isB?before.best:'',pv:before.pv||'',why:['inac','mist','blun'].includes(cat)?(G.lastWhy||''):''};
+    G.last={n:G.sans.length,san:mv.san,cat,fenB,best:before.best&&!isB?before.best:'',pv:before.pv||'',why:['inac','mist','blun'].includes(cat)?(G.lastWhy||''):'',kind:['inac','mist','blun'].includes(cat)?(G.lastKind||''):''};
     if(G.cnt[cat]!=null)G.cnt[cat]++;
     view.badge={sq:mv.to,cat:missed?'miss':cat};
     // flechas: roja = cómo te castiga el rival, azul tenue = lo que era mejor
@@ -2785,7 +2791,7 @@ function gameUndo(){const G=game;if(!G||G.online||!G.stack.length)return;
     if(['mist','blun'].includes(L.cat)&&L.best&&!G.lesson)try{const P=LS.get('puzzles',{});
       if(!P[L.fenB]){const r=new Chess(G.fen0);let pf=null,pu=null;for(let k=0;k<L.n-1;k++){if(k===L.n-2)pf=r.fen();const m=r.move(G.sans[k],{sloppy:true});if(!m)break;if(k===L.n-2)pu=m.from+m.to+(m.promotion||'')}
         const pm=new Chess(L.fenB).move(L.san,{sloppy:true});
-        P[L.fenB]={fen:L.fenB,best:L.best,pv:L.pv,played:L.san,date:new Date().toLocaleDateString('sv'),vs:'Entrenador ('+game0Txt(G.opts||{})+')',solved:0,tries:0,box:0,due:0,kind:'',prevFen:pf,prev:pu,playedU:pm?pm.from+pm.to+(pm.promotion||''):null};
+        P[L.fenB]={fen:L.fenB,best:L.best,pv:L.pv,played:L.san,date:new Date().toLocaleDateString('sv'),vs:'Entrenador ('+game0Txt(G.opts||{})+')',solved:0,tries:0,box:0,due:0,kind:L.kind||'',prevFen:pf,prev:pu,playedU:pm?pm.from+pm.to+(pm.promotion||''):null};
         LS.set('puzzles',P);updPuzBtn();note=' Guardé tu jugada <b>'+esc(es(L.san))+'</b> en la lista y como puzzle para repasarla.'}
       else note=' Tu jugada <b>'+esc(es(L.san))+'</b> queda anotada en la lista.'}catch(e){}
     else note=' Tu jugada <b>'+esc(es(L.san))+'</b> queda anotada en la lista.'}
@@ -2896,6 +2902,7 @@ function saveBotGame(G,res){try{if(!G||G.lesson||G.retry||!G.opts||!G.sans||G.sa
   const fin=res==='win'?(mate?'Ganaste por jaque mate':G.flag?'Ganaste por tiempo':'Ganaste'):res==='lose'?(G.resigned?'Te rendiste':mate?'Te dieron jaque mate':G.flag?'Perdiste por tiempo':'Perdiste'):res==='draw'?(g.in_stalemate()?'Tablas por ahogado':g.in_threefold_repetition()?'Tablas por repetición':G.tdraw?'Tablas por tiempo':'Tablas'):'Sin terminar';
   const t=Date.now(),id=G.t0||t,R={id,t,o:G.opts,fen0:G.fen0,sans:G.sans.slice(),color:G.color,elo:G.elo||0,level:G.level||8,res,fin,cnt:Object.assign({inac:0,mist:0,blun:0},G.cnt),hints:G.hints||0,dur:G.t0?Math.round((t-G.t0)/1000):0,tried:(G.tried||[]).slice(-30)};
   {const v=Object.values(G.cpl||{});if(v.length){R.acpl=Math.round(v.reduce((a,b)=>a+b,0)/v.length);R.nm=v.length}}
+  if(G.cpl)R.kinds=G.kin||{};
   if(G.clk)R.ck=clkList(G);
   if(G.online){R.am=G.online.rival;R.fin=G.online.fin;if(!G.clk)R.dur=0} // am = partida en línea con ese amigo
   // la misma partida (o la versión a medias que guardaste antes) se reemplaza, no se repite
@@ -2978,7 +2985,7 @@ let ELOC=null;
 function eloEstimado(){const sig=['partidasBot','ratingReal','lprH','perfiles','historial','listaPartidas'].map(k=>{const v=localStorage.getItem(k)||'';return v.length+v.slice(0,60)+v.slice(-60)}).join('~')+new Date().toDateString();
   if(ELOC&&ELOC.sig===sig)return ELOC.v;
   const D=eloData(),C=eloCurva(D),U=C[C.length-1],N=U?{...U.N,est:U.e}:eloCalc(D);
-  if(U){const now=Date.now(),h=Math.max(40,N.sd),wk=C.filter(p=>p.t<=now-7*864e5).pop(),P=C.filter(p=>p.t>now-90*864e5),k=Math.ceil(P.length/40),b=C.filter(p=>p.r).pop();
+  if(U){const now=Date.now(),h=Math.max(40,N.sd),wk=C.filter(p=>p.t<new Date().setHours(0,0,0,0)-6*864e5).pop(),P=C.filter(p=>p.t>now-90*864e5),k=Math.ceil(P.length/40),b=C.filter(p=>p.r).pop();
     N.lo=Math.max(100,Math.round((N.est-h)/25)*25);N.hi=Math.round((N.est+h)/25)*25;
     N.pts=P.filter((p,i)=>i%k===0||i===P.length-1);
     if(wk){N.d=N.est-wk.e;N.dq='esta semana'}else if(C.length>1){N.d=N.est-C[0].e;N.dq='desde que empezaste'}
@@ -3000,7 +3007,7 @@ function eloBox(){const N=eloEstimado(),n1=x=>String(Math.round(x*10)/10).replac
   if(N.techo==='top')li.push(`<b>Límite:</b> ${N.top?`no te pongo muy por encima de lo mejor que has demostrado hasta ahora (${N.top}). Gana a un rival más fuerte, sin ayudas, y sube.`:'todavía no le has ganado a nadie; en cuanto ganes una, sube.'}`);
   if(N.nAn)li.push(`<b>Partidas analizadas:</b> ${N.nAn}. Pesan poco, porque la precisión de una partida cambia mucho.`);
   if(N.pz)li.push(`<b>Puzzles:</b> nivel ${N.pz.r}. Pesan poco, porque en un puzzle ya sabes que hay algo que encontrar.`);
-  return `<div class="elob"><div class="el-n"><small>Tu Elo estimado</small><b>${N.est}</b><span title="Lo más probable es que estés en este rango">entre ${N.lo} y ${N.hi}</span></div><div class="el-t">${tr}${ut}<details${eloAb?' open':''}><summary>¿Cómo se calcula?</summary><ul>${li.map(x=>`<li>${x}</li>`).join('')}<li>Lo reciente pesa más. Usa la escala de Chess.com y es una estimación, no un rating oficial.</li></ul></details></div>${g}</div>`}
+  return `<div class="elob"><div class="el-n"><small>Tu Elo estimado</small><b>${N.est}</b><span title="Lo más probable es que estés en este rango">entre ${N.lo} y ${N.hi}</span></div><div class="el-t">${tr}${ut}<button type="button" class="lnk el-w" data-h="progreso">Ver tu semana</button><details${eloAb?' open':''}><summary>¿Cómo se calcula?</summary><ul>${li.map(x=>`<li>${x}</li>`).join('')}<li>Lo reciente pesa más. Usa la escala de Chess.com y es una estimación, no un rating oficial.</li></ul></details></div>${g}</div>`}
 window.eloBox=eloBox;
 // el inicio se vuelve a dibujar cuando llegan partidas: el detalle sigue abierto si lo abriste
 let eloAb=false;document.addEventListener('toggle',e=>{if(e.target.closest&&e.target.closest('.elob')&&e.target.isConnected)eloAb=e.target.open},true);
@@ -3886,24 +3893,47 @@ function finishPuzzle(mv){
 }
 $('puzbtn').onclick=showPuzMenu;
 // --- estadísticas
-// resumen de los últimos 7 días comparado con la semana anterior
-function weekly(H){
-  const day=k=>new Date(Date.now()-k*DAY).toLocaleDateString('sv');
-  const wk=H.filter(g=>g.date>=day(6)),pw=H.filter(g=>g.date>=day(13)&&g.date<day(6));
-  const av=a=>a.length?a.reduce((s,g)=>s+g.acc,0)/a.length:null;
-  let h='<div class="week"><h3 style="margin-top:0">📅 Tu semana</h3>';
-  if(!wk.length)return h+'<p>Esta semana todavía no analizas ninguna partida. Analiza un par y aquí verás cómo vas.</p></div>';
-  const a=av(wk),b=av(pw),w=wk.filter(g=>g.r==='victoria').length,l=wk.filter(g=>g.r==='derrota').length,d=wk.length-w-l;
-  h+=`<p>Analizaste <b>${wk.length}</b> ${wk.length>1?'partidas':'partida'} (${w} ${w===1?'ganada':'ganadas'}, ${l} ${l===1?'perdida':'perdidas'}${d?`, ${d} otras`:''}). Precisión media <b>${a.toFixed(1)}</b>`+
-    (b!=null?(a>=b+.5?` 📈 subió ${(a-b).toFixed(1)} respecto a la semana anterior.`:a<=b-.5?` 📉 bajó ${(b-a).toFixed(1)} respecto a la semana anterior.`:' (igual que la semana anterior).'):'.')+'</p>';
-  const K={};for(const g of wk)for(const k in (g.kinds||{}))K[k]=(K[k]||0)+g.kinds[k];
-  const top=Object.entries(K).filter(([k])=>KINDS[k]).sort((x,y)=>y[1]-x[1])[0];
-  if(top){const [k,n]=top,np=Object.values(LS.get('puzzles',{})).filter(p=>p.kind===k).length;
-    h+=`<p>Tu error más repetido: <b>${KINDS[k][0]}</b> (${n} ${n>1?'veces':'vez'}).<br>💡 ${KINDS[k][1]}</p>`+
-      (np?`<div class="row"><button class="pri" data-io="train" data-k="${k}">Entrenar este error (${np} ${np>1?'puzzles':'puzzle'})</button></div>`:'<p class="msg">Cuando analices más partidas con este error, aquí tendrás puzzles para entrenarlo.</p>')}
-  else if(wk.some(g=>g.kinds))h+='<p>¡Sin errores que se repitan esta semana! 👏</p>';
-  return h+'</div>';
-}
+// resumen de los últimos 7 días comparado con los 7 anteriores: junta las partidas analizadas y las que jugaste con el entrenador
+const diaSem=k=>{const d=new Date();d.setDate(d.getDate()-k);return d.toLocaleDateString('sv')};
+function semGames(desde,hasta){const H=LS.get('historial',{}),ok=d=>d>=desde&&(!hasta||d<hasta),R={victoria:'win',derrota:'lose',tablas:'draw'};
+  const L=Object.values(H).filter(g=>g&&ok(g.date||'')).map(g=>({res:R[g.r]||'',acc:g.acc,kinds:g.kinds,errs:g.errs,fam:g.fam}));
+  // la partida con el entrenador que ya analizaste está en el historial: no se cuenta dos veces
+  for(const b of botGames())if(ok(new Date(b.t).toLocaleDateString('sv'))&&!H[botKey(b)])L.push({res:b.res,kinds:b.kinds});
+  return L}
+function semKinds(L){const K={};for(const g of L)for(const k in (g.kinds||{}))if(KINDS[k])K[k]=(K[k]||0)+g.kinds[k];return K}
+// qué practicar: primero tu error, después la fase floja, lo que toca repasar y una partida. Máximo 3 cosas
+function semPlan(top,wk){const P=[],pz=Object.values(LS.get('puzzles',{}));
+  if(top){const mine=pz.filter(p=>p.kind===top).length,g=Object.keys(GRUPOS).find(g=>GRUPOS[g].k.includes(top));
+    if(mine)P.push(['Tu error más repetido',`${plur(mine,'puzzle','puzzles')} de tus propias partidas`,'train','Entrenar',top]);
+    else if(g&&GRUPOS[g].lp.length)P.push([GRUPOS[g].n,'Puzzles de Lichess de este tema','lpg','Entrenar',g])}
+  const E={apertura:0,'medio juego':0,final:0};for(const g of wk)for(const f in E)E[f]+=(g.errs||{})[f]||0;
+  const [f,n]=Object.entries(E).sort((a,b)=>b[1]-a[1])[0];
+  if(n>=3&&f==='final')P.push(['Finales',`Ahí tuviste ${n} de tus ${E.apertura+E['medio juego']+n} errores`,'fin','Ver lecciones']);
+  if(n>=3&&f==='apertura')P.push(['Aperturas',`Ahí tuviste ${n} de tus ${E['medio juego']+E.final+n} errores`,'ap','Practicar']);
+  const due=pz.filter(isDue).length;if(due)P.push(['Repaso de hoy',`${plur(due,'puzzle te toca','puzzles te tocan')} hoy`,'due','Repasar']);
+  const N=nivelJugador();P.push(['Una partida con el entrenador',N.need?'Te aviso al momento si una jugada es mala':`Rival sugerido: Elo ${N.sug}`,'jug','Jugar']);
+  return P.slice(0,3)}
+function weekly(){
+  const wk=semGames(diaSem(6)),pw=semGames(diaSem(13),diaSem(6)),n1=x=>x.toFixed(1).replace('.',',');
+  const f=k=>{const d=new Date();d.setDate(d.getDate()-k);return d.toLocaleDateString('es',{day:'numeric',month:'short'})};
+  const chg=(d,t)=>`<span class="${d>0?'up':d<0?'dn':''}">${eloFlecha(d)} ${t}</span>`;
+  let h=`<div class="week"><h3>Tu semana <small>${f(6)} al ${f(0)}</small></h3>`,E=null;try{E=eloEstimado()}catch(e){}
+  const T=[];
+  if(E&&!E.need){const d=E.d;T.push(`<div><small>Elo estimado</small><b>${E.est}</b>${d==null?'':chg(d,d?`${d>0?'Subiste':'Bajaste'} ${Math.abs(d)}${E.dq==='esta semana'?'':' desde que empezaste'}`:'Sigues igual')}</div>`)}
+  const c=r=>wk.filter(g=>g.res===r).length,w=c('win'),l=c('lose'),d=c('draw');
+  T.push(`<div><small>Partidas</small><b>${wk.length}</b><span>${wk.length?[plur(w,'ganada','ganadas'),plur(l,'perdida','perdidas'),d?`${d} en tablas`:''].filter(Boolean).join(', '):'Ninguna esta semana'}</span></div>`);
+  const av=L=>{const A=L.filter(g=>g.acc!=null);return A.length?A.reduce((s,g)=>s+g.acc,0)/A.length:null},a=av(wk),b=av(pw);
+  if(a!=null){const x=b==null?0:Math.round(a*10)/10-Math.round(b*10)/10;T.push(`<div><small>Precisión</small><b>${n1(a)}</b>${b==null?'':chg(Math.abs(x)<.5?0:x,Math.abs(x)<.5?'Igual que la semana anterior':`${x>0?'Subió':'Bajó'} ${n1(Math.abs(x))}`)}</div>`)}
+  h+=`<div class="wk">${T.join('')}</div>`;
+  const K=semKinds(wk),top=(Object.entries(K).sort((x,y)=>y[1]-x[1])[0]||[])[0]||'',nk=L=>L.filter(g=>g.kinds).length;
+  if(top){const n=K[top],m=semKinds(pw)[top]||0,A=nk(wk),B=nk(pw);
+    // se compara por partida, porque no juegas lo mismo todas las semanas
+    const cmp=A>=2&&B>=2?` Son ${n1(n/A)} por partida; la semana anterior ${m?`eran ${n1(m/B)}`:'no te pasó'}.`:'';
+    h+=`<h4>${n>1?'Tu error más repetido':'Tu error de la semana'}: ${KINDS[top][0].toLowerCase()}</h4><p>Te pasó ${plur(n,'vez','veces')}.${cmp} ${KINDS[top][1]}</p>`}
+  else if(nk(wk))h+='<p>No encontré errores en tus partidas de esta semana.</p>';
+  else if(wk.length)h+='<p>Analiza una de estas partidas y te digo qué error repites más.</p>';
+  h+=`<h4>Qué practicar</h4><ol>${semPlan(top,wk).map(([t,s,io,bt,k],i)=>`<li><span>${t}<small>${s}</small></span><button type="button"${i?'':' class="pri"'} data-io="${io}"${k?` data-k="${k}"`:''}>${bt}</button></li>`).join('')}</ol>`;
+  return h+'</div>'}
 // exportar / importar los datos guardados en este navegador
 const SAVE_KEYS=['historial','puzzles','miPerfil','perfiles','site','tema','tabColor','piezas','jerga','mute','tablero','pinL','pinR','repertorio','finales','partidasBot','apFav','logros','logrosVistos','brillantes','racha','lpr','lprH','ratingReal','rushBest','pdia','camino','duelo','bots','tacticas','habilidades'];
 const PROG_KEYS=['racha','lpr','lprH','ratingReal','rushBest','pdia','camino','duelo','bots','tacticas','finales'];
@@ -3937,7 +3967,10 @@ function importData(file){const fr=new FileReader();fr.onload=()=>{try{
     if(b.dataset.io==='exp')exportData();else if(b.dataset.io==='imp')fi.click();
     else if(b.dataset.io==='all'){if(b.disabled)return;b.disabled=true;const m=$('allmsg');
       importAll(t=>{m.textContent=t}).then(n=>{const sb=document.querySelector('#stats .sbox'),y=sb.scrollTop;showStats();sb.scrollTop=y;$('allmsg').textContent=`Listo: ${n} partidas.`}).catch(er=>{m.textContent=er.message||String(er);b.disabled=false})}
-    else if(b.dataset.io==='train'){$('stats').classList.add('hid');nextPuzzle(b.dataset.k,true)}})}
+    else if(b.dataset.io==='train'){$('stats').classList.add('hid');nextPuzzle(b.dataset.k,true)}
+    else if(['lpg','due','fin','ap','jug'].includes(b.dataset.io)){$('stats').classList.add('hid');const k=b.dataset.io;
+      if(k==='jug')$('playbtn').click();else if(k==='fin')$('finbtn').click();else if(k==='ap')$('odrawer').classList.add('open');
+      else{puzTema='';showPuzMenu();if(k==='lpg')lpGrupo(b.dataset.k);else nextPuzzle('')}}})}
 // ---------- Todas mis partidas (resumen de cientos de partidas, sin analizarlas) ----------
 function openingOfPgn(pgn){const body=pgn.replace(/\[[^\]]*\]/g,'').replace(/\{[^}]*\}/g,'').replace(/\d+\.(\.\.)?/g,' ');
   const g=new Chess();let t=OT,named=null;for(const tk of body.split(/\s+/).filter(Boolean).slice(0,30)){if(/^(1-0|0-1|1\/2-1\/2|\*)$/.test(tk))break;
@@ -4003,9 +4036,9 @@ function showStats(){
   const H=Object.values(LS.get('historial',{})).sort((a,b)=>a.date.localeCompare(b.date));
   const B=$('sbody');
   const io=`<div class="row io"><button type="button" data-io="exp" title="Descarga un archivo con tus puzzles, estadísticas, logros, repertorio y ajustes">⬇ Exportar mis datos</button><button type="button" data-io="imp" title="Carga un archivo exportado desde otro computador">⬆ Importar datos</button><span class="msg" id="iomsg"></span></div>`;
-  if(!H.length){B.innerHTML=io+allGamesHtml()+'<p>Todavía no hay partidas analizadas. Cada partida que analices se guarda aquí automáticamente.</p>';$('stats').classList.remove('hid');return}
+  if(!H.length){B.innerHTML=weekly()+io+allGamesHtml()+'<p>Todavía no hay partidas analizadas. Cada partida que analices se guarda aquí automáticamente.</p>';$('stats').classList.remove('hid');return}
   const avg=H.reduce((s,g)=>s+g.acc,0)/H.length,w=H.filter(g=>g.r==='victoria').length,dr=H.filter(g=>g.r==='tablas').length,l=H.filter(g=>g.r==='derrota').length;
-  let h=io+weekly(H)+`<h3>Desde el principio</h3><div class="kpi"><div><b>${H.length}</b><span>partidas analizadas</span></div><div><b>${avg.toFixed(1)}</b><span>precisión media</span></div><div><b>${w} / ${dr} / ${l}</b><span>victorias / tablas / derrotas</span></div></div>`;
+  let h=weekly()+io+`<h3>Desde el principio</h3><div class="kpi"><div><b>${H.length}</b><span>partidas analizadas</span></div><div><b>${avg.toFixed(1)}</b><span>precisión media</span></div><div><b>${w} / ${dr} / ${l}</b><span>victorias / tablas / derrotas</span></div></div>`;
   // precisión en el tiempo
   const L=H.slice(-40),W=600,Ht=160;
   const pts=L.map((g,i)=>[L.length>1?i/(L.length-1)*(W-40)+30:W/2,Ht-10-(g.acc/100)*(Ht-30)]);
