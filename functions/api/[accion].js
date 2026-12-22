@@ -3,7 +3,7 @@
 // en una clave derivada (PBKDF2, 300 000 vueltas) y de esa clave solo se guarda un hash con sal.
 // El progreso es un texto opaco (JSON comprimido en base64) con un número de versión.
 
-import { TABLAS, BORRAR, SIN_PREPARAR, accionesPartidas } from './_partidas.js';
+import { TABLAS, BORRAR, ANOTAR, SIN_PREPARAR, accionesPartidas } from './_partidas.js';
 
 const MAX_DATOS = 1_900_000;   // D1 admite hasta 2 MB por valor
 const MAX_CUENTAS = 500;       // el sitio es público: así nadie llena la base gratis
@@ -233,14 +233,22 @@ const ACCIONES = {
         ON CONFLICT (cuenta) DO UPDATE SET elo = excluded.elo, logros = excluded.logros, fecha = excluded.fecha
         WHERE elo IS NOT excluded.elo OR logros IS NOT excluded.logros`).bind(s.cuenta, elo, JSON.stringify(logros), ahora).run();
     }
-    const { results } = await db.prepare(`SELECT c.nombre, a.aceptada, a.pidio = ?1 AS mia, f.elo, f.logros, p.visto
+    // vs: marcador entre los dos, contado desde mi lado. jugando: tiene una partida en marcha con otra persona
+    const [, { results }, { results: marcador }] = await db.batch([db.prepare(ANOTAR).bind(s.cuenta), db.prepare(`SELECT a.otro, c.nombre, a.aceptada, a.pidio = ?1 AS mia, f.elo, f.logros, p.visto,
+      EXISTS (SELECT 1 FROM partidas WHERE blancas = a.otro AND negras <> ?1 AND activa = 1 AND desde > ?2)
+        OR EXISTS (SELECT 1 FROM partidas WHERE negras = a.otro AND blancas <> ?1 AND activa = 1 AND desde > ?2) AS jugando
       FROM (SELECT y AS otro, pidio, aceptada FROM amistades WHERE x = ?1 UNION ALL SELECT x, pidio, aceptada FROM amistades WHERE y = ?1) a
       JOIN cuentas c ON c.id = a.otro LEFT JOIN fichas f ON f.cuenta = a.otro LEFT JOIN presencia p ON p.cuenta = a.otro
-      ORDER BY c.usuario`).bind(s.cuenta).all();
+      ORDER BY c.usuario`).bind(s.cuenta, ahora - 5 * MIN),
+    db.prepare(`SELECT otro, SUM(res = gano) AS g, SUM(res = perdio) AS p, SUM(res = '1/2-1/2') AS t FROM (
+      SELECT negras AS otro, res, '1-0' AS gano, '0-1' AS perdio FROM resultados WHERE blancas = ?1
+      UNION ALL SELECT blancas, res, '0-1', '1-0' FROM resultados WHERE negras = ?1) GROUP BY otro`).bind(s.cuenta)]);
+    const vs = new Map(marcador.map(({ otro, ...m }) => [otro, m]));
     const sin = mia => results.filter(r => !r.aceptada && !!r.mia === mia).map(r => r.nombre);
     return json({
       amigos: results.filter(r => r.aceptada).map(r => ({
         nombre: r.nombre, elo: r.elo, logros: r.logros ? JSON.parse(r.logros) : [], enLinea: !!r.visto && r.visto > ahora - EN_LINEA, visto: r.visto,
+        jugando: !!r.jugando && r.visto > ahora - EN_LINEA, vs: vs.get(r.otro) || null,
       })),
       recibidas: sin(false), enviadas: sin(true),
     });

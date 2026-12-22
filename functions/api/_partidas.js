@@ -28,8 +28,15 @@ export const TABLAS = [
     activa INTEGER NOT NULL, res TEXT NOT NULL, motivo TEXT NOT NULL, tablas TEXT NOT NULL, visto_b INTEGER NOT NULL, visto_n INTEGER NOT NULL, creada INTEGER NOT NULL)`,
   'CREATE INDEX IF NOT EXISTS partidas_b ON partidas (blancas)',
   'CREATE INDEX IF NOT EXISTS partidas_n ON partidas (negras)',
+  // Historial entre amigos: una fila por partida terminada. Queda aunque la partida se borre a los 30 días
+  'CREATE TABLE IF NOT EXISTS resultados (partida TEXT PRIMARY KEY, blancas INTEGER NOT NULL, negras INTEGER NOT NULL, res TEXT NOT NULL, fecha INTEGER NOT NULL)',
+  'CREATE INDEX IF NOT EXISTS resultados_b ON resultados (blancas)',
+  'CREATE INDEX IF NOT EXISTS resultados_n ON resultados (negras)',
 ];
-export const BORRAR = ['DELETE FROM retos WHERE de = ?1 OR para = ?1', 'DELETE FROM partidas WHERE blancas = ?1 OR negras = ?1'];
+// Copia al historial las partidas terminadas de una cuenta (?1). Se puede repetir: la que ya está no se cuenta dos veces. Las canceladas ('*') no van
+export const ANOTAR = `INSERT OR IGNORE INTO resultados (partida, blancas, negras, res, fecha)
+  SELECT id, blancas, negras, res, desde FROM partidas WHERE (blancas = ?1 OR negras = ?1) AND activa = 0 AND res <> '*'`;
+export const BORRAR = ['DELETE FROM retos WHERE de = ?1 OR para = ?1', 'DELETE FROM partidas WHERE blancas = ?1 OR negras = ?1', 'DELETE FROM resultados WHERE blancas = ?1 OR negras = ?1'];
 
 const espera = ms => new Promise(r => setTimeout(r, ms));
 const clavePos = fen => fen.split(' ').slice(0, 4).join(' ');
@@ -140,6 +147,7 @@ export function accionesPartidas({ Falla, json, cuerpo, sesion, limite, leerUsua
       const yo = await db.prepare('SELECT nombre FROM cuentas WHERE id = ?').bind(s.cuenta).first();
       await db.batch([
         db.prepare('DELETE FROM retos WHERE vence < ?').bind(ahora),
+        db.prepare(ANOTAR).bind(s.cuenta), // antes de borrarlas
         // las terminadas ya están en el historial de cada uno; las abandonadas no se guardan para siempre
         db.prepare('DELETE FROM partidas WHERE (blancas = ?1 OR negras = ?1) AND ((activa = 0 AND desde < ?2) OR desde < ?3)').bind(s.cuenta, ahora - 30 * DIA, ahora - 60 * DIA),
         db.prepare('INSERT OR REPLACE INTO retos (de, para, de_nombre, para_nombre, color, base, inc, fecha, vence) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?)')
