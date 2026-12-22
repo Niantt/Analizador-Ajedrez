@@ -1444,8 +1444,8 @@ $('analyze').onclick=async()=>{
   try{
     const ms={12:500,16:1500,20:4000}[depth]||1500;
     const key='an2:'+depth+':'+fens.join('|').length+':'+hist.map(m=>m.from+m.to).join('');
-    let pos=null;try{pos=JSON.parse(localStorage.getItem(key))}catch(e){}
-    if(!pos||pos.length!==fens.length){
+    let pos=null,nueva=false;try{pos=JSON.parse(localStorage.getItem(key))}catch(e){}
+    if(!pos||pos.length!==fens.length){nueva=true;
       $('amsg').textContent='Cargando Stockfish (solo tarda la primera vez)…';
       const es_=await Promise.race([getEngines(),stopP]);if(stopped)throw {cancel:1};
       pos=new Array(fens.length);let done=0,next=0;const t0=Date.now();
@@ -1502,7 +1502,7 @@ $('analyze').onclick=async()=>{
       return {cat,miss,loss,acc,white,isBest:!!isBest,best:pos[i].best,bestSan:uciToSan(fens[i],pos[i].best)};
     });
     an={pos,moves,crit:LM?'li':'cc',liEv:liUsed,depth};an.acc=lichessAcc(pos,moves,LM);
-    list();draw();summary();saveGame();try{markGames(true)}catch(e){}try{showEndCard()}catch(e){}
+    list();draw();summary();saveGame();try{markGames(true)}catch(e){}try{showEndCard()}catch(e){}if(nueva)tiAviso('Tu revisión está lista','revision');
     $('amsg').textContent=`Análisis terminado con ${engineName} a profundidad ${depth}${LM?(liUsed?', con las evaluaciones y el criterio de Lichess':', con el criterio de Lichess'):''}. Recorre las jugadas para ver cada una.`;
   }catch(err){$('amsg').textContent=err&&err.cancel?'Análisis cancelado. Elige otro nivel y pulsa "Analizar partida" cuando quieras.':(err.message||String(err))}
   finally{btn.disabled=false;pr.classList.add('inv');cx.classList.add('inv');ANSTOP=null}
@@ -4571,7 +4571,8 @@ async function search(u,quiet,s=site){
   finally{refreshing=false;if(again){const [a,b]=again;again=null;search(a,a===searched&&b===searchedSite,b)}}
 }
 // revisa si hay partidas nuevas cada 30 segundos mientras la página está a la vista, y al volver a ella
-setInterval(()=>{if(searched&&document.visibilityState==='visible')search(searched,true,searchedSite)},30000);
+// con la pestaña oculta busca cada 2 minutos, hasta 3 horas: así el título avisa cuando tu partida nueva está lista
+let buscaT=0;setInterval(()=>{if(!searched||document.hidden&&(!autoOn()||Date.now()-buscaT<115e3||Date.now()-OCULTA>108e5))return;buscaT=Date.now();search(searched,true,searchedSite)},30000);
 let lastBack=0;const backCheck=()=>{if(searched&&document.visibilityState==='visible'&&Date.now()-lastBack>5000){lastBack=Date.now();search(searched,true,searchedSite)}};
 document.addEventListener('visibilitychange',backCheck);window.addEventListener('focus',backCheck);
 $('refresh').onclick=()=>{if(searched)return search(searched,'btn',searchedSite);const u=$('user').value.trim().toLowerCase();if(u)search(u)};
@@ -5348,8 +5349,9 @@ function achData(){const HS=LS.get('habilidades',{k:{}});return {H:Object.values
   acc:Math.max(0,...Object.values(LS.get('historial',{})).map(g=>+g.acc||0)),elo:Math.max(0,...Object.values(LS.get('historial',{})).map(g=>+g.elo||0))}}
 function checkAch(silent){let L;try{L=JSON.parse(localStorage.getItem('logros'))}catch(e){}const first=!L;L=L||{};const D=achData(),nw=[];
   for(const a of ACH){if(L[a[0]])continue;let ok=false;try{ok=a[4](D)>=a[5]}catch(e){}if(ok){L[a[0]]=today();nw.push(a)}}
-  if(nw.length||first)LS.set('logros',L);if(LS.get('logrosVistos',null)===null)LS.set('logrosVistos',first?[]:Object.keys(L).filter(k=>!nw.some(a=>a[0]===k)));if(!silent&&!first)nw.slice(0,3).forEach((a,k)=>setTimeout(()=>{toast(`<button type="button" class="achn" title="Ver mis logros">${achIco(a[1])}<span><b>¡Logro desbloqueado!</b> ${esc(a[2])}</span></button>`);const t=$('toast');t.style.pointerEvents='auto';setTimeout(()=>{t.style.pointerEvents=''},3200)},k*2600))}
-function toast(h){let t=$('toast');if(!t){t=document.createElement('div');t.id='toast';document.body.append(t)}t.innerHTML=h;t.classList.remove('show','act');void t.offsetWidth;t.classList.add('show');try{play('logro')}catch(e){}}
+  if(nw.length||first)LS.set('logros',L);if(LS.get('logrosVistos',null)===null)LS.set('logrosVistos',first?[]:Object.keys(L).filter(k=>!nw.some(a=>a[0]===k)));if(!silent&&!first)nw.slice(0,3).forEach((a,k)=>setTimeout(()=>{toast(`<button type="button" class="achn" title="Ver mis logros">${achIco(a[1])}<span><b>¡Logro desbloqueado!</b> ${esc(a[2])}</span></button>`,'Nuevo logro: '+a[2]);const t=$('toast');t.style.pointerEvents='auto';setTimeout(()=>{t.style.pointerEvents=''},3200)},k*2600))}
+// tit: qué decir en el título de la pestaña (si no se pasa, con la pestaña oculta va el mismo texto)
+function toast(h,tit){let t=$('toast');if(!t){t=document.createElement('div');t.id='toast';document.body.append(t)}t.innerHTML=h;t.classList.remove('show','act');void t.offsetWidth;t.classList.add('show');if(tit||document.hidden)tiAviso(tit||t.textContent.trim());try{play('logro')}catch(e){}}
 setInterval(()=>checkAch(),4000);setTimeout(()=>checkAch(),1500);
 // --- sección "Mis logros": lo ganado queda en LS 'logros' ({id:fecha}); 'logrosVistos' marca los que ya miraste
 const achIco=k=>(window.TI||{})[k]||'';
@@ -5726,7 +5728,7 @@ function autoReady(g){if(CURPGN&&g.pgn===CURPGN&&an)return;const w=autoWho(g);
   let n=$('autoready');if(!n){n=document.createElement('div');n.id='autoready';document.body.append(n)}
   n.innerHTML=`<span>✨ <b>Tu partida está lista.</b> Contra ${esc(w.op)} (${w.res}), ya analizada.</span><button type="button" class="small" data-ar="ver">Revisarla</button><button type="button" class="small" data-ar="x" title="Cerrar">✕</button>`;
   n.onclick=e=>{const b=e.target.closest('[data-ar]');if(!b)return;n.remove();if(b.dataset.ar==='ver')autoOpen(g)};
-  try{play('logro')}catch(e){}
+  try{play('logro')}catch(e){}tiAviso('Tu partida contra '+w.op+' está lista','lista');
   if(document.visibilityState!=='visible'&&LS.get('autoAviso',false)&&typeof Notification!=='undefined'&&Notification.permission==='granted'){
     const t='Tu partida está lista',o={body:`Contra ${w.op} (${w.res}). Ábrela para ver la revisión.`,icon:'icono-192.png',tag:'partida-lista'};
     try{const x=new Notification(t,o);x.onclick=()=>{window.focus();x.close();const c=$('autoready');if(c)c.remove();autoOpen(g)}}
@@ -6034,7 +6036,7 @@ setInterval(async()=>{try{
 // El servidor (functions/api/_partidas.js) es el árbitro: valida las jugadas y lleva los relojes. Aquí la partida es un "game" normal
 // con game.online = {id, rival, rev, us: jugadas uci, S: último estado, pend: jugada que se está mandando}. No hay ayudas del
 // entrenador mientras se juega; al terminar se analiza como cualquier otra. En window: retarAmigo(nombre), partidaCon(nombre).
-var AVI={recibidos:[],enviados:[],partidas:[]},AVF='',AVON=false,AVERR=0,AVNO=new Set(),AVESP=new Set(),AVSON=new Set(),OCULTA=0,AVISTA=new Set(),AVGEN=0,AVDESP=()=>{};
+var AVI={recibidos:[],enviados:[],partidas:[]},AVF='',AVON=false,AVERR=0,AVNO=new Set(),AVESP=new Set(),AVSON=new Set(),OCULTA=document.hidden?Date.now():0,AVLENTO=0,AVISTA=new Set(),AVGEN=0,AVDESP=()=>{};
 // algo cambió aquí: la petición abierta ya es vieja y se pide otra al momento
 const avCambia=()=>{AVGEN++;AVF='';AVDESP()};
 const onEspera=ms=>new Promise(r=>setTimeout(r,ms)),onYo=()=>window.cuentaUsuario?window.cuentaUsuario():null;
@@ -6045,19 +6047,23 @@ const onTc=o=>o.base?tcTxt({b:o.base,i:o.inc}):'Sin tiempo',igualN=(a,b)=>String
 const ONMSG={'no-esta-jugando':'Ya no está jugando.','no-son-amigos':'Para jugar, primero tienen que ser amigos.','muchas-partidas':'Tienes demasiadas partidas en juego. Termina alguna primero.','sin-reto':'Esa invitación ya no está disponible.','no-hay-partida':'Esa partida ya no existe.','muchos-intentos':'Mandaste muchas invitaciones seguidas. Espera un rato.'};
 const onErr=e=>toast(esc(ONMSG[e&&e.message]||onMsg(e)));
 // --- avisos: una petición abierta mientras la app se ve (también marca "en línea")
-async function avBucle(){if(AVON||!onYo())return;AVON=true;
-  try{while(onYo()&&!onVivo()&&(!document.hidden||AVESP.size&&Date.now()-OCULTA<600000)){
+// con la pestaña oculta sigue igual 10 minutos, para que el título avise; después pregunta una vez por minuto, hasta 3 horas
+const avRato=()=>!document.hidden||Date.now()-OCULTA<600000;
+async function avBucle(){if(AVON||!onYo())return;
+  if(!avRato()){if(onVivo()||Date.now()-OCULTA>108e5||Date.now()-AVLENTO<58000||navigator.onLine===false)return;AVLENTO=Date.now();AVON=true;
+    try{const v=AVGEN,o=await cuentaApi('partida-avisos',{firma:''});if(v===AVGEN&&!onVivo()&&o.firma!==AVF){AVF=o.firma;avAplica(o)}}catch(e){}finally{AVON=false}return}
+  AVON=true;
+  try{while(onYo()&&!onVivo()&&avRato()){
     try{const v=AVGEN,o=await Promise.race([cuentaApi('partida-avisos',{firma:AVF}),new Promise(k=>{AVDESP=k})]);AVERR=0;if(onVivo())break;if(v!==AVGEN)continue; // salió antes de mi último cambio: ya es vieja
       if(o.firma!==AVF){AVF=o.firma;avAplica(o)}}
     catch(e){if(e.message==='sin-sesion')break;AVERR++;await onEspera(Math.min(300,5*2**AVERR)*1000)}}}
   finally{AVON=false}}
 setInterval(avBucle,3000);
-document.addEventListener('visibilitychange',()=>{OCULTA=document.hidden?Date.now():0;if(!document.hidden){onTitulo('');avBucle()}});
-let onTit0='';function onTitulo(t){if(t){if(!onTit0)onTit0=document.title;document.title='● '+t}else if(onTit0){document.title=onTit0;onTit0=''}}
+document.addEventListener('visibilitychange',()=>{OCULTA=document.hidden?Date.now():0;if(!document.hidden)avBucle()});
 function avAplica(o){const antes=AVI;AVI=o;
-  for(const r of o.recibidos){const k=r.nombre+r.fecha;if(!AVSON.has(k)){AVSON.add(k);try{play('logro')}catch(e){}if(document.hidden)onTitulo(r.nombre+' te invita a jugar')}}
+  for(const r of o.recibidos){const k=r.nombre+r.fecha;if(!AVSON.has(k)){AVSON.add(k);try{play('logro')}catch(e){}}}
   for(const r of antes.enviados)if(AVESP.has(r.nombre)&&!o.enviados.some(x=>x.nombre===r.nombre)){AVESP.delete(r.nombre);
-    const p=o.partidas.find(x=>x.activa&&x.rival===r.nombre);if(p){if(document.hidden)onTitulo(r.nombre+' aceptó');onAbrir(p.id);return}
+    const p=o.partidas.find(x=>x.activa&&x.rival===r.nombre);if(p){onAbrir(p.id);return}
     toast(`<b>${esc(r.nombre)}</b> no puede jugar ahora.`)}
   // una partida cancelada antes de empezar no necesita aviso
   for(const p of o.partidas)if(!p.activa&&p.n<2)cuentaApi('partida-ver',{id:p.id,visto:true}).catch(()=>{});
@@ -6071,9 +6077,9 @@ function avPinta(){let c=$('avisos');const L=[];
     for(const p of AVI.partidas){const k=p.id+p.n+p.activa;if(AVNO.has(k)||!p.activa&&(p.n<2||AVISTA.has(p.id))||p.activa&&!p.teToca&&!p.base&&p.n>=2)continue;
       L.push(`<div class="av-c"><span>${p.activa?`Tu partida con <b>${esc(p.rival)}</b><small>${p.teToca?'Te toca jugar':'Le toca a '+esc(p.rival)} · ${onTc(p)}</small>`:`Terminó tu partida con <b>${esc(p.rival)}</b><small>Mira cómo acabó y analízala</small>`}</span><span class="av-b"><button type="button" class="pri" data-on="abre" data-id="${p.id}">${p.activa?'Seguir':'Ver'}</button><button type="button" class="av-x" data-on="x" data-k="${esc(k)}" aria-label="Cerrar aviso">✕</button></span></div>`)}}
   if(onYo()&&!onVivo()&&window.torneosAvisos)L.push(...window.torneosAvisos());
-  if(!L.length){if(c)c.remove();return}
+  if(!L.length){if(c)c.remove();tiTarjetas();return}
   if(!c){c=document.createElement('div');c.id='avisos';document.body.append(c)}
-  const h=L.join('');if(c.dataset.h!==h){c.dataset.h=h;c.innerHTML=h}}
+  const h=L.join('');if(c.dataset.h!==h){c.dataset.h=h;c.innerHTML=h;tiTarjetas()}}
 document.addEventListener('click',async e=>{const b=e.target.closest&&e.target.closest('[data-on]');if(!b)return;e.stopPropagation();const k=b.dataset.on,n=b.dataset.n;
   if(k==='x'){AVNO.add(b.dataset.k);avPinta();return}
   if(k==='abre'){onAbrir(b.dataset.id);return}
@@ -6133,7 +6139,7 @@ function onEmpieza(S){if(game&&!game.over&&!game.lesson)saveLive();clearTimeout(
   game={t0:S.creada,opts:{fen,color:S.color,tc,online:1,rival:S.rival},style:'',fav:'',variant:'',fen0:fen,fen,color:S.color,level:8,elo:0,lesson:null,retry:null,sans:[],stack:[],ev:null,busy:false,hints:0,errs:0,
     cnt:{inac:0,mist:0,blun:0},clk:clkNew(tc),online:{id:S.id,rival:S.rival,mira:S.nombres||null,rev:0,us:[],S,pend:'',vi:performance.now()}};
   const G=game;flipped=S.color==='b';onRehace(G,S.jugadas?S.jugadas.split(' '):[]);
-  if(S.activa&&!G.sans.length&&!S.nombres)play('start');onAplica(G,S);avPinta();document.dispatchEvent(new Event('partidas-cambio'));if(S.activa)onBucle(G)}
+  if(S.activa&&!G.sans.length&&!S.nombres)play('start');if(S.activa&&G.sans.length<2&&!S.nombres)tiAviso('Empieza tu partida con '+S.rival,'partida');onAplica(G,S);avPinta();document.dispatchEvent(new Event('partidas-cambio'));if(S.activa)onBucle(G)}
 function onVista(G,mv){G.pk=null;G.liveV=G.liveT=null;trySt=G.over?null:{fen:G.fen,best:'',sel:null,fails:0,game:true};view={fen:G.fen,hl:mv||null,trying:!G.over,marks:{},arrows:''}}
 function onRehace(G,us){const g=new Chess(G.fen0);let mv=null;for(const u of us)mv=g.move({from:u.slice(0,2),to:u.slice(2,4),promotion:u[4]||'q'})||mv;
   G.sans=g.history();G.fen=g.fen();G.online.us=us;PRE=null;PREQ=[];onVista(G,mv);draw()}
@@ -6145,10 +6151,11 @@ function onAplica(G,S){const O=G.online;if(game!==G||G.over||S.rev<O.rev)return;
   let mia=true;
   if(us.length<cur.length||cur.some((u,i)=>u!==us[i]))onRehace(G,us);
   else for(const u of us.slice(cur.length)){const c=G.fen.split(' ')[1];if(!onJuega(G,u)){onRehace(G,us);break}if(c!==G.color)mia=false}
+  if(document.hidden&&!O.mira&&S.activa&&S.tablas&&S.tablas!==G.color&&!(O.S&&O.S.tablas===S.tablas))tiAviso(O.rival+' te ofrece tablas','partida');
   O.pend='';O.S=S;O.fuera=S.rivalHace!=null&&S.rivalHace>130000;
   if(G.clk){const C=G.clk,L=S.relojes?S.relojes.split(' '):[],b=G.opts.tc.b*1000;C.sn=[[b,b]];L.forEach((x,i)=>{const y=C.sn[i].slice();y[i%2]=+x*100;C.sn.push(y)});onReloj(C,S.w,S.b)}
   onDicho(G,S);if(!S.activa){onFin(G,S);return}
-  if(!mia&&!O.mira){O.vi=performance.now();if(document.hidden)onTitulo('Te toca');runPremove(G)}
+  if(!mia&&!O.mira){O.vi=performance.now();if(document.hidden)tiAviso('Te toca contra '+O.rival,'partida');runPremove(G)}
   onDi(G);draw()}
 function onReloj(C,w,b){C.w=C.w0=w;C.b=C.b0=b;C.at=performance.now()}
 const onLado=G=>G.sans.length<2||G.over?'':G.fen.split(' ')[1];
@@ -6183,7 +6190,7 @@ function onGlobo(quien,abajo,t){const q=$(abajo?'bot':'top').querySelector('span
   g=document.createElement('div');g.id='globo';g.setAttribute('role','status');g.innerHTML=`<span class="gq">${esc(quien)}: </span>${esc(t)}`;document.body.append(g);
   const c=document.createRange();c.selectNodeContents(q);const x=Math.min(c.getBoundingClientRect().right+12,P.right-g.offsetWidth-4);g.style.left=x+scrollX+'px';g.style.top=P.top+scrollY+(P.height-g.offsetHeight)/2+'px';onDiT=setTimeout(()=>g.remove(),5000)}
 function onDicho(G,S){const O=G.online,d=S.dicho,antes=O.dicho;O.dicho=d?d.id:0;if(!d||d.id===antes||antes===undefined&&d.hace>15000||!ONDI[d.que])return;
-  if(game===G&&!document.body.classList.contains('home-on')){play('logro');onGlobo(O.rival,false,ONDI[d.que])}else toast(`<b>${esc(O.rival)}</b>: ${ONDI[d.que]}`)}
+  if(game===G&&!document.body.classList.contains('home-on')){play('logro');onGlobo(O.rival,false,ONDI[d.que]);if(document.hidden)tiAviso(O.rival+': '+ONDI[d.que],'mensaje')}else toast(`<b>${esc(O.rival)}</b>: ${ONDI[d.que]}`)}
 async function onDice(G,k){const O=G.online;O.charla=false;if(!ONDI[k]||Date.now()-(O.dije||0)<1600){if(!G.over)onDi(G);return}O.dije=Date.now();
   onGlobo('Tú',true,ONDI[k]);if(G.over){O.dijoFin=1;const b=$('coach').querySelector('[data-c="on-di"]');if(b)b.remove()}else onDi(G);
   try{await cuentaApi('partida-decir',{id:O.id,que:k})}catch(e){toast('No se pudo mandar el mensaje.')}}
@@ -6225,6 +6232,7 @@ function onFinMira(G,S){const O=G.online,m=O.mira,t=S.res==='1/2-1/2',g=S.res===
 function onFin(G,S){const O=G.online;if(O.mira){onFinMira(G,S);return}O.charla=false;G.over=true;onFuera(O.id);AVISTA.add(O.id);cuentaApi('partida-ver',{id:O.id,visto:true}).catch(()=>{}); // así el servidor sabe que ya la vi
  PRE=null;PREQ=[];lvDrop();if(G.pk!=null){view=G.liveV||view;G.pk=null;G.liveV=G.liveT=null}
   trySt=null;view.trying=false;view.arrows='';AVF='';
+  if(document.hidden)tiAviso(S.motivo==='cancelada'?'Se canceló la partida con '+O.rival:(S.res==='1/2-1/2'?'Tablas':(S.res==='1-0')===(G.color==='w')?'Ganaste':'Perdiste')+' contra '+O.rival,'partida');
   if(S.motivo==='cancelada'){draw();gameSay(`La partida con <b>${esc(O.rival)}</b> se canceló antes de empezar. No cuenta para nadie.`,`<div class="gch">${onOtra(G,"pri big","Invitar otra vez")}<span class="sp"></span><button class="gh" data-c="pback">${GI.exit} Salir</button></div>`);document.dispatchEvent(new Event('partidas-cambio'));return}
   const r=S.res==='1/2-1/2'?'draw':(S.res==='1-0')===(G.color==='w')?'win':'lose',pierde=r==='win'?(G.color==='w'?'b':'w'):G.color;
   if(r==='draw')view.enddraw=1;else if(S.motivo!=='mate')view.endres={kind:S.motivo==='tiempo'?'time':'resign',lose:pierde};
@@ -6280,12 +6288,25 @@ function seccion(){const B=document.body,co=$('coach'),en=q=>co.querySelector(q)
   if(ab('odrawer'))return 'Aperturas';
   if(ab('drawer'))return 'Mis partidas';
   return 'Tablero'}
+// avisos: "● Ana te invita a jugar · Jaque y Mate", o "(2) …" si se juntan varios. Con la pestaña oculta se quedan hasta que vuelves;
+// si la estás viendo, unos segundos. Uno con la misma clave reemplaza al anterior ("Te toca" no se acumula)
+var TIAV=[],TITAR=new Set();
+function tiAviso(t,k){k=k||t;const a={k,t};TIAV=TIAV.filter(x=>x.k!==k);TIAV.push(a);
+  if(!document.hidden)setTimeout(()=>{if(TIAV.includes(a)){TIAV=TIAV.filter(x=>x!==a);titulo()}},8000);
+  tituloPon()}
+// las tarjetas de arriba (#avisos): cada una nueva es un aviso. "Esperando a…" no, porque es algo que hiciste tú
+const tiTxt=c=>{const x=c.querySelector('span').cloneNode(true),m=x.querySelector('small'),d=m?m.textContent:'';if(m)m.remove();const t=x.textContent.trim();return d.startsWith('Te toca jugar')?t.replace('Tu partida','Te toca en tu partida'):t};
+function tiTarjetas(){const L=[...document.querySelectorAll('#avisos .av-c')].filter(c=>!c.querySelector('.av-g')).map(tiTxt),antes=TITAR;TITAR=new Set(L);
+  TIAV=TIAV.filter(x=>!antes.has(x.k)||TITAR.has(x.k)); // si la tarjeta se fue (canceló la invitación), su aviso también
+  for(const t of L)if(!antes.has(t))tiAviso(t);titulo()}
 let tiPend=false;
-function titulo(){if(tiPend)return;tiPend=true;setTimeout(()=>{tiPend=false;if(document.hidden&&document.title.startsWith('●'))return; // aviso de partida en línea ("● Te toca"): no taparlo
-  try{const s=seccion();if(s!=='Inicio')tiUlt=s;const t='Jaque y Mate: '+s;if(document.title!==t)document.title=t}catch(e){console.error(e)}},0)}
+function tituloPon(){try{const s=seccion(),n=TIAV.length;if(s!=='Inicio')tiUlt=s;
+  // una invitación sin responder se queda en el título mientras su tarjeta siga a la vista
+  const c=n?null:document.querySelector('#avisos .av-c.nue'),a=n?TIAV[n-1].t:c?tiTxt(c):'',t=a?`${n>1?`(${n})`:'●'} ${a} · Jaque y Mate`:'Jaque y Mate: '+s;if(document.title!==t)document.title=t}catch(e){console.error(e)}}
+function titulo(){if(tiPend)return;tiPend=true;setTimeout(()=>{tiPend=false;tituloPon()},0)}
 {const O=new MutationObserver(titulo);for(const id of ['coach','board','moves'])O.observe($(id),{childList:true,subtree:true});
   for(const e of [document.body,$('stats'),$('logros'),$('drawer'),$('odrawer')])O.observe(e,{attributes:true,attributeFilter:['class'],childList:e===document.body}); // la ventana de amigos se agrega y se quita del body
-  document.addEventListener('visibilitychange',titulo);window.tituloYa=titulo;titulo()}
+  document.addEventListener('visibilitychange',()=>{if(!document.hidden)TIAV=[];titulo()});window.tituloYa=titulo;window.tiAviso=tiAviso;titulo()}
 
 if(!fens.length){fens=[new Chess().fen()];list();draw()}
 prof();
@@ -6300,7 +6321,7 @@ if(location.port==='8777'||document.documentElement.dataset.app==='1'){for(const
     // la página abre al instante con la copia guardada; si mientras tanto llegó una versión nueva, se avisa y tú decides cuándo recargar
     const avisa=()=>{if(document.getElementById('nuevaver'))return;const n=document.createElement('div');n.id='nuevaver';n.setAttribute('role','status');
       n.innerHTML='<span>✨ Hay una versión nueva.</span><button type="button" class="small pri">Actualizar</button><button type="button" class="small" title="Cerrar" aria-label="Cerrar">✕</button>';
-      const [a,x]=n.querySelectorAll('button');a.onclick=()=>location.reload();x.onclick=()=>n.style.display='none';document.body.append(n)};
+      const [a,x]=n.querySelectorAll('button');a.onclick=()=>location.reload();x.onclick=()=>n.style.display='none';document.body.append(n);if(window.tiAviso)window.tiAviso('Hay una versión nueva','version')};
     SW.addEventListener('message',e=>{if(e.data&&e.data.nueva)avisa()});
     const ver=t=>(/const APPVER='([^']+)'/.exec(t)||[])[1],mia=document.getElementById('ver');
     if(tenia)SW.addEventListener('controllerchange',()=>caches.match('./').then(r=>r&&r.text()).then(t=>{const v=t&&ver(t);if(v&&mia&&mia.textContent!=='v'+v)avisa()}).catch(()=>{}))}}
@@ -7093,7 +7114,7 @@ async function traer(){const u=yo();if(u!==deQuien){D=null;if(window.torneosDato
   pinta()}
 const torneos=r=>{if(window.torneosDatos)window.torneosDatos(r.torneos||[])}; // vienen en la misma respuesta
 function avisa(){const n=D.recibidas.filter(x=>conocidas&&!conocidas.includes(x));conocidas=D.recibidas;
-  if(n.length&&!W&&window.toast){window.toast(`<button type="button" class="achn" data-am="abre">${ti('amigos')}<span><b>${esc(n[0])}</b> quiere ser tu amigo. Pulsa para responder.</span></button>`);
+  if(n.length&&!W&&window.toast){window.toast(`<button type="button" class="achn" data-am="abre">${ti('amigos')}<span><b>${esc(n[0])}</b> quiere ser tu amigo. Pulsa para responder.</span></button>`,n[0]+' quiere ser tu amigo');
     const t=document.getElementById('toast');if(t){t.style.pointerEvents='auto';setTimeout(()=>{t.style.pointerEvents=''},3200)}}}
 const visto=a=>{if(a.jugando)return 'Jugando';if(a.enLinea)return 'En línea';if(!a.visto)return 'Sin entrar aún';const m=Math.max(1,Math.round((Date.now()-a.visto)/6e4));
   return m<60?`Hace ${m} min`:m<1440?`Hace ${Math.round(m/60)} h`:m<2880?'Ayer':m<43200?`Hace ${Math.round(m/1440)} días`:'Hace más de un mes'};
@@ -7179,8 +7200,9 @@ function deLink(){const m=/^#amigo=(.+)$/.exec(location.hash);if(!m)return;let n
   history.replaceState(null,'',location.pathname+location.search);if(RXU.test(n)){ls.setItem('cuentaAmigo',n);abrir()}}
 addEventListener('hashchange',deLink);deLink();
 if(!W&&invitado()&&yo()&&id(invitado())!==id(yo()))abrir();
-// con la ventana abierta se actualiza cada 45 s; si no, cada 2 min. Con la página oculta, nada
-setInterval(()=>{if(document.visibilityState==='visible'&&navigator.onLine!==false&&yo()&&Date.now()-ultima>(W?45e3:12e4)-2e3)pide()},5000);
+// con la ventana abierta se actualiza cada 45 s; si no, cada 2 min. Con la página oculta, cada 5 min hasta 3 horas (el título avisa)
+let oculta=document.hidden?Date.now():0;document.addEventListener('visibilitychange',()=>{oculta=document.hidden?Date.now():0});
+setInterval(()=>{if(navigator.onLine!==false&&yo()&&!(oculta&&Date.now()-oculta>108e5)&&Date.now()-ultima>(oculta?3e5:W?45e3:12e4)-2e3)pide()},5000);
 document.addEventListener('visibilitychange',()=>{if(document.visibilityState==='visible'&&yo()&&Date.now()-ultima>3e4)pide()});
 window.uxRefreshHome&&window.uxRefreshHome();pide();
 })();
