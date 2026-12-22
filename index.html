@@ -537,12 +537,31 @@ button.pri,#moves button.on,.tabs button[aria-selected=true],.nb,#opan .eco{colo
 #opan .ocit>span{display:flex;gap:6px;flex:none}#opan .ocit button{min-height:32px;padding:0 10px;font-size:13.5px}
 #opan .ocs{display:flex;gap:8px;align-items:center}#opan .ocs input{flex:1;min-width:0;min-height:40px;font-size:15px}
 #opan .ocit{justify-content:flex-start}#opan .ocit>div{flex:1}
+#opan .ocit{flex-wrap:wrap}#opan .ocit>div{flex:1 1 0}#opan .ocit>.apx{flex:1 0 100%}#opan .ocit .apx b{display:inline;font-size:inherit}.apx>p{margin:0;font-size:14px;line-height:1.4}
+.apid{font-size:14px;line-height:1.45}.apid summary{cursor:pointer;color:var(--acc);padding:6px 0;font-weight:600}.apid ul{margin:6px 0;padding-left:18px}.apid li{margin:3px 0}.apid p{margin:6px 0}
 #opan .ocst,#opan .ostar{flex:none;background:none;border:0;box-shadow:none;min-height:32px;min-width:32px;padding:0;font-size:21px;line-height:1;color:var(--mute);cursor:pointer}#opan .ocit .ocst{min-height:32px;padding:0;font-size:21px}
 #opan .ocst.on,#opan .ostar.on{color:var(--rm)}#opan .ocst:hover,#opan .ostar:hover{transform:scale(1.15)}
 #opan .ostar{vertical-align:middle;margin-left:4px}#opan .ocfh{margin-top:12px}#opan .ocmore{font-size:12.5px;margin:6px 0 0}
 #opan .ocsw{display:flex;gap:4px}#opan .ocsw button{min-height:36px;padding:0 8px;opacity:.5}#opan .ocsw button.on{opacity:1;outline:2px solid var(--acc)}
 #opan #ocr:not(:empty){margin-top:6px}
-#opan #ocsub{border:1px solid var(--line);border-radius:10px;padding:4px 10px 8px;margin:0 0 12px}
+#opan #opnew{display:flex;width:100%;justify-content:center;align-items:center;gap:8px;margin:0 0 10px;min-height:42px}
+/* pantalla "Aperturas": todas a la vista, para elegir una y practicarla */
+#aper{position:fixed;inset:0;z-index:190;background:rgba(0,0,0,.55);display:flex;align-items:center;justify-content:center;padding:16px}#aper.hid{display:none}
+#aper .sbox{background:var(--card);color:var(--ink);border-radius:var(--rc);width:min(1080px,100%);height:100%;max-height:900px;display:flex;flex-direction:column;overflow:hidden}
+#aper .aph{flex:none;padding:16px 18px 12px;border-bottom:1px solid var(--line);display:grid;gap:12px}
+#aper .apt{display:flex;align-items:center;justify-content:space-between;gap:10px}#aper h2{margin:0}
+#aper .apb{display:flex;gap:8px}#aper .apb input{flex:1;min-width:0;min-height:42px;font-size:16px}#aper .apb button{flex:none;min-height:42px}
+#aper .apg{display:flex;gap:6px;flex-wrap:wrap}#aper .apg button{min-height:36px;padding:0 12px;font-size:14.5px}#aper .apg button.on{background:var(--acc);color:var(--accfg);border-color:var(--acc)}
+#apbody{flex:1;min-height:0;overflow:auto;padding:4px 18px 18px}#apbody h3{margin:18px 0 10px}#apbody>.msg{margin:14px 0 0}
+.apG{display:grid;grid-template-columns:repeat(auto-fill,minmax(310px,1fr));gap:12px}
+.apC{display:flex;gap:12px;border:1px solid var(--line);border-radius:min(var(--rc),12px);padding:12px;min-width:0}
+.apG:has(details[open]){align-items:start}.apC .apid{font-size:13.5px}.apC .apid summary{padding:2px 0}.apC .apid b{font-size:inherit}
+.apC .mb{width:112px;height:112px}.apC .apx{flex:1;min-width:0;display:flex;flex-direction:column;gap:4px}
+.apC .apn{display:flex;align-items:flex-start;justify-content:space-between;gap:6px}.apC b{font-size:16px;line-height:1.25}.apC p{margin:0;font-size:13.5px;line-height:1.4}.apC small{color:var(--mute);font-size:12.5px;line-height:1.35}
+.apC .row{gap:6px;margin-top:auto;padding-top:4px}.apC .row button{min-height:34px;padding:0 12px;font-size:14px}
+.apC .ocst{flex:none;background:none;border:0;box-shadow:none;min-height:0;min-width:0;width:30px;height:26px;padding:0;margin:-3px -4px 0 0;font-size:21px;line-height:1;color:var(--mute);cursor:pointer}.apC .ocst.on{color:var(--rm)}
+.apC.sor{border-color:var(--acc);box-shadow:0 0 0 2px var(--acc)}
+@media(max-width:899px){#aper{padding:0}#aper .sbox{border-radius:0;max-height:none}#aper .aph{padding:12px;gap:10px}#aper .apg{flex-wrap:nowrap;overflow-x:auto;margin:0 -12px;padding:0 12px 2px;scrollbar-width:none}#aper .apg button{flex:none}#apbody{padding:0 12px 16px}.apG{grid-template-columns:1fr}}
 /* ---- pantalla más simple ---- */
 #rail,#home,#startc,#mkspot,#mktip,#mkham{display:none}
 #mkmenu{position:fixed;z-index:80;min-width:230px;max-width:min(320px,94vw);max-height:calc(100vh - 16px);overflow:auto;background:var(--card);color:var(--ink);border:1px solid var(--line);border-radius:12px;box-shadow:0 12px 40px rgba(0,0,0,.45);padding:6px}
@@ -628,6 +647,13 @@ body.cargando #rail:empty{background:var(--bg)}
 #home .el-t summary{cursor:pointer;color:var(--mute);font-size:13.5px;text-decoration:underline;text-underline-offset:3px;width:max-content}#home .el-t ul{margin:6px 0 2px;padding-left:18px}#home .el-t li{margin:3px 0}
 #home .el-g{flex:none;width:220px;height:60px}#home .el-g polyline{fill:none;stroke:var(--rm);stroke-width:2;stroke-linejoin:round;stroke-linecap:round}#home .el-g circle{fill:var(--rm)}
 @media(max-width:899px){#home .el-w{float:none;display:block;margin:2px 0 4px}#home .elob{flex-wrap:wrap;gap:8px 18px;padding:14px}#home .el-t{flex:1 1 190px}#home .el-g{width:100%;height:56px}}
+#home .apH{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:18px 20px;text-align:left}
+#home .apHt{display:flex;align-items:center;justify-content:space-between;gap:16px;margin-bottom:14px}#home .apHt h3{margin:0 0 3px;font-size:19px}#home .apHt p{margin:0;color:var(--mute);font-size:14.5px;line-height:1.45}
+#home .apHt .pri2{flex:none;font-size:16px;font-weight:700;min-height:42px;padding:0 22px;background:transparent;color:var(--ink);border:1.5px solid var(--ink)}
+#home .apHg{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}
+#home .apHg button{display:flex;gap:12px;align-items:center;text-align:left;background:none;color:var(--ink);border:1px solid var(--line);border-radius:min(var(--rc),12px);box-shadow:none;padding:10px;min-width:0;min-height:0;white-space:normal}
+#home .apHg button:hover{border-color:var(--acc)}#home .apHg .mb{width:84px;height:84px}#home .apHg small{display:block;color:var(--mute);font-size:12.5px;line-height:1.35}#home .apHg b{display:block;font-size:15.5px;line-height:1.25;margin:2px 0 4px}#home .apHg i{font-style:normal;color:var(--rm);font-size:13.5px;font-weight:600}
+@media(max-width:899px){#home .apH{padding:14px}#home .apHt{flex-wrap:wrap;gap:10px}#home .apHt .pri2{width:100%}#home .apHg{grid-template-columns:1fr;gap:8px}#home .apHg .mb{width:68px;height:68px}}
 #home .strip{display:grid;grid-template-columns:1.2fr 1fr;gap:16px;align-items:start}
 #home .strip .acct{margin:0}
 #home .st{display:flex;flex-wrap:wrap;gap:14px 26px;align-items:center;padding:12px 6px;color:var(--mute)}
@@ -1090,6 +1116,7 @@ try{(function(){var ls=localStorage,b=document.body,m=ls.getItem('modo');
 <h1><svg class="jlogo" viewBox="0 0 100 100" aria-hidden="true"><rect width="100" height="100" rx="22" fill="#0b0b0c"/><path d="M24 70V32l13 20 13-26 13 26 13-20v38z" fill="none" stroke="#fff" stroke-width="8" stroke-linejoin="round"/><g fill="#fff"><circle cx="24" cy="27" r="5"/><circle cx="50" cy="20" r="5"/><circle cx="76" cy="27" r="5"/></g><path d="M22 80h56" stroke="#fff" stroke-width="8" stroke-linecap="round"/></svg>Jaque y Mate</h1>
 <p>Carga tu partida desde el panel "Partidas" de la izquierda, analízala con Stockfish y entiende cada jugada.</p>
 </div><nav class="hb"><button type="button" id="finbtn" title="Finales y patrones de mate, paso a paso y con dibujos">Finales</button><button type="button" id="puzbtn">Puzzles</button><button type="button" id="mastbtn" title="Adivina las jugadas de partidas famosas">Maestros</button><button type="button" id="trainbtn" title="Puzzles por tema, Puzzle Rush, amenazas, visión y metas diarias">Entrenar</button><button type="button" id="statbtn">Estadísticas</button></nav></header>
+<div id="aper" class="hid" role="dialog" aria-modal="true" aria-label="Aperturas"><div class="sbox"><div class="aph"><div class="apt"><h2>Aperturas</h2><button type="button" id="apclose">Cerrar</button></div><div class="apb"><input id="apq" type="search" aria-label="Buscar una apertura" autocomplete="off"><button type="button" id="apsor" title="Elijo una al azar para que la pruebes">🎲 Sorpréndeme</button></div><div class="apg" role="group" aria-label="Qué aperturas ver"></div></div><div id="apbody"></div></div></div>
 <div id="logros" class="hid" role="dialog" aria-label="Mis logros"><div class="sbox"><div class="lgh"><h2>Mis logros</h2><button type="button" id="lgclose">Cerrar</button></div><div id="lgbody"></div></div></div>
 <div id="stats" class="hid" role="dialog" aria-label="Estadísticas"><div class="sbox"><div class="row" style="justify-content:space-between"><h2 style="margin:0">Tus estadísticas</h2><button type="button" id="sclose">Cerrar</button></div><div id="sbody"></div></div></div>
 <main>
@@ -1162,7 +1189,7 @@ const $=id=>document.getElementById(id);
 const PIECES={"wP": "data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSI0NSIgaGVpZ2h0PSI0NSI+PHBhdGggZD0iTTIyLjUgOWMtMi4yMSAwLTQgMS43OS00IDQgMCAuODkuMjkgMS43MS43OCAyLjM4QzE3LjMzIDE2LjUgMTYgMTguNTkgMTYgMjFjMCAyLjAzLjk0IDMuODQgMi40MSA1LjAzLTMgMS4wNi03LjQxIDUuNTUtNy40MSAxMy40N2gyM2MwLTcuOTItNC40MS0xMi40MS03LjQxLTEzLjQ3IDEuNDctMS4xOSAyLjQxLTMgMi40MS01LjAzIDAtMi40MS0xLjMzLTQuNS0zLjI4LTUuNjIuNDktLjY3Ljc4LTEuNDkuNzgtMi4zOCAwLTIuMjEtMS43OS00LTQtNHoiIGZpbGw9IiNmZmYiIHN0cm9rZT0iIzAwMCIgc3Ryb2tlLXdpZHRoPSIxLjUiIHN0cm9rZS1saW5lY2FwPSJyb3VuZCIvPjwvc3ZnPg==", "wB": "data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSI0NSIgaGVpZ2h0PSI0NSI+PGcgZmlsbD0ibm9uZSIgZmlsbC1ydWxlPSJldmVub2RkIiBzdHJva2U9IiMwMDAiIHN0cm9rZS13aWR0aD0iMS41IiBzdHJva2UtbGluZWNhcD0icm91bmQiIHN0cm9rZS1saW5lam9pbj0icm91bmQiPjxnIGZpbGw9IiNmZmYiIHN0cm9rZS1saW5lY2FwPSJidXR0Ij48cGF0aCBkPSJNOSAzNmMzLjM5LS45NyAxMC4xMS40MyAxMy41LTIgMy4zOSAyLjQzIDEwLjExIDEuMDMgMTMuNSAyIDAgMCAxLjY1LjU0IDMgMi0uNjguOTctMS42NS45OS0zIC41LTMuMzktLjk3LTEwLjExLjQ2LTEzLjUtMS0zLjM5IDEuNDYtMTAuMTEuMDMtMTMuNSAxLTEuMzU0LjQ5LTIuMzIzLjQ3LTMtLjUgMS4zNTQtMS45NCAzLTIgMy0yeiIvPjxwYXRoIGQ9Ik0xNSAzMmMyLjUgMi41IDEyLjUgMi41IDE1IDAgLjUtMS41IDAtMiAwLTIgMC0yLjUtMi41LTQtMi41LTQgNS41LTEuNSA2LTExLjUtNS0xNS41LTExIDQtMTAuNSAxNC01IDE1LjUgMCAwLTIuNSAxLjUtMi41IDQgMCAwLS41LjUgMCAyeiIvPjxwYXRoIGQ9Ik0yNSA4YTIuNSAyLjUgMCAxIDEtNSAwIDIuNSAyLjUgMCAxIDEgNSAweiIvPjwvZz48cGF0aCBkPSJNMTcuNSAyNmgxME0xNSAzMGgxNW0tNy41LTE0LjV2NU0yMCAxOGg1IiBzdHJva2UtbGluZWpvaW49Im1pdGVyIi8+PC9nPjwvc3ZnPg==", "wN": "data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSI0NSIgaGVpZ2h0PSI0NSI+PGcgZmlsbD0ibm9uZSIgZmlsbC1ydWxlPSJldmVub2RkIiBzdHJva2U9IiMwMDAiIHN0cm9rZS13aWR0aD0iMS41IiBzdHJva2UtbGluZWNhcD0icm91bmQiIHN0cm9rZS1saW5lam9pbj0icm91bmQiPjxwYXRoIGQ9Ik0yMiAxMGMxMC41IDEgMTYuNSA4IDE2IDI5SDE1YzAtOSAxMC02LjUgOC0yMSIgZmlsbD0iI2ZmZiIvPjxwYXRoIGQ9Ik0yNCAxOGMuMzggMi45MS01LjU1IDcuMzctOCA5LTMgMi0yLjgyIDQuMzQtNSA0LTEuMDQyLS45NCAxLjQxLTMuMDQgMC0zLTEgMCAuMTkgMS4yMy0xIDItMSAwLTQuMDAzIDEtNC00IDAtMiA2LTEyIDYtMTJzMS44OS0xLjkgMi0zLjVjLS43My0uOTk0LS41LTItLjUtMyAxLTEgMyAyLjUgMyAyLjVoMnMuNzgtMS45OTIgMi41LTNjMSAwIDEgMyAxIDMiIGZpbGw9IiNmZmYiLz48cGF0aCBkPSJNOS41IDI1LjVhLjUuNSAwIDEgMS0xIDAgLjUuNSAwIDEgMSAxIDB6bTUuNDMzLTkuNzVhLjUgMS41IDMwIDEgMS0uODY2LS41LjUgMS41IDMwIDEgMSAuODY2LjV6IiBmaWxsPSIjMDAwIi8+PC9nPjwvc3ZnPg==", "wR": "data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSI0NSIgaGVpZ2h0PSI0NSI+PGcgZmlsbD0iI2ZmZiIgZmlsbC1ydWxlPSJldmVub2RkIiBzdHJva2U9IiMwMDAiIHN0cm9rZS13aWR0aD0iMS41IiBzdHJva2UtbGluZWNhcD0icm91bmQiIHN0cm9rZS1saW5lam9pbj0icm91bmQiPjxwYXRoIGQ9Ik05IDM5aDI3di0zSDl2M3ptMy0zdi00aDIxdjRIMTJ6bS0xLTIyVjloNHYyaDVWOWg1djJoNVY5aDR2NSIgc3Ryb2tlLWxpbmVjYXA9ImJ1dHQiLz48cGF0aCBkPSJNMzQgMTRsLTMgM0gxNGwtMy0zIi8+PHBhdGggZD0iTTMxIDE3djEyLjVIMTRWMTciIHN0cm9rZS1saW5lY2FwPSJidXR0IiBzdHJva2UtbGluZWpvaW49Im1pdGVyIi8+PHBhdGggZD0iTTMxIDI5LjVsMS41IDIuNWgtMjBsMS41LTIuNSIvPjxwYXRoIGQ9Ik0xMSAxNGgyMyIgZmlsbD0ibm9uZSIgc3Ryb2tlLWxpbmVqb2luPSJtaXRlciIvPjwvZz48L3N2Zz4=", "wQ": "data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSI0NSIgaGVpZ2h0PSI0NSI+PGcgZmlsbD0iI2ZmZiIgZmlsbC1ydWxlPSJldmVub2RkIiBzdHJva2U9IiMwMDAiIHN0cm9rZS13aWR0aD0iMS41IiBzdHJva2UtbGluZWNhcD0icm91bmQiIHN0cm9rZS1saW5lam9pbj0icm91bmQiPjxwYXRoIGQ9Ik04IDEyYTIgMiAwIDEgMS00IDAgMiAyIDAgMSAxIDQgMHptMTYuNS00LjVhMiAyIDAgMSAxLTQgMCAyIDIgMCAxIDEgNCAwek00MSAxMmEyIDIgMCAxIDEtNCAwIDIgMiAwIDEgMSA0IDB6TTE2IDguNWEyIDIgMCAxIDEtNCAwIDIgMiAwIDEgMSA0IDB6TTMzIDlhMiAyIDAgMSAxLTQgMCAyIDIgMCAxIDEgNCAweiIvPjxwYXRoIGQ9Ik05IDI2YzguNS0xLjUgMjEtMS41IDI3IDBsMi0xMi03IDExVjExbC01LjUgMTMuNS0zLTE1LTMgMTUtNS41LTE0VjI1TDcgMTRsMiAxMnoiIHN0cm9rZS1saW5lY2FwPSJidXR0Ii8+PHBhdGggZD0iTTkgMjZjMCAyIDEuNSAyIDIuNSA0IDEgMS41IDEgMSAuNSAzLjUtMS41IDEtMS41IDIuNS0xLjUgMi41LTEuNSAxLjUuNSAyLjUuNSAyLjUgNi41IDEgMTYuNSAxIDIzIDAgMCAwIDEuNS0xIDAtMi41IDAgMCAuNS0xLjUtMS0yLjUtLjUtMi41LS41LTIgLjUtMy41IDEtMiAyLjUtMiAyLjUtNC04LjUtMS41LTE4LjUtMS41LTI3IDB6IiBzdHJva2UtbGluZWNhcD0iYnV0dCIvPjxwYXRoIGQ9Ik0xMS41IDMwYzMuNS0xIDE4LjUtMSAyMiAwTTEyIDMzLjVjNi0xIDE1LTEgMjEgMCIgZmlsbD0ibm9uZSIvPjwvZz48L3N2Zz4=", "wK": "data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSI0NSIgaGVpZ2h0PSI0NSI+PGcgZmlsbD0ibm9uZSIgZmlsbC1ydWxlPSJldmVub2RkIiBzdHJva2U9IiMwMDAiIHN0cm9rZS13aWR0aD0iMS41IiBzdHJva2UtbGluZWNhcD0icm91bmQiIHN0cm9rZS1saW5lam9pbj0icm91bmQiPjxwYXRoIGQ9Ik0yMi41IDExLjYzVjZNMjAgOGg1IiBzdHJva2UtbGluZWpvaW49Im1pdGVyIi8+PHBhdGggZD0iTTIyLjUgMjVzNC41LTcuNSAzLTEwLjVjMCAwLTEtMi41LTMtMi41cy0zIDIuNS0zIDIuNWMtMS41IDMgMyAxMC41IDMgMTAuNSIgZmlsbD0iI2ZmZiIgc3Ryb2tlLWxpbmVjYXA9ImJ1dHQiIHN0cm9rZS1saW5lam9pbj0ibWl0ZXIiLz48cGF0aCBkPSJNMTEuNSAzN2M1LjUgMy41IDE1LjUgMy41IDIxIDB2LTdzOS00LjUgNi0xMC41Yy00LTYuNS0xMy41LTMuNS0xNiA0VjI3di0zLjVjLTMuNS03LjUtMTMtMTAuNS0xNi00LTMgNiA1IDEwIDUgMTBWMzd6IiBmaWxsPSIjZmZmIi8+PHBhdGggZD0iTTExLjUgMzBjNS41LTMgMTUuNS0zIDIxIDBtLTIxIDMuNWM1LjUtMyAxNS41LTMgMjEgMG0tMjEgMy41YzUuNS0zIDE1LjUtMyAyMSAwIi8+PC9nPjwvc3ZnPg==", "bP": "data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSI0NSIgaGVpZ2h0PSI0NSI+PHBhdGggZD0iTTIyLjUgOWMtMi4yMSAwLTQgMS43OS00IDQgMCAuODkuMjkgMS43MS43OCAyLjM4QzE3LjMzIDE2LjUgMTYgMTguNTkgMTYgMjFjMCAyLjAzLjk0IDMuODQgMi40MSA1LjAzLTMgMS4wNi03LjQxIDUuNTUtNy40MSAxMy40N2gyM2MwLTcuOTItNC40MS0xMi40MS03LjQxLTEzLjQ3IDEuNDctMS4xOSAyLjQxLTMgMi40MS01LjAzIDAtMi40MS0xLjMzLTQuNS0zLjI4LTUuNjIuNDktLjY3Ljc4LTEuNDkuNzgtMi4zOCAwLTIuMjEtMS43OS00LTQtNHoiIHN0cm9rZT0iIzAwMCIgc3Ryb2tlLXdpZHRoPSIxLjUiIHN0cm9rZS1saW5lY2FwPSJyb3VuZCIvPjwvc3ZnPg==", "bB": "data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSI0NSIgaGVpZ2h0PSI0NSI+PGcgZmlsbD0ibm9uZSIgZmlsbC1ydWxlPSJldmVub2RkIiBzdHJva2U9IiMwMDAiIHN0cm9rZS13aWR0aD0iMS41IiBzdHJva2UtbGluZWNhcD0icm91bmQiIHN0cm9rZS1saW5lam9pbj0icm91bmQiPjxnIGZpbGw9IiMwMDAiIHN0cm9rZS1saW5lY2FwPSJidXR0Ij48cGF0aCBkPSJNOSAzNmMzLjM5LS45NyAxMC4xMS40MyAxMy41LTIgMy4zOSAyLjQzIDEwLjExIDEuMDMgMTMuNSAyIDAgMCAxLjY1LjU0IDMgMi0uNjguOTctMS42NS45OS0zIC41LTMuMzktLjk3LTEwLjExLjQ2LTEzLjUtMS0zLjM5IDEuNDYtMTAuMTEuMDMtMTMuNSAxLTEuMzU0LjQ5LTIuMzIzLjQ3LTMtLjUgMS4zNTQtMS45NCAzLTIgMy0yeiIvPjxwYXRoIGQ9Ik0xNSAzMmMyLjUgMi41IDEyLjUgMi41IDE1IDAgLjUtMS41IDAtMiAwLTIgMC0yLjUtMi41LTQtMi41LTQgNS41LTEuNSA2LTExLjUtNS0xNS41LTExIDQtMTAuNSAxNC01IDE1LjUgMCAwLTIuNSAxLjUtMi41IDQgMCAwLS41LjUgMCAyeiIvPjxwYXRoIGQ9Ik0yNSA4YTIuNSAyLjUgMCAxIDEtNSAwIDIuNSAyLjUgMCAxIDEgNSAweiIvPjwvZz48cGF0aCBkPSJNMTcuNSAyNmgxME0xNSAzMGgxNW0tNy41LTE0LjV2NU0yMCAxOGg1IiBzdHJva2U9IiNlY2VjZWMiIHN0cm9rZS1saW5lam9pbj0ibWl0ZXIiLz48L2c+PC9zdmc+", "bN": "data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSI0NSIgaGVpZ2h0PSI0NSI+PGcgZmlsbD0ibm9uZSIgZmlsbC1ydWxlPSJldmVub2RkIiBzdHJva2U9IiMwMDAiIHN0cm9rZS13aWR0aD0iMS41IiBzdHJva2UtbGluZWNhcD0icm91bmQiIHN0cm9rZS1saW5lam9pbj0icm91bmQiPjxwYXRoIGQ9Ik0yMiAxMGMxMC41IDEgMTYuNSA4IDE2IDI5SDE1YzAtOSAxMC02LjUgOC0yMSIgZmlsbD0iIzAwMCIvPjxwYXRoIGQ9Ik0yNCAxOGMuMzggMi45MS01LjU1IDcuMzctOCA5LTMgMi0yLjgyIDQuMzQtNSA0LTEuMDQyLS45NCAxLjQxLTMuMDQgMC0zLTEgMCAuMTkgMS4yMy0xIDItMSAwLTQuMDAzIDEtNC00IDAtMiA2LTEyIDYtMTJzMS44OS0xLjkgMi0zLjVjLS43My0uOTk0LS41LTItLjUtMyAxLTEgMyAyLjUgMyAyLjVoMnMuNzgtMS45OTIgMi41LTNjMSAwIDEgMyAxIDMiIGZpbGw9IiMwMDAiLz48cGF0aCBkPSJNOS41IDI1LjVhLjUuNSAwIDEgMS0xIDAgLjUuNSAwIDEgMSAxIDB6bTUuNDMzLTkuNzVhLjUgMS41IDMwIDEgMS0uODY2LS41LjUgMS41IDMwIDEgMSAuODY2LjV6IiBmaWxsPSIjZWNlY2VjIiBzdHJva2U9IiNlY2VjZWMiLz48cGF0aCBkPSJNMjQuNTUgMTAuNGwtLjQ1IDEuNDUuNS4xNWMzLjE1IDEgNS42NSAyLjQ5IDcuOSA2Ljc1UzM1Ljc1IDI5LjA2IDM1LjI1IDM5bC0uMDUuNWgyLjI1bC4wNS0uNWMuNS0xMC4wNi0uODgtMTYuODUtMy4yNS0yMS4zNC0yLjM3LTQuNDktNS43OS02LjY0LTkuMTktNy4xNmwtLjUxLS4xeiIgZmlsbD0iI2VjZWNlYyIgc3Ryb2tlPSJub25lIi8+PC9nPjwvc3ZnPg==", "bR": "data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSI0NSIgaGVpZ2h0PSI0NSI+PGcgZmlsbC1ydWxlPSJldmVub2RkIiBzdHJva2U9IiMwMDAiIHN0cm9rZS13aWR0aD0iMS41IiBzdHJva2UtbGluZWNhcD0icm91bmQiIHN0cm9rZS1saW5lam9pbj0icm91bmQiPjxwYXRoIGQ9Ik05IDM5aDI3di0zSDl2M3ptMy41LTdsMS41LTIuNWgxN2wxLjUgMi41aC0yMHptLS41IDR2LTRoMjF2NEgxMnoiIHN0cm9rZS1saW5lY2FwPSJidXR0Ii8+PHBhdGggZD0iTTE0IDI5LjV2LTEzaDE3djEzSDE0eiIgc3Ryb2tlLWxpbmVjYXA9ImJ1dHQiIHN0cm9rZS1saW5lam9pbj0ibWl0ZXIiLz48cGF0aCBkPSJNMTQgMTYuNUwxMSAxNGgyM2wtMyAyLjVIMTR6TTExIDE0VjloNHYyaDVWOWg1djJoNVY5aDR2NUgxMXoiIHN0cm9rZS1saW5lY2FwPSJidXR0Ii8+PHBhdGggZD0iTTEyIDM1LjVoMjFtLTIwLTRoMTltLTE4LTJoMTdtLTE3LTEzaDE3TTExIDE0aDIzIiBmaWxsPSJub25lIiBzdHJva2U9IiNlY2VjZWMiIHN0cm9rZS13aWR0aD0iMSIgc3Ryb2tlLWxpbmVqb2luPSJtaXRlciIvPjwvZz48L3N2Zz4=", "bQ": "data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSI0NSIgaGVpZ2h0PSI0NSI+PGcgZmlsbC1ydWxlPSJldmVub2RkIiBzdHJva2U9IiMwMDAiIHN0cm9rZS13aWR0aD0iMS41IiBzdHJva2UtbGluZWNhcD0icm91bmQiIHN0cm9rZS1saW5lam9pbj0icm91bmQiPjxnIHN0cm9rZT0ibm9uZSI+PGNpcmNsZSBjeD0iNiIgY3k9IjEyIiByPSIyLjc1Ii8+PGNpcmNsZSBjeD0iMTQiIGN5PSI5IiByPSIyLjc1Ii8+PGNpcmNsZSBjeD0iMjIuNSIgY3k9IjgiIHI9IjIuNzUiLz48Y2lyY2xlIGN4PSIzMSIgY3k9IjkiIHI9IjIuNzUiLz48Y2lyY2xlIGN4PSIzOSIgY3k9IjEyIiByPSIyLjc1Ii8+PC9nPjxwYXRoIGQ9Ik05IDI2YzguNS0xLjUgMjEtMS41IDI3IDBsMi41LTEyLjVMMzEgMjVsLS4zLTE0LjEtNS4yIDEzLjYtMy0xNC41LTMgMTQuNS01LjItMTMuNkwxNCAyNSA2LjUgMTMuNSA5IDI2eiIgc3Ryb2tlLWxpbmVjYXA9ImJ1dHQiLz48cGF0aCBkPSJNOSAyNmMwIDIgMS41IDIgMi41IDQgMSAxLjUgMSAxIC41IDMuNS0xLjUgMS0xLjUgMi41LTEuNSAyLjUtMS41IDEuNS41IDIuNS41IDIuNSA2LjUgMSAxNi41IDEgMjMgMCAwIDAgMS41LTEgMC0yLjUgMCAwIC41LTEuNS0xLTIuNS0uNS0yLjUtLjUtMiAuNS0zLjUgMS0yIDIuNS0yIDIuNS00LTguNS0xLjUtMTguNS0xLjUtMjcgMHoiIHN0cm9rZS1saW5lY2FwPSJidXR0Ii8+PHBhdGggZD0iTTExIDM4LjVhMzUgMzUgMSAwIDAgMjMgMCIgZmlsbD0ibm9uZSIgc3Ryb2tlLWxpbmVjYXA9ImJ1dHQiLz48cGF0aCBkPSJNMTEgMjlhMzUgMzUgMSAwIDEgMjMgMG0tMjEuNSAyLjVoMjBtLTIxIDNhMzUgMzUgMSAwIDAgMjIgMG0tMjMgM2EzNSAzNSAxIDAgMCAyNCAwIiBmaWxsPSJub25lIiBzdHJva2U9IiNlY2VjZWMiLz48L2c+PC9zdmc+", "bK": "data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSI0NSIgaGVpZ2h0PSI0NSI+PGcgZmlsbD0ibm9uZSIgZmlsbC1ydWxlPSJldmVub2RkIiBzdHJva2U9IiMwMDAiIHN0cm9rZS13aWR0aD0iMS41IiBzdHJva2UtbGluZWNhcD0icm91bmQiIHN0cm9rZS1saW5lam9pbj0icm91bmQiPjxwYXRoIGQ9Ik0yMi41IDExLjYzVjYiIHN0cm9rZS1saW5lam9pbj0ibWl0ZXIiLz48cGF0aCBkPSJNMjIuNSAyNXM0LjUtNy41IDMtMTAuNWMwIDAtMS0yLjUtMy0yLjVzLTMgMi41LTMgMi41Yy0xLjUgMyAzIDEwLjUgMyAxMC41IiBmaWxsPSIjMDAwIiBzdHJva2UtbGluZWNhcD0iYnV0dCIgc3Ryb2tlLWxpbmVqb2luPSJtaXRlciIvPjxwYXRoIGQ9Ik0xMS41IDM3YzUuNSAzLjUgMTUuNSAzLjUgMjEgMHYtN3M5LTQuNSA2LTEwLjVjLTQtNi41LTEzLjUtMy41LTE2IDRWMjd2LTMuNWMtMy41LTcuNS0xMy0xMC41LTE2LTQtMyA2IDUgMTAgNSAxMFYzN3oiIGZpbGw9IiMwMDAiLz48cGF0aCBkPSJNMjAgOGg1IiBzdHJva2UtbGluZWpvaW49Im1pdGVyIi8+PHBhdGggZD0iTTMyIDI5LjVzOC41LTQgNi4wMy05LjY1QzM0LjE1IDE0IDI1IDE4IDIyLjUgMjQuNWwuMDEgMi4xLS4wMS0yLjFDMjAgMTggOS45MDYgMTQgNi45OTcgMTkuODVjLTIuNDk3IDUuNjUgNC44NTMgOSA0Ljg1MyA5IiBzdHJva2U9IiNlY2VjZWMiLz48cGF0aCBkPSJNMTEuNSAzMGM1LjUtMyAxNS41LTMgMjEgMG0tMjEgMy41YzUuNS0zIDE1LjUtMyAyMSAwbS0yMSAzLjVjNS41LTMgMTUuNS0zIDIxIDAiIHN0cm9rZT0iI2VjZWNlYyIvPjwvZz48L3N2Zz4="};
 // la explicación detallada vive dentro del globo del entrenador, debajo de su mensaje
 // número de versión (lo pone tools/build_web.py en cada actualización)
-const APPVER='1.2.9';
+const APPVER='1.2.10';
 document.body.insertAdjacentHTML('beforeend',`<div id="ver" title="Versión de la app">v${APPVER}</div>`);
 const CUR=document.createElement('div');CUR.id='cur';
 CUR.addEventListener('click',e=>{if(!e.target.closest('.jtog'))return;e.stopPropagation();JERGA=!JERGA;try{localStorage.setItem('jerga',JERGA?'1':'0')}catch(x){}drawAnalysis();if(!view&&an&&idx>0&&!(an.ia&&an.ia[idx-1]))coach()});
@@ -2024,6 +2051,7 @@ $('coach').onclick=e=>{const b=e.target.closest('button');if(!b)return;if(b.data
   if(c==='zsol'&&trySt&&trySt.puzzle){const w=trySt.steps[trySt.step]||trySt.best;view.arrows=arrow(w,'#5b9e3a');draw();$('coach').querySelector('.say p').innerHTML=`La solución es <b>${esc(es(uciToSan(trySt.fen,w)))}</b> (flecha verde). Juégala en el tablero.`;return}
   if(c==='xundo'&&trySt&&trySt.explore){const f=exStack.pop();if(f){trySt={fen:f,best:'',sel:null,fails:0,explore:true};view={fen:f,hl:null,trying:true,marks:{},arrows:''};draw();evalExplore()}return}
   if(c==='pagain'&&prac){startPractice(prac.d,prac.learn);return}
+  if(c==='potra'){showAper();return}
   if(c==='ptest'&&prac){startPractice(prac.d,false);return}
   if(c==='plearn'&&prac){startPractice(prac.d,true);return}
   if(c==='phint'&&prac){const u=pracNext();if(u){const m=moveIdea(prac.fen,u).mv;view.arrows=arrow(u,'#5b9e3a');view.marks={[u.slice(0,2)]:'sel'};draw();$('coach').querySelector('.say p').innerHTML=`Pista: mueve ${pz(m.piece)} de ${u.slice(0,2)} (flecha verde).`.replace(/ a el /g,' al ')}return}
@@ -2215,6 +2243,62 @@ const LTIP={"Italian Game":"e4 e5 Nf3 Nc6 Bc4 Bc5 c3 Nf6 d3 d6 O-O O-O Re1 a6 Bb
   "Modern Defense":"d4 g6 e4 Bg7 Nc3 d6 Be3 a6 Qd2 b5 f3 Nd7",
   "Englund Gambit":"d4 e5 dxe5 Nc6 Nf3 Qe7 Bf4 Qb4+ Bd2 Qxb2 Nc3 Bb4"};
 const ltip=n=>{if(typeof LTIP[n]==='string'){const g=new Chess();LTIP[n]=LTIP[n].split(' ').map(x=>{const m=g.move(x);return m.from+m.to+(m.promotion||'')})}return LTIP[n]};
+// de qué trata cada apertura del catálogo, para quien está aprendiendo: [idea, [[jugada, para qué sirve]…], qué hacer después].
+// Escrito desde el lado que la juega; las jugadas salen de su línea en LTIP
+const APID={"Italian Game":["Pones tu alfil en c4, apuntando a f7, la casilla más débil de las negras porque solo la defiende el rey.",[["e4","ocupa el centro y abre camino a tu alfil y a tu dama"],["Nf3","ataca el peón de e5 y te acerca al enroque"],["Bc4","apunta a f7"],["c3","prepara avanzar el peón a d4 más adelante"]],"Con tu rey ya a salvo, busca el momento de avanzar d4 para ganar espacio en el centro."],
+  "Ruy Lopez":["Tu alfil va a b5 a molestar al caballo que defiende el peón de e5. Presionas el centro poco a poco.",[["Nf3","ataca el peón de e5"],["Bb5","ataca al caballo que defiende ese peón"],["O-O","pone a tu rey a salvo antes de pelear"],["Re1","defiende tu peón de e4"]],"Con c3 ya jugado, avanza d4 para tener dos peones fuertes en el centro."],
+  "Scotch Game":["Abres el centro enseguida con d4. Las piezas salen rápido y hay menos teoría que en la Española.",[["Nf3","ataca el peón de e5"],["d4","cambia peones para abrir el centro"],["Nxd4","recuperas el peón y tu caballo queda en el centro"],["Be3","defiende a ese caballo"]],"Saca tus alfiles, enroca y aprovecha que tienes más espacio en el centro."],
+  "Vienna Game":["Sacas primero el caballo de c3 para poder atacar el centro negro con el peón de f, sin tapar ese peón.",[["Nc3","defiende tu peón de e4"],["f4","ataca el peón de e5"],["fxe5","te llevas ese peón y abres la columna f para tu torre"],["Nf3","ayuda a sostener tu peón de e5"]],"Enroca corto: tu torre de f1 queda mirando hacia el rey rival."],
+  "Queen's Pawn Game: London System":["Armas casi siempre la misma posición, juegue lo que juegue el rival. Es fácil de aprender y muy segura.",[["d4","ocupa el centro"],["Bf4","saca el alfil antes de encerrarlo con los peones"],["e3","sostiene el peón de d4 y abre paso al otro alfil"],["c3","refuerza d4: tus peones forman una pirámide"]],"Enroca, lleva un caballo a e5 y ataca al rey rival."],
+  "Queen's Gambit":["Ofreces el peón de c para que el rival suelte el centro. Si lo toma, casi siempre lo recuperas.",[["d4","ocupa el centro"],["c4","ataca el peón de d5 desde el costado"],["Nc3","suma otro ataque a d5"],["Bg5","molesta al caballo que ayuda a defender d5"]],"Enroca y sigue presionando el centro, con tu torre en la columna c."],
+  "King's Gambit":["Regalas el peón de f para abrir líneas hacia el rey rival. Es agresiva, pero también deja a tu rey menos protegido.",[["f4","ofrece un peón para sacar del centro al peón de e5"],["Nf3","evita que la dama negra te dé jaque en h4"],["Bc4","apunta a f7"],["O-O","protege a tu rey y pone la torre en la columna f"]],"Ataca rápido por la columna f, antes de que el rival termine de sacar sus piezas."],
+  "Italian Game: Evans Gambit":["En plena Italiana regalas el peón de b para ganar tiempo y armar un centro enorme.",[["Bc4","apunta a f7"],["b4","regala un peón para atraer al alfil negro"],["c3","ataca a ese alfil y prepara d4"],["d4","ocupa el centro mientras el rival mueve el alfil otra vez"]],"Tienes un peón menos, así que ataca pronto, ahora que el centro está abierto."],
+  "Danish Gambit":["Entregas dos peones para que tus dos alfiles apunten hacia el rey rival desde muy temprano.",[["d4","ofrece el primer peón"],["c3","ofrece otro para abrir líneas"],["Bc4","apunta a f7"],["Bxb2","tu otro alfil queda en la diagonal larga"]],"Si el rival devuelve un peón con d5, el juego se empareja. Si no, ataca antes de que enroque."],
+  "Bishop's Opening":["Sacas el alfil a c4 antes que el caballo. Se parece a la Italiana y te deja libre el peón de f.",[["Bc4","apunta a f7 y vigila d5"],["d3","defiende tu peón de e4 sin arriesgar"],["Nf3","ataca el peón de e5"],["Bb3","retira el alfil cuando lo atacan, sin dejar la diagonal"]],"Saca el resto de tus piezas y juega con calma. Es buena si prefieres pocas complicaciones."],
+  "Four Knights Game":["Los dos sacan sus dos caballos. Es sólida y casi todas las jugadas siguen la misma lógica: sacar piezas y enrocar.",[["Nf3","ataca el peón de e5"],["Nc3","defiende tu peón de e4"],["Bb5","molesta al caballo que defiende e5"],["d3","sostiene e4 y abre paso a tu otro alfil"]],"Tu alfil de g5 incomoda al caballo de f6. Después avanza d4."],
+  "Ponziani Opening":["Juegas c3 muy pronto para poner enseguida dos peones en el centro.",[["Nf3","ataca el peón de e5"],["c3","prepara d4"],["d4","ataca el centro negro"],["d5","echa al caballo de c6 y ganas tiempo"]],"Usa la dama en e2 para presionar por la columna e, y saca pronto el resto de tus piezas."],
+  "English Opening":["En vez de ocupar el centro con peones, lo controlas desde el costado: el peón de c4 vigila la casilla d5.",[["c4","vigila d5, para que al rival le cueste poner algo ahí"],["Nc3","el caballo también vigila d5"],["Nf3","ataca el peón de e5"],["g3","abre un lugar para el alfil"],["Bg2","desde ahí el alfil también mira a d5"]],"Presiona por la izquierda, donde tu alfil y tu peón de c4 apuntan juntos. Es un juego de paciencia, no de ataque rápido."],
+  "Catalan Opening":["Es un Gambito de Dama con el alfil en g2. Desde ahí ese alfil presiona toda la diagonal hacia el lado izquierdo.",[["d4","ocupa el centro"],["c4","presiona la casilla d5"],["g3","prepara el lugar del alfil"],["Bg2","apunta a d5 y más allá, a b7"]],"Si te toman el peón de c4, lo recuperas con la dama. Después presiona por la izquierda."],
+  "Réti Opening":["Empiezas con el caballo y dejas que el rival ocupe el centro, para atacarlo después desde los costados.",[["Nf3","controla d4 y e5 sin mostrar tu plan"],["c4","ataca el peón de d5"],["g3","prepara el lugar del alfil"],["Bg2","presiona d5 desde lejos"]],"Tus dos alfiles apuntan al centro desde lejos: sigue presionando el peón de d5."],
+  "King's Indian Attack":["Haces casi siempre las mismas jugadas: caballo, alfil en g2, enroque y peones en d3 y e4. Es fácil de recordar.",[["Nf3","controla el centro con una pieza"],["g3","prepara el lugar del alfil"],["Bg2","el alfil cuida a tu rey y mira al centro"],["d3","prepara avanzar a e4"],["e4","ahora sí ocupas el centro"]],"Avanza el peón a e5 y lleva tus piezas hacia el rey rival."],
+  "Trompowsky Attack":["En la segunda jugada tu alfil ya molesta al caballo de f6. Sirve para salir pronto de lo que el rival estudió.",[["d4","ocupa el centro"],["Bg5","presiona al caballo de f6"],["e4","pones dos peones en el centro"],["Bxf6","cambias el alfil por ese caballo"]],"Tienes más centro y el rival tiene sus dos alfiles: saca tus piezas rápido y mantén firmes tus peones."],
+  "Queen's Pawn Game: Colle System":["Construyes una posición muy firme y preparas el avance del peón a e4, que despierta todas tus piezas.",[["d4","ocupa el centro"],["e3","sostiene d4 y abre paso al alfil"],["Bd3","apunta hacia h7, cerca del rey rival"],["c3","refuerza d4"],["e4","el avance que estabas preparando"]],"Después de e4 tus alfiles se abren: busca atacar al rey rival."],
+  "Bird Opening":["Avanzas el peón de f para controlar la casilla e5. Es poco común, y deja a tu rey un poco más expuesto.",[["f4","controla e5"],["Nf3","también controla e5 y evita sustos por h4"],["g3","prepara el lugar del alfil"],["Bg2","el alfil protege la zona de tu rey"]],"Prepara el avance e4 para ganar espacio."],
+  "Sicilian Defense":["Respondes a e4 con el peón de c. Cambias ese peón del costado por el peón central de las blancas.",[["c5","controla d4 sin copiar al rival"],["cxd4","cambias un peón del costado por uno del centro"],["Nf6","ataca el peón de e4"],["Nc6","presiona al caballo de d4"]],"Usa la columna c, que quedó abierta, para presionar con tus torres. Las blancas suelen atacar a tu rey, así que no te demores."],
+  "Sicilian Defense: Najdorf Variation":["Es una Siciliana con a6: esa jugadita impide que las piezas blancas se metan en b5.",[["c5","controla d4"],["Nf6","ataca el peón de e4"],["a6","impide que un caballo o alfil llegue a b5"],["e5","echa al caballo de d4 y ocupa el centro"]],"Avanza por el lado de la dama con el peón a b5 para ganar espacio."],
+  "Sicilian Defense: Dragon Variation":["Es una Siciliana con el alfil en g7. Ese alfil mira toda la diagonal larga y es tu mejor pieza.",[["c5","controla d4"],["g6","prepara el lugar del alfil"],["Bg7","apunta al centro y más allá"],["O-O","tu rey queda detrás de ese alfil"]],"Las blancas atacarán por el lado de tu rey; tú ataca por la columna c lo más rápido que puedas."],
+  "French Defense":["Dejas que las blancas ocupen el centro y luego lo atacas con tus peones. Es muy firme.",[["e6","prepara d5"],["d5","ataca el peón de e4"],["Nf6","vuelve a atacar e4"],["c5","golpea el peón de d4, que sostiene todo el centro blanco"]],"Sigue presionando d4. Ojo con tu alfil de c8: queda encerrado detrás de tus peones."],
+  "Caro-Kann Defense":["Preparas d5 con el peón de c6. Es firme como la Francesa, pero tu alfil de c8 sí puede salir.",[["c6","prepara d5"],["d5","ataca el peón de e4"],["dxe4","cambias peones y alivias la presión"],["Bf5","sacas el alfil y atacas al caballo"],["h6","deja una casilla para que no encierren a tu alfil"]],"Juega e6, saca tus piezas y enroca. Tu posición tiene pocas debilidades."],
+  "Scandinavian Defense":["Atacas el peón de e4 en la primera jugada. El rival tiene que decidir enseguida y hay poca teoría.",[["d5","ataca el peón de e4"],["Qxd5","recuperas el peón"],["Qa5","pones la dama a salvo del caballo"],["c6","deja una casilla de escape para tu dama"],["Bf5","sacas el alfil antes de encerrarlo"]],"Termina de sacar tus piezas y enroca."],
+  "Pirc Defense":["Dejas que las blancas armen un gran centro, enrocas detrás de tu alfil y después lo atacas.",[["d6","controla e5"],["Nf6","ataca el peón de e4"],["g6","prepara el lugar del alfil"],["Bg7","el alfil cuida a tu rey y mira al centro"]],"Con el rey a salvo, golpea el centro con los peones: e5 o c5."],
+  "Alekhine Defense":["Invitas a los peones blancos a perseguir tu caballo. Avanzan tanto que después puedes atacarlos.",[["Nf6","ataca el peón de e4"],["Nd5","te escapas y el peón de e5 ya quedó lejos"],["d6","ataca ese peón"],["Bg4","molesta al caballo que lo defiende"]],"Sigue atacando los peones adelantados: cuanto más avanzan, más cuesta defenderlos."],
+  "Russian Game":["En vez de defender tu peón de e5, atacas el de ellos. Suele dar partidas parejas y tranquilas.",[["Nf6","ataca el peón de e4 en vez de defender e5"],["d6","echa primero al caballo de e5"],["Nxe4","recién ahora tomas el peón"],["d5","sostiene tu caballo en el centro"]],"No tomes en e4 antes de jugar d6: es una trampa conocida. Después enroca y juega por el centro."],
+  "Italian Game: Two Knights Defense":["Respondes a la Italiana atacando el peón de e4. Si te atacan f7, entregas un peón y a cambio sacas tus piezas más rápido.",[["Nf6","ataca el peón de e4"],["d5","corta el camino del alfil hacia f7"],["Na5","ataca a ese alfil"],["h6","echa al caballo de g5"],["e4","lo echa otra vez"]],"Tienes un peón menos, pero tus piezas salen más rápido: ataca antes de que las blancas se ordenen."],
+  "Ruy Lopez: Berlin Defense":["Respondes a la Española atacando e4. Se cambian las damas pronto y queda una posición muy difícil de romper.",[["Nf6","ataca el peón de e4"],["Nxe4","lo tomas"],["Nd6","el caballo vuelve y ataca al alfil de b5"],["Nf5","te sales del ataque del peón"],["Kxd8","tu rey ya no puede enrocar, pero sin damas corre poco peligro"]],"Usa tus dos alfiles y juega con calma: es una partida de paciencia."],
+  "Philidor Defense":["Defiendes el peón de e5 con otro peón. Es firme, pero tus piezas quedan algo apretadas.",[["d6","defiende e5"],["Nf6","ataca el peón de e4"],["Nbd7","vuelve a defender e5"],["c6","da espacio a tu dama y controla d5"]],"Espera el momento de ganar espacio por el lado de la dama con b5."],
+  "Elephant Gambit":["Ofreces un peón en la segunda jugada para sorprender. Con buenas respuestas las blancas quedan mejor.",[["d5","ofrece un peón para abrir el centro"],["Bd6","defiende e5 y saca una pieza"],["e4","echa al caballo de f3"],["O-O","tu rey a salvo antes de atacar"]],"Tienes un peón menos: úsala como sorpresa en partidas rápidas, no como tu apertura principal."],
+  "Latvian Gambit":["Atacas el centro con el peón de f enseguida. Es divertida pero muy arriesgada: tu rey queda expuesto.",[["f5","ataca el peón de e4"],["Qf6","ataca al caballo de e5"],["d6","echa a ese caballo"],["fxe4","recuperas el peón"]],"Busca líos rápido. Contra un rival que la conoce quedas mal, así que úsala solo por diversión."],
+  "Queen's Gambit Declined":["No aceptas el peón de c4: defiendes d5 con otro peón. Es una de las respuestas más firmes que hay.",[["d5","ocupa el centro"],["e6","defiende d5"],["Be7","saca el alfil y libera a tu caballo de f6"],["h6","pregunta al alfil de g5 qué va a hacer"],["b6","prepara un lugar para tu otro alfil"]],"Pon el alfil en b7 y más adelante avanza c5 para ganar espacio."],
+  "Queen's Gambit Accepted":["Tomas el peón de c4, pero no para quedártelo: mientras lo recuperan, tú sacas tus piezas.",[["dxc4","tomas el peón"],["Nf6","evita que las blancas pongan un peón en e4 con comodidad"],["c5","ataca el peón de d4"],["a6","prepara b5 para atacar al alfil"]],"Avanza b5, pon el alfil en b7 y enroca. No intentes defender el peón de c4 a toda costa."],
+  "Slav Defense":["Defiendes d5 con el peón de c6. Así tu alfil de c8 no queda encerrado.",[["c6","defiende d5 sin tapar al alfil"],["dxc4","tomas el peón cuando el rival no lo recupera enseguida"],["Bf5","sacas el alfil, la gran ventaja de esta defensa"],["Bb4","molesta al caballo de c3"]],"Enroca y vigila la casilla e4, para que las blancas no avancen su peón ahí."],
+  "Semi-Slav Defense":["Defiendes d5 con dos peones, c6 y e6. Parece quieta, pero guarda un contraataque por el lado de la dama.",[["c6","defiende d5"],["e6","lo defiende otra vez"],["Nbd7","apoya a tu otro caballo"],["dxc4","tomas justo después de que el alfil movió, y lo obligas a mover de nuevo"],["b5","atacas a ese alfil y ganas espacio"]],"Pon tu alfil en b7 y avanza c5: así se abre su camino."],
+  "King's Indian Defense":["Dejas que las blancas ocupen el centro, enrocas rápido y después atacas ese centro con e5.",[["g6","prepara el lugar del alfil"],["Bg7","el alfil mira al centro y cuida a tu rey"],["O-O","tu rey a salvo"],["e5","golpea el centro"],["Ne7","el caballo va hacia el lado del rey"]],"El centro quedó cerrado: aparta el caballo de f6, avanza el peón de f y ataca al rey blanco."],
+  "Nimzo-Indian Defense":["Tu alfil va a b4 y sujeta al caballo de c3, que ya no puede ayudar a poner un peón en e4.",[["Nf6","controla e4"],["Bb4","sujeta al caballo de c3"],["O-O","tu rey a salvo"],["d5","ocupa el centro"],["c5","ataca el peón de d4"]],"A veces cambiarás ese alfil por el caballo. A cambio, las blancas quedan con peones doblados que puedes atacar."],
+  "Grünfeld Defense":["Dejas que las blancas armen un centro grande y luego lo atacas con tu alfil de g7 y el peón de c.",[["g6","prepara el lugar del alfil"],["d5","ataca el centro de inmediato"],["Nxc3","cambias caballos"],["Bg7","apunta al peón de d4"],["c5","ataca d4 otra vez"]],"Todo tu juego gira en torno al peón de d4: atácalo con todo lo que puedas."],
+  "Dutch Defense":["Avanzas el peón de f para controlar la casilla e4 y buscar juego por el lado del rey.",[["f5","controla e4"],["Nf6","también controla e4"],["e6","abre paso al alfil"],["O-O","importante, porque f5 deja a tu rey más expuesto"],["Qe8","la dama va camino al lado del rey"]],"Lleva la dama a h5 y prepara el avance e5."],
+  "Benoni Defense":["Dejas que las blancas avancen a d5 y consigues un alfil muy fuerte en g7.",[["c5","ataca d4 e invita al peón a avanzar"],["e6","ataca el peón de d5"],["exd5","cambias peones y abres la columna e"],["g6","prepara el lugar del alfil"],["Bg7","apunta por la diagonal larga"]],"Avanza con b5 por el lado de la dama y pon una torre en e8. Tienes menos espacio, así que mueve con cuidado."],
+  "Benko Gambit":["Regalas un peón por el lado de la dama para abrir columnas donde tus torres molestan toda la partida.",[["c5","ataca d4 e invita al peón a avanzar"],["b5","ofrece el peón"],["a6","ofrece cambiar otro para abrir la columna a"],["Bxa6","tu alfil sale con fuerza"],["g6","prepara tu otro alfil en g7"]],"Pon tus torres en las columnas a y b y presiona los peones blancos de ese lado."],
+  "Queen's Indian Defense":["Pones un alfil en b7 para vigilar desde lejos la casilla e4 y no dejar que las blancas la ocupen.",[["Nf6","controla e4"],["b6","prepara el lugar del alfil"],["Bb7","también controla e4"],["Be7","te deja listo para enrocar"],["Ne4","ocupas la casilla que estabas vigilando"]],"Juego tranquilo: cambia alguna pieza en e4 y avanza d5 o c5 cuando puedas."],
+  "Bogo-Indian Defense":["Das jaque con el alfil en b4 para cambiarlo y poder enrocar rápido. Es simple y segura.",[["Nf6","controla e4"],["Bb4+","jaque que obliga al rival a responder"],["Qe7","defiende al alfil"],["Bxd2+","cambias alfiles"],["d6","prepara e5"]],"Avanza el peón a e5 para ganar tu parte del centro."],
+  "Modern Defense":["Empiezas con el alfil en g7 y casi no tocas el centro. Primero miras qué hacen las blancas y luego lo atacas.",[["g6","prepara el lugar del alfil"],["Bg7","apunta al centro desde lejos"],["d6","controla e5"],["a6","prepara b5"],["b5","ganas espacio por el lado de la dama"]],"Golpea el centro con c5. Cuidado: si esperas demasiado, te quedas sin espacio."],
+  "Englund Gambit":["Regalas un peón esperando que el rival caiga en una trampa. Si la conoce, quedas bastante peor.",[["e5","ofrece un peón"],["Nc6","ataca el peón de e5"],["Qe7","lo ataca otra vez"],["Qb4+","jaque que ataca también al alfil de f4"],["Qxb2","tomas un peón, pero tu dama queda en peligro"]],"Sirve para sorprender en partidas muy rápidas. Para aprender a jugar bien, elige otra."]};
+const apLado=n=>(OCAT.find(x=>x[2].includes(n))||[])[1];
+function apIdea(n,col){const x=APID[n];return x?(col&&col!==apLado(n)?`Para quien juega con ${apLado(n)==='w'?'blancas':'negras'}: ${x[0][0].toLowerCase()}${x[0].slice(1)}`:x[0]):''}
+// jugadas de la línea típica: número, texto y para qué sirve (si es una de las claves)
+function apPasos(n){const L=ltip(n),K=APID[n]?APID[n][1]:[],neg=apLado(n)==='b'?1:0;let f=new Chess().fen(),j=0;
+  return L.map((u,k)=>{const [san,nf]=sanOf(f,u);f=nf;const c=k%2===neg&&K[j]&&K[j][0]===san?K[j++][1]:'';return {u,san,num:Math.floor(k/2)+1+(k%2?'…':'.'),por:c}})}
+function apIdeaHtml(n){const x=APID[n];if(!x)return '';const P=apPasos(n);
+  return `<details class="apid"><summary>Ver para qué sirve cada jugada</summary><p class="apl"><b>Lo que suele seguir:</b> ${P.map((m,k)=>(k%2?'':`${k/2+1}.`)+esc(es(m.san))).join(' ')}</p><ul>${P.filter(m=>m.por).map(m=>`<li><b>${m.num}${esc(es(m.san))}:</b> ${esc(m.por)}.</li>`).join('')}</ul><p><b>Después:</b> ${esc(x[2])}</p></details>`}
 // línea recomendada: la de la partida hasta el nombre de la apertura, y luego la típica o la rama con más teoría (14 jugadas)
 function openingLine(d){let t=OT,f=new Chess().fen();const steps=[],L=d.named&&ltip(d.named.name);
   if(L&&d.path.every((u,i)=>L[i]===u)){for(const u of L){t=t&&t.ch[u];const [san,nf]=sanOf(f,u);steps.push({san,u,fen:f,name:t&&t.name});f=nf}return steps}
@@ -2540,12 +2624,13 @@ function pracTree(L){const R={...OT,ch:{...OT.ch}};let t=R;for(const u of L){con
 function startPractice(d,learn){
   if(d.color)flipped=d.color==='b';game=null;
   const myC=d.color||(flipped?'b':'w'),line=d.line?d.line.map(u=>({u})):openingLine(d);
-  prac={t:pracTree(line.map(x=>x.u)),fen:new Chess().fen(),path:line.map(x=>x.u),ply:0,myC,fails:0,name:d.named.name,learn:!!learn,d,n:line.length,mine:line.filter((x,k)=>(k%2===0)===(myC==='w')).length,done:0};
+  prac={t:pracTree(line.map(x=>x.u)),fen:new Chess().fen(),path:line.map(x=>x.u),ply:0,myC,fails:0,name:d.named.name,idea:APID[d.named.name]&&apLado(d.named.name)===myC&&line.map(x=>x.u).join()===ltip(d.named.name).join()?APID[d.named.name]:null,learn:!!learn,d,n:line.length,mine:line.filter((x,k)=>(k%2===0)===(myC==='w')).length,done:0};
   trySt={fen:prac.fen,best:'',sel:null,fails:0,practice:true};
   view={fen:prac.fen,hl:null,trying:true,marks:{},arrows:''};draw();
   if(learn){
-    if(myC==='w')pracGuide(`Vamos a aprender la <b>${esc(esName(prac.name))}</b> jugada a jugada. Juegas con blancas.`);
-    else{pracSay(`Vamos a aprender la <b>${esc(esName(prac.name))}</b> jugada a jugada. Juegas con negras: empieza tu rival.`,'');setTimeout(pracReply,900)}
+    const id=prac.idea?`<br>${esc(prac.idea[0])}`:'';
+    if(myC==='w')pracGuide(`Vamos a aprender la <b>${esc(esName(prac.name))}</b> jugada a jugada. Juegas con blancas.${id}`);
+    else{prac.intro=id;pracSay(`Vamos a aprender la <b>${esc(esName(prac.name))}</b> jugada a jugada. Juegas con negras: empieza tu rival.${id}`,'');setTimeout(pracReply,900)}
   }else{
     pracSay(`Ponte a prueba con la <b>${esc(esName(prac.name))}</b>. Juegas con ${myC==='w'?'blancas':'negras'}, sin flechas. Si fallas, te doy una pista.`+(myC==='w'?' Te toca.':''),'');
     if(myC==='b')setTimeout(pracReply,600);
@@ -2558,7 +2643,8 @@ function pracGuide(pre){
   const u=pracNext();if(!u){pracDone(true);return}
   const {mv,txt}=moveIdea(prac.fen,u);if(!mv){pracDone(true);return}
   view.arrows=arrow(u,'#5b9e3a');view.marks={[mv.from]:'sel'};draw();
-  {let x='';try{x=explainMove(prac.fen,u,'me',prac.myC)}catch(e){}
+  {let x='';const cl=prac.idea&&prac.path[prac.ply]===u&&apPasos(prac.d.named.name)[prac.ply].por;
+  if(cl)x=cl[0].toUpperCase()+cl.slice(1)+'.';else try{x=explainMove(prac.fen,u,'me',prac.myC)}catch(e){}
   pracSay(`${pre?pre+'<br>':''}<b>Paso ${prac.done+1} de ${prac.mine}.</b> Ahora mueve ${pzA(mv.piece,mv.to)}${x?`. ${x}`:`: ${txt}.`}`.replace(/ a el /g,' al '),'')}
 }
 function pracSay(t,extra){$('coach').className='';$('coach').innerHTML=`<div class="av">${AV}</div><div class="tx"><div class="say"><p>${t}</p></div><div class="row">${extra||''}<button data-c="pback">Salir de la práctica</button></div></div>`}
@@ -2570,8 +2656,8 @@ function pracDone(force){
   if(!end)return false;
   trySt=null;view.trying=false;view.arrows='';draw();setTimeout(()=>sfx('ok'),200);
   const nm=esc(esName(prac.t.name||prac.name));
-  if(prac.learn)pracSay(`🎉 ¡Muy bien! Te aprendiste la línea completa de la <b>${nm}</b>. ¿Te la sabes sin ayuda?`,'<button class="pri" data-c="ptest">Ponerme a prueba</button><button data-c="pagain">Repasar otra vez</button>');
-  else pracSay(`🎉 ¡Completaste la línea! Llegaste a: <b>${nm}</b>.`,'<button class="pri" data-c="pagain">Otra vez</button><button data-c="plearn">Repasar con flechas</button>');
+  if(prac.learn)pracSay(`🎉 ¡Muy bien! Te aprendiste la línea completa de la <b>${nm}</b>.${prac.idea?`<br><b>Y después:</b> ${esc(prac.idea[2])}<br>`:''} ¿Te la sabes sin ayuda?`,'<button class="pri" data-c="ptest">Ponerme a prueba</button><button data-c="potra">Elegir otra apertura</button><button data-c="pagain">Repasar otra vez</button>');
+  else pracSay(`🎉 ¡Completaste la línea! Llegaste a: <b>${nm}</b>.`,'<button class="pri" data-c="pagain">Otra vez</button><button data-c="potra">Elegir otra apertura</button><button data-c="plearn">Repasar con flechas</button>');
   return true}
 function pracReply(){
   if(pracDone())return;
@@ -2582,7 +2668,7 @@ function pracReply(){
   const mv=pracAdvance(u);
   if(pracDone())return;
   const said=`Tu rival juega <b>${esc(es(mv.san))}</b>${idea}${prac.t.name&&!prac.learn?` (${esc(esName(prac.t.name))})`:''}.`.replace(/ a el /g,' al ');
-  if(prac.learn)setTimeout(()=>{if(prac&&prac.learn)pracGuide(said)},350);
+  if(prac.learn){const i=prac.intro||'';prac.intro='';setTimeout(()=>{if(prac&&prac.learn)pracGuide(said+(i?`<br><b>La idea:</b> ${i.slice(4)}`:''))},350)}
   else pracSay(`${said} ¿Qué juegas?`,'<button data-c="phint">Pista</button>');
 }
 function practiceMove(from,to){
@@ -5632,13 +5718,14 @@ function aprHtml(){const {n,R}=aprCalc();let h='<div id="apr"><h3>🧭 Aperturas
       (mas.length?`<div class="row msg" style="margin-top:10px"><span>También te quedan cerca:</span>${mas.slice(0,2).map(x=>aprBtn(x,'l',esc(esName(x.n)))).join('')}</div>`:'')+'</div></div>'}
   const no=Object.keys(LS.get('apNo',{})).length;
   return h+(no?`<p class="msg">Descartaste ${plur(no,'apertura','aperturas')}. <button type="button" class="small" data-apr="reset">Volver a mostrarlas</button></p>`:'')+'</div>'}
-$('sbody').addEventListener('click',e=>{const b=e.target.closest('[data-apr]');if(!b)return;const a=b.dataset.apr,n=b.dataset.n,c=b.dataset.col;
+function aprClic(e){const b=e.target.closest('[data-apr]');if(!b)return;const a=b.dataset.apr,n=b.dataset.n,c=b.dataset.col;
   if(a==='l'||a==='t'){apStart(ocFind(n),c,a);return}
   if(a==='fav')toast(favToggle(n,c)?'⭐ Guardada en tus favoritas':'Quitada de tus favoritas');
   else if(a==='no'){const N=LS.get('apNo',{});N[n]=1;LS.set('apNo',N)}
   else if(a==='reset')LS.set('apNo',{});
   if(a==='fav'){const fb=$('ocfav');if(fb)fb.outerHTML=favHtml()}
-  const X=$('apr');if(X)X.outerHTML=aprHtml()});
+  const X=b.closest('#apr');if(X)X.outerHTML=aprHtml()}
+$('sbody').addEventListener('click',aprClic);
 
 // ================= Mis aperturas en números =================
 var APF={tc:'',per:0};
@@ -5681,8 +5768,8 @@ function openTab(){const {G:G0,H,src}=apGames();
   return h+(recs.length?`<div class="aptip"><b>Qué hacer</b>${recs.join('')}</div>`:'')+body}
 function apLearn(fam,col){apStart(famEntry(fam),col,'l')}
 function apStart(o,col,modo){if(!o)return;const path=o[2].split(' ');let t=OT;for(const u of path)t=t&&t.ch[u];if(!t)return;
-  if(hist.length){window.open(location.pathname+location.search+'#ap='+modo+'.'+col+'.'+encodeURIComponent(o[1]),'_blank');return}
-  $('stats').classList.add('hid');try{window.uxExit&&window.uxExit()}catch(e){}startPractice({named:{name:o[1],eco:o[0]},path,color:col==='b'?'b':'w',node:t,dev:-1},modo==='l')}
+  if(hist.length||(game&&!game.over)){window.open(location.pathname+location.search+'#ap='+modo+'.'+col+'.'+encodeURIComponent(o[1]),'_blank');return}
+  $('stats').classList.add('hid');hideAper();if(!$('odrawer').classList.contains('pinned'))$('odrawer').classList.remove('open');try{window.uxHideHome&&window.uxHideHome();window.uxExit&&window.uxExit()}catch(e){}startPractice({named:{name:o[1],eco:o[0]},path,color:col==='b'?'b':'w',node:t,dev:-1},modo==='l')}
 STABS.splice(1,0,['ape','📖 Mis aperturas',openTab],['rel','⏱ Mi reloj',clockTab]);
 $('sbody').addEventListener('change',e=>{const s=e.target.closest('[data-apf]');if(!s)return;APF[s.dataset.apf]=s.dataset.apf==='per'?+s.value:s.value;const X=$('sbody').querySelector('[data-p="x"]');if(X)X.innerHTML=openTab()});
 $('sbody').addEventListener('click',e=>{const b=e.target.closest('[data-apl]');if(b)apLearn(b.dataset.apl,b.dataset.col)});
@@ -6126,17 +6213,18 @@ function favHtml(){const F=FAV(),L=Object.keys(F).map(n=>[ocFind(n),F[n]]).filte
   return `<div id="ocfav"><h3 class="ocfh">⭐ Mis favoritas</h3>${L.length?L.map(([o,c])=>ocItem(o,c)).join(''):'<p class="msg" style="margin:0;font-size:13px">Toca la ☆ de cualquier apertura para guardarla aquí.</p>'}</div>`}
 const ocNorm=t=>String(t).normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase().replace(/[’'`´]/g,"'").replace(/[-:,.()·]/g,' ');
 function ocItem(o,color){if(!o)return '';const path=o[2].split(' ');let t=OT;for(const u of path){t=t&&t.ch[u]}if(!t)return '';
-  let f=new Chess().fen();const pv=[];for(const [k,u] of path.slice(0,6).entries()){const [san,nf]=sanOf(f,u);if(!san)break;pv.push((k%2?'':(k/2+1)+'.')+es(san));f=nf}
-  return `<div class="ocit">${favBtn(o[1],color)}<div><b>${esc(esName(o[1]))}</b><small>${esc(pv.join(' '))}${path.length>6?' …':''}</small></div><span><button type="button" class="small pri" data-oc="l" data-n="${esc(o[1])}" data-col="${color}" title="Te enseño cada jugada con una flecha">Aprender</button><button type="button" class="small" data-oc="t" data-n="${esc(o[1])}" data-col="${color}" title="Juegas tú, sin flechas">Probar</button></span></div>`}
+  const L=ltip(o[1])||path,id=apIdea(o[1],color);let f=new Chess().fen();const pv=[];for(const [k,u] of L.slice(0,6).entries()){const [san,nf]=sanOf(f,u);if(!san)break;pv.push((k%2?'':(k/2+1)+'.')+es(san));f=nf}
+  return `<div class="ocit">${favBtn(o[1],color)}<div><b>${esc(esName(o[1]))}</b><small>${esc(pv.join(' '))}${L.length>6?' …':''}</small></div><span><button type="button" class="small pri" data-oc="l" data-n="${esc(o[1])}" data-col="${color}" title="Te enseño cada jugada con una flecha">Aprender</button><button type="button" class="small" data-oc="t" data-n="${esc(o[1])}" data-col="${color}" title="Juegas tú, sin flechas">Probar</button></span>${id?`<div class="apx"><p>${esc(id)}</p>${apIdeaHtml(o[1])}</div>`:''}</div>`}
 const ocFind=n=>OPENINGS.find(o=>o[1]===n);
 // buscador: sin importar tildes ni mayúsculas, todas las palabras en cualquier orden; primero las favoritas y los nombres más cortos (la apertura principal)
-function ocResults(){const q=ocNorm(ocQ).split(/\s+/).filter(Boolean);if(q.join('').length<2)return '';
+function ocBusca(txt){const q=ocNorm(txt).split(/\s+/).filter(Boolean);if(q.join('').length<2)return null;
   const F=FAV(),seen=new Set(),out=[];
   for(const o of OPENINGS){if(seen.has(o[1]))continue;seen.add(o[1]);const es1=ocNorm(esName(o[1])),en=ocNorm(o[1]),txt=es1+' '+en+' '+o[0].toLowerCase();
     if(!q.every(w=>txt.includes(w)))continue;
     const fam=ocNorm(esName(o[1]).split(' · ')[0]+' '+o[1].split(':')[0]),r=(o[1] in F?0:4)+(q.every(w=>fam.includes(w))?0:2)+(o[1].includes(':')?1:0);out.push([r,o[1].length,o])}
-  out.sort((a,b)=>a[0]-b[0]||a[1]-b[1]);const n=out.length;
-  return n?out.slice(0,40).map(x=>ocItem(x[2],F[x[2][1]]||ocC)).join('')+(n>40?`<p class="msg ocmore">Muestro 40 de ${n.toLocaleString('es')}. Escribe más palabras para afinar (por ejemplo "siciliana dragon").</p>`:''):'<p class="msg">No encontré aperturas con ese nombre. Prueba con otra palabra, en español o en inglés.</p>'}
+  return out.sort((a,b)=>a[0]-b[0]||a[1]-b[1]).map(x=>x[2])}
+function ocResults(){const out=ocBusca(ocQ);if(!out)return '';const F=FAV(),n=out.length;
+  return n?out.slice(0,40).map(x=>ocItem(x,F[x[1]]||ocC)).join('')+(n>40?`<p class="msg ocmore">Muestro 40 de ${n.toLocaleString('es')}. Escribe más palabras para afinar (por ejemplo "siciliana dragon").</p>`:''):'<p class="msg">No encontré aperturas con ese nombre. Prueba con otra palabra, en español o en inglés.</p>'}
 function ocHtml(){return `<div class="ocat"><p style="margin:4px 0 6px">Elige una apertura y practícala: con <b>Aprender</b> te guío jugada a jugada; con <b>Probar</b> juegas tú solo.</p>
   <p class="msg" style="margin:0 0 10px;font-size:13px">Todas vienen guardadas en la app y funcionan sin internet. Al aprender te muestro también qué se juega más en cada posición.</p>
   <div class="ocs"><input id="ocq" placeholder="Buscar entre ${new Set(OPENINGS.map(o=>o[1])).size.toLocaleString('es')} aperturas…" value="${esc(ocQ)}" autocomplete="off"><span class="ocsw" role="group" aria-label="Color para la búsqueda"><button type="button" data-occ="w" class="${ocC==='w'?'on':''}" title="Practicar con blancas">⚪</button><button type="button" data-occ="b" class="${ocC==='b'?'on':''}" title="Practicar con negras">⚫</button></span></div>
@@ -6145,25 +6233,60 @@ function ocHtml(){return `<div class="ocat"><p style="margin:4px 0 6px">Elige un
   ${OCAT.map(([t,c,L])=>`<h3>${t}</h3>${L.map(n=>ocItem(ocFind(n),c)).join('')}`).join('')}</div>`}
 function ocTrain(){return !game&&!!(prac||(trySt&&(trySt.puzzle||trySt.lp||trySt.thr||trySt.vis||trySt.practice)))}
 function openCat(){const P=$('opan');if(!P)return;const S=OSRC(),has=S.h.length>0&&!ocTrain();
-  if(has){if(!$('opnew')){const h=P.querySelector('h2');if(h)h.insertAdjacentHTML('afterend','<div class="row" style="margin:6px 0 10px"><button type="button" class="small pri" id="opnew" aria-expanded="false" title="Elige una apertura; se abre en otra pestaña para no perder esta partida">🎯 Practicar aperturas ▾</button></div><div id="ocsub" class="hid"></div>')}return}
+  const h=P.querySelector('h2');if(h&&!$('opnew'))h.insertAdjacentHTML('afterend','<button type="button" class="pri" id="opnew">📖 Ver todas las aperturas</button>');
+  if(has)return;
   if(S.odd&&S.h.length)return;
-  const rb=P.querySelector('.repbox');[...P.children].forEach(c=>{if(c.tagName!=='H2'&&c.id!=='oexb')c.remove()});
+  const rb=P.querySelector('.repbox');[...P.children].forEach(c=>{if(c.tagName!=='H2'&&c.id!=='oexb'&&c.id!=='opnew')c.remove()});
   if(prac&&prac.name)P.insertAdjacentHTML('beforeend',`<div class="dev">🎯 Estás practicando: <b>${esc(esName(prac.name))}</b> con ${prac.myC==='b'?'negras':'blancas'}.${ocFind(prac.name)?' '+favBtn(prac.name,prac.myC,'ostar'):''}</div>`);
   P.insertAdjacentHTML('beforeend',ocHtml());if(rb)P.append(rb)}
 window.uxClearGame=function(){try{game=null;trySt=null;prac=null;view=null;an=null;meta={};hist=[];fens=[new Chess().fen()];idx=0;$('sum').innerHTML='';$('movc').classList.remove('done');drawGraph();$('amsg').textContent='Carga una partida y pulsa "Analizar partida".';list();draw();renderOpenings()}catch(e){console.error(e)}};
 $('opan').addEventListener('click',e=>{
-  const nb=e.target.closest('#opnew');if(nb){const sb=$('ocsub'),op=sb.classList.contains('hid');if(op){sb.innerHTML=ocHtml().replace('Elige una apertura y practícala: con','Elige una apertura: se abre en <b>otra pestaña</b>, así no pierdes esta partida. Con')}else sb.innerHTML='';
-    sb.classList.toggle('hid',!op);nb.setAttribute('aria-expanded',op);nb.textContent='🎯 Practicar aperturas '+(op?'▴':'▾');return}
+  if(e.target.closest('#opnew')){showAper();return}
   const fv=e.target.closest('[data-fav]');if(fv){const n=fv.dataset.fav,on=favToggle(n,fv.dataset.col);
     $('opan').querySelectorAll('[data-fav]').forEach(x=>{if(x.dataset.fav!==n)return;x.classList.toggle('on',on);x.textContent=on?'★':'☆';x.setAttribute('aria-pressed',on);x.title=on?'Quitar de favoritas':'Marcar como favorita'});
     const fb=$('ocfav');if(fb)fb.outerHTML=favHtml();toast(on?'⭐ Guardada en tus favoritas':'Quitada de tus favoritas');return}
   const c=e.target.closest('[data-occ]');if(c){ocC=c.dataset.occ;$('opan').querySelectorAll('[data-occ]').forEach(x=>x.classList.toggle('on',x===c));$('ocr').innerHTML=ocResults();return}
   const b=e.target.closest('[data-oc]');if(!b)return;const o=ocFind(b.dataset.n);if(!o)return;
   const path=o[2].split(' ');let t=OT;for(const u of path)t=t&&t.ch[u];if(!t)return;
-  if(b.closest('#ocsub')){window.open(location.pathname+location.search+'#ap='+b.dataset.oc+'.'+b.dataset.col+'.'+encodeURIComponent(o[1]),'_blank');return}
   if(!$('odrawer').classList.contains('pinned'))$('odrawer').classList.remove('open');
   startPractice({named:{name:o[1],eco:o[0]},path,color:b.dataset.col,node:t,dev:-1},b.dataset.oc==='l')});
 $('opan').addEventListener('input',e=>{if(e.target.id!=='ocq')return;ocQ=e.target.value;$('ocr').innerHTML=ocResults()});
+// --- pantalla "Aperturas": las del catálogo con su tablero y una frase, buscador de todas y "Para ti"
+const APT=[['todas','Todas'],['0','Con blancas'],['1','Contra 1.e4'],['2','Contra 1.d4'],['ti','Para ti'],['fav','Favoritas']];
+let apTab='todas',apBack=null,apFen={};
+// posición de la apertura y sus jugadas en texto
+function apPos(o){if(apFen[o[1]])return apFen[o[1]];let f=new Chess().fen();const pv=[],P=o[2].split(' ');P.forEach((u,k)=>{const [san,nf]=sanOf(f,u);if(k<8)pv.push((k%2?'':(k/2+1)+'.')+es(san));f=nf});return apFen[o[1]]={fen:f,pv:pv.join(' ')+(P.length>8?' …':''),last:P[P.length-1]}}
+const apCol=n=>{const g=OCAT.find(x=>x[2].includes(n)),o=ocFind(n);return FAV()[n]||(g?g[1]:o&&o[2].split(' ').length%2===0?'b':'w')};
+function apCard(n){const o=ocFind(n);if(!o)return '';const p=apPos(o),c=apCol(n),id=apIdea(n,c),d=`data-n="${esc(n)}"`;
+  return `<div class="apC" ${d}>${miniBoard(p.fen,p.last,c)}<div class="apx"><div class="apn"><b>${esc(tiAp(n))}</b>${favBtn(n,c)}</div>${id?`<p>${esc(id)}</p>`:n.includes(':')?`<small>${esc(esName(n))}</small>`:''}<small>${esc(p.pv)}</small>${id?apIdeaHtml(n):''}<div class="row"><button type="button" class="pri" data-apm="l" ${d} title="Te enseño cada jugada con una flecha">Aprender</button><button type="button" data-apm="t" ${d} title="Juegas tú, sin flechas">Probar</button></div></div></div>`}
+const apGrid=L=>`<div class="apG">${L.map(apCard).join('')}</div>`;
+function apPinta(arriba){const q=$('apq').value,R=ocBusca(q),t=R?'':apTab;
+  $('aper').querySelector('.apg').innerHTML=APT.map(([k,x])=>`<button type="button" data-apt="${k}" class="${k===t?'on':''}" aria-pressed="${k===t}">${x}</button>`).join('');
+  let h;
+  if(R)h=R.length?`<h3>${R.length===1?'1 apertura':`${R.length.toLocaleString('es')} aperturas`}</h3>${apGrid(R.slice(0,24).map(o=>o[1]))}${R.length>24?'<p class="msg">Muestro las 24 primeras. Escribe más palabras para afinar, por ejemplo "siciliana dragon".</p>':''}`:'<p class="msg">No encontré aperturas con ese nombre. Prueba con otra palabra, en español o en inglés.</p>';
+  else if(apTab==='ti')h=aprHtml();
+  else if(apTab==='fav'){const F=Object.keys(FAV()).filter(ocFind).sort((a,b)=>tiAp(a).localeCompare(tiAp(b),'es'));h=F.length?'<h3>Mis favoritas</h3>'+apGrid(F):'<p class="msg">Toca la ☆ de cualquier apertura para guardarla aquí.</p>'}
+  else h=OCAT.map(([x,,L],i)=>apTab==='todas'||apTab===String(i)?`<h3>${x}</h3>${apGrid(L)}`:'').join('');
+  $('apbody').innerHTML=h;if(arriba)$('apbody').scrollTop=0}
+function showAper(tab){apBack=document.activeElement;apTab=tab||'todas';$('apq').value='';$('apq').placeholder=`Buscar entre ${new Set(OPENINGS.map(o=>o[1])).size.toLocaleString('es')} aperturas…`;
+  $('stats').classList.add('hid');if(!$('odrawer').classList.contains('pinned'))$('odrawer').classList.remove('open');$('aper').classList.remove('hid');apPinta(true);$('apclose').focus({preventScroll:true})}
+function hideAper(){if($('aper').classList.contains('hid'))return;$('aper').classList.add('hid');$('apbody').innerHTML='';if(apBack&&apBack.isConnected)apBack.focus({preventScroll:true});apBack=null}
+$('apclose').onclick=hideAper;$('apq').oninput=()=>apPinta(true);
+$('apsor').onclick=()=>{$('apq').value='';if(!/^[012]$/.test(apTab))apTab='todas';apPinta();const C=[...$('apbody').querySelectorAll('.apC')],c=C[Math.floor(Math.random()*C.length)];c.classList.add('sor');c.scrollIntoView({block:'center'});c.querySelector('.pri').focus({preventScroll:true})};
+$('aper').addEventListener('click',e=>{if(e.target.id==='aper'){hideAper();return}
+  const t=e.target.closest('[data-apt]');if(t){$('apq').value='';apTab=t.dataset.apt;apPinta(true);return}
+  const m=e.target.closest('[data-apm]');if(m){apStart(ocFind(m.dataset.n),apCol(m.dataset.n),m.dataset.apm);return}
+  const f=e.target.closest('[data-fav]');if(f){const on=favToggle(f.dataset.fav,f.dataset.col);toast(on?'⭐ Guardada en tus favoritas':'Quitada de tus favoritas');
+    if(apTab==='fav'&&!$('apq').value)apPinta();else f.outerHTML=favBtn(f.dataset.fav,f.dataset.col);const fb=$('ocfav');if(fb)fb.outerHTML=favHtml();return}
+  aprClic(e)});
+document.addEventListener('keydown',e=>{if($('aper').classList.contains('hid'))return;
+  if(e.key==='Escape'){e.stopImmediatePropagation();hideAper()}else if(e.key.startsWith('Arrow'))e.stopImmediatePropagation()},true);
+window.showAper=showAper;
+window.aperAprende=n=>apStart(ocFind(n),apCol(n),'l');
+// Inicio: tres para probar, una de cada grupo, que cambian cada día (sin los gambitos más arriesgados)
+window.aperBox=()=>{const dia=Math.floor((Date.now()-new Date().getTimezoneOffset()*6e4)/864e5),G=['Con blancas','Contra 1.e4','Contra 1.d4'];
+  return `<div class="apH"><div class="apHt"><div><h3>Prueba una apertura nueva</h3><p>Te la enseño jugada a jugada. Estas tres cambian cada día.</p></div><button type="button" class="pri2" data-h="aperturas">Ver todas las aperturas</button></div><div class="apHg">${OCAT.map(([,c,L],i)=>{const S=L.filter(n=>(APR_RARA[n]||1)>.2),n=S[dia*5%S.length],p=apPos(ocFind(n));
+    return `<button type="button" data-h="apl" data-n="${esc(n)}">${miniBoard(p.fen,p.last,c)}<span><small>${G[i]}</small><b>${esc(tiAp(n))}</b><i>Aprender</i></span></button>`}).join('')}</div></div>`};
 try{renderOpenings()}catch(e){}
 if(/^#ap=/.test(location.hash)){const [m,c,...n]=location.hash.slice(4).split('.');const o=ocFind(decodeURIComponent(n.join('.')));try{history.replaceState(null,'',location.pathname+location.search)}catch(e){}
   if(o){const path=o[2].split(' ');let t=OT;for(const u of path)t=t&&t.ch[u];if(t)setTimeout(()=>{try{window.uxExit&&window.uxExit()}catch(e){}startPractice({named:{name:o[1],eco:o[0]},path,color:c==='b'?'b':'w',node:t,dev:-1},m==='l')},400)}}
@@ -6175,7 +6298,7 @@ $('opan').addEventListener('click',e=>{const b=e.target.closest('#olearn,#opract
   e.preventDefault();e.stopImmediatePropagation();window.open(location.pathname+location.search+'#apx='+encodeURIComponent(JSON.stringify(spec)),'_blank')},true);
 if(/^#apx=/.test(location.hash)){let sp=null;try{sp=JSON.parse(decodeURIComponent(location.hash.slice(5)))}catch(e){}try{history.replaceState(null,'',location.pathname+location.search)}catch(e){}
   if(sp&&sp.n&&Array.isArray(sp.line))setTimeout(()=>{try{window.uxExit&&window.uxExit()}catch(e){}startPractice({named:{name:sp.n},line:sp.line,color:sp.c==='b'?'b':'w'},sp.m==='l')},400)}
-if(location.hash==='#aperturas'){try{history.replaceState(null,'',location.pathname+location.search)}catch(e){}setTimeout(()=>{$('odrawer').classList.add('open')},300)}
+if(location.hash==='#aperturas'){try{history.replaceState(null,'',location.pathname+location.search)}catch(e){}setTimeout(()=>showAper(),300)}
 // resultados del explorador de Lichess guardados en el navegador: sirven sin token o sin internet
 function exPGet(k){try{const D=JSON.parse(localStorage.getItem('exGuardado')||'{}');return D[k]?D[k].j:null}catch(e){return null}}
 function exPPut(k,j){try{const D=JSON.parse(localStorage.getItem('exGuardado')||'{}');D[k]={t:Date.now(),j:{white:j.white,draws:j.draws,black:j.black,opening:j.opening,moves:(j.moves||[]).slice(0,12).map(m=>({uci:m.uci,san:m.san,white:m.white,draws:m.draws,black:m.black,averageRating:m.averageRating}))}};
@@ -6417,6 +6540,7 @@ let tiUlt='';
 function seccion(){const B=document.body,co=$('coach'),en=q=>co.querySelector(q),ab=id=>{const d=$(id);return d.classList.contains('open')&&!d.classList.contains('pinned')};
   if($('amigos'))return $('amigos').dataset.tab==='torneos'?'Torneos':'Mis amigos';
   if(!$('logros').classList.contains('hid'))return 'Mis logros';
+  if(!$('aper').classList.contains('hid'))return 'Aperturas';
   if(!$('stats').classList.contains('hid'))return 'Mis estadísticas';
   if(B.classList.contains('home-on'))return 'Inicio';
   const t=trySt;
@@ -6465,7 +6589,7 @@ function tituloPon(){try{const s=seccion(),n=TIAV.length;if(s!=='Inicio')tiUlt=s
   const c=n?null:document.querySelector('#avisos .av-c.nue'),a=n?TIAV[n-1].t:c?tiTxt(c):'',t=a?`${n>1?`(${n})`:'●'} ${a} · Jaque y Mate`:'Jaque y Mate: '+s;if(document.title!==t)document.title=t}catch(e){console.error(e)}}
 function titulo(){if(tiPend)return;tiPend=true;setTimeout(()=>{tiPend=false;tituloPon()},0)}
 {const O=new MutationObserver(titulo);for(const id of ['coach','board','moves'])O.observe($(id),{childList:true,subtree:true});
-  for(const e of [document.body,$('stats'),$('logros'),$('drawer'),$('odrawer')])O.observe(e,{attributes:true,attributeFilter:['class'],childList:e===document.body}); // la ventana de amigos se agrega y se quita del body
+  for(const e of [document.body,$('stats'),$('logros'),$('aper'),$('drawer'),$('odrawer')])O.observe(e,{attributes:true,attributeFilter:['class'],childList:e===document.body}); // la ventana de amigos se agrega y se quita del body
   document.addEventListener('visibilitychange',()=>{if(!document.hidden)TIAV=[];titulo()});window.tituloYa=titulo;window.tiAviso=tiAviso;titulo()}
 
 if(!fens.length){fens=[new Chess().fen()];list();draw()}
@@ -6531,7 +6655,6 @@ const encima=()=>matchMedia('(min-width:900px) and (max-width:1150px)').matches;
 function drawer(id,on){const d=$(id);if(!d)return;if(d.classList.contains('pinned')&&!encima())return;const o=on??!d.classList.contains('open');
   const other=$(id==='drawer'?'odrawer':'drawer');if(o&&other&&(!other.classList.contains('pinned')||encima()))other.classList.remove('open');d.classList.toggle('open',o)}
 const openGames=()=>{hideHome();desk()?drawer('drawer',true):($('drawer').classList.add('open'))};
-const openOpen=()=>{hideHome();exitEmpty();desk()?drawer('odrawer'):click('otab')};
 function themeMenu(tab,anchor){hideHome();setTimeout(()=>{const m=$('themes');if(m.classList.contains('hid'))$('theme').click();
   m.dataset.modo=tab==='aj'?'aj':'estilo'; // Estilo y Ajustes son menús separados
   if(tab){const t=m.querySelector(`[data-tab="${tab}"]`);if(t)t.click()}
@@ -6544,7 +6667,7 @@ const A={
   jugar:go(()=>click('playbtn')),
   puzzles:go(()=>click('puzbtn')),entrenar:go(()=>click('trainbtn')),finales:go(()=>click('finbtn')),maestros:go(()=>click('mastbtn')),
   explorar:go(()=>click('explore')),
-  aperturas:()=>openOpen(),
+  aperturas:()=>window.showAper(),
   progreso:go(()=>click('statbtn')),logros:()=>window.showLogros(),amigos:()=>window.showAmigos&&window.showAmigos(),
   modo:()=>setModo(B.classList.contains('simple')?'completo':'simple'),
   guia:()=>{put('guia','0');hideHome();state()}
@@ -6583,6 +6706,7 @@ const TI=(d=>Object.fromEntries(Object.entries(d).map(([k,[v,p,q]])=>[k,`<svg cl
   candado:['<path class="a" d="M5 11h14v9.500H5z"/><path class="l" d="M8 11V7.500a4 4 0 0 1 8 0V11"/><path class="d" d="M12 14.500v2.5"/>','M10 2h4v2h-4zM8 4h2v2h-2zM14 4h2v2h-2zM8 6h2v2h-2zM14 6h2v2h-2zM6 8h4v2h-4zM14 8h4v2h-4zM4 10h16v2h-16zM4 12h2v2h-2zM18 12h2v2h-2zM4 14h2v2h-2zM10 14h4v2h-4zM18 14h2v2h-2zM4 16h2v2h-2zM18 16h2v2h-2zM4 18h2v2h-2zM18 18h2v2h-2zM4 20h16v2h-16z','M6 12h12v2h-12zM6 14h4v2h-4zM14 14h4v2h-4zM6 16h12v2h-12zM6 18h12v2h-12z']});
 window.TI=TI;
 const practItems=()=>[{h:'Practicar'},
+  {i:'libro',t:'Aperturas',s:'ver y probar',f:A.aperturas},
   {i:'practicar',t:'Puzzles de mis errores',s:dueN()?`${dueN()} para hoy`:'',f:A.puzzles},
   {i:'fuego',t:'Entrenamiento diario',s:strk()?`racha ${strk()}`:'',f:A.entrenar,title:$('trainbtn')&&$('trainbtn').title},
   {i:'bandera',t:'Finales',f:A.finales},{i:'corona',t:'Maestros',f:A.maestros},{i:'lupa',t:'Explorar posición',f:A.explorar}];
@@ -6602,7 +6726,7 @@ R.addEventListener('click',e=>{const b=e.target.closest('[data-rail]');if(!b)ret
 function railTitles(){const s=B.classList.contains('simple');const m=R.querySelector('[data-rail="modo"]');
   m.querySelector('b').innerHTML=TI[s?'simple':'completo'];m.querySelector('span').textContent=s?'Simple':'Completo';
   m.title=s?'Modo simple: solo lo necesario. Pulsa para ver todos los botones (modo completo).':'Modo completo: todos los botones. Pulsa para volver al modo simple.';
-  const t={inicio:'Pantalla de inicio',partidas:'Tus partidas de Chess.com / Lichess o pegar un PGN',jugar:lbl('playbtn')?'Jugar contra la máquina con el entrenador':'',amigos:'Tus amigos: quién está en línea, su Elo y sus logros',practicar:'Puzzles, entrenamiento diario, finales y maestros',aperturas:'Aperturas de la partida y tu repertorio',progreso:'Estadísticas y progreso',logros:'Tus logros guardados y los que te faltan',cuenta:'Tu cuenta, para no perder el progreso',estilo:'Colores, tablero y piezas',ajustes:'Ajustes y sonidos'};
+  const t={inicio:'Pantalla de inicio',partidas:'Tus partidas de Chess.com / Lichess o pegar un PGN',jugar:lbl('playbtn')?'Jugar contra la máquina con el entrenador':'',amigos:'Tus amigos: quién está en línea, su Elo y sus logros',practicar:'Aperturas, puzzles, entrenamiento diario, finales y maestros',aperturas:'Aperturas de la partida y tu repertorio',progreso:'Estadísticas y progreso',logros:'Tus logros guardados y los que te faltan',cuenta:'Tu cuenta, para no perder el progreso',estilo:'Colores, tablero y piezas',ajustes:'Ajustes y sonidos'};
   for(const [k,v] of Object.entries(t)){const b=R.querySelector(`[data-rail="${k}"]`);if(b&&v)b.title=v}}
 function badges(){const n=R.querySelector('[data-rail="partidas"] i'),p=R.querySelector('[data-rail="practicar"] i');
   const nw=(lbl('dtab').match(/(\d+)\s*nueva/)||[])[1]||'';if(n.textContent!==nw)n.textContent=nw;
@@ -6647,7 +6771,7 @@ function startCard(){
   const form=me&&gs.length?'':`<form id="stf"><select id="sts" aria-label="Sitio"><option value="cc">Chess.com</option><option value="li">Lichess</option></select><input id="stu" autocomplete="off" placeholder="Tu usuario" value="${esc(me)}"><button class="pri go">Buscar mis partidas</button></form>`;
   const step=B.classList.contains('st-empty')?1:B.classList.contains('st-loaded')?2:3;
   S.innerHTML=`<div class="hi"><div class="av"><img alt="" src="${knight()}"></div><div>${head}</div></div>${form}${list}
-   <p class="alt">${me&&gs.length?'<a data-st="otra">Buscar otra partida</a> · ':''}¿Tienes el PGN? <a data-st="pgn">Pégalo aquí</a> · ¿Solo quieres jugar? <a data-st="jugar">Juega contra mí</a> · ¿Practicar aperturas? <a data-st="ap">Ábrelas aquí</a></p>
+   <p class="alt">${me&&gs.length?'<a data-st="otra">Buscar otra partida</a> · ':''}¿Tienes el PGN? <a data-st="pgn">Pégalo aquí</a> · ¿Solo quieres jugar? <a data-st="jugar">Juega contra mí</a> · ¿Probar una apertura? <a data-st="ap">Ver todas</a></p>
    <div class="steps"><span class="${step===1?'on':''}">① Elegir partida</span><span class="${step===2?'on':''}">② Analizar</span><span class="${step===3?'on':''}">③ Aprender</span></div>`;
   const f=$('stf');if(f){$('sts').value=$('site').value;f.onsubmit=e=>{e.preventDefault();const u=$('stu').value.trim();if(!u)return;
     $('site').value=$('sts').value;$('site').dispatchEvent(new Event('change'));$('user').value=u;
@@ -6667,7 +6791,7 @@ document.addEventListener('click',e=>{if(e.target.closest('#livenote [data-ln="g
 // el análisis automático actualiza el estado de las partidas copiadas aquí y abre la partida lista
 window.uxHideHome=hideHome;window.uxPick=pick;window.uxRefreshHome=()=>{if(B.classList.contains('home-on'))fillHome();else if(B.classList.contains('st-empty')&&!$('stf'))startCard()};
 document.addEventListener('click',e=>{if(!B.classList.contains('st-empty'))return;
-  if(e.target.closest('[data-oc],#oexb')){exitEmpty();return}if(e.target.closest('#startc,#drawer,#odrawer,#mktip,#home,#themes,#mkmenu,#rail,#mkham,#mkami,#stats,#logros,#amigos,#cuentam,#toast,#livenote,#avisos,#retom,#dbg,#dbgb'))return;
+  if(e.target.closest('[data-oc],#oexb')){exitEmpty();return}if(e.target.closest('#startc,#drawer,#odrawer,#mktip,#home,#themes,#mkmenu,#rail,#mkham,#mkami,#stats,#logros,#aper,#amigos,#cuentam,#toast,#livenote,#avisos,#retom,#dbg,#dbgb'))return;
   if(e.target.closest('button,#board'))exitEmpty()},true);
 
 // --- estado: sin partida / cargada / analizada
@@ -6743,14 +6867,16 @@ function fillHome(){
   <div class="wrap">${(()=>{try{return window.eloBox?window.eloBox():''}catch(e){return ''}})()}${window.amigosBox?window.amigosBox():''}<div class="tri">
    <div class="t on"><span class="i">${sv(IC.rev)}</span><h3>Revisar mi partida</h3>${revBody}<span class="sp"></span>${revBt}</div>
    <div class="t"><span class="i">${sv(IC.play)}</span><h3>Jugar con entrenador</h3><p>Contra la máquina a tu nivel. Te aviso al momento si una jugada es mala.</p>${(()=>{try{const N=window.nivelJugador&&window.nivelJugador();return N&&!N.need?`<p class="hniv">📈 Rival sugerido: <b>Elo ${N.sug}</b></p>`:''}catch(e){return ''}})()}<span class="sp"></span>${live?'<button type="button" class="pri" data-h="seguir">Seguir mi partida a medias</button><button type="button" class="lnk" data-h="jugar">Empezar una nueva</button>':'<button type="button" class="pri2" data-h="jugar">Jugar</button>'}${nBot?`<button type="button" class="lnk" data-h="bhist">📜 Mis partidas anteriores (${nBot})</button>`:''}</div>
-   <div class="t"><span class="i">${sv(IC.puz)}</span><h3>Practicar</h3><p>Ejercicios hechos con tus propios errores.</p><div class="lk"><button type="button" data-h="puzzles">Puzzles${due?` <small>· ${due} para hoy</small>`:''}</button><button type="button" data-h="entrenar">Entrenamiento diario</button><button type="button" data-h="finales">Finales</button><button type="button" data-h="aperturas">Aperturas</button><button type="button" data-h="maestros">Maestros</button></div></div>
+   <div class="t"><span class="i">${sv(IC.puz)}</span><h3>Practicar</h3><p>Ejercicios hechos con tus propios errores.</p><div class="lk"><button type="button" data-h="aperturas">Aperturas <small>· ver y probar</small></button><button type="button" data-h="puzzles">Puzzles${due?` <small>· ${due} para hoy</small>`:''}</button><button type="button" data-h="entrenar">Entrenamiento diario</button><button type="button" data-h="finales">Finales</button><button type="button" data-h="maestros">Maestros</button></div></div>
   </div>
+  ${(()=>{try{return window.aperBox?window.aperBox():''}catch(e){return ''}})()}
   ${window.cuentaBox?window.cuentaBox():''}
   <div class="strip">${window.acctBox?window.acctBox():''}<div class="st"><div><small>Racha</small><b>${sk} ${sk===1?'día':'días'}</b></div><div><small>Hoy</small><b>${Math.min(dd.puz||0,5)}/5 puzzles · ${Math.min(dd.game||0,1)}/1 partida</b></div><button type="button" class="lnk" data-h="progreso">Mi progreso ${sv(IC.chev)}</button><button type="button" class="lnk" data-h="logros">Mis logros ${sv(IC.chev)}</button><button type="button" class="lnk" data-h="guia">Ver la guía ${sv(IC.chev)}</button><label><input type="checkbox" data-h="show"${get('inicio','si')!=='no'?' checked':''}> Mostrar esta pantalla al abrir</label></div></div></div>`}
 HM.addEventListener('click',e=>{const b=e.target.closest('[data-h]');if(!b)return;const k=b.dataset.h;
   if(k==='show'){put('inicio',b.checked?'si':'no');return}
   if(k==='close'){try{window.uxClearGame&&window.uxClearGame()}catch(e){}exited=false;hideHome();state();return}
   if(k==='rev2'){hideHome();return}
+  if(k==='apl'){window.aperAprende(b.dataset.n);return}
   if(k==='rev'){pick('0');return}
   if(k==='otra')return openGames();
   if(k==='empezar'){hideHome();exited=false;state();return}
@@ -6761,7 +6887,7 @@ function showHome(){closeMenu();['drawer','odrawer'].forEach(id=>{const d=$(id);
 function hideHome(){if(!B.classList.contains('home-on'))return;B.classList.remove('home-on');badges();guide()}
 
 // cerrar los paneles al hacer clic fuera (ya no hay pestañas a los lados en la computadora)
-document.addEventListener('pointerdown',e=>{if(!desk())return;if(e.target.closest('#drawer,#odrawer,#rail,#mkmenu,#themes,#startc,#home,#stats,#logros,#amigos,#cuentam'))return;
+document.addEventListener('pointerdown',e=>{if(!desk())return;if(e.target.closest('#drawer,#odrawer,#rail,#mkmenu,#themes,#startc,#home,#stats,#logros,#aper,#amigos,#cuentam'))return;
   ['drawer','odrawer'].forEach(id=>{const d=$(id);if(d&&d.classList.contains('open')&&(!d.classList.contains('pinned')||encima()))d.classList.remove('open')})});
 
 railTitles();if(B.classList.contains('home-on'))fillHome();state();fixCoach();badges();
