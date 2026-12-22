@@ -577,7 +577,7 @@ body.cargando #rail:empty{background:var(--bg)}
 #home .hero>*{position:relative;z-index:1}
 #home .hero .crown{width:84px;height:84px;border-radius:22%;box-shadow:0 10px 30px #0007;display:inline-block}
 #home .hero h1{margin:14px 0 4px;font-size:46px;letter-spacing:-.02em;font-weight:800;line-height:1.1}
-#home .hero p{margin:0;color:var(--mute);font-size:18px}
+#home .hero p{margin:0;color:var(--mute);font-size:18px;text-wrap:balance}
 #home .hero .x{position:absolute;right:24px;top:20px;background:transparent;border:1px solid var(--line);color:var(--mute);font-size:14px;min-height:36px;padding:0 12px;display:inline-flex;gap:6px;align-items:center}
 #home .wrap{max-width:1080px;margin:0 auto;padding:0 28px 30px;display:flex;flex-direction:column;gap:22px}
 #home .tri{display:grid;grid-template-columns:1.2fr 1fr 1fr;gap:16px}
@@ -614,7 +614,7 @@ body.cargando #rail:empty{background:var(--bg)}
 #home .st small{display:block;font-size:12px;text-transform:uppercase;letter-spacing:.06em}#home .st b{font-size:18px;color:var(--ink)}
 #home .st label{display:inline-flex;gap:6px;align-items:center;cursor:pointer;font-size:13.5px;flex-basis:100%}
 #home .st input{width:auto;min-height:0;margin:0}
-@media(max-width:899px){#home .hero{padding:26px 14px 22px}#home .hero .crown{width:60px;height:60px}#home .hero h1{font-size:34px;margin-top:10px}#home .hero p{font-size:16px}#home .hero .x{right:10px;top:10px;padding:0 9px}#home .x .xt{display:none}#home .wrap{padding:0 12px 24px;gap:14px}#home .tri,#home .strip{grid-template-columns:1fr}}
+@media(max-width:899px){#home .hero{padding:26px 14px 10px}#home .hero .crown{width:60px;height:60px}#home .hero h1{font-size:34px;margin-top:10px}#home .hero p{font-size:16px;line-height:1.4;min-height:2.8em}#home .hero .x{right:10px;top:10px;padding:0 9px}#home .x .xt{display:none}#home .wrap{padding:0 12px 24px;gap:14px}#home .tri,#home .strip{grid-template-columns:1fr}}
 /* celular: un botón ☰ con todo */
 @media(max-width:899px){
  #mkham{display:inline-flex;align-items:center;justify-content:center;gap:6px;min-height:40px;font-size:15px}
@@ -1025,6 +1025,7 @@ try{(function(){var ls=localStorage,b=document.body,m=ls.getItem('modo');
   if(F.f&&/^https:\/\/fonts\.googleapis\.com\//.test(F.f)){const l=document.createElement('link');l.id='skinfont';l.rel='stylesheet';l.href=F.f;document.head.append(l)}
   const R=document.createElement('nav'),H=document.createElement('div');R.id='rail';H.id='home';if(F.r)R.innerHTML=F.r;
   H.innerHTML=F.h||'<div class="hero"><svg class="crown" viewBox="0 0 100 100" aria-hidden="true"><rect width="100" height="100" rx="22" fill="#0b0b0c"/><path d="M24 70V32l13 20 13-26 13 26 13-20v38z" fill="none" stroke="#fff" stroke-width="8" stroke-linejoin="round"/><g fill="#fff"><circle cx="24" cy="27" r="5"/><circle cx="50" cy="20" r="5"/><circle cx="76" cy="27" r="5"/></g><path d="M22 80h56" stroke="#fff" stroke-width="8" stroke-linecap="round"/></svg><h1>Jaque y Mate</h1><p>Cargando…</p></div>';
+  const sl=H.querySelector('.hsal');if(sl)sl.innerHTML='&nbsp;'; // el saludo cambia en cada visita: el de la foto ya es viejo
   b.append(R,H);let c='';
   const clic=e=>{const t=e.target.closest&&e.target.closest('[data-h],[data-rail]');e.preventDefault();e.stopPropagation();if(t)c=t.dataset.h?`#home [data-h="${t.dataset.h}"]`:`#rail [data-rail="${t.dataset.rail}"]`};
   addEventListener('click',clic,true);
@@ -6380,6 +6381,24 @@ setInterval(()=>{badges();if(B.classList.contains('guia-on')){if(gStep===2){cons
 
 // --- pantalla de inicio
 const HM=document.getElementById('home');HM.setAttribute('role','dialog');HM.setAttribute('aria-label','Inicio');document.body.append(HM);
+// saludo: cambia cada vez que abres el inicio, sin repetir el anterior, y no se mueve mientras lo miras.
+// Mitad de las veces habla de algo tuyo (si hay algo que decir); el resto, una pregunta o un consejo corto
+let SAL=null;
+const FRASES=['¿Qué hacemos hoy?','¿Jugamos una?','¿Qué te gustaría mejorar hoy?','Antes de mover, mira qué quiere hacer tu rival.','Si ves una buena jugada, busca una mejor.','Saca tus piezas antes de atacar.','Enroca pronto y juega con calma.',
+  'Repasar una partida enseña más que jugar diez.','Mira primero los jaques y las capturas.','Un peón de hoy puede ser la dama de mañana.','De cada derrota sale una buena lección.'];
+function saludoTuyo(){const o={},ya=Date.now();
+  try{const a=((window.amigosLista&&window.amigosLista())||[]).find(x=>x.enLinea);if(a)o.amigo=`${a.nombre} está en línea. ¿Una partida?`}catch(e){}
+  try{const N=window.eloEstimado&&window.eloEstimado();if(N&&!N.need&&N.d>0&&N.dq==='esta semana')o.elo=`Subiste ${N.d} de Elo esta semana.`}catch(e){}
+  const v=J('partidaViva',null),u=(J('partidasBot',[])||[]).find(x=>x&&x.res!=='aband'),n=dueN();
+  if(v)o.media='Tienes una partida a medias.';
+  else if(u&&ya-u.t<2*864e5&&!u.am){if(u.res==='win')o.gano='Ganaste tu última partida. ¿Vamos por otra?';else if(u.res==='lose')o.perdio='¿Buscamos la revancha de la última partida?'}
+  if(n)o.puz=n===1?'Tienes un puzzle para hoy.':`Tienes ${n} puzzles para hoy.`;
+  return o}
+function saludo(nombre){const T=saludoTuyo(),de=l=>l[Math.floor(Math.random()*l.length)];
+  if(!SAL||!SAL.k.startsWith('f')&&!T[SAL.k.slice(1)]){const ult=get('saludoUlt',''),t=Object.keys(T).map(k=>'t'+k).filter(k=>k!==ult),f=FRASES.map((x,i)=>'f'+i).filter(k=>k!==ult);
+    const h=new Date().getHours(),hora=h>=5&&h<12?'Buenos días':h>=12&&h<19?'Buenas tardes':'Buenas noches';
+    SAL={h:SAL?SAL.h:de([hora,hora,'Hola']),k:de(t.length&&Math.random()<.5?t:f)};put('saludoUlt',SAL.k)}
+  return `${SAL.h}${nombre?', '+nombre:''}. ${SAL.k[0]==='f'?FRASES[+SAL.k.slice(1)]:T[SAL.k.slice(1)]}`}
 function fillHome(){
   const me=get('miPerfil','').replace(/^li:/,''),hi=(J('cuenta',null)||{}).u||me,g0=gameBtns(1)[0],live=J('partidaViva',null);
   const r=J('racha',{}),today=new Date().toLocaleDateString('sv'),yd=new Date(Date.now()-864e5).toLocaleDateString('sv');
@@ -6393,7 +6412,7 @@ function fillHome(){
   const revBody=g0?gInfo:loaded?`<div class="gm"><small>Tu última partida</small><br><b>${esc(loaded)}</b></div>`:`<p>Te explico cada jugada: qué estuvo bien, qué estuvo mal y qué era mejor.</p>${me?`<div class="gm"><small>${esc(($('ccmsg')||{}).textContent||'Buscando tus partidas…')}</small></div>`:'<ol class="how"><li>Agrega tu cuenta de Chess.com o Lichess (o pega el PGN).</li><li>Elige una partida y pulsa Analizar.</li><li>Te muestro con flechas y símbolos qué estuvo bien, qué estuvo mal y qué era mejor.</li></ol>'}`;
   const revBt=g0?'<button type="button" class="pri" data-h="rev">Revisar esta partida</button><button type="button" class="lnk" data-h="otra">Elegir otra partida</button>':loaded?'<button type="button" class="pri" data-h="rev2">Revisar esta partida</button><button type="button" class="lnk" data-h="otra">Elegir otra partida</button>':'<button type="button" class="pri" data-h="empezar">Empezar</button>';
   const due=dueN(),nBot=(J('partidasBot',[])||[]).filter(x=>x&&x.res!=='aband').length||0;
-  HM.innerHTML=`<div class="hero"><button type="button" class="x" data-h="close" title="Tablero vacío, sin ninguna partida cargada"><span class="xt">Ir al tablero vacío</span>${sv(IC.x)}</button>${crown}<h1>Jaque y Mate</h1><p>${hi?'Hola, '+esc(hi)+'. ':'¡Hola! '}¿Qué hacemos hoy?</p><span class="hver" title="Versión de la app">${esc((document.getElementById('ver')||{}).textContent||'')}</span></div>
+  HM.innerHTML=`<div class="hero"><button type="button" class="x" data-h="close" title="Tablero vacío, sin ninguna partida cargada"><span class="xt">Ir al tablero vacío</span>${sv(IC.x)}</button>${crown}<h1>Jaque y Mate</h1><p class="hsal">${esc(saludo(hi))}</p><span class="hver" title="Versión de la app">${esc((document.getElementById('ver')||{}).textContent||'')}</span></div>
   <div class="wrap">${(()=>{try{return window.eloBox?window.eloBox():''}catch(e){return ''}})()}${window.amigosBox?window.amigosBox():''}<div class="tri">
    <div class="t on"><span class="i">${sv(IC.rev)}</span><h3>Revisar mi partida</h3>${revBody}<span class="sp"></span>${revBt}</div>
    <div class="t"><span class="i">${sv(IC.play)}</span><h3>Jugar con entrenador</h3><p>Contra la máquina a tu nivel. Te aviso al momento si una jugada es mala.</p>${(()=>{try{const N=window.nivelJugador&&window.nivelJugador();return N&&!N.need?`<p class="hniv">📈 Rival sugerido: <b>Elo ${N.sug}</b></p>`:''}catch(e){return ''}})()}<span class="sp"></span>${live?'<button type="button" class="pri" data-h="seguir">Seguir mi partida a medias</button><button type="button" class="lnk" data-h="jugar">Empezar una nueva</button>':'<button type="button" class="pri2" data-h="jugar">Jugar</button>'}${nBot?`<button type="button" class="lnk" data-h="bhist">📜 Mis partidas anteriores (${nBot})</button>`:''}</div>
@@ -6411,7 +6430,7 @@ HM.addEventListener('click',e=>{const b=e.target.closest('[data-h]');if(!b)retur
   if(k==='bhist'){hideHome();exitEmpty();window.showBotHistory&&window.showBotHistory();return}
   if(k==='seguir'){hideHome();exitEmpty();const n=document.querySelector('[data-ln="go"]');if(n)n.click();else{const g=document.querySelector('#top .backg[data-live]');if(g)g.click();else click('playbtn')}return}
   if(A[k])A[k]()});
-function showHome(){closeMenu();['drawer','odrawer'].forEach(id=>{const d=$(id);if(d&&!d.classList.contains('pinned'))d.classList.remove('open')});fillHome();B.classList.add('home-on');badges();guide()}
+function showHome(){closeMenu();['drawer','odrawer'].forEach(id=>{const d=$(id);if(d&&!d.classList.contains('pinned'))d.classList.remove('open')});SAL=null;fillHome();B.classList.add('home-on');badges();guide()}
 function hideHome(){if(!B.classList.contains('home-on'))return;B.classList.remove('home-on');badges();guide()}
 
 // cerrar los paneles al hacer clic fuera (ya no hay pestañas a los lados en la computadora)
@@ -6653,7 +6672,7 @@ if(!(window.crypto&&crypto.subtle&&window.CompressionStream&&window.indexedDB))r
 const ls=localStorage,esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const jp=(t,d)=>{try{const v=JSON.parse(t);return v===undefined?d:v}catch(e){return d}};
 // lo que NO sube: cachés que se rehacen solas, la partida a medias, el token de Lichess (es una clave) y lo propio de cada pantalla
-const LOCAL=/^(an2:.*|cuenta.*|liToken|exGuardado|partidaViva|listaPartidas|autoListas|ultimaPGN|pzLimpio\d*|histLimpio|sndMios|tablero|pinL|pinR|panelV2|coachBig|modo|mute|vol|voz|vibrar|fotoInicio)$/;
+const LOCAL=/^(an2:.*|cuenta.*|liToken|exGuardado|partidaViva|listaPartidas|autoListas|ultimaPGN|pzLimpio\d*|histLimpio|sndMios|tablero|pinL|pinR|panelV2|coachBig|modo|mute|vol|voz|vibrar|fotoInicio|saludoUlt)$/;
 let C=jp(ls.getItem('cuenta'),null); // {u: nombre, t: token}
 let DUENO=false,estado='',ultima=+ls.getItem('cuentaFecha')||0,BASE=null;
 
