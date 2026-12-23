@@ -6841,7 +6841,7 @@ function ejBien(t,limpio,mal){const k=EJ.k,D=LS.get('ejercicios',{}),l=D[k]=D[k]
   if(limpio){if(!l.includes(id)){l.push(id);LS.set('ejercicios',D);if(EJT[k].t!=='e')dg('puz')}}else EJ.cola.push(i);
   const fin=!EJ.cola.length;
   ejSay(`${mal?CO().s.no:CO().s.ok} ${t}${limpio?'':`<span class="line">${EJ.cola.length>1?'Te lo repito más adelante para que lo hagas sin ayuda.':'Prueba a hacerlo ahora sin ayuda.'}</span>`}${fin?`<br>🏁 <b>Terminaste «${EJT[k].n}».</b>`:''}`,fin?ejFinB(k):`<button class="pri" data-c="ejsig">${limpio||EJ.cola.length>1?'Siguiente':'Repetir'}</button>`)}
-function ejFinB(k){const T=EJSEC.flatMap(s=>s[1]),n=T[T.indexOf('e:'+k)+1],o=n&&ejInfo(n);return (o?`<button class="pri" data-c="ejir" data-id="${n}">Siguiente: ${esc(o.n)}</button>`:'')+'<button data-c="ejrep">Repetir</button>'}
+function ejFinB(k){const T=EJSEC.flatMap(s=>s[1]),n=T[T.indexOf('e:'+k)+1],o=n&&ejInfo(n);return (o?`<button class="pri" data-c="ejir" data-id="${n}" title="${esc(o.n)}">Siguiente ejercicio</button>`:'')+'<button data-c="ejrep">Repetir</button>'}
 Object.assign(TRAIN_C,{ejlista:showEjer,ejpista:ejPista,ejpista2:()=>{ejVuelve();ejPista()},ejvuelve:ejVuelve,ejsig:()=>{if(EJ&&EJ.cola.length){EJ.resp=false;ejPone()}},ejotra:()=>EJ&&ejPone(),ejrep:()=>EJ&&ejStart(EJ.k)});
 $('coach').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;if(b.dataset.c==='ejr')ejResp(b.dataset.v);else if(b.dataset.c==='ejir')ejAbre(b.dataset.id)});
 if(/^#ej=/.test(location.hash)){const id=decodeURIComponent(location.hash.slice(4));try{history.replaceState(null,'',location.pathname+location.search)}catch(e){}if(/^[etmf]:\w+$/.test(id))setTimeout(()=>ejAbre(id),400)}
