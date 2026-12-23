@@ -1715,6 +1715,7 @@ function explain(i){
         else if(r.captured)K.push('capture'),Q.push(T(`El rival juega ${R} y se come ${pz(r.captured)}.`,`El rival responde ${R}, capturando ${pz(r.captured)}.`));
         else if(blk)K.push('block'),Q.push(T(`Pones ${pz(h.piece)} justo delante de tu peón de ${h.to[0]+home}: ese peón ya no puede avanzar y tus otras piezas se quedan encerradas. El rival aprovecha para jugar ${R}.`,`${G('Bloqueas','bloqueas')} tu peón de ${h.to[0]+home} y frenas tu propio desarrollo; el rival responde ${R}.`));
         else if(calm==='missWin')K.push(calm),Q.push(`Podías ganar ${missGain(fens[i],h,fens[i+1],before.pv,after.pv,h.color)} y no lo hiciste. El rival juega ${R}.`);
+        else if(calm==='late')K.push(calm),Q.push(`No pierdes piezas, pero ${lateTxt(lateMove(fens[i],h,fens[i+1],before.best,after.best,h.color))}.`);
         else if(mm.cat==='inac')K.push(calm||'slow'),Q.push(T((()=>{let F=[];try{F=slowFlaws(fens[i],fens[i+1],h,h.color,mm.best)}catch(e){}return F.length?`No pierdes piezas, pero ${F.join('. Además, ')}. El rival aprovecha para jugar ${R}.`:`No pierdes ninguna pieza, pero tu jugada es más lenta de lo necesario. El rival aprovecha ese tiempo para jugar ${R}.`})(),`Jugada ${G('pasiva')}: no pierde ${G('material')}, pero cedes la ${G('iniciativa')}; el rival responde ${R}.`));
         else K.push(calm||'worse'),Q.push(T((()=>{let F=[];try{F=slowFlaws(fens[i],fens[i+1],h,h.color,mm.best)}catch(e){}return F.length?`${F.map(x=>x[0].toUpperCase()+x.slice(1)).join('. ')}. El rival aprovecha para jugar ${R}.`:`No pierdes piezas en seguida, pero el rival juega ${R} y queda mucho mejor.`})(),`La ${G('evaluación')} cae a ${fmt(after.cp,after.sc)}: el rival responde ${R}.`))}
       if(after.best)A.push(arrow(after.best,'#d0473c'));
@@ -2143,7 +2144,7 @@ window.addEventListener('pointerup',e=>{if(!drag)return;const d=drag;drag=null;d
 
 // ---------- Aperturas ----------
 const FAM={'Sicilian Defense':'Defensa Siciliana','French Defense':'Defensa Francesa','Caro-Kann Defense':'Defensa Caro-Kann',"Queen's Gambit Declined":'Gambito de Dama Rehusado',"Queen's Gambit Accepted":'Gambito de Dama Aceptado',"Queen's Gambit":'Gambito de Dama','Italian Game':'Apertura Italiana','Ruy Lopez':'Apertura Española (Ruy López)','Scotch Game':'Apertura Escocesa',"King's Indian Defense":'Defensa India de Rey',"Queen's Indian Defense":'Defensa India de Dama',"Queen's Pawn Game":'Apertura de Peón de Dama',"King's Pawn Game":'Apertura de Peón de Rey','English Opening':'Apertura Inglesa','Slav Defense':'Defensa Eslava','Semi-Slav Defense':'Defensa Semieslava','Pirc Defense':'Defensa Pirc','Scandinavian Defense':'Defensa Escandinava','Dutch Defense':'Defensa Holandesa','Nimzo-Indian Defense':'Defensa Nimzoindia','Grünfeld Defense':'Defensa Grünfeld','Russian Game':'Defensa Petrov (Partida Rusa)','Vienna Game':'Partida Vienesa',"King's Gambit Accepted":'Gambito de Rey Aceptado',"King's Gambit Declined":'Gambito de Rey Rehusado',"King's Gambit":'Gambito de Rey','Four Knights Game':'Partida de los Cuatro Caballos','Three Knights Opening':'Apertura de los Tres Caballos','Philidor Defense':'Defensa Philidor','Alekhine Defense':'Defensa Alekhine','Modern Defense':'Defensa Moderna','Indian Defense':'Defensa India','Catalan Opening':'Apertura Catalana','Benoni Defense':'Defensa Benoni',"Bishop's Opening":'Apertura de Alfil','Zukertort Opening':'Apertura Zukertort','Réti Opening':'Apertura Réti','Center Game':'Partida del Centro','Ponziani Opening':'Apertura Ponziani','Bird Opening':'Apertura Bird','Tarrasch Defense':'Defensa Tarrasch','Nimzowitsch Defense':'Defensa Nimzowitsch','Owen Defense':'Defensa Owen','Petrov\'s Defense':'Defensa Petrov','London System':'Sistema Londres',"King's Indian Attack":'Ataque Indio de Rey','Englund Gambit':'Gambito Englund','Latvian Gambit':'Gambito Letón','Elephant Gambit':'Gambito Elefante','Danish Gambit':'Gambito Danés','Evans Gambit':'Gambito Evans','Budapest Defense':'Defensa Budapest','Old Indian Defense':'Defensa India Antigua','Bogo-Indian Defense':'Defensa Bogo-India','Trompowsky Attack':'Ataque Trompowsky'};
-const esName=n=>{const [f,...v]=n.split(':');return (FAM[f.trim()]||f.trim())+(v.length?' · '+v.join(':').trim():'')};
+const esName=n=>{const [f,...v]=n.split(':');return (FAM[f.trim()]||varQ(f.trim()))+(v.length?' · '+v.join(':').trim():'')};
 // árbol de jugadas de la teoría
 const OT={ch:{},n:0};
 for(const [eco,name,mv] of OPENINGS){let t=OT;t.n++;for(const u of mv.split(' ')){t=t.ch[u]||(t.ch[u]={ch:{},n:0});t.n++}t.eco=eco;t.name=name}
@@ -2173,9 +2174,20 @@ const FAMQ={"King's Pawn":'Peón de Rey',"King's Pawn Game":'Peón de Rey',"King
 const VARQ={'Two Knights Defense':'Defensa de los Dos Caballos','Knight Variation':'Variante del Caballo','Open':'Variante Abierta','Closed':'Variante Cerrada','Exchange Variation':'Variante del Cambio','Dragon Variation':'Variante del Dragón','Advance Variation':'Variante del Avance','Classical Variation':'Variante Clásica','Modern Variation':'Variante Moderna','Berlin Defense':'Defensa Berlinesa','Four Knights Variation':'Variante de los Cuatro Caballos','Three Knights Variation':'Variante de los Tres Caballos','Wayward Queen Attack':'Ataque de Dama temprano (Wayward Queen)','Vienna Gambit':'Gambito Vienés','English Attack':'Ataque Inglés','Fried Liver Attack':'Ataque Fegatello (Fried Liver)','Symmetrical Variation':'Variante Simétrica','French Variation':'Variante Francesa','Scotch Gambit':'Gambito Escocés',"King's Knight Variation":'con el caballo de rey'};
 const NOMQ=/^(Main Line|Normal Variation|Normal Defense|Modern Variations|General)$/; // nombres que no dicen nada
 const famQ=n=>FAMQ[n]||FAM[n]||varQ(n);
+// adjetivos en inglés: [masculino, femenino]
+const ADJQ={English:['Inglés','Inglesa'],'East Indian':['Indio del Este','India del Este'],Indian:['Indio','India'],'Old Indian':['Indio Antiguo','India Antigua'],"King's Indian":['Indio de Rey','India de Rey'],"Queen's Indian":['Indio de Dama','India de Dama'],
+  French:['Francés','Francesa'],Dutch:['Holandés','Holandesa'],Spanish:['Español','Española'],Italian:['Italiano','Italiana'],Hungarian:['Húngaro','Húngara'],Polish:['Polaco','Polaca'],Czech:['Checo','Checa'],Australian:['Australiano','Australiana'],Mexican:['Mexicano','Mexicana'],
+  Norwegian:['Noruego','Noruega'],Portuguese:['Portugués','Portuguesa'],Irish:['Irlandés','Irlandesa'],Austrian:['Austriaco','Austriaca'],Yugoslav:['Yugoslavo','Yugoslava'],Swiss:['Suizo','Suiza'],Argentine:['Argentino','Argentina'],Scotch:['Escocés','Escocesa'],Scandinavian:['Escandinavo','Escandinava'],
+  Sicilian:['Siciliano','Siciliana'],Slav:['Eslavo','Eslava'],Catalan:['Catalán','Catalana'],Benoni:['Benoni','Benoni'],Center:['del Centro','del Centro'],Central:['Central','Central'],Symmetrical:['Simétrico','Simétrica'],Traditional:['Tradicional','Tradicional'],Orthodox:['Ortodoxo','Ortodoxa'],
+  Modern:['Moderno','Moderna'],Classical:['Clásico','Clásica'],Closed:['Cerrado','Cerrada'],Open:['Abierto','Abierta'],Accelerated:['Acelerado','Acelerada'],Exchange:['del Cambio','del Cambio'],Advance:['del Avance','del Avance'],Dragon:['del Dragón','del Dragón'],Double:['Doble','Doble'],
+  Quiet:['Tranquilo','Tranquila'],Wing:['de Flanco','de Flanco'],Knight:['del Caballo','del Caballo'],Bishop:['del Alfil','del Alfil'],Queen:['de Dama','de Dama'],King:['de Rey','de Rey'],"King's":['de Rey','de Rey'],"Queen's":['de Dama','de Dama'],'Two Knights':['de los Dos Caballos','de los Dos Caballos'],
+  'Three Knights':['de los Tres Caballos','de los Tres Caballos'],'Four Knights':['de los Cuatro Caballos','de los Cuatro Caballos'],Lion:['del León','del León'],Rat:['de la Rata','de la Rata'],Hippopotamus:['del Hipopótamo','del Hipopótamo'],Kangaroo:['del Canguro','del Canguro']};
+const TIPOQ={Variation:['Variante',1],Attack:['Ataque',0],Defense:['Defensa',1],Gambit:['Gambito',0],System:['Sistema',0],Opening:['Apertura',1],Countergambit:['Contragambito',0],Counterattack:['Contraataque',0],Formation:['Formación',1],Line:['Línea',1],Game:['Partida',1],Trap:['Trampa',1]};
 function varQ(n){if(VARQ[n]||FAM[n])return VARQ[n]||FAM[n];
-  const m=/^(.+) (Variation|Attack|Defense|Gambit|System|Opening)$/.exec(n);
-  return m?({Variation:'Variante',Attack:'Ataque',Defense:'Defensa',Gambit:'Gambito',System:'Sistema',Opening:'Apertura'})[m[2]]+' '+m[1]:n}
+  let m=/^(.+),? (Accepted|Declined|Reversed)$/.exec(n.replace(/^Reversed (.+)$/,'$1 Reversed'));
+  if(m){const b=varQ(m[1]),f=/^(Defensa|Variante|Apertura|Formación|Línea|Partida)/.test(b)?'a':'o';return b+' '+({Accepted:'Aceptad',Declined:'Rehusad',Reversed:'Invertid'})[m[2]]+f}
+  m=/^(.+) (\w+)$/.exec(n);const t=m&&TIPOQ[m[2]];if(!t)return ADJQ[n]?'Variante '+ADJQ[n][1]:n;
+  return t[0]+' '+(ADJQ[m[1]]?ADJQ[m[1]][t[1]]:m[1].replace(/'s$/,''))}
 // de quién es una apertura: las defensas son de las negras aunque el nombre se complete con una jugada blanca, y al revés
 function famDe(n,c){return /Defense|Countergambit/.test(n)?'b':/Attack|Opening|System|^Amar/.test(n)&&!/^Borg/.test(n)?'w':c}
 function openingSides(S){const H=(S||OSRC()).h,D=[{fam:'',v:'',f:''},{fam:'',v:'',f:''}];let t=OT,fam='',prev=[],own={};
@@ -2941,13 +2953,14 @@ function concreteLine(fenB,mySan,fenA,pv,me,pvB){const mv=new Chess(fenB).move(m
   return `<span class="cline">${pre}${L.slice(0,-1).map(part).join(', ')} y con ${cap} ${vic}`
     +(R.free?` y no ${f?'la':'lo'} recuperas`:`: ${R.tot}`)+'.</span>'}
 // qué tiene de malo TU jugada aunque no pierda material: solo cosas que se comprueban en el tablero
-function moveFlaws(fenB,fenA,mv,me,best){const Bb=XB(fenB),Ba=XB(fenA),R=[],hm=me==='w'?'1':'8',nMove=+fenB.split(' ')[5]||1;
+function moveFlaws(fenB,fenA,mv,me,best){const Bb=XB(fenB),Ba=XB(fenA),R=[],weak=[],hm=me==='w'?'1':'8',nMove=+fenB.split(' ')[5]||1;
   const fem=t=>t==='q'||t==='r',can=(f,a,b)=>legalFor(f,me).some(m=>m.from===a&&m.to===b),bm=best&&new Chess(fenB).move({from:best.slice(0,2),to:best.slice(2,4),promotion:'q'});
   const cr=f=>{const c=f.split(' ')[2];return me==='w'?/[KQ]/.test(c):/[kq]/.test(c)};
   if(!/[kq]/.test(mv.flags)&&cr(fenB)&&!cr(fenA)&&'kr'.includes(mv.piece))R.push(['king',`al mover ${mv.piece==='k'?'el rey':'esa torre'} ya no puedes enrocar, y tu rey se queda en el centro`]);
   // le quitas al caballo su casilla natural
   for(const [a,b] of [['b','c'],['g','f']]){const h=a+hm,t=b+(me==='w'?'3':'6'),n=Ba[h];
-    if(mv.to===t&&n&&n.type==='n'&&n.color===me&&can(fenB,h,t))R.push(['block',`tu ${NAME[mv.piece]} ocupa ${t}, que es la mejor casilla para tu caballo de ${h}: ahora le costará más salir`])}
+    if(mv.to===t&&n&&n.type==='n'&&n.color===me&&can(fenB,h,t)){const o=(a==='b'?'d':'e')+(me==='w'?'2':'7'),ok=can(fenA,h,o); // el caballo casi siempre puede salir por d2/e2: no exagerar
+      weak.push(['block',`tu ${NAME[mv.piece]} ocupa ${t}, la casilla más natural para tu caballo de ${h}: `+(ok?`todavía puede salir por ${o}`:'ahora le costará más salir')])}}
   // le tapas el camino a una pieza tuya
   const blk=Object.keys(Ba).filter(q=>q!==mv.to&&Ba[q].color===me&&'bqr'.includes(Ba[q].type)&&Bb[q]).map(q=>[q,xAtt(Bb,q).length,xAtt(Ba,q).length]).filter(x=>x[1]-x[2]>=3).sort((a,b)=>(b[1]-b[2])-(a[1]-a[2]))[0];
   if(blk)R.push(['block',`tu ${NAME[mv.piece]} le tapa el camino a tu ${NAME[Ba[blk[0]].type]} de ${blk[0]}, que antes llegaba a ${blk[1]} casillas y ahora solo a ${blk[2]}`]);
@@ -2957,7 +2970,7 @@ function moveFlaws(fenB,fenA,mv,me,best){const Bb=XB(fenB),Ba=XB(fenA),R=[],hm=m
   const dev=m=>m&&('nb'.includes(m.piece)&&m.from[1]===hm||/[kq]/.test(m.flags));
   if(nMove<=14&&!mv.captured&&!dev(mv)&&dev(bm)){const q=['b','c','f','g'].map(c=>c+hm).filter(x=>Ba[x]&&Ba[x].color===me&&'nb'.includes(Ba[x].type)).map(x=>`tu ${NAME[Ba[x].type]} de ${x}`);
     if(q.length)R.push(['dev',`esta jugada no saca ninguna pieza, y todavía tienes sin mover ${q.length>1?q.slice(0,-1).join(', ')+' y '+q[q.length-1]:q[0]}`])}
-  return R.slice(0,2)}
+  return [...R,...weak].slice(0,2)}
 const slowFlaws=(...a)=>moveFlaws(...a).map(x=>x[1]);
 // lo que te dejaba ganar el rival y no ganaste (en palabras: "un caballo"); '' si no había nada claro. pvA: la línea tras tu jugada ('' si no se sabe)
 function missGain(fenB,mv,fenA,pvB,pvA,me){const B=lineMat(fenB,pvB,me);if(B.mate>=0||B.e<0||B.d<1)return '';
@@ -2965,10 +2978,24 @@ function missGain(fenB,mv,fenA,pvB,pvA,me){const B=lineMat(fenB,pvB,me);if(B.mat
   if(B.d-net<1)return '';const at=lineFrom(B,d=>d>=1);if(at>4)return '';
   let q=at;while(q<B.e&&!quietPos(B.L[q].fen))q++;
   const [won,lost]=lineSwap(B.L.slice(0,q+1).map(x=>x.m),me==='w'?'b':'w');return won?won+(lost?` a cambio de ${lost}`:''):''}
+// la mejor jugada, ¿ya no se puede hacer (o pierde algo) después de la respuesta del rival? {san, rival, n: lo que perdería, by: quién la ataca, occ: el rival ocupa la casilla}
+function lateMove(fenB,mv,fenA,best,reply,me){if(!best||!reply)return null;const U=u=>({from:u.slice(0,2),to:u.slice(2,4),promotion:u[4]||'q'});
+  const g=new Chess(fenB),b=g.move(U(best));if(!b||b.piece!=='p'||b.captured||b.san.includes('+')||b.from===mv.from)return null; // solo avances de peón: ahí es donde cuenta llegar antes
+  // pérdida en esa casilla si el rival captura ahí
+  const cost=f=>Math.max(0,...new Chess(f).moves({verbose:true}).filter(m=>m.to===b.to&&m.captured).map(m=>seeGain(f,m)));
+  if(cost(g.fen())>0)return null;
+  const h=new Chess(fenA),r=h.move(U(reply));if(!r||h.in_check())return null;
+  if(r.to===b.to)return {san:b.san,rival:r.san,occ:true};
+  // también tenía que ser buena después de tu jugada: si no, lo que falló no fue el momento
+  const x=h.move(U(best));if(!x)return null;const n=cost(h.fen());if(n<1)return null;
+  const B=XB(h.fen()),by=xInfo(B,b.to).A.map(q=>`su ${NAME[B[q].type]} de ${q}`);return {san:b.san,rival:r.san,n,by}}
+function lateTxt(L){const S=`<b>${esc(es(L.san))}</b>`;
+  return `dejas pasar el momento de jugar ${S}: `+(L.occ?`el rival se adelanta y ocupa esa casilla con <b>${esc(es(L.rival))}</b>`:`si el rival juega <b>${esc(es(L.rival))}</b>, ${S} ya perdería ${L.n===1?'ese peón':matWord(L.n)}, porque lo atacaría${L.by.length>1?'n':''} ${L.by.length>1?L.by.slice(0,-1).join(', ')+' y '+L.by[L.by.length-1]:L.by[0]}`)}
 // tipo de una jugada mala que no pierde material: ¿qué fue lo que falló? ('' si no hay una causa clara)
 function calmKind(fenB,mv,fenA,before,after,me){const s=me==='w'?1:-1,mt=x=>x&&x.sc&&x.sc.t==='mate'&&Math.sign(x.sc.v)===s;
   if(mt(before)&&!mt(after)&&!/#/.test(mv.san))return 'mateMiss';
   if(before&&before.pv&&missGain(fenB,mv,fenA,before.pv,after&&after.pv,me))return 'missWin';
+  if(before&&after&&lateMove(fenB,mv,fenA,before.best,after.best,me))return 'late';
   const F=moveFlaws(fenB,fenA,mv,me,before&&before.best);return F.length?F[0][0]:''}
 // por qué la otra jugada era mejor: lo que gana, lo que prepara o lo que hace en el tablero (empieza en minúscula, sin punto final)
 function bestIdea(fenB,best,pvB,me,prev,lossMine){const U=String(pvB||'').split(' ').filter(Boolean),g=new Chess(fenB),b=g.move({from:best.slice(0,2),to:best.slice(2,4),promotion:best[4]||'q'});if(!b)return '';
@@ -3095,6 +3122,8 @@ function liveWhy(fenB,fenA,after,me,mv,before){
   // "rvx": si el rival juega justo esto, el texto de su jugada ya lo cuenta y aquí se quita (engineMove)
   x=x?`<span class="rvx"> ${x}</span>`:'';
   const mg=!loss&&ok&&before&&before.pv?missGain(fenB,mv,fenA,before.pv,pv,me):'';if(mg)F.length=0; // lo que se escapó pesa más que lo demás
+  const lt=!mg&&!loss&&ok&&before?lateMove(fenB,mv,fenA,before.best,after.best,me):null;
+  if(lt)return `No pierdes piezas, pero ${lateTxt(lt).replace(`<b>${esc(es(lt.rival))}</b>`,R)}.${x}`;
   if(loss)return `El problema es que el rival responde ${R}.${x}`;
   const pre=F.length?(ok?`No pierdes piezas, pero ${F.join('. Además, ')}. `:F.map(y=>up(y)+'. ').join('')):mg?`No pierdes piezas, pero podías ganar ${mg} y no lo hiciste. `:ok&&!/Ojo|jaque/.test(x)?'No pierdes piezas, pero dejas pasar algo más fuerte. ':'';
   return `${pre}El rival ${F.length?'aprovecha para jugar':'responde'} ${R}.${x}`;
@@ -3699,7 +3728,7 @@ const GRUPOS={
   pin:{n:'Clavadas y pinchos',i:'📌',d:'Piezas en la misma línea que no se pueden mover sin perder algo.',k:['pin','skewer'],t:['pin'],lp:['pin','skewer']},
   disc:{n:'Ataques descubiertos',i:'💥',d:'Una pieza se mueve y destapa el ataque de otra.',k:['disc'],t:['disc'],lp:['discoveredAttack','doubleCheck']},
   mate:{n:'Jaque mate',i:'👑',d:'Mates que te dan o que se te escapan.',k:['mateAllow','mateMiss','backRank'],t:['mate'],lp:['mateIn1','mateIn2','backRankMate']},
-  pos:{n:'Jugadas flojas',i:'🧭',d:'Sin táctica clara: jugadas lentas o que debilitan tu posición.',k:['slow','worse','passive','dev','block','queen','king','kingSafe','weakPawn'],t:['pos'],lp:[]}};
+  pos:{n:'Jugadas flojas',i:'🧭',d:'Sin táctica clara: jugadas lentas o que debilitan tu posición.',k:['slow','worse','late','passive','dev','block','queen','king','kingSafe','weakPawn'],t:['pos'],lp:[]}};
 function grupoOf(p){const t=temaOf(p);if(t!=='pos')for(const g in GRUPOS)if(GRUPOS[g].t.includes(t))return g;
   for(const g in GRUPOS)if(GRUPOS[g].k.includes(p.kind))return g;return 'pos'}
 function grupoStats(){const all=Object.values(LS.get('puzzles',{})),C={};
@@ -4322,6 +4351,7 @@ const KINDS={
   capture:['Dejar capturas al rival','Después de elegir tu jugada, mira qué puede comer el rival.'],
   slow:['Jugadas lentas','Cuando no hay peligro, saca una pieza nueva o mejora tu pieza peor colocada.'],
   missWin:['No comerte piezas que podías ganar','Antes de mover, mira todas tus capturas: ¿hay alguna pieza del rival que puedas ganar?'],
+  late:['Dejar pasar el momento de una buena jugada','Antes de una jugada tranquila, mira si hay un avance que el rival está a punto de impedir.'],
   passive:['Llevar una pieza a una casilla peor','Antes de mover una pieza, compara cuántas casillas controla ahora y cuántas controlará.'],
   dev:['No sacar tus piezas en la apertura','Saca caballos y alfiles antes de mover otra vez una pieza que ya salió.'],
   worse:['Otras jugadas flojas','No perdiste piezas, pero el rival quedó mejor. Compara dos o tres jugadas antes de decidir.'],
@@ -6844,7 +6874,7 @@ const TIADJ={Exchange:'del Cambio',Advance:'del Avance',Classical:'Clásica',Mod
 // "Queen's Pawn Game: Colle System" -> "Sistema Colle"; "Sicilian Defense: Najdorf Variation" -> "Defensa Siciliana, Variante Najdorf"
 function tiAp(n){const [f,...r]=String(n).split(':'),fam=esName(f.trim()),v=r.join(':').split(',')[0].trim();if(!v)return fam;
   const m=v.match(/^([^\s']+) (System|Attack|Gambit|Variation|Defense)$/);
-  const t=FAM[v]||(m?{System:'Sistema',Attack:'Ataque',Gambit:'Gambito',Variation:'Variante',Defense:'Defensa'}[m[2]]+' '+(m[2]==='Variation'&&TIADJ[m[1]]||m[1]):v);
+  const t=FAM[v]||(m?{System:'Sistema',Attack:'Ataque',Gambit:'Gambito',Variation:'Variante',Defense:'Defensa'}[m[2]]+' '+(m[2]==='Variation'&&TIADJ[m[1]]||varQ(v).replace(/^\S+ /,'')):varQ(v));
   return /^(Queen's Pawn Game|King's Pawn Game|Indian Defense)$/.test(f.trim())?t:fam+', '+t}
 let tiUlt='';
 function seccion(){const B=document.body,co=$('coach'),en=q=>co.querySelector(q),ab=id=>{const d=$(id);return d.classList.contains('open')&&!d.classList.contains('pinned')};
