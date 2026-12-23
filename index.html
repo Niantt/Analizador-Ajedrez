@@ -542,6 +542,9 @@ button.pri,#moves button.on,.tabs button[aria-selected=true],.nb,#opan .eco{colo
 #opan .ocs{display:flex;gap:8px;align-items:center}#opan .ocs input{flex:1;min-width:0;min-height:40px;font-size:15px}
 #opan .ocit{justify-content:flex-start}#opan .ocit>div{flex:1}
 #opan .ocit{flex-wrap:wrap}#opan .ocit>div{flex:1 1 0}#opan .ocit>.apx{flex:1 0 100%}#opan .ocit .apx b{display:inline;font-size:inherit}.apx>p{margin:0;font-size:14px;line-height:1.4}
+#coach .enth{margin:0 0 10px;font-size:14px;line-height:1.35}#coach .enth>div:first-child{display:flex;justify-content:space-between;gap:10px}#coach .enth>div span{color:var(--mute);white-space:nowrap}
+#coach .entp{display:flex;gap:3px;margin:6px 0 0}#coach .entp i{flex:1;height:6px;border-radius:3px;background:color-mix(in srgb,var(--ink) 18%,transparent)}#coach .entp .ok{background:var(--ok)}#coach .entp .no{background:var(--warn)}#coach .entp .ya{box-shadow:0 0 0 1.5px var(--rm)}
+#coach .enth small{display:block;margin-top:6px;font-size:14px;color:var(--mute)}
 #coach .prv{display:flex;align-items:center;gap:8px;margin:0 0 8px;padding:6px 10px;border-radius:8px;border-left:4px solid var(--ok);background:color-mix(in srgb,var(--ok) 16%,transparent);line-height:1.35}
 #coach .say:has(.rushh,.duelh){display:flex;flex-direction:column}#coach .say:has(.rushh,.duelh) .prv{order:1;margin:8px 0 0}#coach .pzw{margin:8px 0}#coach .pzm{display:block;margin-top:6px}#coach .idea{margin:8px 0}#coach .prv .tag{flex:none;margin:0;min-width:24px;height:24px;border-radius:50%;font-size:14px}#coach .prv.no{border-left-color:var(--bad);background:color-mix(in srgb,var(--bad) 16%,transparent)}
 .apid{font-size:14px;line-height:1.45}.apid summary{cursor:pointer;color:var(--acc);padding:6px 0;font-weight:600}.apid ul{margin:6px 0;padding-left:18px}.apid li{margin:3px 0}.apid p{margin:6px 0}
@@ -663,6 +666,7 @@ body.cargando #rail:empty{background:var(--bg)}
 #home .apHg button{display:flex;gap:12px;align-items:center;text-align:left;background:none;color:var(--ink);border:1px solid var(--line);border-radius:min(var(--rc),12px);box-shadow:none;padding:10px;min-width:0;min-height:0;white-space:normal}
 #home .apHg button:hover{border-color:var(--acc)}#home .apHg .mb{width:84px;height:84px}#home .apHg small{display:block;color:var(--mute);font-size:12.5px;line-height:1.35}#home .apHg b{display:block;font-size:15.5px;line-height:1.25;margin:2px 0 4px}#home .apHg i{font-style:normal;color:var(--rm);font-size:13.5px;font-weight:600}
 @media(max-width:899px){#home .apH{padding:14px}#home .apHt{flex-wrap:wrap;gap:10px}#home .apHt .pri2{width:100%}#home .apHg{grid-template-columns:1fr;gap:8px}#home .apHg .mb{width:68px;height:68px}}
+#home .entH .apHt{margin:0}#home .entH .apHt .pri{flex:none;font-size:16px;font-weight:700;min-height:46px;padding:0 22px}#home .entH p b{color:var(--ink)}@media(max-width:899px){#home .entH .apHt .pri{width:100%}}
 #home .strip{display:grid;grid-template-columns:1.2fr 1fr;gap:16px;align-items:start}
 #home .strip .acct{margin:0}
 #home .st{display:flex;flex-wrap:wrap;gap:14px 26px;align-items:center;padding:12px 6px;color:var(--mute)}
@@ -4588,7 +4592,8 @@ function nextPuzzle(kind,any){
     $('coach').className='';$('coach').innerHTML=`<div class="av">${AV}</div><div class="tx"><div class="say"><p>¡Estás al día con tus puzzles${puzKind?` de "${esc(KINDS[puzKind][0].toLowerCase())}"`:''}! 🎉 El próximo repaso toca el <b>${new Date(nx).toLocaleDateString('es',{weekday:'long',day:'numeric',month:'long'})}</b>. Repasar cuando toca es lo que hace que se te queden grabados.</p></div><div class="row"><button data-c="zany">Practicar igual</button><button data-c="pback">Salir</button></div></div>`;return}
   const pool=due.length&&!any?due:all;
   pool.sort((a,b)=>((a.due||0)-(b.due||0))||(a.solved-b.solved)||(Math.random()-.5));const p=any?pool[Math.floor(Math.random()*pool.length)]:pool[0];
-  prac=null;game=null;const g=new Chess(p.fen),me=g.turn();flipped=me==='b';PZN='Rival: '+(p.vs||'?');
+  puzAbre(p)}
+function puzAbre(p){prac=null;game=null;const g=new Chess(p.fen),me=g.turn();flipped=me==='b';PZN='Rival: '+(p.vs||'?');
   const steps=(p.pv||p.best).split(' ').filter(Boolean);if(steps[0]!==p.best)steps.unshift(p.best);
   // solo verificamos hasta 2 jugadas tuyas (la mejor y, si la línea sigue, una más)
   trySt={fen:p.fen,best:p.best,sel:null,fails:0,puzzle:p,steps:steps.slice(0,3),step:0,busy:false};
@@ -4630,14 +4635,14 @@ function pzMotivo(st,mv,pv){const n=st.fails,p=$('coach').querySelector('.say p'
     p.insertAdjacentHTML('beforeend',`<span class="pzm">${plano.includes(sol)?'El rival queda mejor así.':t}</span>`)}).catch(()=>{})}
 const sello=(mv,ok)=>({sq:mv.to,cat:ok?'best':'pno',c:ok?CATS.best:['✗','No es la jugada','c-blun']});
 function senal(ok,san,txt){const S=SEN={st:trySt,ya:true,h:pracVer(ok,`${san?`<b>${esc(es(san))}</b> · `:''}<b class="cw-${ok?'ok':'blun'}">${txt||(ok?['¡Eso es!','¡Muy bien!','¡Perfecto!','¡Bien hecho!'][Math.floor(Math.random()*4)]:'No es esa')}</b>`)};
-  setTimeout(()=>{S.ya=false});const y=$('coach').querySelector('.say');if(y){y.querySelectorAll('.prv').forEach(e=>e.remove());y.insertAdjacentHTML('afterbegin',S.h)}}
+  setTimeout(()=>{S.ya=false});const y=$('coach').querySelector('.say');if(y){y.querySelectorAll('.prv').forEach(e=>e.remove());const c=y.querySelector('.enth');if(c)c.insertAdjacentHTML('afterend',S.h);else y.insertAdjacentHTML('afterbegin',S.h)}}
 function senalFuera(){SEN=null;$('coach').querySelectorAll('.prv').forEach(e=>e.remove())}
 // pista en dos pasos: primero la pieza (círculo azul) y, si la pides otra vez, la jugada (flecha verde). Devuelve el texto.
 // st.svg guarda el dibujo para volver a ponerlo si fallas después
 function pistaVer(st,u){senalFuera();st.pn=(st.pn||0)+1;const s=u.slice(0,2),p=new Chess(st.fen).get(s),mas=st.pn>1;
   st.svg=mas?arrow(u,'#5b9e3a'):ring(s,'#2d7fd0',.43);view.marks={[s]:'sel'};view.arrows=st.svg;view.badge=null;st.sel=null;draw();
   return mas?`La jugada es <b>${esc(es(uciToSan(st.fen,u)||''))}</b> (flecha verde).`:`💡 Mueve ${pz(p.type)} de ${s} (círculo azul). ¿A dónde?`}
-function puzSay(t,b){$('coach').className='';$('coach').innerHTML=`<div class="av">${AV}</div><div class="tx"><div class="say pz">${SEN&&(SEN.ya||trySt&&SEN.st===trySt)?SEN.h:''}<p>${t}</p></div><div class="row">${b||''}<button data-c="pback">Salir</button></div></div>`}
+function puzSay(t,b){const ec=entMio()?entCab():'';if(ec)b=entBot(b);$('coach').className='';$('coach').innerHTML=`<div class="av">${AV}</div><div class="tx"><div class="say pz">${ec}${SEN&&(SEN.ya||trySt&&SEN.st===trySt)?SEN.h:''}<p>${t}</p></div><div class="row">${b||''}<button data-c="pback">Salir</button></div></div>`}
 function flash(sq,c='210,50,40'){const el=document.querySelector(`[data-sq="${sq}"]`);if(el)el.animate([{boxShadow:`inset 0 0 0 100px rgba(${c},.65)`},{boxShadow:`inset 0 0 0 100px rgba(${c},0)`}],{duration:700})}
 function puzzleMove(from,to){
   const st=trySt,p=st.puzzle;if(st.busy)return;
@@ -4671,7 +4676,7 @@ function finishPuzzle(mv){
   if(q){q.solved++;q.tries++;
     if(clean){q.box=Math.min((q.box||0)+1,GAPS.length);const d=GAPS[q.box-1];q.due=Date.now()+d*DAY-36e5;when=`Lo resolviste sin ayuda: volverá en ${d} ${d>1?'días':'día'}.`}
     else{q.box=0;q.due=Date.now()+DAY-36e5;when='Como necesitaste ayuda o fallaste, volverá mañana para repasarlo.'}
-    LS.set('puzzles',P)}updPuzBtn();if(clean)dg('puz');
+    LS.set('puzzles',P)}updPuzBtn();if(clean)dg('puz');entRes(clean);
   PZEND={fen:st.fen,color:new Chess(p.fen).turn(),vs:p.vs};
   view.badge=sello(mv,true);view.trying=false;trySt=null;draw();senal(true,mv.san,'¡Resuelto!');
   const me=new Chess(p.fen).turn(),pv=(p.pv||'').split(' ')[0]===p.best?p.pv:p.best,jug=p.played&&es(p.played);let prev=null;try{if(p.prevFen&&p.prev)prev=mtMv(new Chess(p.prevFen),p.prev)}catch(e){}
@@ -4722,7 +4727,7 @@ function weekly(){
   h+=`<h4>Qué practicar</h4><ol>${semPlan(top,wk).map(([t,s,io,bt,k],i)=>`<li><span>${t}<small>${s}</small></span><button type="button"${i?'':' class="pri"'} data-io="${io}"${k?` data-k="${k}"`:''}>${bt}</button></li>`).join('')}</ol>`;
   return h+'</div>'}
 // exportar / importar los datos guardados en este navegador
-const SAVE_KEYS=['historial','puzzles','miPerfil','perfiles','site','tema','tabColor','piezas','jerga','mute','tablero','pinL','pinR','repertorio','finales','partidasBot','apFav','apNo','consejoAp','logros','logrosVistos','brillantes','racha','lpr','lprH','ratingReal','rushBest','pdia','camino','duelo','bots','tacticas','mates','ejercicios','habilidades'];
+const SAVE_KEYS=['historial','puzzles','miPerfil','perfiles','site','tema','tabColor','piezas','jerga','mute','tablero','pinL','pinR','repertorio','finales','partidasBot','apFav','apNo','consejoAp','logros','logrosVistos','brillantes','racha','lpr','lprH','ratingReal','rushBest','pdia','camino','duelo','bots','tacticas','mates','ejercicios','entrenos','habilidades'];
 const PROG_KEYS=['racha','lpr','lprH','ratingReal','rushBest','pdia','camino','duelo','bots','tacticas','mates','ejercicios','finales'];
 // une dos avances quedándose siempre con lo mejor de cada uno, para no perder nada
 function mergeBest(a,b){if(a==null)return b;if(b==null)return a;if(typeof a==='number'&&typeof b==='number')return Math.max(a,b);if(typeof a==='boolean')return a||b;
@@ -4751,10 +4756,11 @@ function importData(file){const fr=new FileReader();fr.onload=()=>{try{
     if((k==='mates'||k==='ejercicios')&&cur&&inc)for(const x in inc)if(Array.isArray(inc[x]))m[x]=[...new Set([...(cur[x]||[]),...inc[x]])]; // lecciones: se suman las hechas en los dos lados
     if(k==='racha'&&cur&&inc){const [o,n]=(cur.last||'')<(inc.last||'')?[cur,inc]:[inc,cur];m={...n,best:Math.max(o.best||0,n.best||0,o.n||0,n.n||0)}}LS.set(k,m)}
   if(D.logros){const cur=LS.get('logros',{}),inc=JSON.parse(D.logros);for(const k in inc)if(!cur[k]||inc[k]<cur[k])cur[k]=inc[k];LS.set('logros',cur)}
+  if(D.entrenos){const cur=LS.get('entrenos',[]);for(const x of JSON.parse(D.entrenos)||[])if(x&&x.id&&!cur.some(y=>y.id===x.id))cur.push(x);LS.set('entrenos',cur.sort((a,b)=>a.id-b.id).slice(-60))}
   if(D.logrosVistos)LS.set('logrosVistos',[...new Set([...LS.get('logrosVistos',[]),...JSON.parse(D.logrosVistos)])]);
   if(D.brillantes){const cur=LS.get('brillantes',[]);for(const x of JSON.parse(D.brillantes))if(!cur.some(y=>y.key===x.key&&y.i===x.i))cur.push(x);LS.set('brillantes',cur.sort((a,b)=>String(a.date).localeCompare(String(b.date))).slice(-80))}
   if(D.habilidades){const cur=LS.get('habilidades',{g:[],k:{}}),inc=JSON.parse(D.habilidades);if((inc.g||[]).length>(cur.g||[]).length)LS.set('habilidades',inc)}
-  for(const k of SAVE_KEYS)if(!['historial','puzzles','repertorio','partidasBot','logros','logrosVistos','brillantes','habilidades',...PROG_KEYS].includes(k)&&D[k]!=null)localStorage.setItem(k,D[k]);
+  for(const k of SAVE_KEYS)if(!['historial','puzzles','repertorio','partidasBot','logros','logrosVistos','brillantes','habilidades','entrenos',...PROG_KEYS].includes(k)&&D[k]!=null)localStorage.setItem(k,D[k]);
   updPuzBtn();showStats();$('iomsg').textContent=`Importado: ${nh} partidas y ${np} puzzles nuevos. Recarga la página para aplicar los ajustes.`}
   catch(e){$('iomsg').textContent='Ese archivo no parece una exportación del analizador.'}};fr.readAsText(file)}
 {const fi=document.createElement('input');fi.type='file';fi.accept='.json,application/json';fi.style.display='none';document.body.append(fi);
@@ -5244,7 +5250,7 @@ const bar=(v,m)=>`<span class="gbar"><span style="width:${Math.min(100,v/m*100)}
 function showTrain(){game=null;gs=null;prac=null;trySt=null;view=null;draw();
   const d=dgGet(),s=streak(),r=LS.get('racha',{});
   puzSay(`<b>🔥 Racha: ${s} ${s===1?'día':'días'}</b>${r.best?` <span class="line">(récord ${r.best})</span>`:''}<br>Hoy: 🧩 puzzles ${bar(d.puz,GOAL.puz)} · ♟ partida ${bar(d.game,GOAL.game)}
-  <div class="lessons tgrid"><button class="pri" data-c="tplay">🎓 Jugar con el entrenador (en vivo)</button><button data-c="ejlista">⭐ Ejercicios por secciones</button><button data-c="ttemas">🧩 Puzzles por tema</button><button data-c="tdia">📅 Puzzle del día</button><button data-c="tpath">🗺 Camino de puzzles</button><button data-c="tduel">⚔ Duelo de puzzles</button><button data-c="mates">👑 Prepara el mate</button><button data-c="tles">📘 Lecciones de táctica</button><button data-c="trush">⏱ Puzzle Rush (3 min)</button><button data-c="tthr">🛡 ¿Qué amenaza?</button><button data-c="tvis">📍 Encuentra la casilla</button><button data-c="tblind">🙈 A ciegas</button><button data-c="tcoaches">🎭 Elegir entrenador</button></div>`,'')}
+  <div class="lessons tgrid"><button class="pri" data-c="entreno">⏱ Entrenamiento de 10 minutos</button><button data-c="tplay">🎓 Jugar con el entrenador (en vivo)</button><button data-c="ejlista">⭐ Ejercicios por secciones</button><button data-c="ttemas">🧩 Puzzles por tema</button><button data-c="tdia">📅 Puzzle del día</button><button data-c="tpath">🗺 Camino de puzzles</button><button data-c="tduel">⚔ Duelo de puzzles</button><button data-c="mates">👑 Prepara el mate</button><button data-c="tles">📘 Lecciones de táctica</button><button data-c="trush">⏱ Puzzle Rush (3 min)</button><button data-c="tthr">🛡 ¿Qué amenaza?</button><button data-c="tvis">📍 Encuentra la casilla</button><button data-c="tblind">🙈 A ciegas</button><button data-c="tcoaches">🎭 Elegir entrenador</button></div>`,'')}
 
 // --- puzzles de Lichess (base de datos libre CC0 de lichess.org)
 const LPT={mateIn1:['Mate en 1','🎯','Hay jaque mate en una jugada: revisa todos tus jaques.'],mateIn2:['Mate en 2','🎯','Mate en dos: el primer jaque obliga al rival y el segundo es mate.'],mateIn3:['Mate en 3','🎯','Mate en tres: jaques que no le dejan respirar al rey.'],
@@ -5276,7 +5282,7 @@ function lpNext(pre){const t=lpTema,ts=t?t.split(','):[],p=lpPick(x=>!t||ts.some
   lpSay(`${typeof pre==='string'&&pre?`${pre}<br>`:''}${LPG&&GRUPOS[LPG]?`<span class="line">${GRUPOS[LPG].i} Entrenando: ${GRUPOS[LPG].n.toLowerCase()}</span><br>`:''}${T?`<span class="line">${T[1]} ${T[0]}: ${T[2]}</span><br>`:''}Juegan ${st.lp.me==='w'?'blancas':'negras'}. Encuentra la mejor jugada. <span class="line">Puzzle de ${p[3]} puntos</span>`,lpBtns())}
 const lpBtns=()=>`<button data-c="lphint">Pista</button><button data-c="lpsol">Solución</button><button data-c="${LPG?'zmenu':'ttemas'}">Cambiar tema</button>`;
 function lpResult(st,ok){const L=st.lp,p=L.p,done=LS.get('lpdone',[]);if(!done.includes(p[0])){done.push(p[0]);LS.set('lpdone',done.slice(-1500))}
-  if(L.mode==='tema'){const r=lpRating(),E=1/(1+Math.pow(10,(p[3]-r)/400)),nr=Math.max(100,Math.round(r+24*((ok?1:0)-E)));LS.set('lpr',nr);const H=LS.get('lprH',{});H[new Date().toLocaleDateString('sv')]=[nr,LS.get('lpdone',[]).length];LS.set('lprH',H);return nr-r}return 0}
+  if(L.mode==='tema'||L.mode==='ent'&&!(ENT&&ENT.rep)){const r=lpRating(),E=1/(1+Math.pow(10,(p[3]-r)/400)),nr=Math.max(100,Math.round(r+24*((ok?1:0)-E)));LS.set('lpr',nr);const H=LS.get('lprH',{});H[new Date().toLocaleDateString('sv')]=[nr,LS.get('lpdone',[]).length];LS.set('lprH',H);return nr-r}return 0}
 function lpMove(from,to){
   const st=trySt,L=st.lp;if(st.busy)return;
   const want=L.mv[L.k],g=new Chess(st.fen),mv=g.move({from,to,promotion:from+to===want.slice(0,4)&&want[4]||'q'});if(!mv){st.sel=null;view.marks={};draw();return} // a veces hay que coronar un caballo
@@ -5306,7 +5312,7 @@ function lpSolved(st,mv){const L=st.lp;setTimeout(()=>sfx('ok'),150);senal(true,
   trySt=null;view.trying=false;draw();const T=LPT[lpTema]||LPT[lpTh(L.p)];
   puzSay(`${CO().s.ok} ${L.fail||L.hint?'Lo lograste, aunque con ayuda.':'¡A la primera!'} ${d?`Tu nivel de puzzles: <b>${lpRating()}</b> (${d>0?'+':''}${d}).`:''}${T?` <span class="line">${T[1]} ${T[0]}: ${T[2]}</span>`:''}${lpPorque(L.p)}`,`<button class="pri" data-c="lpnext">Siguiente</button><button data-c="${LPG?'zmenu':'ttemas'}">Cambiar tema</button>`)}
 let solTok=0;
-function lpSolution(){const st=trySt;if(!st||!st.lp)return;const L=st.lp;if(!L.fail){L.fail=true;L.delta=lpResult(st,false)}
+function lpSolution(){const st=trySt;if(!st||!st.lp)return;const L=st.lp;if(L.mode==='ent')entRes(false);if(!L.fail){L.fail=true;L.delta=lpResult(st,false)}
   const rest=L.mv.slice(L.k),line=sanLine(st.fen,rest.join(' '),rest.length);
   view.arrows=arrow(rest[0],'#5b9e3a');trySt=null;draw();
   const fen=st.fen;st.busy=true;let k=0;const g=new Chess(fen);
@@ -5989,7 +5995,7 @@ function mtNoMate(fen){const g=new Chess(fen);if(!g.in_check())return g.in_stale
 window.showMates=showMates;
 function showMates(){const D=LS.get('mates',{});MT=null;PZN='';flipped=false;game=null;gs=null;prac=null;trySt=null;view=null;draw();
   puzSay(`<b>👑 Prepara el mate</b> <span class="line">Ves cómo termina el mate, qué te falta, y haces tú la jugada que lo prepara.</span><div class="lessons">${MATES.map(l=>{const n=(D[l.k]||[]).length,T=MTEX[l.k].length;return `<button data-c="mtlec" data-k="${l.k}"><b>${n>=T?'✅ ':''}${l.n}</b> · ${n} de ${T}<span class="line">${l.d}</span></button>`}).join('')}</div>`,'<button data-c="lessons">Mates básicos y finales</button>')}
-const mtHead=()=>{const l=MATES.find(x=>x.k===MT.k);return `<b>👑 ${l.n}</b> · ${MT.i+1} de ${MTEX[MT.k].length} · mate en ${MT.P.n}<br>`};
+const mtHead=()=>{const l=MATES.find(x=>x.k===MT.k);return `<b>👑 ${l.n}</b> ${ENT?'':` · ${MT.i+1} de ${MTEX[MT.k].length}`} · mate en ${MT.P.n}<br>`};
 function mtStart(k,i){const D=LS.get('mates',{})[k]||[],L=MTEX[k];if(!L)return;
   if(i==null){i=L.findIndex(p=>!D.includes(p[0]));if(i<0)i=0}
   const p=L[i],g=new Chess(p[1]);mtMv(g,p[2].split(' ')[0]);
@@ -6029,9 +6035,9 @@ LPH.mate={say(t,b){if(MT)puzSay(mtHead()+t,b||mtBtns())},
     return true},
   ok(st,mv){const L=st.lp,F=mtFinal(st.fen,mv.to),D=LS.get('mates',{}),l=D[MT.k]=D[MT.k]||[],T=MTEX[MT.k].length,nuevo=!l.includes(MT.p[0]);
     if(nuevo){l.push(MT.p[0]);LS.set('mates',D);if(!L.fail&&!L.hint)dg('puz')}
-    trySt=null;view.trying=false;view.badge=null;view.arrows=mtFinSvg(F);draw();
+    entRes(!L.fail&&!L.hint);trySt=null;view.trying=false;view.badge=null;view.arrows=mtFinSvg(F);draw();
     const sig=MATES[MATES.findIndex(x=>x.k===MT.k)+1],fin=MT.i===T-1;
-    this.say(`<b>¡Jaque mate!</b> ${L.fail||L.hint?'Lo lograste con ayuda.':'¡A la primera!'} ¿Por qué no se salva?${mtFinTxt(F)}${fin?`<br>🏁 Terminaste esta lección (${l.length} de ${T}).`:''}`,
+    this.say(`<b>¡Jaque mate!</b> ${L.fail||L.hint?'Lo lograste con ayuda.':'¡A la primera!'} ¿Por qué no se salva?${mtFinTxt(F)}${fin&&!ENT?`<br>🏁 Terminaste esta lección (${l.length} de ${T}).`:''}`,
       `${fin?(sig?`<button class="pri" data-c="mtlec" data-k="${sig.k}">Siguiente: ${sig.n}</button>`:'')+'<button data-c="tlp" data-t="mateIn2">Más mates en 2</button>':`<button class="pri" data-c="mtsig">Siguiente</button>`}<button data-c="mtotra">Repetir</button><button data-c="mates">Lecciones</button>`)}};
 // --- en tus partidas con el entrenador: ¿cómo le doy mate?
 // sin mate a la vista: por dónde escapa su rey, quién ataca ya y quién falta
@@ -6068,7 +6074,7 @@ $('coach').addEventListener('click',e=>{const b=e.target.closest('button');if(!b
   if(c==='pdgo')dayOpen(b.dataset.d);else if(c==='pdshare'){try{navigator.clipboard.writeText(b.dataset.t)}catch(x){}b.textContent='✓ Copiado'}
   else if(c==='pthgo')pathStart(+b.dataset.l);else if(c==='pthw')pathMap(+b.dataset.w);
   else if(c==='duelgo')duelStart(b.dataset.k);else if(c==='tlgo')tactStart(b.dataset.k);else if(c==='mtlec')mtStart(b.dataset.k);
-  if(['pback','tmenu'].includes(c)){PATH=null;TL=null;if(DUEL){clearInterval(DUEL.tick);DUEL=null}}});
+  if(['pback','tmenu'].includes(c)){entFuera(true);PATH=null;TL=null;if(DUEL){clearInterval(DUEL.tick);DUEL=null}}});
 
 // ================= Extras: logros, brillantes, tu año, bots con personalidad, variantes y ajustes de juego =================
 // --- partida guardada: datos extra (errores graves, brillantes) para logros y galería
@@ -7230,7 +7236,7 @@ function ejAbre(id){const t=id[0],k=id.slice(2);if(!ejInfo(id))return;hideEjer()
 let EJ=null;
 // los que resuelves sin ayuda se tachan; los demás vuelven al final de la lista
 function ejStart(k){const D=LS.get('ejercicios',{})[k]||[],T=EJX[k].map((_,i)=>i),P=T.filter(i=>!D.includes(String(i)));EJ={k,cola:P.length?P:T,rep:!P.length};if(PLE[k]&&!D.length)plEjemplo(k);else ejPone()}
-const ejHead=()=>`<b>${EJT[EJ.k].n}</b> · ${EJ.i+1} de ${EJX[EJ.k].length}<br>`;
+const ejHead=()=>`<b>${EJT[EJ.k].n}</b>${ENT?'':` · ${EJ.i+1} de ${EJX[EJ.k].length}`}<br>`;
 const EJB='<button data-c="ejlista">Ejercicios</button>';
 const ejSay=(t,b)=>puzSay(ejHead()+t,(b||'')+EJB);
 const ejTu=t=>`${'qr'.includes(t)?'la':'lo'}`;
@@ -7366,11 +7372,87 @@ function ejResp(v){if(!EJ||EJ.resp||EJT[EJ.k].t!=='q')return;const k=EJ.k,x=EJX[
   EJ.resp=true;sfx(bien?'ok':'bad');senal(bien,'',bien?'¡Correcto!':'No es eso');ejBien(t,bien&&!EJ.mal,!bien)}
 function ejBien(t,limpio,mal){const k=EJ.k,D=LS.get('ejercicios',{}),l=D[k]=D[k]||[],i=EJ.cola.shift(),id=String(i);
   if(limpio){if(!l.includes(id)){l.push(id);LS.set('ejercicios',D);if(EJT[k].t!=='e')dg('puz')}}else EJ.cola.push(i);
-  const fin=!EJ.cola.length;
-  ejSay(`${mal?CO().s.no:CO().s.ok} ${t}${limpio?'':`<span class="line">${EJ.cola.length>1?'Te lo repito más adelante para que lo hagas sin ayuda.':'Prueba a hacerlo ahora sin ayuda.'}</span>`}${fin?`<br>🏁 <b>Terminaste «${EJT[k].n}».</b>`:''}`,fin?ejFinB(k):`<button class="pri" data-c="ejsig">${limpio||EJ.cola.length>1?'Siguiente':'Repetir'}</button>`)}
+  const fin=!EJ.cola.length&&!ENT;entRes(limpio);
+  ejSay(`${mal?CO().s.no:CO().s.ok} ${t}${limpio||ENT?'':`<span class="line">${EJ.cola.length>1?'Te lo repito más adelante para que lo hagas sin ayuda.':'Prueba a hacerlo ahora sin ayuda.'}</span>`}${fin?`<br>🏁 <b>Terminaste «${EJT[k].n}».</b>`:''}`,fin?ejFinB(k):`<button class="pri" data-c="ejsig">${limpio||EJ.cola.length>1?'Siguiente':'Repetir'}</button>`)}
 function ejFinB(k){const T=EJSEC.flatMap(s=>s[1]),n=T[T.indexOf('e:'+k)+1],o=n&&ejInfo(n);return (o?`<button class="pri" data-c="ejir" data-id="${n}" title="${esc(o.n)}">Siguiente ejercicio</button>`:'')+'<button data-c="ejrep">Repetir</button>'}
 Object.assign(TRAIN_C,{ejya:()=>EJ&&ejPone(),ejplan:()=>showEjer(PLSEC),ejejem:()=>EJ&&PLE[EJ.k]&&plEjemplo(EJ.k),ejlista:()=>showEjer(),ejpista:ejPista,ejpista2:()=>{ejVuelve();ejPista()},ejvuelve:ejVuelve,ejsig:()=>{if(EJ&&EJ.cola.length){EJ.resp=false;ejPone()}},ejotra:()=>EJ&&ejPone(),ejrep:()=>EJ&&ejStart(EJ.k)});
 $('coach').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;if(b.dataset.c==='ejr')ejResp(b.dataset.v);else if(b.dataset.c==='ejir')ejAbre(b.dataset.id)});
+// --- Entrenamiento de 10 minutos: una sesión corta armada con los errores que más repites.
+// Son 10 pasos: un ejercicio de tu error, puzzles de tus partidas, puzzles nuevos del mismo tema y un mate para terminar.
+// Usa las mismas pantallas de siempre: puzSay les pone la cabecera (entCab) y cambia los botones (entBot), y cada una avisa con entRes al resolverse
+const ENT_N=10,ENT_S=600,ENTB={e:'Ejercicio',p:'De tus partidas',l:'Puzzle nuevo',m:'Para terminar, un mate'};
+// botones que se quedan durante un paso; los que llevan a otra pantalla se quitan
+const ENTOK=new Set(['ejya','ejejem','ejpista','ejpista2','ejvuelve','ejr','zplayed','zhint','zsol','lphint','lpsol','mtpista','mtfin','mtver','mtresp']);
+var ENT=null; // {d, F: tipos de error, L: pasos [{t,k,i,id,r}], i, s: segundos, rep, nuevo, fin}
+let entUlt=[],entAct=0;
+const entGuarda=()=>{if(ENT&&!ENT.rep)LS.set('entrenoHoy',{d:ENT.d,F:ENT.F,L:ENT.L,i:ENT.i,s:ENT.s})};
+const entHoy=()=>{const E=LS.get('entrenoHoy',null);return E&&E.d===today()&&Array.isArray(E.L)&&E.L.some(x=>x.r==null)?E:null};
+const entTema=k=>{const g=Object.keys(GRUPOS).find(g=>GRUPOS[g].k.includes(k));return g?GRUPOS[g].lp:[]};
+// tus dos errores para hoy: cuentan más los de las últimas dos semanas, y lo que ya trabajaste en las tres últimas sesiones deja sitio a otro
+function entFoco(){const C=myKinds(),R=semKinds(semGames(diaSem(13))),H=LS.get('entrenos',[]).slice(-3),
+    L=Object.keys(C).filter(k=>C[k]>=2&&KINDS[k]&&!KVAGO.includes(k)&&(EJK[k]||entTema(k).length)).map(k=>[k,(C[k]+2*(R[k]||0))*Math.pow(.6,H.filter(x=>x.k===k).length)]).sort((a,b)=>b[1]-a[1]).map(x=>x[0]);
+  const b=L.find(k=>k!==L[0]&&EJK[k]!==EJK[L[0]]);return L.length?b?[L[0],b]:[L[0]]:[]}
+function entArma(){const F=entFoco(),L=[],usados=new Set();
+  const dr=(F.map(k=>EJK[k]||'').find(x=>x[0]==='e')||(F.length?'e:segura':'e:suelta')).slice(2),hechos=LS.get('ejercicios',{})[dr]||[],T=EJX[dr].map((_,i)=>i),
+    P=T.filter(i=>!hechos.includes(String(i))),R=shuffleSeed(T.filter(i=>!P.includes(i)),hashStr(dr+Date.now()));
+  for(const i of [...P,...R].slice(0,3))L.push({t:'e',k:dr,i});
+  const rk=p=>{const i=F.indexOf(p.kind);return i<0?9:i};
+  for(const p of Object.values(LS.get('puzzles',{})).filter(p=>p.fen&&p.best&&isDue(p)).sort((a,b)=>rk(a)-rk(b)||(a.due||0)-(b.due||0)).slice(0,3))L.push({t:'p',id:p.fen});
+  const lp=F.map(entTema).find(x=>x.length)||['hangingPiece','fork','mateIn1'];
+  while(L.length<ENT_N-1){const p=lpPick(x=>lp.some(k=>x[4].split(' ').includes(k)),lpRating(),usados)||lpPick(()=>true,lpRating(),usados);if(!p)break;usados.add(p[0]);L.push({t:'l',id:p[0],k:lp.find(k=>p[4].split(' ').includes(k))||lpTh(p)})}
+  const D=LS.get('mates',{}),sin=(l)=>MTEX[l.k].findIndex(p=>!(D[l.k]||[]).includes(p[0])),m=MATES.find(l=>sin(l)>=0)||MATES[Math.floor(Math.random()*MATES.length)],i=sin(m);
+  L.push({t:'m',k:m.k,i:i>=0?i:Math.floor(Math.random()*MTEX[m.k].length)});
+  return {d:today(),F,L,i:0,s:0}}
+// sigue la sesión de hoy que dejaste a medias, o arma una nueva
+function entAbre(){ENT=entHoy()||entArma();ENT.i=ENT.L.findIndex(x=>x.r==null);entAct=Date.now();entPaso()}
+function entPaso(){const E=ENT,x=E.L[E.i];if(!x)return entFin();E.fin=false;E.nuevo=true;entGuarda();SEN=null;puzGrupo=puzTema=puzKind=LPG='';
+  if(x.t==='e'&&EJX[x.k]&&EJX[x.k][x.i]){EJ={k:x.k,cola:[x.i],rep:false};
+    if(PLE[x.k]&&!(LS.get('ejercicios',{})[x.k]||[]).length&&!E.L.slice(0,E.i).some(y=>y.k===x.k))plEjemplo(x.k);else ejPone();return}
+  if(x.t==='p'){const p=LS.get('puzzles',{})[x.id];if(p)return puzAbre(p)}
+  if(x.t==='l'){const p=LP.find(p=>p[0]===x.id);if(p){const st=lpStart(p,'ent'),T=LPT[x.k];
+    LPH.ent.say(`${T?`<span class="line">${T[1]} ${T[0]}: ${T[2]}</span><br>`:''}Juegan ${st.lp.me==='w'?'blancas':'negras'}. Encuentra la mejor jugada.`);return}}
+  if(x.t==='m'&&MTEX[x.k]&&MTEX[x.k][x.i])return mtStart(x.k,x.i);
+  E.L.splice(E.i,1);entPaso()} // ese paso ya no existe (borraste el puzzle, por ejemplo)
+LPH.ent={say(t,b){puzSay(t,b||lpBtns())},
+  ok(st){const L=st.lp,bien=!L.fail&&!L.hint;if(!L.fail)lpResult(st,!L.hint);if(bien&&!(ENT&&ENT.rep))dg('puz');entRes(bien);trySt=null;view.trying=false;draw();
+    this.say(`${CO().s.ok} ${bien?'¡A la primera!':'Lo lograste, aunque con ayuda.'}${lpPorque(L.p)}`)}};
+// un paso resuelto: bien = sin fallos ni pistas
+function entRes(bien){if(!entMio()||ENT.fin)return;ENT.L[ENT.i].r=bien?1:0;ENT.fin=true;entGuarda()}
+function entSig(){const E=ENT;if(!E)return entAbre();if(!E.fin)return;E.i++;
+  // a los 10 minutos se salta directo al mate del final
+  const q=E.L.length-1;if(!E.rep&&E.s>=ENT_S&&E.i<q){E.L.splice(E.i,q-E.i);E.tope=true}
+  entPaso()}
+// ¿lo que se va a pintar es de la sesión? Si la pantalla anterior ya no era suya, te fuiste a otra cosa
+function entMio(){if(!ENT)return false;if(!ENT.nuevo&&!$('coach').querySelector('.enth'))ENT=null;return !!ENT}
+function entCab(){const E=ENT,x=E.L[E.i],n=E.L.length,pr=E.i===0||E.L[E.i-1].t!==x.t,k=E.F[0],m=Math.floor(E.s/60);E.nuevo=false;let t='';
+  if(E.tope&&x.t==='m')t='Ya van 10 minutos: terminamos con el mate.';
+  else if(!E.rep&&pr&&!E.fin)t=x.t==='e'?(k=>k?`Porque ${entVeces(k)}: ${KINDS[k][0].toLowerCase()}.`:'Para calentar.')(E.F.find(f=>EJK[f]==='e:'+x.k)):x.t==='p'?'Posiciones de tus propias partidas en las que te equivocaste.':x.t==='l'?(k&&entTema(k).includes(x.k)?'Posiciones nuevas para practicar lo mismo.':'Posiciones nuevas, de tu nivel.'):'';
+  return `<div class="enth"><div><b>${E.rep?'Otra vez':ENTB[x.t]}</b><span>${E.i+1} de ${n}${m?` · ${m} min`:''}</span></div><div class="entp" role="img" aria-label="Paso ${E.i+1} de ${n}">${E.L.map((y,i)=>`<i class="${y.r===1?'ok':y.r===0?'no':''}${i===E.i?' ya':''}"></i>`).join('')}</div>${t?`<small>${t}</small>`:''}</div>`}
+function entBot(b){if(ENT.fin)return `<button class="pri" data-c="entsig">${ENT.i===ENT.L.length-1?'Ver cómo te fue':'Siguiente'}</button>`;
+  const d=document.createElement('div');d.innerHTML=b||'';d.querySelectorAll('button').forEach(x=>{if(!ENTOK.has(x.dataset.c))x.remove()});return d.innerHTML}
+const entVeces=k=>{const n=myKinds()[k]||0;return `te pasó ${plur(n,'vez','veces')}`};
+const entNom=x=>x.t==='e'?EJT[x.k].n:x.t==='m'?`Mate: ${MATES.find(l=>l.k===x.k).n}`:x.t==='l'?LPT[x.k]?`Puzzles: ${LPT[x.k][0].toLowerCase()}`:'Puzzles nuevos':'Errores de tus partidas';
+function entFin(){const E=ENT,n=E.L.length,ok=E.L.filter(x=>x.r===1).length,min=Math.max(1,Math.round(E.s/60)),H=LS.get('entrenos',[]),ant=H[H.length-1];ENT=null;SEN=null;trySt=null;
+  if(!n){draw();return}
+  entUlt=E.L.filter(x=>x.r===0).map(({r,...x})=>x);if(!E.rep){LS.set('entrenoHoy',null);H.push({id:Date.now(),d:E.d,ok,n,k:E.F[0]||'',s:E.s});LS.set('entrenos',H.slice(-60))}
+  const C={};for(const x of entUlt)C[entNom(x)]=(C[entNom(x)]||0)+1;const mal=Object.entries(C).map(([t,c])=>`<br>• ${t}${c>1?` (${c})`:''}`).join('');
+  if(view)view.trying=false;draw();sfx('ok');
+  puzSay(`🏁 <b>${E.rep?'Repaso terminado':'¡Entrenamiento terminado!'}</b><br>${ok===n?(n>1?`Resolviste los ${n} a la primera`:'Resuelto a la primera'):`Resolviste ${ok} de ${n} a la primera`}${E.rep?'':`, en ${plur(min,'minuto','minutos')}`}.${!E.rep&&ant&&ant.n?` <span class="line">La vez anterior: ${ant.ok} de ${ant.n}.</span>`:''}${mal?`<div class="pzw"><b>Lo que más te costó:</b>${mal}</div>`:''}${E.F[0]?`<div class="pzw"><b>Para tu próxima partida:</b> ${KINDS[E.F[0]][1]}</div>`:''}`,
+    `<button class="pri" data-c="tplay">Jugar una partida</button>${entUlt.length?`<button data-c="entrep">Repetir ${entUlt.length>1?`los ${entUlt.length} que costaron`:'el que costó'}</button>`:''}<button data-c="entreno">Otro entrenamiento</button>`)}
+// te vas a otra cosa: la sesión queda guardada para seguirla hoy
+function entFuera(avisa){const E=ENT;if(!E)return;entGuarda();ENT=null;if(avisa&&!E.rep&&entHoy())toast('Tu entrenamiento quedó guardado. Puedes seguirlo desde Inicio.')}
+Object.assign(TRAIN_C,{entreno:entAbre,entsig:entSig,entrep:()=>{if(!entUlt.length)return;ENT={d:today(),F:[],L:entUlt.map(x=>({...x})),i:0,s:0,rep:true};entPaso()}});
+// el reloj solo corre mientras entrenas: se para si cambias de pestaña, vas a Inicio o llevas más de minuto y medio sin tocar nada
+for(const e of ['pointerdown','pointermove','keydown'])document.addEventListener(e,()=>{entAct=Date.now()},{passive:true,capture:true});
+setInterval(()=>{if(!ENT||document.hidden||document.body.classList.contains('home-on')||Date.now()-entAct>9e4||!$('coach').querySelector('.enth'))return;ENT.s++;if(ENT.s%10===0)entGuarda()},1000);
+window.entAbre=entAbre;window.entFuera=entFuera;
+window.entFalta=()=>{const E=entHoy();return E?`${E.L.filter(x=>x.r!=null).length} de ${E.L.length}`:''};
+// tarjeta de Inicio
+window.entBox=()=>{const E=entHoy(),F=E?E.F:entFoco(),k=F[0],u=LS.get('entrenos',[]).filter(x=>x.d===today()).pop(),h=E?E.L.filter(x=>x.r!=null).length:0;
+  const t=h?`Vas ${h} de ${E.L.length}. Sigues justo donde lo dejaste.`:u&&!E?`Hoy resolviste ${u.ok} de ${u.n} a la primera. Si quieres más, te armo otro.`
+    :k?`Hoy trabajamos un error que repites: <b>${KINDS[k][0].toLowerCase()}</b> (${entVeces(k)}). Ejercicios, puzzles y un mate para terminar.`:'Ejercicios, puzzles y un mate para terminar. Cuando analices partidas, lo armaré con tus errores.';
+  return `<div class="apH entH"><div class="apHt"><div><h3>Entrenamiento de 10 minutos</h3><p>${t}</p></div><button type="button" class="${u&&!E?'pri2':'pri'}" data-h="entreno">${h?'Seguir':u&&!E?'Hacer otro':'Empezar'}</button></div></div>`};
+
 // --- En tus partidas con el entrenador: "¿Y ahora qué?" Lee tu posición y te explica un plan, sin decirte la jugada.
 // Las ideas salen del tablero y solo se enseñan si el motor las ve bien: ninguna te manda a perder algo
 const GV_RUP=3,GV_MAX=6; // puntos de probabilidad de ganar que puede costar una idea frente a la mejor jugada
@@ -7776,6 +7858,7 @@ function seccion(){const B=document.body,co=$('coach'),en=q=>co.querySelector(q)
   if(!$('stats').classList.contains('hid'))return 'Mis estadísticas';
   if(B.classList.contains('home-on'))return 'Inicio';
   const t=trySt;if(JU)return 'Revisando con '+JU.rival;
+  if(ENT&&en('.enth'))return ENT.rep?'Repasando lo que costó':'Entrenamiento de 10 minutos';
   if(prac)return `${tiAp(prac.name)} (${prac.learn?'aprendiendo':'a prueba'})`;
   if(game&&game.online)return game.online.mira?`Mirando a ${game.online.mira.w} contra ${game.online.mira.b}`:(game.over?'Partida con ':'Jugando con ')+(game.online.rival||'un amigo');
   if(game){if(game.lesson)return 'Final: '+game.lesson.name;if(game.retry)return 'Rejugando mi error';
@@ -7918,7 +8001,7 @@ function themeMenu(tab,anchor){hideHome();setTimeout(()=>{const m=$('themes');if
   if(tab){const t=m.querySelector(`[data-tab="${tab}"]`);if(t)t.click()}
   if(desk()){const r=(anchor||$('rail')).getBoundingClientRect();m.style.left=(desk()&&anchor?r.right+8:84)+'px';m.style.bottom='auto';m.style.top='8px'; // medir con todo el alto, si no se achica en cada clic
     m.style.top=Math.max(8,Math.min(r.top,innerHeight-m.offsetHeight-8))+'px'}},0)}
-const go=f=>()=>{hideHome();exitEmpty();f()};
+const go=f=>()=>{window.entFuera();hideHome();exitEmpty();f()};
 const A={
   inicio:()=>showHome(),
   partidas:()=>openGames(),
@@ -7926,7 +8009,7 @@ const A={
   puzzles:go(()=>click('puzbtn')),entrenar:go(()=>click('trainbtn')),finales:go(()=>click('finbtn')),mates:go(()=>window.showMates()),maestros:go(()=>click('mastbtn')),
   explorar:go(()=>click('explore')),
   aperturas:()=>window.showAper(),
-  ejercicios:()=>window.showEjer(),plan:()=>window.showEjer('¿Y ahora qué hago?'),
+  entreno:go(()=>window.entAbre()),ejercicios:()=>window.showEjer(),plan:()=>window.showEjer('¿Y ahora qué hago?'),
   progreso:go(()=>click('statbtn')),logros:()=>window.showLogros(),amigos:()=>window.showAmigos&&window.showAmigos(),
   modo:()=>setModo(B.classList.contains('simple')?'completo':'simple'),
   guia:()=>{put('guia','0');hideHome();state()}
@@ -7965,11 +8048,12 @@ const TI=(d=>Object.fromEntries(Object.entries(d).map(([k,[v,p,q]])=>[k,`<svg cl
   candado:['<path class="a" d="M5 11h14v9.500H5z"/><path class="l" d="M8 11V7.500a4 4 0 0 1 8 0V11"/><path class="d" d="M12 14.500v2.5"/>','M10 2h4v2h-4zM8 4h2v2h-2zM14 4h2v2h-2zM8 6h2v2h-2zM14 6h2v2h-2zM6 8h4v2h-4zM14 8h4v2h-4zM4 10h16v2h-16zM4 12h2v2h-2zM18 12h2v2h-2zM4 14h2v2h-2zM10 14h4v2h-4zM18 14h2v2h-2zM4 16h2v2h-2zM18 16h2v2h-2zM4 18h2v2h-2zM18 18h2v2h-2zM4 20h16v2h-16z','M6 12h12v2h-12zM6 14h4v2h-4zM14 14h4v2h-4zM6 16h12v2h-12zM6 18h12v2h-12z']});
 window.TI=TI;
 const practItems=()=>[{h:'Practicar'},
+  {i:'reloj',t:'Entrenamiento de 10 minutos',s:window.entFalta(),f:A.entreno},
   {i:'estrella',t:'Ejercicios',s:'por secciones',f:A.ejercicios},
   {i:'libro',t:'Aperturas',s:'ver y probar',f:A.aperturas},
   {i:'mapa',t:'¿Y ahora qué hago?',s:'tras la apertura',f:A.plan},
   {i:'practicar',t:'Puzzles de mis errores',s:dueN()?`${dueN()} para hoy`:'',f:A.puzzles},
-  {i:'fuego',t:'Entrenamiento diario',s:strk()?`racha ${strk()}`:'',f:A.entrenar,title:$('trainbtn')&&$('trainbtn').title},
+  {i:'fuego',t:'Más prácticas',s:strk()?`racha ${strk()}`:'',f:A.entrenar,title:$('trainbtn')&&$('trainbtn').title},
   {i:'diana',t:'Prepara el mate',s:'lecciones',f:A.mates},
   {i:'bandera',t:'Finales',f:A.finales},{i:'corona',t:'Maestros',f:A.maestros},{i:'lupa',t:'Explorar posición',f:A.explorar}];
 
@@ -7988,7 +8072,7 @@ R.addEventListener('click',e=>{const b=e.target.closest('[data-rail]');if(!b)ret
 function railTitles(){const s=B.classList.contains('simple');const m=R.querySelector('[data-rail="modo"]');
   m.querySelector('b').innerHTML=TI[s?'simple':'completo'];m.querySelector('span').textContent=s?'Simple':'Completo';
   m.title=s?'Modo simple: solo lo necesario. Pulsa para ver todos los botones (modo completo).':'Modo completo: todos los botones. Pulsa para volver al modo simple.';
-  const t={inicio:'Pantalla de inicio',partidas:'Tus partidas de Chess.com / Lichess o pegar un PGN',jugar:lbl('playbtn')?'Jugar contra la máquina con el entrenador':'',amigos:'Tus amigos: quién está en línea, su Elo y sus logros',practicar:'Ejercicios, aperturas, puzzles, entrenamiento diario, finales y maestros',aperturas:'Aperturas de la partida y tu repertorio',progreso:'Estadísticas y progreso',logros:'Tus logros guardados y los que te faltan',cuenta:'Tu cuenta, para no perder el progreso',estilo:'Colores, tablero y piezas',ajustes:'Ajustes y sonidos'};
+  const t={inicio:'Pantalla de inicio',partidas:'Tus partidas de Chess.com / Lichess o pegar un PGN',jugar:lbl('playbtn')?'Jugar contra la máquina con el entrenador':'',amigos:'Tus amigos: quién está en línea, su Elo y sus logros',practicar:'Ejercicios, aperturas, puzzles, entrenamiento de 10 minutos, finales y maestros',aperturas:'Aperturas de la partida y tu repertorio',progreso:'Estadísticas y progreso',logros:'Tus logros guardados y los que te faltan',cuenta:'Tu cuenta, para no perder el progreso',estilo:'Colores, tablero y piezas',ajustes:'Ajustes y sonidos'};
   for(const [k,v] of Object.entries(t)){const b=R.querySelector(`[data-rail="${k}"]`);if(b&&v)b.title=v}}
 function badges(){const n=R.querySelector('[data-rail="partidas"] i'),p=R.querySelector('[data-rail="practicar"] i');
   const nw=(lbl('dtab').match(/(\d+)\s*nueva/)||[])[1]||'';if(n.textContent!==nw)n.textContent=nw;
@@ -8054,7 +8138,7 @@ function watchGames(save){if(save)saveMe=true}
 new MutationObserver(()=>{if(saveMe&&gameBtns(1).length){saveMe=false;if(!get('miPerfil',''))click('setme')}
   if(B.classList.contains('st-empty'))startCard();if(B.classList.contains('home-on'))fillHome()}).observe($('games'),{childList:true});
 if($('ccmsg'))new MutationObserver(()=>{if(B.classList.contains('st-empty')&&!gameBtns(1).length){const p=S.querySelector('.msg');const t=$('ccmsg').textContent;if(p)p.textContent=t;else startCard()}}).observe($('ccmsg'),{childList:true,characterData:true,subtree:true});
-function exitEmpty(){if(!exited){exited=true;state()}}window.uxExit=exitEmpty;
+function exitEmpty(){if(!exited){exited=true;state()}}window.uxExit=()=>{window.entFuera();exitEmpty()};
 document.addEventListener('click',e=>{if(e.target.closest('#livenote [data-ln="go"]')){hideHome();exitEmpty()}},true);
 // el análisis automático actualiza el estado de las partidas copiadas aquí y abre la partida lista
 window.uxHideHome=hideHome;window.uxPick=pick;window.uxRefreshHome=()=>{if(B.classList.contains('home-on'))fillHome();else if(B.classList.contains('st-empty')&&!$('stf'))startCard()};
@@ -8132,10 +8216,10 @@ function fillHome(){
   const revBt=g0?'<button type="button" class="pri" data-h="rev">Revisar esta partida</button><button type="button" class="lnk" data-h="otra">Elegir otra partida</button>':loaded?'<button type="button" class="pri" data-h="rev2">Revisar esta partida</button><button type="button" class="lnk" data-h="otra">Elegir otra partida</button>':'<button type="button" class="pri" data-h="empezar">Empezar</button>';
   const due=dueN(),nBot=(J('partidasBot',[])||[]).filter(x=>x&&x.res!=='aband').length||0;
   HM.innerHTML=`<div class="hero"><button type="button" class="x" data-h="close" title="Tablero vacío, sin ninguna partida cargada"><span class="xt">Ir al tablero vacío</span>${sv(IC.x)}</button>${crown}<h1>Jaque y Mate</h1><p class="hsal">${esc(saludo(hi))}</p><span class="hver" title="Versión de la app">${esc((document.getElementById('ver')||{}).textContent||'')}</span></div>
-  <div class="wrap">${(()=>{try{return window.eloBox?window.eloBox():''}catch(e){return ''}})()}${window.amigosBox?window.amigosBox():''}<div class="tri">
+  <div class="wrap">${(()=>{try{return window.eloBox?window.eloBox():''}catch(e){return ''}})()}${window.amigosBox?window.amigosBox():''}${(()=>{try{return window.entBox?window.entBox():''}catch(e){return ''}})()}<div class="tri">
    <div class="t on"><span class="i">${sv(IC.rev)}</span><h3>Revisar mi partida</h3>${revBody}<span class="sp"></span>${revBt}</div>
    <div class="t"><span class="i">${sv(IC.play)}</span><h3>Jugar con entrenador</h3><p>Contra la máquina a tu nivel. Te aviso al momento si una jugada es mala.</p>${(()=>{try{const N=window.nivelJugador&&window.nivelJugador();return N&&!N.need?`<p class="hniv">📈 Rival sugerido: <b>Elo ${N.sug}</b></p>`:''}catch(e){return ''}})()}<span class="sp"></span>${live?'<button type="button" class="pri" data-h="seguir">Seguir mi partida a medias</button><button type="button" class="lnk" data-h="jugar">Empezar una nueva</button>':'<button type="button" class="pri2" data-h="jugar">Jugar</button>'}${nBot?`<button type="button" class="lnk" data-h="bhist">📜 Mis partidas anteriores (${nBot})</button>`:''}</div>
-   <div class="t"><span class="i">${sv(IC.puz)}</span><h3>Practicar</h3><p>Ejercicios hechos con tus propios errores.</p><div class="lk"><button type="button" data-h="ejercicios">Ejercicios <small>· lo básico, por secciones</small></button><button type="button" data-h="aperturas">Aperturas <small>· ver y probar</small></button><button type="button" data-h="puzzles">Puzzles${due?` <small>· ${due} para hoy</small>`:''}</button><button type="button" data-h="entrenar">Entrenamiento diario</button><button type="button" data-h="mates">Prepara el mate <small>· lecciones</small></button><button type="button" data-h="finales">Finales</button><button type="button" data-h="maestros">Maestros</button></div></div>
+   <div class="t"><span class="i">${sv(IC.puz)}</span><h3>Practicar</h3><p>Ejercicios hechos con tus propios errores.</p><div class="lk"><button type="button" data-h="ejercicios">Ejercicios <small>· lo básico, por secciones</small></button><button type="button" data-h="aperturas">Aperturas <small>· ver y probar</small></button><button type="button" data-h="puzzles">Puzzles${due?` <small>· ${due} para hoy</small>`:''}</button><button type="button" data-h="entrenar">Más prácticas <small>· rush, duelo, camino</small></button><button type="button" data-h="mates">Prepara el mate <small>· lecciones</small></button><button type="button" data-h="finales">Finales</button><button type="button" data-h="maestros">Maestros</button></div></div>
   </div>
   ${(()=>{try{return window.aperBox?window.aperBox():''}catch(e){return ''}})()}
   ${window.cuentaBox?window.cuentaBox():''}
@@ -8148,8 +8232,8 @@ HM.addEventListener('click',e=>{const b=e.target.closest('[data-h]');if(!b)retur
   if(k==='rev'){pick('0');return}
   if(k==='otra')return openGames();
   if(k==='empezar'){hideHome();exited=false;state();return}
-  if(k==='bhist'){hideHome();exitEmpty();window.showBotHistory&&window.showBotHistory();return}
-  if(k==='seguir'){hideHome();exitEmpty();const n=document.querySelector('[data-ln="go"]');if(n)n.click();else{const g=document.querySelector('#top .backg[data-live]');if(g)g.click();else click('playbtn')}return}
+  if(k==='bhist'){window.entFuera();hideHome();exitEmpty();window.showBotHistory&&window.showBotHistory();return}
+  if(k==='seguir'){window.entFuera();hideHome();exitEmpty();const n=document.querySelector('[data-ln="go"]');if(n)n.click();else{const g=document.querySelector('#top .backg[data-live]');if(g)g.click();else click('playbtn')}return}
   if(A[k])A[k]()});
 function showHome(){closeMenu();['drawer','odrawer'].forEach(id=>{const d=$(id);if(d&&!d.classList.contains('pinned'))d.classList.remove('open')});SAL=null;fillHome();B.classList.add('home-on');badges();guide()}
 function hideHome(){if(!B.classList.contains('home-on'))return;B.classList.remove('home-on');badges();guide()}
@@ -8401,7 +8485,7 @@ if(!(window.crypto&&crypto.subtle&&window.CompressionStream&&window.indexedDB))r
 const ls=localStorage,esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const jp=(t,d)=>{try{const v=JSON.parse(t);return v===undefined?d:v}catch(e){return d}};
 // lo que NO sube: cachés que se rehacen solas, la partida a medias, el token de Lichess (es una clave) y lo propio de cada pantalla
-const LOCAL=/^(an2:.*|cuenta.*|liToken|exGuardado|partidaViva|listaPartidas|autoListas|ultimaPGN|pzLimpio\d*|histLimpio|sndMios|tablero|pinL|pinR|panelV2|coachBig|modo|mute|vol|voz|vibrar|fotoInicio|saludoUlt)$/;
+const LOCAL=/^(an2:.*|cuenta.*|liToken|exGuardado|partidaViva|listaPartidas|autoListas|ultimaPGN|pzLimpio\d*|histLimpio|sndMios|tablero|pinL|pinR|panelV2|coachBig|modo|mute|vol|voz|vibrar|fotoInicio|saludoUlt|entrenoHoy)$/;
 let C=jp(ls.getItem('cuenta'),null); // {u: nombre, t: token}
 let DUENO=false,estado='',ultima=+ls.getItem('cuentaFecha')||0,BASE=null;
 
@@ -8439,7 +8523,7 @@ const ESPECIAL={
   rushBest:(b,l,r)=>Math.max(l||0,r||0),lpdone:(b,l,r)=>junta(b,l,r).slice(-1500),
   partidasBot:(b,l,r)=>junta(b,l,r).sort((x,y)=>(y.t||0)-(x.t||0)).slice(0,60)};
 const SUMA=/^(duelo|habilidades)$/;
-const PROG=/^(historial|puzzles|partidasBot|repertorio|finales|todas|variantes|notas|brillantes|racha|diario|pdia|camino|duelo|bots|tacticas|mates|ejercicios|habilidades|logros|logrosVistos|lpdone|apFav|apNo|maestros|perfiles|torneosVistos|estadoP|rebobinados|gfav|lprH|ratingReal)$/;
+const PROG=/^(historial|puzzles|partidasBot|repertorio|finales|todas|variantes|notas|brillantes|racha|diario|pdia|camino|duelo|bots|tacticas|mates|ejercicios|entrenos|habilidades|logros|logrosVistos|lpdone|apFav|apNo|maestros|perfiles|torneosVistos|estadoP|rebobinados|gfav|lprH|ratingReal)$/;
 // cada clave de localStorage llega como texto; devuelve el texto que debe quedar
 function juntaClave(k,b,l,r){
   if(l===r&&(b===undefined||!SUMA.test(k))||r===b&&l!==undefined)return l;
