@@ -17,11 +17,14 @@ const PARTIDA = `SELECT p.*, (SELECT visto FROM presencia WHERE cuenta = p.blanc
   (SELECT que || ' ' || fecha FROM mensajes WHERE partida = p.id AND color = 'b') AS dice_n,
   (SELECT group_concat(c.nombre, ' ') FROM miradas m JOIN cuentas c ON c.id = m.cuenta WHERE m.partida = p.id AND m.visto > unixepoch() * 1000 - 45000) AS miran
   FROM partidas p WHERE p.id = ?`;
-export const SIN_PREPARAR = new Set(['partida-ver', 'partida-mover']); // si hay partida, las tablas ya existen (si falta una nueva, [accion].js las crea)
+export const SIN_PREPARAR = new Set(['partida-ver', 'partida-mover', 'revisar-ver', 'revisar-mover']); // si hay partida, las tablas ya existen (si falta una nueva, [accion].js las crea)
 const PAUSA_MIRA = 700;                        // quien mira no necesita tanta prisa
 // Mensajes rápidos: solo estas claves, nunca texto libre. El texto de cada una está en index.html (ONDI)
 const DICHOS = new Set(['suerte', 'buena', 'uf', 'ups', 'jaja', 'pienso', 'gracias', 'partida']);
 const ENTRE_DICHOS = 1500, MAX_DICHOS = 100;   // por jugador y partida
+// Revisar juntos: cada uno "está" mientras siga preguntando; si cierra la página, a los 45 s cuenta como que se fue
+const PRESENTE = 45_000, PAUSA_JUNTOS = 350, PAUSA_SOLO = 1500;
+const LINEA = /^([a-h][1-8][a-h][1-8][qrbn]?( |$)){0,60}$/, MARCAS = /^([a-h][1-8]([a-h][1-8])?[ogrb]( |$)){0,40}$/;
 const MAX_ACTIVAS = 30, MAX_JUGADAS = 600;
 const GRACIA = 1200;  // lo que tarda la red no se descuenta del reloj (como mucho esto por jugada)
 
@@ -44,6 +47,13 @@ export const TABLAS = [
   'CREATE TABLE IF NOT EXISTS mensajes (partida TEXT NOT NULL, color TEXT NOT NULL, que TEXT NOT NULL, fecha INTEGER NOT NULL, n INTEGER NOT NULL, PRIMARY KEY (partida, color))',
   // quién está mirando cada partida; los jugadores lo ven
   'CREATE TABLE IF NOT EXISTS miradas (partida TEXT NOT NULL, cuenta INTEGER NOT NULL, visto INTEGER NOT NULL, PRIMARY KEY (partida, cuenta))',
+  // Revisar juntos una partida terminada: i = jugada que se ve, v = variante probada desde ahí, marcas_* = flechas de cada uno,
+  // visto_* = última vez que estuvo (0 = salió), no = quien dijo "ahora no" o salió (ya no se le avisa)
+  `CREATE TABLE IF NOT EXISTS revisiones (partida TEXT PRIMARY KEY, rev INTEGER NOT NULL, blancas INTEGER NOT NULL, negras INTEGER NOT NULL,
+    nombre_b TEXT NOT NULL, nombre_n TEXT NOT NULL, n INTEGER NOT NULL, i INTEGER NOT NULL, v TEXT NOT NULL, marcas_b TEXT NOT NULL, marcas_n TEXT NOT NULL,
+    visto_b INTEGER NOT NULL, visto_n INTEGER NOT NULL, desde INTEGER NOT NULL, no TEXT NOT NULL)`,
+  'CREATE INDEX IF NOT EXISTS revisiones_b ON revisiones (blancas)',
+  'CREATE INDEX IF NOT EXISTS revisiones_n ON revisiones (negras)',
   // Historial entre amigos: una fila por partida terminada. Queda aunque la partida se borre a los 30 días
   'CREATE TABLE IF NOT EXISTS resultados (partida TEXT PRIMARY KEY, blancas INTEGER NOT NULL, negras INTEGER NOT NULL, res TEXT NOT NULL, fecha INTEGER NOT NULL)',
   'CREATE INDEX IF NOT EXISTS resultados_b ON resultados (blancas)',
@@ -53,7 +63,7 @@ export const TABLAS = [
 export const ANOTAR = `INSERT OR IGNORE INTO resultados (partida, blancas, negras, res, fecha)
   SELECT id, blancas, negras, res, desde FROM partidas WHERE (blancas = ?1 OR negras = ?1) AND activa = 0 AND res <> '*'`;
 export const BORRAR = ['DELETE FROM retos WHERE de = ?1 OR para = ?1', 'DELETE FROM miradas WHERE cuenta = ?1',
-  ...['mensajes', 'miradas'].map(t => `DELETE FROM ${t} WHERE partida IN (SELECT id FROM partidas WHERE blancas = ?1 OR negras = ?1)`),
+  ...['mensajes', 'miradas', 'revisiones'].map(t => `DELETE FROM ${t} WHERE partida IN (SELECT id FROM partidas WHERE blancas = ?1 OR negras = ?1)`),
   'DELETE FROM partidas WHERE blancas = ?1 OR negras = ?1', 'DELETE FROM resultados WHERE blancas = ?1 OR negras = ?1'];
 
 const espera = ms => new Promise(r => setTimeout(r, ms));
@@ -89,6 +99,13 @@ function dicho(x) {
 function vistaMira(p, lado) {
   const v = vista(p, lado);
   return { ...v, dicho: null, tablas: '', miran: [], nombres: { w: p.nombre_b, b: p.nombre_n } };
+}
+
+// La revisión desde mi lado: "mias" y "suyas" son las flechas de cada uno
+const ladoRev = (r, yo) => r.blancas === yo ? ['b', 'n'] : ['n', 'b'];
+function vistaRev(r, yo) {
+  const [m, o] = ladoRev(r, yo);
+  return { id: r.partida, rev: r.rev, i: r.i, v: r.v, mias: r['marcas_' + m], suyas: r['marcas_' + o], otro: r['visto_' + o] > Date.now() - PRESENTE, no: r.no === o };
 }
 
 export function accionesPartidas({ Falla, json, cuerpo, sesion, limite, leerUsuario, sonAmigos, marcarVisto, torneos }) {
@@ -145,12 +162,16 @@ export function accionesPartidas({ Falla, json, cuerpo, sesion, limite, leerUsua
     const ahora = Date.now();
     const [R, P] = await db.batch([
       db.prepare(`SELECT r.*, (SELECT t.nombre FROM torneo_juegos j JOIN torneos t ON t.id = j.torneo WHERE j.reto_de = r.de AND j.reto_fecha = r.fecha) AS torneo
-        FROM (SELECT * FROM retos WHERE para = ?1 UNION ALL SELECT * FROM retos WHERE de = ?1) r`).bind(yo),
+        FROM (SELECT *, NULL AS rev_id FROM retos WHERE para = ?1 UNION ALL SELECT *, NULL FROM retos WHERE de = ?1
+          -- me esperan para revisar una partida juntos (color 'v')
+          UNION ALL SELECT negras, blancas, nombre_n, nombre_b, 'v', 0, 0, desde, 9e15, partida FROM revisiones WHERE blancas = ?1 AND visto_n > ?2 AND visto_b < ?2 AND no <> 'b'
+          UNION ALL SELECT blancas, negras, nombre_b, nombre_n, 'v', 0, 0, desde, 9e15, partida FROM revisiones WHERE negras = ?1 AND visto_b > ?2 AND visto_n < ?2 AND no <> 'n') r`).bind(yo, ahora - PRESENTE),
       db.prepare(`SELECT * FROM partidas WHERE blancas = ?1 AND (activa = 1 OR visto_b = 0) UNION ALL
         SELECT * FROM partidas WHERE negras = ?1 AND (activa = 1 OR visto_n = 0)`).bind(yo),
     ]);
-    const retos = R.results.filter(r => r.vence > ahora), dato = r => ({ color: r.color, base: r.base, inc: r.inc, fecha: r.fecha, ...(r.torneo && { torneo: r.torneo }) });
+    const retos = R.results.filter(r => r.color !== 'v' && r.vence > ahora), dato = r => ({ color: r.color, base: r.base, inc: r.inc, fecha: r.fecha, ...(r.torneo && { torneo: r.torneo }) });
     const o = {
+      revisar: R.results.filter(r => r.color === 'v').map(r => ({ id: r.rev_id, nombre: r.de_nombre, fecha: r.fecha })),
       recibidos: retos.filter(r => r.para === yo).map(r => ({ nombre: r.de_nombre, ...dato(r) })),
       enviados: retos.filter(r => r.de === yo).map(r => ({ nombre: r.para_nombre, ...dato(r) })),
       partidas: P.results.map(p => { const v = p.blancas === yo ? 'w' : 'b';
@@ -161,7 +182,63 @@ export function accionesPartidas({ Falla, json, cuerpo, sesion, limite, leerUsua
     return { ...o, firma: h.toString(36) };
   }
 
+  const traerRev = (db, id) => typeof id === 'string' ? db.prepare('SELECT * FROM revisiones WHERE partida = ?').bind(id).first() : null;
+  function miaRev(r, yo) {
+    if (!r || (r.blancas !== yo && r.negras !== yo)) throw new Falla(404, 'no-hay-partida');
+    return r;
+  }
+
   return {
+    // --- Revisar juntos. Entrar abre la sala de una partida ya terminada (nunca de una en juego: ahí se ve el análisis) y le avisa al otro
+    async 'revisar-entrar'({ db, request }) {
+      const s = await sesion(db, request), { id } = await cuerpo(request), yo = s.cuenta, p = await leer(db, id, yo), ahora = Date.now();
+      if (p.activa) throw new Falla(409, 'sigue-en-juego');
+      const suyo = p.blancas === yo ? p.negras : p.blancas;
+      if (!(await sonAmigos(db, yo, suyo) || await enMiTorneo(db, yo, p.id))) throw new Falla(403, 'no-son-amigos');
+      await limite(db, `v:${yo}`, 60, HORA);
+      await db.prepare(`INSERT OR IGNORE INTO revisiones (partida, rev, blancas, negras, nombre_b, nombre_n, n, i, v, marcas_b, marcas_n, visto_b, visto_n, desde, no)
+        VALUES (?, 1, ?, ?, ?, ?, ?, 0, '', '', '', 0, 0, ?, '')`).bind(id, p.blancas, p.negras, p.nombre_b, p.nombre_n, p.n, ahora).run();
+      const m = p.blancas === yo ? 'b' : 'n';
+      const r = await db.prepare(`UPDATE revisiones SET rev = rev + 1, visto_${m} = ?2, marcas_${m} = '', desde = ?2, no = '' WHERE partida = ?1 RETURNING *`).bind(id, ahora).first();
+      return json(vistaRev(r, yo));
+    },
+
+    // {id, rev, otro}: espera a que algo cambie, o a que el otro llegue o se vaya. Preguntar es lo que me mantiene presente
+    async 'revisar-ver'({ db, request }) {
+      const { id, rev, otro: estaba } = await cuerpo(request), hasta = Date.now() + ESPERA;
+      const [s, r0] = await Promise.all([sesion(db, request), traerRev(db, id)]), yo = s.cuenta;
+      let r = miaRev(r0, yo);
+      const m = ladoRev(r, yo)[0], ahora = Date.now(), visto = r['visto_' + m];
+      // si me daba por ido (se me cortó internet), volver también le avisa al otro
+      if (visto < ahora - 10_000) r = await db.prepare(`UPDATE revisiones SET visto_${m} = ?2, rev = rev + ?3 WHERE partida = ?1 RETURNING *`).bind(id, ahora, visto < ahora - PRESENTE ? 1 : 0).first() || r;
+      const marca = marcarVisto(db, yo).catch(() => {});
+      let v = vistaRev(r, yo);
+      for (let k = 0; k < VUELTAS && Date.now() < hasta && v.rev === rev && v.otro === estaba; k++) {
+        await espera(v.otro ? PAUSA_JUNTOS : PAUSA_SOLO);
+        v = vistaRev(miaRev(await traerRev(db, id), yo), yo);
+      }
+      await marca;
+      return json(v);
+    },
+
+    // {id, i, v, m, pos}: con "pos" cambia la posición para los dos (y borra las flechas del otro, que eran de la anterior);
+    // sin "pos" solo cambia mis flechas, y solo si seguimos en esa misma posición. Las jugadas de "v" las comprueba cada navegador
+    async 'revisar-mover'({ db, request }) {
+      const o = await cuerpo(request), [s, r0] = await Promise.all([sesion(db, request), traerRev(db, o.id)]), yo = s.cuenta, r = miaRev(r0, yo);
+      if (!Number.isInteger(o.i) || o.i < 0 || o.i > r.n || typeof o.v !== 'string' || !LINEA.test(o.v) || typeof o.m !== 'string' || !MARCAS.test(o.m)) throw new Falla(400, 'datos-invalidos');
+      const [m, x] = ladoRev(r, yo), args = [o.id, o.i, o.v, o.m, Date.now()];
+      const q = o.pos ? `SET rev = rev + 1, i = ?2, v = ?3, marcas_${m} = ?4, marcas_${x} = CASE WHEN i = ?2 AND v = ?3 THEN marcas_${x} ELSE '' END, visto_${m} = ?5 WHERE partida = ?1`
+        : `SET rev = rev + 1, marcas_${m} = ?4, visto_${m} = ?5 WHERE partida = ?1 AND i = ?2 AND v = ?3`;
+      return json(vistaRev(await db.prepare(`UPDATE revisiones ${q} RETURNING *`).bind(...args).first() || miaRev(await traerRev(db, o.id), yo), yo));
+    },
+
+    // Salir, o decir "ahora no" a la invitación
+    async 'revisar-salir'({ db, request }) {
+      const s = await sesion(db, request), { id } = await cuerpo(request), r = miaRev(await traerRev(db, id), s.cuenta), m = ladoRev(r, s.cuenta)[0];
+      await db.prepare(`UPDATE revisiones SET rev = rev + 1, visto_${m} = 0, marcas_${m} = '', no = ?2 WHERE partida = ?1`).bind(id, m).run();
+      return json({ ok: true });
+    },
+
     // Reta a un amigo. Si ya hay una partida entre los dos, o él ya me había retado igual, devuelve esa partida
     async 'reto-crear'({ db, request }) {
       const s = await sesion(db, request), o = await cuerpo(request), c = await amigo(db, s.cuenta, o.usuario), ahora = Date.now();
@@ -180,7 +257,7 @@ export function accionesPartidas({ Falla, json, cuerpo, sesion, limite, leerUsua
       const yo = await db.prepare('SELECT nombre FROM cuentas WHERE id = ?').bind(s.cuenta).first();
       await db.batch([
         db.prepare('DELETE FROM retos WHERE vence < ?').bind(ahora),
-        ...['mensajes', 'miradas'].map(t => db.prepare(`DELETE FROM ${t} WHERE partida IN (SELECT id FROM partidas WHERE (blancas = ?1 OR negras = ?1) AND ((activa = 0 AND desde < ?2) OR desde < ?3))`)
+        ...['mensajes', 'miradas', 'revisiones'].map(t => db.prepare(`DELETE FROM ${t} WHERE partida IN (SELECT id FROM partidas WHERE (blancas = ?1 OR negras = ?1) AND ((activa = 0 AND desde < ?2) OR desde < ?3))`)
           .bind(s.cuenta, ahora - 30 * DIA, ahora - 60 * DIA)),
         db.prepare(ANOTAR).bind(s.cuenta), // antes de borrarlas
         // las terminadas ya están en el historial de cada uno; las abandonadas no se guardan para siempre
