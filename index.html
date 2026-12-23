@@ -1192,7 +1192,7 @@ const $=id=>document.getElementById(id);
 const PIECES={"wP": "data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSI0NSIgaGVpZ2h0PSI0NSI+PHBhdGggZD0iTTIyLjUgOWMtMi4yMSAwLTQgMS43OS00IDQgMCAuODkuMjkgMS43MS43OCAyLjM4QzE3LjMzIDE2LjUgMTYgMTguNTkgMTYgMjFjMCAyLjAzLjk0IDMuODQgMi40MSA1LjAzLTMgMS4wNi03LjQxIDUuNTUtNy40MSAxMy40N2gyM2MwLTcuOTItNC40MS0xMi40MS03LjQxLTEzLjQ3IDEuNDctMS4xOSAyLjQxLTMgMi40MS01LjAzIDAtMi40MS0xLjMzLTQuNS0zLjI4LTUuNjIuNDktLjY3Ljc4LTEuNDkuNzgtMi4zOCAwLTIuMjEtMS43OS00LTQtNHoiIGZpbGw9IiNmZmYiIHN0cm9rZT0iIzAwMCIgc3Ryb2tlLXdpZHRoPSIxLjUiIHN0cm9rZS1saW5lY2FwPSJyb3VuZCIvPjwvc3ZnPg==", "wB": "data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSI0NSIgaGVpZ2h0PSI0NSI+PGcgZmlsbD0ibm9uZSIgZmlsbC1ydWxlPSJldmVub2RkIiBzdHJva2U9IiMwMDAiIHN0cm9rZS13aWR0aD0iMS41IiBzdHJva2UtbGluZWNhcD0icm91bmQiIHN0cm9rZS1saW5lam9pbj0icm91bmQiPjxnIGZpbGw9IiNmZmYiIHN0cm9rZS1saW5lY2FwPSJidXR0Ij48cGF0aCBkPSJNOSAzNmMzLjM5LS45NyAxMC4xMS40MyAxMy41LTIgMy4zOSAyLjQzIDEwLjExIDEuMDMgMTMuNSAyIDAgMCAxLjY1LjU0IDMgMi0uNjguOTctMS42NS45OS0zIC41LTMuMzktLjk3LTEwLjExLjQ2LTEzLjUtMS0zLjM5IDEuNDYtMTAuMTEuMDMtMTMuNSAxLTEuMzU0LjQ5LTIuMzIzLjQ3LTMtLjUgMS4zNTQtMS45NCAzLTIgMy0yeiIvPjxwYXRoIGQ9Ik0xNSAzMmMyLjUgMi41IDEyLjUgMi41IDE1IDAgLjUtMS41IDAtMiAwLTIgMC0yLjUtMi41LTQtMi41LTQgNS41LTEuNSA2LTExLjUtNS0xNS41LTExIDQtMTAuNSAxNC01IDE1LjUgMCAwLTIuNSAxLjUtMi41IDQgMCAwLS41LjUgMCAyeiIvPjxwYXRoIGQ9Ik0yNSA4YTIuNSAyLjUgMCAxIDEtNSAwIDIuNSAyLjUgMCAxIDEgNSAweiIvPjwvZz48cGF0aCBkPSJNMTcuNSAyNmgxME0xNSAzMGgxNW0tNy41LTE0LjV2NU0yMCAxOGg1IiBzdHJva2UtbGluZWpvaW49Im1pdGVyIi8+PC9nPjwvc3ZnPg==", "wN": "data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSI0NSIgaGVpZ2h0PSI0NSI+PGcgZmlsbD0ibm9uZSIgZmlsbC1ydWxlPSJldmVub2RkIiBzdHJva2U9IiMwMDAiIHN0cm9rZS13aWR0aD0iMS41IiBzdHJva2UtbGluZWNhcD0icm91bmQiIHN0cm9rZS1saW5lam9pbj0icm91bmQiPjxwYXRoIGQ9Ik0yMiAxMGMxMC41IDEgMTYuNSA4IDE2IDI5SDE1YzAtOSAxMC02LjUgOC0yMSIgZmlsbD0iI2ZmZiIvPjxwYXRoIGQ9Ik0yNCAxOGMuMzggMi45MS01LjU1IDcuMzctOCA5LTMgMi0yLjgyIDQuMzQtNSA0LTEuMDQyLS45NCAxLjQxLTMuMDQgMC0zLTEgMCAuMTkgMS4yMy0xIDItMSAwLTQuMDAzIDEtNC00IDAtMiA2LTEyIDYtMTJzMS44OS0xLjkgMi0zLjVjLS43My0uOTk0LS41LTItLjUtMyAxLTEgMyAyLjUgMyAyLjVoMnMuNzgtMS45OTIgMi41LTNjMSAwIDEgMyAxIDMiIGZpbGw9IiNmZmYiLz48cGF0aCBkPSJNOS41IDI1LjVhLjUuNSAwIDEgMS0xIDAgLjUuNSAwIDEgMSAxIDB6bTUuNDMzLTkuNzVhLjUgMS41IDMwIDEgMS0uODY2LS41LjUgMS41IDMwIDEgMSAuODY2LjV6IiBmaWxsPSIjMDAwIi8+PC9nPjwvc3ZnPg==", "wR": "data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSI0NSIgaGVpZ2h0PSI0NSI+PGcgZmlsbD0iI2ZmZiIgZmlsbC1ydWxlPSJldmVub2RkIiBzdHJva2U9IiMwMDAiIHN0cm9rZS13aWR0aD0iMS41IiBzdHJva2UtbGluZWNhcD0icm91bmQiIHN0cm9rZS1saW5lam9pbj0icm91bmQiPjxwYXRoIGQ9Ik05IDM5aDI3di0zSDl2M3ptMy0zdi00aDIxdjRIMTJ6bS0xLTIyVjloNHYyaDVWOWg1djJoNVY5aDR2NSIgc3Ryb2tlLWxpbmVjYXA9ImJ1dHQiLz48cGF0aCBkPSJNMzQgMTRsLTMgM0gxNGwtMy0zIi8+PHBhdGggZD0iTTMxIDE3djEyLjVIMTRWMTciIHN0cm9rZS1saW5lY2FwPSJidXR0IiBzdHJva2UtbGluZWpvaW49Im1pdGVyIi8+PHBhdGggZD0iTTMxIDI5LjVsMS41IDIuNWgtMjBsMS41LTIuNSIvPjxwYXRoIGQ9Ik0xMSAxNGgyMyIgZmlsbD0ibm9uZSIgc3Ryb2tlLWxpbmVqb2luPSJtaXRlciIvPjwvZz48L3N2Zz4=", "wQ": "data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSI0NSIgaGVpZ2h0PSI0NSI+PGcgZmlsbD0iI2ZmZiIgZmlsbC1ydWxlPSJldmVub2RkIiBzdHJva2U9IiMwMDAiIHN0cm9rZS13aWR0aD0iMS41IiBzdHJva2UtbGluZWNhcD0icm91bmQiIHN0cm9rZS1saW5lam9pbj0icm91bmQiPjxwYXRoIGQ9Ik04IDEyYTIgMiAwIDEgMS00IDAgMiAyIDAgMSAxIDQgMHptMTYuNS00LjVhMiAyIDAgMSAxLTQgMCAyIDIgMCAxIDEgNCAwek00MSAxMmEyIDIgMCAxIDEtNCAwIDIgMiAwIDEgMSA0IDB6TTE2IDguNWEyIDIgMCAxIDEtNCAwIDIgMiAwIDEgMSA0IDB6TTMzIDlhMiAyIDAgMSAxLTQgMCAyIDIgMCAxIDEgNCAweiIvPjxwYXRoIGQ9Ik05IDI2YzguNS0xLjUgMjEtMS41IDI3IDBsMi0xMi03IDExVjExbC01LjUgMTMuNS0zLTE1LTMgMTUtNS41LTE0VjI1TDcgMTRsMiAxMnoiIHN0cm9rZS1saW5lY2FwPSJidXR0Ii8+PHBhdGggZD0iTTkgMjZjMCAyIDEuNSAyIDIuNSA0IDEgMS41IDEgMSAuNSAzLjUtMS41IDEtMS41IDIuNS0xLjUgMi41LTEuNSAxLjUuNSAyLjUuNSAyLjUgNi41IDEgMTYuNSAxIDIzIDAgMCAwIDEuNS0xIDAtMi41IDAgMCAuNS0xLjUtMS0yLjUtLjUtMi41LS41LTIgLjUtMy41IDEtMiAyLjUtMiAyLjUtNC04LjUtMS41LTE4LjUtMS41LTI3IDB6IiBzdHJva2UtbGluZWNhcD0iYnV0dCIvPjxwYXRoIGQ9Ik0xMS41IDMwYzMuNS0xIDE4LjUtMSAyMiAwTTEyIDMzLjVjNi0xIDE1LTEgMjEgMCIgZmlsbD0ibm9uZSIvPjwvZz48L3N2Zz4=", "wK": "data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSI0NSIgaGVpZ2h0PSI0NSI+PGcgZmlsbD0ibm9uZSIgZmlsbC1ydWxlPSJldmVub2RkIiBzdHJva2U9IiMwMDAiIHN0cm9rZS13aWR0aD0iMS41IiBzdHJva2UtbGluZWNhcD0icm91bmQiIHN0cm9rZS1saW5lam9pbj0icm91bmQiPjxwYXRoIGQ9Ik0yMi41IDExLjYzVjZNMjAgOGg1IiBzdHJva2UtbGluZWpvaW49Im1pdGVyIi8+PHBhdGggZD0iTTIyLjUgMjVzNC41LTcuNSAzLTEwLjVjMCAwLTEtMi41LTMtMi41cy0zIDIuNS0zIDIuNWMtMS41IDMgMyAxMC41IDMgMTAuNSIgZmlsbD0iI2ZmZiIgc3Ryb2tlLWxpbmVjYXA9ImJ1dHQiIHN0cm9rZS1saW5lam9pbj0ibWl0ZXIiLz48cGF0aCBkPSJNMTEuNSAzN2M1LjUgMy41IDE1LjUgMy41IDIxIDB2LTdzOS00LjUgNi0xMC41Yy00LTYuNS0xMy41LTMuNS0xNiA0VjI3di0zLjVjLTMuNS03LjUtMTMtMTAuNS0xNi00LTMgNiA1IDEwIDUgMTBWMzd6IiBmaWxsPSIjZmZmIi8+PHBhdGggZD0iTTExLjUgMzBjNS41LTMgMTUuNS0zIDIxIDBtLTIxIDMuNWM1LjUtMyAxNS41LTMgMjEgMG0tMjEgMy41YzUuNS0zIDE1LjUtMyAyMSAwIi8+PC9nPjwvc3ZnPg==", "bP": "data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSI0NSIgaGVpZ2h0PSI0NSI+PHBhdGggZD0iTTIyLjUgOWMtMi4yMSAwLTQgMS43OS00IDQgMCAuODkuMjkgMS43MS43OCAyLjM4QzE3LjMzIDE2LjUgMTYgMTguNTkgMTYgMjFjMCAyLjAzLjk0IDMuODQgMi40MSA1LjAzLTMgMS4wNi03LjQxIDUuNTUtNy40MSAxMy40N2gyM2MwLTcuOTItNC40MS0xMi40MS03LjQxLTEzLjQ3IDEuNDctMS4xOSAyLjQxLTMgMi40MS01LjAzIDAtMi40MS0xLjMzLTQuNS0zLjI4LTUuNjIuNDktLjY3Ljc4LTEuNDkuNzgtMi4zOCAwLTIuMjEtMS43OS00LTQtNHoiIHN0cm9rZT0iIzAwMCIgc3Ryb2tlLXdpZHRoPSIxLjUiIHN0cm9rZS1saW5lY2FwPSJyb3VuZCIvPjwvc3ZnPg==", "bB": "data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSI0NSIgaGVpZ2h0PSI0NSI+PGcgZmlsbD0ibm9uZSIgZmlsbC1ydWxlPSJldmVub2RkIiBzdHJva2U9IiMwMDAiIHN0cm9rZS13aWR0aD0iMS41IiBzdHJva2UtbGluZWNhcD0icm91bmQiIHN0cm9rZS1saW5lam9pbj0icm91bmQiPjxnIGZpbGw9IiMwMDAiIHN0cm9rZS1saW5lY2FwPSJidXR0Ij48cGF0aCBkPSJNOSAzNmMzLjM5LS45NyAxMC4xMS40MyAxMy41LTIgMy4zOSAyLjQzIDEwLjExIDEuMDMgMTMuNSAyIDAgMCAxLjY1LjU0IDMgMi0uNjguOTctMS42NS45OS0zIC41LTMuMzktLjk3LTEwLjExLjQ2LTEzLjUtMS0zLjM5IDEuNDYtMTAuMTEuMDMtMTMuNSAxLTEuMzU0LjQ5LTIuMzIzLjQ3LTMtLjUgMS4zNTQtMS45NCAzLTIgMy0yeiIvPjxwYXRoIGQ9Ik0xNSAzMmMyLjUgMi41IDEyLjUgMi41IDE1IDAgLjUtMS41IDAtMiAwLTIgMC0yLjUtMi41LTQtMi41LTQgNS41LTEuNSA2LTExLjUtNS0xNS41LTExIDQtMTAuNSAxNC01IDE1LjUgMCAwLTIuNSAxLjUtMi41IDQgMCAwLS41LjUgMCAyeiIvPjxwYXRoIGQ9Ik0yNSA4YTIuNSAyLjUgMCAxIDEtNSAwIDIuNSAyLjUgMCAxIDEgNSAweiIvPjwvZz48cGF0aCBkPSJNMTcuNSAyNmgxME0xNSAzMGgxNW0tNy41LTE0LjV2NU0yMCAxOGg1IiBzdHJva2U9IiNlY2VjZWMiIHN0cm9rZS1saW5lam9pbj0ibWl0ZXIiLz48L2c+PC9zdmc+", "bN": "data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSI0NSIgaGVpZ2h0PSI0NSI+PGcgZmlsbD0ibm9uZSIgZmlsbC1ydWxlPSJldmVub2RkIiBzdHJva2U9IiMwMDAiIHN0cm9rZS13aWR0aD0iMS41IiBzdHJva2UtbGluZWNhcD0icm91bmQiIHN0cm9rZS1saW5lam9pbj0icm91bmQiPjxwYXRoIGQ9Ik0yMiAxMGMxMC41IDEgMTYuNSA4IDE2IDI5SDE1YzAtOSAxMC02LjUgOC0yMSIgZmlsbD0iIzAwMCIvPjxwYXRoIGQ9Ik0yNCAxOGMuMzggMi45MS01LjU1IDcuMzctOCA5LTMgMi0yLjgyIDQuMzQtNSA0LTEuMDQyLS45NCAxLjQxLTMuMDQgMC0zLTEgMCAuMTkgMS4yMy0xIDItMSAwLTQuMDAzIDEtNC00IDAtMiA2LTEyIDYtMTJzMS44OS0xLjkgMi0zLjVjLS43My0uOTk0LS41LTItLjUtMyAxLTEgMyAyLjUgMyAyLjVoMnMuNzgtMS45OTIgMi41LTNjMSAwIDEgMyAxIDMiIGZpbGw9IiMwMDAiLz48cGF0aCBkPSJNOS41IDI1LjVhLjUuNSAwIDEgMS0xIDAgLjUuNSAwIDEgMSAxIDB6bTUuNDMzLTkuNzVhLjUgMS41IDMwIDEgMS0uODY2LS41LjUgMS41IDMwIDEgMSAuODY2LjV6IiBmaWxsPSIjZWNlY2VjIiBzdHJva2U9IiNlY2VjZWMiLz48cGF0aCBkPSJNMjQuNTUgMTAuNGwtLjQ1IDEuNDUuNS4xNWMzLjE1IDEgNS42NSAyLjQ5IDcuOSA2Ljc1UzM1Ljc1IDI5LjA2IDM1LjI1IDM5bC0uMDUuNWgyLjI1bC4wNS0uNWMuNS0xMC4wNi0uODgtMTYuODUtMy4yNS0yMS4zNC0yLjM3LTQuNDktNS43OS02LjY0LTkuMTktNy4xNmwtLjUxLS4xeiIgZmlsbD0iI2VjZWNlYyIgc3Ryb2tlPSJub25lIi8+PC9nPjwvc3ZnPg==", "bR": "data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSI0NSIgaGVpZ2h0PSI0NSI+PGcgZmlsbC1ydWxlPSJldmVub2RkIiBzdHJva2U9IiMwMDAiIHN0cm9rZS13aWR0aD0iMS41IiBzdHJva2UtbGluZWNhcD0icm91bmQiIHN0cm9rZS1saW5lam9pbj0icm91bmQiPjxwYXRoIGQ9Ik05IDM5aDI3di0zSDl2M3ptMy41LTdsMS41LTIuNWgxN2wxLjUgMi41aC0yMHptLS41IDR2LTRoMjF2NEgxMnoiIHN0cm9rZS1saW5lY2FwPSJidXR0Ii8+PHBhdGggZD0iTTE0IDI5LjV2LTEzaDE3djEzSDE0eiIgc3Ryb2tlLWxpbmVjYXA9ImJ1dHQiIHN0cm9rZS1saW5lam9pbj0ibWl0ZXIiLz48cGF0aCBkPSJNMTQgMTYuNUwxMSAxNGgyM2wtMyAyLjVIMTR6TTExIDE0VjloNHYyaDVWOWg1djJoNVY5aDR2NUgxMXoiIHN0cm9rZS1saW5lY2FwPSJidXR0Ii8+PHBhdGggZD0iTTEyIDM1LjVoMjFtLTIwLTRoMTltLTE4LTJoMTdtLTE3LTEzaDE3TTExIDE0aDIzIiBmaWxsPSJub25lIiBzdHJva2U9IiNlY2VjZWMiIHN0cm9rZS13aWR0aD0iMSIgc3Ryb2tlLWxpbmVqb2luPSJtaXRlciIvPjwvZz48L3N2Zz4=", "bQ": "data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSI0NSIgaGVpZ2h0PSI0NSI+PGcgZmlsbC1ydWxlPSJldmVub2RkIiBzdHJva2U9IiMwMDAiIHN0cm9rZS13aWR0aD0iMS41IiBzdHJva2UtbGluZWNhcD0icm91bmQiIHN0cm9rZS1saW5lam9pbj0icm91bmQiPjxnIHN0cm9rZT0ibm9uZSI+PGNpcmNsZSBjeD0iNiIgY3k9IjEyIiByPSIyLjc1Ii8+PGNpcmNsZSBjeD0iMTQiIGN5PSI5IiByPSIyLjc1Ii8+PGNpcmNsZSBjeD0iMjIuNSIgY3k9IjgiIHI9IjIuNzUiLz48Y2lyY2xlIGN4PSIzMSIgY3k9IjkiIHI9IjIuNzUiLz48Y2lyY2xlIGN4PSIzOSIgY3k9IjEyIiByPSIyLjc1Ii8+PC9nPjxwYXRoIGQ9Ik05IDI2YzguNS0xLjUgMjEtMS41IDI3IDBsMi41LTEyLjVMMzEgMjVsLS4zLTE0LjEtNS4yIDEzLjYtMy0xNC41LTMgMTQuNS01LjItMTMuNkwxNCAyNSA2LjUgMTMuNSA5IDI2eiIgc3Ryb2tlLWxpbmVjYXA9ImJ1dHQiLz48cGF0aCBkPSJNOSAyNmMwIDIgMS41IDIgMi41IDQgMSAxLjUgMSAxIC41IDMuNS0xLjUgMS0xLjUgMi41LTEuNSAyLjUtMS41IDEuNS41IDIuNS41IDIuNSA2LjUgMSAxNi41IDEgMjMgMCAwIDAgMS41LTEgMC0yLjUgMCAwIC41LTEuNS0xLTIuNS0uNS0yLjUtLjUtMiAuNS0zLjUgMS0yIDIuNS0yIDIuNS00LTguNS0xLjUtMTguNS0xLjUtMjcgMHoiIHN0cm9rZS1saW5lY2FwPSJidXR0Ii8+PHBhdGggZD0iTTExIDM4LjVhMzUgMzUgMSAwIDAgMjMgMCIgZmlsbD0ibm9uZSIgc3Ryb2tlLWxpbmVjYXA9ImJ1dHQiLz48cGF0aCBkPSJNMTEgMjlhMzUgMzUgMSAwIDEgMjMgMG0tMjEuNSAyLjVoMjBtLTIxIDNhMzUgMzUgMSAwIDAgMjIgMG0tMjMgM2EzNSAzNSAxIDAgMCAyNCAwIiBmaWxsPSJub25lIiBzdHJva2U9IiNlY2VjZWMiLz48L2c+PC9zdmc+", "bK": "data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSI0NSIgaGVpZ2h0PSI0NSI+PGcgZmlsbD0ibm9uZSIgZmlsbC1ydWxlPSJldmVub2RkIiBzdHJva2U9IiMwMDAiIHN0cm9rZS13aWR0aD0iMS41IiBzdHJva2UtbGluZWNhcD0icm91bmQiIHN0cm9rZS1saW5lam9pbj0icm91bmQiPjxwYXRoIGQ9Ik0yMi41IDExLjYzVjYiIHN0cm9rZS1saW5lam9pbj0ibWl0ZXIiLz48cGF0aCBkPSJNMjIuNSAyNXM0LjUtNy41IDMtMTAuNWMwIDAtMS0yLjUtMy0yLjVzLTMgMi41LTMgMi41Yy0xLjUgMyAzIDEwLjUgMyAxMC41IiBmaWxsPSIjMDAwIiBzdHJva2UtbGluZWNhcD0iYnV0dCIgc3Ryb2tlLWxpbmVqb2luPSJtaXRlciIvPjxwYXRoIGQ9Ik0xMS41IDM3YzUuNSAzLjUgMTUuNSAzLjUgMjEgMHYtN3M5LTQuNSA2LTEwLjVjLTQtNi41LTEzLjUtMy41LTE2IDRWMjd2LTMuNWMtMy41LTcuNS0xMy0xMC41LTE2LTQtMyA2IDUgMTAgNSAxMFYzN3oiIGZpbGw9IiMwMDAiLz48cGF0aCBkPSJNMjAgOGg1IiBzdHJva2UtbGluZWpvaW49Im1pdGVyIi8+PHBhdGggZD0iTTMyIDI5LjVzOC41LTQgNi4wMy05LjY1QzM0LjE1IDE0IDI1IDE4IDIyLjUgMjQuNWwuMDEgMi4xLS4wMS0yLjFDMjAgMTggOS45MDYgMTQgNi45OTcgMTkuODVjLTIuNDk3IDUuNjUgNC44NTMgOSA0Ljg1MyA5IiBzdHJva2U9IiNlY2VjZWMiLz48cGF0aCBkPSJNMTEuNSAzMGM1LjUtMyAxNS41LTMgMjEgMG0tMjEgMy41YzUuNS0zIDE1LjUtMyAyMSAwbS0yMSAzLjVjNS41LTMgMTUuNS0zIDIxIDAiIHN0cm9rZT0iI2VjZWNlYyIvPjwvZz48L3N2Zz4="};
 // la explicación detallada vive dentro del globo del entrenador, debajo de su mensaje
 // número de versión (lo pone tools/build_web.py en cada actualización)
-const APPVER='1.2.14';
+const APPVER='1.2.15';
 document.body.insertAdjacentHTML('beforeend',`<div id="ver" title="Versión de la app">v${APPVER}</div>`);
 const CUR=document.createElement('div');CUR.id='cur';
 CUR.addEventListener('click',e=>{if(!e.target.closest('.jtog'))return;e.stopPropagation();JERGA=!JERGA;try{localStorage.setItem('jerga',JERGA?'1':'0')}catch(x){}drawAnalysis();if(!view&&an&&idx>0&&!(an.ia&&an.ia[idx-1]))coach()});
@@ -1660,6 +1660,7 @@ function whyBest(i){
       if(r&&r.captured&&VAL[r.captured]>=3&&r.to!==h.to&&(()=>{const q=new Chess(fens[i]).get(r.to);return q&&q.color===me&&q.type===r.captured})())R.push(T(`evitas que el rival te coma ${pz(r.captured,r.to)}`,`evitas que el rival capture ${pz(r.captured,r.to)}`));
     }
   }
+  if(!R.length&&!JERGA){let t='';try{t=bestIdea(fens[i],u,P[i].pv,me,i>0?hist[i-1]:null)}catch(e){}if(t)R.push(t)}
   if(!R.length)R.push(T('tus piezas quedan mejor colocadas y más listas para atacar',`mejora la ${G('actividad')} de tus piezas`));
   return R;
 }
@@ -1710,7 +1711,7 @@ function explain(i){
         if(f.length>=2)K.push('fork'),Q.push(T(`El rival juega ${R} y ataca a la vez ${f.map(t=>pz(t)).join(' y ')}.`,`El rival responde ${R} con una ${G('horquilla')} a ${f.map(t=>pz(t)).join(' y ')}.`));
         else if(r.captured)K.push('capture'),Q.push(T(`El rival juega ${R} y se come ${pz(r.captured)}.`,`El rival responde ${R}, capturando ${pz(r.captured)}.`));
         else if(blk)K.push('block'),Q.push(T(`Pones ${pz(h.piece)} justo delante de tu peón de ${h.to[0]+home}: ese peón ya no puede avanzar y tus otras piezas se quedan encerradas. El rival aprovecha para jugar ${R}.`,`${G('Bloqueas','bloqueas')} tu peón de ${h.to[0]+home} y frenas tu propio desarrollo; el rival responde ${R}.`));
-        else if(mm.cat==='inac')K.push('slow'),Q.push(T(`No pierdes ninguna pieza, pero tu jugada es más lenta de lo necesario. El rival aprovecha ese tiempo para jugar ${R}.`,`Jugada ${G('pasiva')}: no pierde ${G('material')}, pero cedes la ${G('iniciativa')}; el rival responde ${R}.`));
+        else if(mm.cat==='inac')K.push('slow'),Q.push(T((()=>{let F=[];try{F=slowFlaws(fens[i],fens[i+1],h,h.color,mm.best)}catch(e){}return F.length?`No pierdes piezas, pero ${F.join('. Además, ')}. El rival aprovecha para jugar ${R}.`:`No pierdes ninguna pieza, pero tu jugada es más lenta de lo necesario. El rival aprovecha ese tiempo para jugar ${R}.`})(),`Jugada ${G('pasiva')}: no pierde ${G('material')}, pero cedes la ${G('iniciativa')}; el rival responde ${R}.`));
         else K.push('worse'),Q.push(T(`Tu posición empeora más de lo que parece: el rival juega ${R} y queda mucho mejor.`,`La ${G('evaluación')} cae a ${fmt(after.cp,after.sc)}: el rival responde ${R}.`))}
       if(after.best)A.push(arrow(after.best,'#d0473c'));
     }
@@ -1721,7 +1722,7 @@ function explain(i){
       if(b)B={san:es(b.san),why:whyBest(i)};
     }
   }
-  if(bad&&!(an&&an.noX)){try{const X=coachX(fens[i],fens[i+1],h,after,h.color);
+  if(bad&&!(an&&an.noX)){try{const X=coachX(fens[i],fens[i+1],h,after,h.color,before.pv);
     for(const x of X.notes)if(!K.includes(x.k)){K.push(x.k);Q.push(x.t)}
     if(X.line&&['mist','blun'].includes(mm.cat))Q.push(X.line);
     if(h.color===(flipped?'b':'w')&&['mist','blun'].includes(mm.cat)&&isMyGame()&&h.color===(myWhite()?'w':'b')){const rp=repeatNote(K[0],gameKey());if(rp)Q.push(rp)}}catch(e){}}
@@ -2481,7 +2482,7 @@ function lossTxt(L,R){const t=L.t,f=t==='q'||t==='r',lo=f?'la':'lo',a=f?'a':'o',
 const xCanTake=(B,sq,col)=>B._f?legalFor(B._f,col).some(m=>m.to===sq&&m.captured):xBy(B,sq,col).length>0;
 const xKing=(B,col)=>Object.keys(B).find(s=>B[s].type==='k'&&B[s].color===col);
 const xDist=(a,b)=>Math.max(Math.abs(a.charCodeAt(0)-b.charCodeAt(0)),Math.abs(a[1]-b[1]));
-function explainMove(fen,u,who,user,next,prev,cpAfter){
+function explainMove(fen,u,who,user,next,prev,cpAfter,max){
   const g=new Chess(fen),mv=g.move({from:u.slice(0,2),to:u.slice(2,4),promotion:u[4]||'q'});if(!mv)return '';
   const me=mv.color,op=me==='w'?'b':'w',inChk=new Chess(fen).in_check(),Ba=XB(g.fen()),M=who==='me';
   // si estaba en jaque, las jugadas legales de "antes" solo son salidas del jaque: ahí se cuenta con ataques simples
@@ -2560,7 +2561,7 @@ function explainMove(fen,u,who,user,next,prev,cpAfter){
     if(!S.length)add(2,V(`Recolocas ${P} en ${mv.to}, desde donde vigila ${xAtt(Ba,mv.to).filter(s=>!Ba[s]).slice(0,4).join(', ')}.`,`Recoloca ${P} en ${mv.to}, desde donde vigila ${xAtt(Ba,mv.to).filter(s=>!Ba[s]).slice(0,4).join(', ')}.`))}
   let sac='';if(M&&pv.length){try{sac=sacWhy(fen,u+' '+pv.join(' '),me,'me',cpAfter)}catch(e){}}
   if(sac)add(11,sac);
-  S.sort((a,b)=>b[0]-a[0]);let out=S.slice(0,sac?2:3).map(x=>x[1]).join(' ');
+  S.sort((a,b)=>b[0]-a[0]);let out=S.slice(0,max||(sac?2:3)).map(x=>x[1]).join(' ');
   // cómo sigue (según el motor)
   if(M&&!sac&&pv.length>=2){try{const h=new Chess(g.fen()),a=h.move({from:pv[0].slice(0,2),to:pv[0].slice(2,4),promotion:pv[0][4]||'q'}),b=a&&h.move({from:pv[1].slice(0,2),to:pv[1].slice(2,4),promotion:pv[1][4]||'q'});
     if(a&&b)out+=` <span class="line">Cómo puede seguir: si el rival juega <b>${esc(es(a.san))}</b>, lo bueno para ti es <b>${esc(es(b.san))}</b>.</span>`}catch(e){}}
@@ -2897,20 +2898,84 @@ const sideOf=p=>p===p.toUpperCase()?'w':'b';
 function pawnFlaws(fen,me){const b=parseFen(fen),F={};for(let r=0;r<8;r++)for(let c=0;c<8;c++){const p=b[r][c];if(p&&p.toLowerCase()==='p'&&sideOf(p)===me)F[c]=(F[c]||0)+1}
   let iso=[],dbl=[];for(const c in F){const cc=+c;if(F[c]>1)dbl.push('abcdefgh'[cc]);if(!F[cc-1]&&!F[cc+1])iso.push('abcdefgh'[cc])}return {iso,dbl}}
 function kingSq(fen,c){const b=parseFen(fen);for(let r=0;r<8;r++)for(let k=0;k<8;k++)if(b[r][k]===(c==='w'?'K':'k'))return SQN(r,k);return null}
-// línea concreta: "si juegas X, él responde Y, tú Z… y pierdes el caballo en 2 jugadas"
-function concreteLine(fenB,mySan,fenA,pv,me){const us=(pv||'').split(' ').filter(Boolean).slice(0,8);if(!us.length)return '';
-  const g=new Chess(fenA),s=me==='w'?1:-1,m0=matNow(fenA),seq=[],D=[];let at=-1,mate=false;
-  for(let k=0;k<us.length;k++){const m=g.move({from:us[k].slice(0,2),to:us[k].slice(2,4),promotion:us[k][4]||'q'});if(!m)break;seq.push(m);D.push(s*(matNow(g.fen())-m0));
-    if(g.in_checkmate()){mate=true;at=k;break}}
-  const end=D.length?D[D.length-1]:0;if(!mate&&end>-1)return '';
-  if(!mate)at=D.findIndex(d=>d<=(end<=-3?end+1:end));  // donde ya se pierde lo importante (sin contar peones sueltos después)
-  const L=seq.slice(0,at+1),rivN=L.filter(m=>m.color!==me).length;
-  const U=[lvUci(fenB,mySan),...L.map(m=>m.from+m.to+(m.promotion||''))];
-  const parts=L.map((m,k)=>`${m.color===me?'tú':(k===0?'él responde':'él')} ${lvMove(fenB,U.slice(0,k+2),es(m.san))}`);
-  const loss=mate?`y te da <b>jaque mate</b>`:`y pierdes ${matWord(-D[at])}`;
-  return `<span class="cline">🔎 Si juegas ${lvMove(fenB,U.slice(0,1),es(mySan))}, ${parts.join(', ')}… ${loss}${rivN>1?` en ${rivN} jugadas`:''}.</span>`}
+// ¿posición tranquila? sin jaque ni capturas que ganen algo: solo ahí se puede contar el material sin quedarse a mitad de un cambio
+function quietPos(fen){const g=new Chess(fen);return !g.in_check()&&!g.moves({verbose:true}).some(m=>m.promotion||m.captured&&seeGain(fen,m)>0)}
+// línea del motor jugada a jugada. L[k].d = material ganado (+) o perdido (-) por "me"; e = última posición tranquila (-1 si no hay)
+function lineMat(fen,pv,me){const g=new Chess(fen),s=me==='w'?1:-1,m0=matNow(fen),L=[];let mate=-1;
+  for(const u of String(pv||'').split(' ').filter(Boolean).slice(0,14)){const m=g.move({from:u.slice(0,2),to:u.slice(2,4),promotion:u[4]||'q'});if(!m)break;
+    L.push({m,d:s*(matNow(g.fen())-m0),fen:g.fen()});if(g.in_checkmate()){mate=L.length-1;break}}
+  let e=mate>=0?mate:L.length-1;if(mate<0)while(e>=0&&!quietPos(L[e].fen))e--;
+  return {L,e,mate,d:e>=0?L[e].d:0}}
+// qué pierde un bando y qué se lleva a cambio (los cambios iguales se anulan): [perdido, ganado] en palabras
+function lineSwap(ms,me){const A=ms.filter(m=>m.captured&&m.color!==me).map(m=>m.captured),B=ms.filter(m=>m.captured&&m.color===me).map(m=>m.captured);
+  for(const t of A.slice()){const j=B.indexOf(t);if(j>=0){B.splice(j,1);A.splice(A.indexOf(t),1)}}
+  const N=['','un','dos','tres','cuatro'],PL={p:'peones',n:'caballos',b:'alfiles',r:'torres',q:'damas'};
+  return [A,B].map(a=>{const c={};for(const t of a)c[t]=(c[t]||0)+1;return Object.entries(c).sort((x,y)=>VAL[y[0]]-VAL[x[0]]).map(([t,n])=>n>1?`${N[n]||n} ${PL[t]}`:(t==='q'||t==='r'?'una ':'un ')+NAME[t]).join(', ').replace(/, ([^,]*)$/,' y $1')})}
+// ¿tu jugada pierde material DE VERDAD y por culpa suya? Cuenta también lo que te comiste con ella, exige que dure hasta una posición
+// tranquila, que pase pronto (en 3 jugadas del rival) y que la mejor jugada no perdiera lo mismo. null si no
+function realLoss(fenB,mv,fenA,pvA,pvB,me){const A=lineMat(fenA,pvA,me);if(A.mate>=0)return null;if(A.e<0)return null;
+  const c0=mv.captured?VAL[mv.captured]:0,net=c0+A.d;if(net>-1)return null;
+  if(pvB){const B=lineMat(fenB,pvB,me);if(B.mate<0&&B.e>=0&&B.d<=net)return null}
+  let at=A.e;while(at>0&&c0+A.L[at-1].d<=-1)at--;if(at>5||!A.L[at].m.captured||A.L[at].m.color===me)return null;
+  let q=at;while(q<A.e&&!quietPos(A.L[q].fen))q++;
+  const m=A.L[at].m,ms=A.L.slice(0,q+1).map(x=>x.m),[lost,won]=lineSwap([mv,...ms],me),n=c0+A.L[q].d;
+  return {at,net:n,m,free:!c0&&ms.filter(x=>x.captured).length===1&&VAL[m.captured]===-n,
+    tot:lost?`contando todos los cambios, pierdes ${lost}${won?` a cambio de ${won}`:''}`:`al terminar los cambios te falta ${matWord(-n)}`}}
+// true si la línea acaba (en posición tranquila) sin que pierdas nada con tu jugada
+function noLoss(mv,fenA,pv,me){const A=lineMat(fenA,pv,me);return A.mate<0&&A.e>=0&&(mv.captured?VAL[mv.captured]:0)+A.d>=0}
+// línea concreta: "si juegas X, él responde Y, tú Z, y con W se come tu peón de b4"
+function concreteLine(fenB,mySan,fenA,pv,me,pvB){const mv=new Chess(fenB).move(mySan);if(!mv||!pv)return '';
+  const M=lineMat(fenA,pv,me),mate=M.mate>=0&&M.L[M.mate].m.color!==me,R=mate?null:realLoss(fenB,mv,fenA,pv,pvB,me);if(!mate&&(!R||!R.at))return ''; // si se la come en la siguiente, ya lo cuenta liveWhy
+  const at=mate?M.mate:R.at,L=M.L.slice(0,at+1).map(x=>x.m),rivN=L.filter(m=>m.color!==me).length,U=[lvUci(fenB,mySan),...L.map(m=>m.from+m.to+(m.promotion||''))];
+  const part=(m,k)=>`${m.color===me?'tú':(k===0?'él responde':'él')} ${lvMove(fenB,U.slice(0,k+2),es(m.san))}`;
+  const pre=`🔎 Si juegas ${lvMove(fenB,U.slice(0,1),es(mySan))}, `;
+  if(mate)return `<span class="cline">${pre}${L.map(part).join(', ')}… y te da <b>jaque mate</b>${rivN>1?` en ${rivN} jugadas`:''}.</span>`;
+  const f='qr'.includes(R.m.captured),en=R.m.flags.includes('e')?R.m.to[0]+R.m.from[1]:R.m.to;
+  const cap=lvMove(fenB,U,es(R.m.san)),vic=`se come tu ${NAME[R.m.captured]} de ${en}`;
+  return `<span class="cline">${pre}${L.slice(0,-1).map(part).join(', ')} y con ${cap} ${vic}`
+    +(R.free?` y no ${f?'la':'lo'} recuperas`:`: ${R.tot}`)+'.</span>'}
+// qué tiene de malo TU jugada aunque no pierda material: solo cosas que se comprueban en el tablero
+function slowFlaws(fenB,fenA,mv,me,best){const Bb=XB(fenB),Ba=XB(fenA),R=[],hm=me==='w'?'1':'8',nMove=+fenB.split(' ')[5]||1;
+  const fem=t=>t==='q'||t==='r',can=(f,a,b)=>legalFor(f,me).some(m=>m.from===a&&m.to===b),bm=best&&new Chess(fenB).move({from:best.slice(0,2),to:best.slice(2,4),promotion:'q'});
+  const cr=f=>{const c=f.split(' ')[2];return me==='w'?/[KQ]/.test(c):/[kq]/.test(c)};
+  if(!/[kq]/.test(mv.flags)&&cr(fenB)&&!cr(fenA)&&'kr'.includes(mv.piece))R.push(`al mover ${mv.piece==='k'?'el rey':'esa torre'} ya no puedes enrocar, y tu rey se queda en el centro`);
+  // le quitas al caballo su casilla natural
+  for(const [a,b] of [['b','c'],['g','f']]){const h=a+hm,t=b+(me==='w'?'3':'6'),n=Ba[h];
+    if(mv.to===t&&n&&n.type==='n'&&n.color===me&&can(fenB,h,t))R.push(`tu ${NAME[mv.piece]} ocupa ${t}, que es la mejor casilla para tu caballo de ${h}: ahora le costará más salir`)}
+  // le tapas el camino a una pieza tuya
+  const blk=Object.keys(Ba).filter(q=>q!==mv.to&&Ba[q].color===me&&'bqr'.includes(Ba[q].type)&&Bb[q]).map(q=>[q,xAtt(Bb,q).length,xAtt(Ba,q).length]).filter(x=>x[1]-x[2]>=3).sort((a,b)=>(b[1]-b[2])-(a[1]-a[2]))[0];
+  if(blk)R.push(`tu ${NAME[mv.piece]} le tapa el camino a tu ${NAME[Ba[blk[0]].type]} de ${blk[0]}, que antes llegaba a ${blk[1]} casillas y ahora solo a ${blk[2]}`);
+  if('nbrq'.includes(mv.piece)&&!mv.captured){const a=xAtt(Bb,mv.from).length,b=xAtt(Ba,mv.to).length;
+    if(a-b>=3)R.push(`tu ${NAME[mv.piece]} queda peor en ${mv.to}: ahí controla ${b} casilla${b===1?'':'s'} y en ${mv.from} controlaba ${a}`)}
+  // no sacas ninguna pieza y la mejor jugada sí lo hacía
+  const dev=m=>m&&('nb'.includes(m.piece)&&m.from[1]===hm||/[kq]/.test(m.flags));
+  if(nMove<=14&&!mv.captured&&!dev(mv)&&dev(bm)){const q=['b','c','f','g'].map(c=>c+hm).filter(x=>Ba[x]&&Ba[x].color===me&&'nb'.includes(Ba[x].type)).map(x=>`tu ${NAME[Ba[x].type]} de ${x}`);
+    if(q.length)R.push(`esta jugada no saca ninguna pieza, y todavía tienes sin mover ${q.length>1?q.slice(0,-1).join(', ')+' y '+q[q.length-1]:q[0]}`)}
+  return R.slice(0,2)}
+// por qué la otra jugada era mejor: lo que gana, lo que prepara o lo que hace en el tablero (empieza en minúscula, sin punto final)
+function bestIdea(fenB,best,pvB,me,prev,lossMine){const U=String(pvB||'').split(' ').filter(Boolean),g=new Chess(fenB),b=g.move({from:best.slice(0,2),to:best.slice(2,4),promotion:best[4]||'q'});if(!b)return '';
+  const out=[],low=t=>t.replace(/^\s*Además /,'').replace(/^(<b>)?([A-ZÁÉÍÓÚ])/,(m,a,c)=>(a||'')+c.toLowerCase()).replace(/\.\s*$/,'');
+  const B=U[0]===best?lineMat(fenB,pvB,me):null;
+  if(B&&B.mate>=0&&B.L[B.mate].m.color===me){const n=B.mate/2+1;return n===1?'es jaque mate':`lleva a jaque mate en ${n} jugadas`}
+  // gana material unas jugadas después
+  let t='';try{t=explainMove(fenB,best,'me',me,'',prev||null,null,lossMine?1:2)}catch(e){}
+  if(B&&B.e>0&&B.d>=1&&!b.captured){let at=B.e;while(at>0&&B.L[at-1].d>=1)at--;const m=B.L[at].m;
+    if(at>0&&at<=4&&m.color===me&&m.captured){const [won,lost]=lineSwap(B.L.slice(0,B.e+1).map(x=>x.m),me==='w'?'b':'w');
+      if(won)out.push(`si el rival contesta ${B.L.slice(1,at).map((x,k)=>`${k%2?'tú juegas ':k?'él ':''}${lvMove(fenB,U.slice(0,k+2),es(x.m.san))}`).join(', ')}, juegas ${lvMove(fenB,U.slice(0,at+1),es(m.san))} y te comes su ${NAME[m.captured]}: acabas ganando ${won}${lost?` a cambio de ${lost}`:''}`)}}
+  // prepara una jugada que antes no se podía hacer
+  if(!out.length&&B&&!/^(Salvas|Proteges|Pones a salvo|Atacas|Amenazas|Das jaque|Sales|Sacas a tu rey|Enrocas|Te comes|Recuperas|Cambias|De paso)/.test(t)){const nul=legalFor(g.fen(),me),was=legalFor(fenB,me);
+    for(const k of [2,4]){const x=B.L[k]&&B.L[k].m;if(!x||x.from===b.to||x.captured||!'nbrqk'.includes(x.piece))continue;const eq=m=>m.from===x.from&&m.to===x.to;
+      if(was.some(eq)||!nul.some(eq))continue;
+      if(/[kq]/.test(x.flags)){out.push(`deja libre el camino para enrocar (${lvMove(fenB,[best,x.from+x.to],es(x.san))} en la siguiente)`);break}
+      const f=g.fen().split(' ');f[1]=me;f[3]='-';const h=new Chess();if(!h.load(f.join(' '))||!h.move({from:x.from,to:x.to}))continue;const H=XB(h.fen()),n0=xAtt(XB(fenB),x.from).length,n1=xAtt(H,x.to).length;
+      const tg=xAtt(H,x.to).filter(q=>H[q]&&H[q].color!==me&&H[q].type!=='k')[0],P=`tu ${NAME[x.piece]} de ${x.from}`;
+      if(n1-n0<2&&!tg)continue;
+      out.push(`prepara <b>${esc(es(x.san))}</b> para la jugada siguiente. ${P[0].toUpperCase()+P.slice(1)} ${n0<=2?'está encerrad'+('qr'.includes(x.piece)?'a':'o'):`ahora controla ${n0} casillas`} y desde ${x.to} controlaría ${n1}${tg?`, apuntando a su ${NAME[H[tg].type]} de ${tg}`:''}`);break}}
+  if(!out.length&&t&&!/^Recolocas/.test(t))out.push(low(t));
+  if(lossMine&&B&&B.e>=0&&B.d>=0&&!/gan/.test(out.join()))out.push(out.length?'Así no pierdes material':'así no pierdes material');
+  return out.join('. ')}
 // detectores extra sobre tu jugada mala; devuelve {notes:[{k,t}], line}
-function coachX(fenB,fenA,mv,after,me){const N=[],opp=me==='w'?'b':'w',s=me==='w'?1:-1;
+function coachX(fenB,fenA,mv,after,me,pvB){const N=[],opp=me==='w'?'b':'w',s=me==='w'?1:-1;
   const add=(k,t)=>{if(!N.some(x=>x.k===k))N.push({k,t})};
   let r=null;if(after&&after.best){r=new Chess(fenA).move({from:after.best.slice(0,2),to:after.best.slice(2,4),promotion:after.best[4]||'q'})}
   // mate del pasillo
@@ -2938,7 +3003,7 @@ function coachX(fenB,fenA,mv,after,me){const N=[],opp=me==='w'?'b':'w',s=me==='w
   const P0=pawnFlaws(fenB,me),P1=pawnFlaws(fenA,me),ni=P1.iso.filter(x=>!P0.iso.includes(x)),nd=P1.dbl.filter(x=>!P0.dbl.includes(x));
   if(ni.length)add('weakPawn',T(`Te queda un <b>peón aislado</b> en la columna ${ni[0]}: no tiene peones vecinos que lo defiendan.`,`Creas un ${G('peón aislado','aislado')} en la columna ${ni[0]}.`));
   else if(nd.length)add('weakPawn',T(`Te quedan dos <b>peones doblados</b> en la columna ${nd[0]}: se estorban y son más fáciles de atacar.`,`Creas ${G('peones doblados','doblados')} en la columna ${nd[0]}.`));
-  return {notes:N,line:after?concreteLine(fenB,mv.san,fenA,after.pv||after.best,me):''}}
+  return {notes:N,line:after?concreteLine(fenB,mv.san,fenA,after.pv||after.best,me,pvB):''}}
 // tus errores repetidos (partidas analizadas + partidas con el entrenador)
 // ¿es una partida tuya? (tu perfil guardado juega, o es una partida tuya contra el entrenador)
 function myName(){return (localStorage.getItem('miPerfil')||'').replace(/^"|"$/g,'').replace(/^li:/,'').trim().toLowerCase()}
@@ -2982,21 +3047,36 @@ function riskWarn(G){const me=G.color,opp=me==='w'?'b':'w',fen=G.fen,C=myKinds()
         const shut=[c-1,c,c+1].filter(x=>x>=0&&x<8).every(x=>{const q=b[8-+fr][x];return q&&sideOf(q)===me&&q.toLowerCase()==='p'});
         if(shut)return say('backRank','Ojo, a veces te dan mate en la última fila: tu rey no tiene ninguna salida. Cuando tengas tiempo, abre una "ventana" moviendo un peón delante del rey.')}}}
   return ''}
-function liveWhy(fenB,fenA,after,me,mv){
+function liveWhy(fenB,fenA,after,me,mv,before){
   const s=me==='w'?1:-1;
   if(after.sc&&after.sc.t==='mate'&&after.sc.v!==0&&Math.sign(after.sc.v)!==s)return Math.abs(after.sc.v)===1?'Dejas a tu rey sin defensa: el rival te da jaque mate en la siguiente.':`Ahora el rival tiene un jaque mate en ${Math.abs(after.sc.v)} jugadas.`;
   if(!after.best)return '';
-  let N=null;try{N=narrate(fenA,after.pv||after.best,me)}catch(e){}
+  const pv=after.pv||after.best,r=new Chess(fenA).move({from:after.best.slice(0,2),to:after.best.slice(2,4),promotion:after.best[4]||'q'});if(!r)return '';
+  const R=`<b>${esc(es(r.san))}</b>`,loss=realLoss(fenB,mv,fenA,pv,before&&before.pv,me);
+  let N=null;try{N=narrate(fenA,pv,me)}catch(e){}
   const st=N&&N.steps[0];
+  const tot=loss&&loss.at===0?(loss.free?'':` ${loss.tot[0].toUpperCase()+loss.tot.slice(1)}.`):'',ok=!loss&&noLoss(mv,fenA,pv,me),up=t=>t[0].toUpperCase()+t.slice(1);
+  // se la come ya: por qué no estaba bien defendida
+  if(r.captured&&loss&&loss.at===0&&!(st&&st.tac)){const L=lossWhy(fenB,fenA,r,mv);if(L)return lossTxt(L,R)+tot}
+  const F=loss||st&&st.tac?[]:slowFlaws(fenB,fenA,mv,me,before&&before.best);
   if(st&&!st.mine&&/: /.test(st.text)){
     let t=st.text.replace(/^Tu rival responde /,'El rival responde ').replace(/^Si tu rival responde /,'El rival responde ');
-    const d=s*(matNow(N.end)-matNow(fenA));if(d<=-1&&!N.steps.some(x=>x.mine&&x.mv.san.includes('#')))t+=` Al final pierdes ${matWord(-d)}.`;
-    return t}
-  const r=new Chess(fenA).move({from:after.best.slice(0,2),to:after.best.slice(2,4),promotion:after.best[4]||'q'});
-  if(r&&r.captured){const L=lossWhy(fenB,fenA,r,mv);if(L)return lossTxt(L,`<b>${esc(es(r.san))}</b>`);return `El rival se come ${pz(r.captured,r.to)} con <b>${esc(es(r.san))}</b>.`}
-  if(N){const d=s*(matNow(N.end)-matNow(fenA));if(d<=-1)return `El rival responde <b>${esc(es(r?r.san:''))}</b> y al final pierdes ${matWord(-d)}.`}
-  if(!r)return '';let x='';try{x=explainMove(fenA,after.best,'riv',me)}catch(e){}
-  return x?`El rival responde <b>${esc(es(r.san))}</b>. ${x}`:`El rival responde <b>${esc(es(r.san))}</b> y su posición mejora.`;
+    if(loss&&loss.at===0)t+=loss.free?` No ${'qr'.includes(r.captured)?'la':'lo'} recuperas.`:tot;
+    // un cambio no es una pérdida: que se vea que la recuperas y qué viene después
+    const b=N.steps[1]&&N.steps[1].mv,c=N.steps[2];
+    if(!loss&&r.captured&&b&&b.to===r.to&&b.captured){t+=` ${'qr'.includes(r.captured)?'La':'Lo'} recuperas con <b>${esc(es(b.san))}</b>`;
+      let y='';if(c)try{y=explainMove(c.fen,c.u,'riv',me,'',b,null,1)}catch(e){}
+      t+=y?`, pero después llega <b>${esc(es(c.mv.san))}</b>. ${y}`:'.'}
+    else if(ok&&r.captured){const A=lineMat(fenA,pv,me),k=A.L.findIndex((z,n)=>n%2&&z.m.captured&&z.d+(mv.captured?VAL[mv.captured]:0)>=0);
+      if(k>0)t+=` Más adelante recuperas ese material con <b>${esc(es(A.L[k].m.san))}</b>.`}
+    return F.map(x=>up(x)+'. ').join('')+t}
+  let x='';try{x=explainMove(fenA,after.best,'riv',me,'',mv,null,F.length?1:2)}catch(e){}
+  if(/^Recoloca/.test(x))x='';
+  // "rvx": si el rival juega justo esto, el texto de su jugada ya lo cuenta y aquí se quita (engineMove)
+  x=x?`<span class="rvx"> ${x}</span>`:'';
+  if(loss)return `El problema es que el rival responde ${R}.${x}`;
+  const pre=F.length?(ok?`No pierdes piezas, pero ${F.join('. Además, ')}. `:F.map(y=>up(y)+'. ').join('')):ok&&!/Ojo|jaque/.test(x)?'No pierdes piezas, pero dejas pasar algo más fuerte. ':'';
+  return `${pre}El rival ${F.length?'aprovecha para jugar':'responde'} ${R}.${x}`;
 }
 function matOf(fen,c){return fen.split(' ')[0].split('').filter(x=>c==='w'?/[PNBRQ]/.test(x):/[pnbrq]/.test(x))}
 // tarjeta de fin de partida en el entrenador: resultado, contra quién, buenas/errores/pistas/tiempo
@@ -3104,16 +3184,18 @@ async function gameMove(from,to){lvDrop();if(game&&game.online)return onMueve(ga
       cat=!m1?'blun':m1<m0+1?'best':m1<=m0+3?'good':'inac';
       msg=!m1?`Cuidado: así se escapa el mate.${bs?` Era mejor ${bs}.`:''} Pulsa Deshacer y prueba otra cosa.`:m1<m0+1?['¡Bien! Así se va cerrando la caja.','¡Eso es! El rey rival tiene menos espacio.','¡Perfecto!'][G.sans.length%3]+` Mate en ${m1}.`:`Sirve, pero hay un camino más corto${bs?`: ${bs}`:''}.`;
     }else if(['inac','mist','blun'].includes(cat)){
-      const W=liveWhy(fenB,G.fen,after,G.color,mv),head=CO().s[cat];G.lastWhy=W;
-      let X={notes:[],line:''};try{X=coachX(fenB,G.fen,mv,after,G.color)}catch(e){}
+      const W=liveWhy(fenB,G.fen,after,G.color,mv,before),head=CO().s[cat];
+      let X={notes:[],line:''};try{X=coachX(fenB,G.fen,mv,after,G.color,before.pv)}catch(e){}
+      G.lastWhy=W+(X.line?' '+X.line.replace(/<\/?span[^>]*>/g,'').replace(/<b [^>]*>/g,'<b>'):'');
+      let BI='';if(bs)try{BI=bestIdea(fenB,before.best,before.pv,G.color,G.lastR&&G.lastR.fen&&G.lastR.n===G.sans.length-1?new Chess(G.lastR.fen).move(G.lastR.san):null,!!X.line||/ pierdes (un|dos|tres|cuatro|material)|gratis|No l[ao] recuperas/.test(W))}catch(e){}
       const xs=X.notes.filter(x=>!(x.k==='pin'&&/clavada/.test(W))&&!(x.k==='disc'&&/descubierto/.test(W))).slice(0,2).map(x=>x.t).join(' ');
       const LK=(()=>{try{const b=after.best;return b?lossWhy(fenB,G.fen,new Chess(G.fen).move({from:b.slice(0,2),to:b.slice(2,4),promotion:b[4]||'q'}),mv):null}catch(e){return null}})();
-      const kind=X.notes.length?X.notes[0].k:/mate/.test(W)?'mateAllow':LK?(LK.k==='free'?'hang':'matLoss'):/se come tu (caballo|alfil|torre|dama)/.test(W)?'matLoss':/pierdes/.test(W)?'matLoss':cat==='inac'?'slow':'worse';
+      const kind=X.notes.length?X.notes[0].k:/mate/.test(W)?'mateAllow':LK?(LK.k==='free'?'hang':'matLoss'):/se come tu (caballo|alfil|torre|dama)/.test(W)?'matLoss':X.line||/ pierdes (un|dos|tres|cuatro|material)|No l[ao] recuperas/.test(W)?'matLoss':cat==='inac'?'slow':'worse';
       const rp=cat!=='inac'?repeatNote(kind):'';if(['mist','blun'].includes(cat))noteKind(kind);if(kind){G.kin=G.kin||{};G.kin[kind]=(G.kin[kind]||0)+1;G.lastKind=kind}
       // al pasar el ratón por esta parte, el tablero enseña el error (lvShow); con clic se queda fijo
       const uM=mv.from+mv.to+(mv.promotion||''),rS=after.best?es(uciToSan(G.fen,after.best)||''):'';
       const lvW=t=>rS?t.replace(`<b>${esc(rS)}</b>`,()=>lvMove(fenB,[uM,after.best],rS)):t;
-      msg=`<span class="lvb"><span data-lv="${esc([fenB,uM,missed?'miss':cat,after.best||'',before.best&&!isB?before.best:''].join('|'))}" title="Mira el error en el tablero (clic: dejarlo fijo)">Tu jugada <b>${esc(es(mv.san))}</b>: <b class="cw-${cat}">${head}</b> ${missed?`<b class="cw-mist">✗ Oportunidad perdida:</b> tu rival acababa de equivocarse con <b>${esc(es(G.sans[G.sans.length-2]||''))}</b> y no lo aprovechas. `:''}${lvW(X.line&&cat!=='inac'?W.replace(/ Al final pierdes[^.]*\./,''):W)||(cat==='inac'?'Tu jugada es un poco lenta.':'Tu posición empeora bastante.')}${xs?' '+xs:''}${bs?` Era mejor ${lvMove(fenB,[before.best],es(uciToSan(fenB,before.best)))}.`:''}</span>${cat!=='inac'&&X.line?X.line:''}</span>${rp}`;
+      msg=`<span class="lvb"><span data-lv="${esc([fenB,uM,missed?'miss':cat,after.best||'',before.best&&!isB?before.best:''].join('|'))}" title="Mira el error en el tablero (clic: dejarlo fijo)">Tu jugada <b>${esc(es(mv.san))}</b>: <b class="cw-${cat}">${head}</b> ${missed?`<b class="cw-mist">✗ Oportunidad perdida:</b> tu rival acababa de equivocarse con <b>${esc(es(G.sans[G.sans.length-2]||''))}</b> y no lo aprovechas. `:''}${lvW(W)||(cat==='inac'?'Tu jugada es un poco lenta.':'Tu posición empeora bastante.')}${xs?' '+xs:''}</span>${X.line}${bs?`<span class="cline">Era mejor ${lvMove(fenB,[before.best],es(uciToSan(fenB,before.best)))}${BI?`: ${BI}`:''}.</span>`:''}</span>${rp}`;
     }else{let I='';if(!G.lesson){try{I=explainMove(fenB,mv.from+mv.to+(mv.promotion||''),'me',G.color,after.pv,G.lastR&&G.lastR.fen&&G.lastR.n===G.sans.length-1?(()=>{try{return new Chess(G.lastR.fen).move(G.lastR.san)}catch(e){return null}})():null,after.cp)}catch(e){}if(!I){const t=moveIdea(fenB,mv.from+mv.to+(mv.promotion||'')).txt;I=t?t[0].toUpperCase()+t.slice(1)+'.':''}}
       msg=`Tu jugada <b>${esc(es(mv.san))}</b>: <b class="cw-ok">${CO().s[cat]}</b>${I?` ${I}`:''}`}
     if(G.retry&&G.retry.san&&G.sans.length===1)msg=retryNote(G.retry,mv,cat)+msg;
@@ -3157,7 +3239,7 @@ async function engineMove(pre){if(game&&game.online)return;if(game)game.preRival
   const say=$('coach').querySelector('.say p');const prev=say?say.innerHTML.replace(/<div class="aidl">[\s\S]*$/,'').replace(' Ahora mueve el rival…',''):'';
   const tip=G.lesson&&G.lesson.tips?` <span class="line">${G.lesson.tips[(G.sans.length>>1)%G.lesson.tips.length]}</span>`:'';
   const L=refreshAid();userTurn('');
-  gameSay(`${prev&&!/mirando qué tal fue/.test(prev)?prev.replace(/<div class="aidl">[\s\S]*$/,''):''}<span class="rivl">♟ El rival juega <b>${esc(es(mv.san))}</b>${(()=>{if(G.lesson)return '.';let t='';try{t=explainMove(fenR,u,'riv',G.color,'',G.last&&G.last.fenB&&G.last.n===G.sans.length-1?(()=>{try{return new Chess(G.last.fenB).move(G.last.san)}catch(e){return null}})():null)}catch(e){}
+  gameSay(`${prev&&!/mirando qué tal fue/.test(prev)?(pre&&pre.best===u?prev.replace(/<span class="rvx">[\s\S]*?<\/span>/,''):prev).replace(/<div class="aidl">[\s\S]*$/,''):''}<span class="rivl">♟ El rival juega <b>${esc(es(mv.san))}</b>${(()=>{if(G.lesson)return '.';let t='';try{t=explainMove(fenR,u,'riv',G.color,'',G.last&&G.last.fenB&&G.last.n===G.sans.length-1?(()=>{try{return new Chess(G.last.fenB).move(G.last.san)}catch(e){return null}})():null)}catch(e){}
       // si tu jugada anterior fue buena, el motor ya contaba con esta amenaza: hay respuesta (no fue un descuido tuyo)
       if(t&&/Ojo: (ataca a la vez|amenaza)/.test(t)&&G.last&&G.last.n===G.sans.length-1&&['book','brill','great','best','exc','good'].includes(G.last.cat))t+=' Tranquilo: tu jugada anterior fue buena, así que esto tiene una buena respuesta. Antes de salvar la pieza, mira también si puedes atacar algo suyo o dar jaque.';
       if(t)return '. '+t;const g2=new Chess(G.fen);t=third(moveIdea(fenR,u).txt||'');t=t?`: ${t}.`:'.';if(g2.in_check())return t+' Te da jaque: protege a tu rey.';
