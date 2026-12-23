@@ -35,6 +35,15 @@ function igual(a, b) {
   return d === 0;
 }
 
+// Los límites van por conexión. Con IPv6 cada casa tiene un bloque /64 entero y puede cambiar de dirección cuando quiera,
+// así que cuentan los primeros 4 grupos; con IPv4, la dirección completa.
+function red(ip) {
+  if (!ip.includes(':') || ip.includes('.')) return ip;
+  const [a, b] = ip.toLowerCase().split('::'), izq = a ? a.split(':') : [], der = b ? b.split(':') : [];
+  const g = b === undefined ? izq : [...izq, ...Array(Math.max(0, 8 - izq.length - der.length)).fill('0'), ...der];
+  return g.slice(0, 4).map(x => x.replace(/^0+(?=.)/, '')).join(':') + '::/64';
+}
+
 let tablas = null;
 function preparar(db) {
   tablas ??= db.batch([
@@ -314,7 +323,7 @@ export async function onRequest({ request, env, params }) {
   if (!env.DB) return json({ error: 'sin-configurar' }, 503);
   try {
     if (!SIN_PREPARAR.has(params.accion)) await preparar(env.DB);
-    return await f({ db: env.DB, env, request, url: new URL(request.url), ip: request.headers.get('CF-Connecting-IP') || 'local' });
+    return await f({ db: env.DB, env, request, url: new URL(request.url), ip: red(request.headers.get('CF-Connecting-IP') || 'local') });
   } catch (e) {
     if (e instanceof Falla) return json({ error: e.message }, e.status);
     console.error(e);
