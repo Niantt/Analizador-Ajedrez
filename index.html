@@ -1226,7 +1226,7 @@ const $=id=>document.getElementById(id);
 const PIECES={"wP": "data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSI0NSIgaGVpZ2h0PSI0NSI+PHBhdGggZD0iTTIyLjUgOWMtMi4yMSAwLTQgMS43OS00IDQgMCAuODkuMjkgMS43MS43OCAyLjM4QzE3LjMzIDE2LjUgMTYgMTguNTkgMTYgMjFjMCAyLjAzLjk0IDMuODQgMi40MSA1LjAzLTMgMS4wNi03LjQxIDUuNTUtNy40MSAxMy40N2gyM2MwLTcuOTItNC40MS0xMi40MS03LjQxLTEzLjQ3IDEuNDctMS4xOSAyLjQxLTMgMi40MS01LjAzIDAtMi40MS0xLjMzLTQuNS0zLjI4LTUuNjIuNDktLjY3Ljc4LTEuNDkuNzgtMi4zOCAwLTIuMjEtMS43OS00LTQtNHoiIGZpbGw9IiNmZmYiIHN0cm9rZT0iIzAwMCIgc3Ryb2tlLXdpZHRoPSIxLjUiIHN0cm9rZS1saW5lY2FwPSJyb3VuZCIvPjwvc3ZnPg==", "wB": "data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSI0NSIgaGVpZ2h0PSI0NSI+PGcgZmlsbD0ibm9uZSIgZmlsbC1ydWxlPSJldmVub2RkIiBzdHJva2U9IiMwMDAiIHN0cm9rZS13aWR0aD0iMS41IiBzdHJva2UtbGluZWNhcD0icm91bmQiIHN0cm9rZS1saW5lam9pbj0icm91bmQiPjxnIGZpbGw9IiNmZmYiIHN0cm9rZS1saW5lY2FwPSJidXR0Ij48cGF0aCBkPSJNOSAzNmMzLjM5LS45NyAxMC4xMS40MyAxMy41LTIgMy4zOSAyLjQzIDEwLjExIDEuMDMgMTMuNSAyIDAgMCAxLjY1LjU0IDMgMi0uNjguOTctMS42NS45OS0zIC41LTMuMzktLjk3LTEwLjExLjQ2LTEzLjUtMS0zLjM5IDEuNDYtMTAuMTEuMDMtMTMuNSAxLTEuMzU0LjQ5LTIuMzIzLjQ3LTMtLjUgMS4zNTQtMS45NCAzLTIgMy0yeiIvPjxwYXRoIGQ9Ik0xNSAzMmMyLjUgMi41IDEyLjUgMi41IDE1IDAgLjUtMS41IDAtMiAwLTIgMC0yLjUtMi41LTQtMi41LTQgNS41LTEuNSA2LTExLjUtNS0xNS41LTExIDQtMTAuNSAxNC01IDE1LjUgMCAwLTIuNSAxLjUtMi41IDQgMCAwLS41LjUgMCAyeiIvPjxwYXRoIGQ9Ik0yNSA4YTIuNSAyLjUgMCAxIDEtNSAwIDIuNSAyLjUgMCAxIDEgNSAweiIvPjwvZz48cGF0aCBkPSJNMTcuNSAyNmgxME0xNSAzMGgxNW0tNy41LTE0LjV2NU0yMCAxOGg1IiBzdHJva2UtbGluZWpvaW49Im1pdGVyIi8+PC9nPjwvc3ZnPg==", "wN": "data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSI0NSIgaGVpZ2h0PSI0NSI+PGcgZmlsbD0ibm9uZSIgZmlsbC1ydWxlPSJldmVub2RkIiBzdHJva2U9IiMwMDAiIHN0cm9rZS13aWR0aD0iMS41IiBzdHJva2UtbGluZWNhcD0icm91bmQiIHN0cm9rZS1saW5lam9pbj0icm91bmQiPjxwYXRoIGQ9Ik0yMiAxMGMxMC41IDEgMTYuNSA4IDE2IDI5SDE1YzAtOSAxMC02LjUgOC0yMSIgZmlsbD0iI2ZmZiIvPjxwYXRoIGQ9Ik0yNCAxOGMuMzggMi45MS01LjU1IDcuMzctOCA5LTMgMi0yLjgyIDQuMzQtNSA0LTEuMDQyLS45NCAxLjQxLTMuMDQgMC0zLTEgMCAuMTkgMS4yMy0xIDItMSAwLTQuMDAzIDEtNC00IDAtMiA2LTEyIDYtMTJzMS44OS0xLjkgMi0zLjVjLS43My0uOTk0LS41LTItLjUtMyAxLTEgMyAyLjUgMyAyLjVoMnMuNzgtMS45OTIgMi41LTNjMSAwIDEgMyAxIDMiIGZpbGw9IiNmZmYiLz48cGF0aCBkPSJNOS41IDI1LjVhLjUuNSAwIDEgMS0xIDAgLjUuNSAwIDEgMSAxIDB6bTUuNDMzLTkuNzVhLjUgMS41IDMwIDEgMS0uODY2LS41LjUgMS41IDMwIDEgMSAuODY2LjV6IiBmaWxsPSIjMDAwIi8+PC9nPjwvc3ZnPg==", "wR": "data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSI0NSIgaGVpZ2h0PSI0NSI+PGcgZmlsbD0iI2ZmZiIgZmlsbC1ydWxlPSJldmVub2RkIiBzdHJva2U9IiMwMDAiIHN0cm9rZS13aWR0aD0iMS41IiBzdHJva2UtbGluZWNhcD0icm91bmQiIHN0cm9rZS1saW5lam9pbj0icm91bmQiPjxwYXRoIGQ9Ik05IDM5aDI3di0zSDl2M3ptMy0zdi00aDIxdjRIMTJ6bS0xLTIyVjloNHYyaDVWOWg1djJoNVY5aDR2NSIgc3Ryb2tlLWxpbmVjYXA9ImJ1dHQiLz48cGF0aCBkPSJNMzQgMTRsLTMgM0gxNGwtMy0zIi8+PHBhdGggZD0iTTMxIDE3djEyLjVIMTRWMTciIHN0cm9rZS1saW5lY2FwPSJidXR0IiBzdHJva2UtbGluZWpvaW49Im1pdGVyIi8+PHBhdGggZD0iTTMxIDI5LjVsMS41IDIuNWgtMjBsMS41LTIuNSIvPjxwYXRoIGQ9Ik0xMSAxNGgyMyIgZmlsbD0ibm9uZSIgc3Ryb2tlLWxpbmVqb2luPSJtaXRlciIvPjwvZz48L3N2Zz4=", "wQ": "data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSI0NSIgaGVpZ2h0PSI0NSI+PGcgZmlsbD0iI2ZmZiIgZmlsbC1ydWxlPSJldmVub2RkIiBzdHJva2U9IiMwMDAiIHN0cm9rZS13aWR0aD0iMS41IiBzdHJva2UtbGluZWNhcD0icm91bmQiIHN0cm9rZS1saW5lam9pbj0icm91bmQiPjxwYXRoIGQ9Ik04IDEyYTIgMiAwIDEgMS00IDAgMiAyIDAgMSAxIDQgMHptMTYuNS00LjVhMiAyIDAgMSAxLTQgMCAyIDIgMCAxIDEgNCAwek00MSAxMmEyIDIgMCAxIDEtNCAwIDIgMiAwIDEgMSA0IDB6TTE2IDguNWEyIDIgMCAxIDEtNCAwIDIgMiAwIDEgMSA0IDB6TTMzIDlhMiAyIDAgMSAxLTQgMCAyIDIgMCAxIDEgNCAweiIvPjxwYXRoIGQ9Ik05IDI2YzguNS0xLjUgMjEtMS41IDI3IDBsMi0xMi03IDExVjExbC01LjUgMTMuNS0zLTE1LTMgMTUtNS41LTE0VjI1TDcgMTRsMiAxMnoiIHN0cm9rZS1saW5lY2FwPSJidXR0Ii8+PHBhdGggZD0iTTkgMjZjMCAyIDEuNSAyIDIuNSA0IDEgMS41IDEgMSAuNSAzLjUtMS41IDEtMS41IDIuNS0xLjUgMi41LTEuNSAxLjUuNSAyLjUuNSAyLjUgNi41IDEgMTYuNSAxIDIzIDAgMCAwIDEuNS0xIDAtMi41IDAgMCAuNS0xLjUtMS0yLjUtLjUtMi41LS41LTIgLjUtMy41IDEtMiAyLjUtMiAyLjUtNC04LjUtMS41LTE4LjUtMS41LTI3IDB6IiBzdHJva2UtbGluZWNhcD0iYnV0dCIvPjxwYXRoIGQ9Ik0xMS41IDMwYzMuNS0xIDE4LjUtMSAyMiAwTTEyIDMzLjVjNi0xIDE1LTEgMjEgMCIgZmlsbD0ibm9uZSIvPjwvZz48L3N2Zz4=", "wK": "data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSI0NSIgaGVpZ2h0PSI0NSI+PGcgZmlsbD0ibm9uZSIgZmlsbC1ydWxlPSJldmVub2RkIiBzdHJva2U9IiMwMDAiIHN0cm9rZS13aWR0aD0iMS41IiBzdHJva2UtbGluZWNhcD0icm91bmQiIHN0cm9rZS1saW5lam9pbj0icm91bmQiPjxwYXRoIGQ9Ik0yMi41IDExLjYzVjZNMjAgOGg1IiBzdHJva2UtbGluZWpvaW49Im1pdGVyIi8+PHBhdGggZD0iTTIyLjUgMjVzNC41LTcuNSAzLTEwLjVjMCAwLTEtMi41LTMtMi41cy0zIDIuNS0zIDIuNWMtMS41IDMgMyAxMC41IDMgMTAuNSIgZmlsbD0iI2ZmZiIgc3Ryb2tlLWxpbmVjYXA9ImJ1dHQiIHN0cm9rZS1saW5lam9pbj0ibWl0ZXIiLz48cGF0aCBkPSJNMTEuNSAzN2M1LjUgMy41IDE1LjUgMy41IDIxIDB2LTdzOS00LjUgNi0xMC41Yy00LTYuNS0xMy41LTMuNS0xNiA0VjI3di0zLjVjLTMuNS03LjUtMTMtMTAuNS0xNi00LTMgNiA1IDEwIDUgMTBWMzd6IiBmaWxsPSIjZmZmIi8+PHBhdGggZD0iTTExLjUgMzBjNS41LTMgMTUuNS0zIDIxIDBtLTIxIDMuNWM1LjUtMyAxNS41LTMgMjEgMG0tMjEgMy41YzUuNS0zIDE1LjUtMyAyMSAwIi8+PC9nPjwvc3ZnPg==", "bP": "data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSI0NSIgaGVpZ2h0PSI0NSI+PHBhdGggZD0iTTIyLjUgOWMtMi4yMSAwLTQgMS43OS00IDQgMCAuODkuMjkgMS43MS43OCAyLjM4QzE3LjMzIDE2LjUgMTYgMTguNTkgMTYgMjFjMCAyLjAzLjk0IDMuODQgMi40MSA1LjAzLTMgMS4wNi03LjQxIDUuNTUtNy40MSAxMy40N2gyM2MwLTcuOTItNC40MS0xMi40MS03LjQxLTEzLjQ3IDEuNDctMS4xOSAyLjQxLTMgMi40MS01LjAzIDAtMi40MS0xLjMzLTQuNS0zLjI4LTUuNjIuNDktLjY3Ljc4LTEuNDkuNzgtMi4zOCAwLTIuMjEtMS43OS00LTQtNHoiIHN0cm9rZT0iIzAwMCIgc3Ryb2tlLXdpZHRoPSIxLjUiIHN0cm9rZS1saW5lY2FwPSJyb3VuZCIvPjwvc3ZnPg==", "bB": "data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSI0NSIgaGVpZ2h0PSI0NSI+PGcgZmlsbD0ibm9uZSIgZmlsbC1ydWxlPSJldmVub2RkIiBzdHJva2U9IiMwMDAiIHN0cm9rZS13aWR0aD0iMS41IiBzdHJva2UtbGluZWNhcD0icm91bmQiIHN0cm9rZS1saW5lam9pbj0icm91bmQiPjxnIGZpbGw9IiMwMDAiIHN0cm9rZS1saW5lY2FwPSJidXR0Ij48cGF0aCBkPSJNOSAzNmMzLjM5LS45NyAxMC4xMS40MyAxMy41LTIgMy4zOSAyLjQzIDEwLjExIDEuMDMgMTMuNSAyIDAgMCAxLjY1LjU0IDMgMi0uNjguOTctMS42NS45OS0zIC41LTMuMzktLjk3LTEwLjExLjQ2LTEzLjUtMS0zLjM5IDEuNDYtMTAuMTEuMDMtMTMuNSAxLTEuMzU0LjQ5LTIuMzIzLjQ3LTMtLjUgMS4zNTQtMS45NCAzLTIgMy0yeiIvPjxwYXRoIGQ9Ik0xNSAzMmMyLjUgMi41IDEyLjUgMi41IDE1IDAgLjUtMS41IDAtMiAwLTIgMC0yLjUtMi41LTQtMi41LTQgNS41LTEuNSA2LTExLjUtNS0xNS41LTExIDQtMTAuNSAxNC01IDE1LjUgMCAwLTIuNSAxLjUtMi41IDQgMCAwLS41LjUgMCAyeiIvPjxwYXRoIGQ9Ik0yNSA4YTIuNSAyLjUgMCAxIDEtNSAwIDIuNSAyLjUgMCAxIDEgNSAweiIvPjwvZz48cGF0aCBkPSJNMTcuNSAyNmgxME0xNSAzMGgxNW0tNy41LTE0LjV2NU0yMCAxOGg1IiBzdHJva2U9IiNlY2VjZWMiIHN0cm9rZS1saW5lam9pbj0ibWl0ZXIiLz48L2c+PC9zdmc+", "bN": "data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSI0NSIgaGVpZ2h0PSI0NSI+PGcgZmlsbD0ibm9uZSIgZmlsbC1ydWxlPSJldmVub2RkIiBzdHJva2U9IiMwMDAiIHN0cm9rZS13aWR0aD0iMS41IiBzdHJva2UtbGluZWNhcD0icm91bmQiIHN0cm9rZS1saW5lam9pbj0icm91bmQiPjxwYXRoIGQ9Ik0yMiAxMGMxMC41IDEgMTYuNSA4IDE2IDI5SDE1YzAtOSAxMC02LjUgOC0yMSIgZmlsbD0iIzAwMCIvPjxwYXRoIGQ9Ik0yNCAxOGMuMzggMi45MS01LjU1IDcuMzctOCA5LTMgMi0yLjgyIDQuMzQtNSA0LTEuMDQyLS45NCAxLjQxLTMuMDQgMC0zLTEgMCAuMTkgMS4yMy0xIDItMSAwLTQuMDAzIDEtNC00IDAtMiA2LTEyIDYtMTJzMS44OS0xLjkgMi0zLjVjLS43My0uOTk0LS41LTItLjUtMyAxLTEgMyAyLjUgMyAyLjVoMnMuNzgtMS45OTIgMi41LTNjMSAwIDEgMyAxIDMiIGZpbGw9IiMwMDAiLz48cGF0aCBkPSJNOS41IDI1LjVhLjUuNSAwIDEgMS0xIDAgLjUuNSAwIDEgMSAxIDB6bTUuNDMzLTkuNzVhLjUgMS41IDMwIDEgMS0uODY2LS41LjUgMS41IDMwIDEgMSAuODY2LjV6IiBmaWxsPSIjZWNlY2VjIiBzdHJva2U9IiNlY2VjZWMiLz48cGF0aCBkPSJNMjQuNTUgMTAuNGwtLjQ1IDEuNDUuNS4xNWMzLjE1IDEgNS42NSAyLjQ5IDcuOSA2Ljc1UzM1Ljc1IDI5LjA2IDM1LjI1IDM5bC0uMDUuNWgyLjI1bC4wNS0uNWMuNS0xMC4wNi0uODgtMTYuODUtMy4yNS0yMS4zNC0yLjM3LTQuNDktNS43OS02LjY0LTkuMTktNy4xNmwtLjUxLS4xeiIgZmlsbD0iI2VjZWNlYyIgc3Ryb2tlPSJub25lIi8+PC9nPjwvc3ZnPg==", "bR": "data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSI0NSIgaGVpZ2h0PSI0NSI+PGcgZmlsbC1ydWxlPSJldmVub2RkIiBzdHJva2U9IiMwMDAiIHN0cm9rZS13aWR0aD0iMS41IiBzdHJva2UtbGluZWNhcD0icm91bmQiIHN0cm9rZS1saW5lam9pbj0icm91bmQiPjxwYXRoIGQ9Ik05IDM5aDI3di0zSDl2M3ptMy41LTdsMS41LTIuNWgxN2wxLjUgMi41aC0yMHptLS41IDR2LTRoMjF2NEgxMnoiIHN0cm9rZS1saW5lY2FwPSJidXR0Ii8+PHBhdGggZD0iTTE0IDI5LjV2LTEzaDE3djEzSDE0eiIgc3Ryb2tlLWxpbmVjYXA9ImJ1dHQiIHN0cm9rZS1saW5lam9pbj0ibWl0ZXIiLz48cGF0aCBkPSJNMTQgMTYuNUwxMSAxNGgyM2wtMyAyLjVIMTR6TTExIDE0VjloNHYyaDVWOWg1djJoNVY5aDR2NUgxMXoiIHN0cm9rZS1saW5lY2FwPSJidXR0Ii8+PHBhdGggZD0iTTEyIDM1LjVoMjFtLTIwLTRoMTltLTE4LTJoMTdtLTE3LTEzaDE3TTExIDE0aDIzIiBmaWxsPSJub25lIiBzdHJva2U9IiNlY2VjZWMiIHN0cm9rZS13aWR0aD0iMSIgc3Ryb2tlLWxpbmVqb2luPSJtaXRlciIvPjwvZz48L3N2Zz4=", "bQ": "data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSI0NSIgaGVpZ2h0PSI0NSI+PGcgZmlsbC1ydWxlPSJldmVub2RkIiBzdHJva2U9IiMwMDAiIHN0cm9rZS13aWR0aD0iMS41IiBzdHJva2UtbGluZWNhcD0icm91bmQiIHN0cm9rZS1saW5lam9pbj0icm91bmQiPjxnIHN0cm9rZT0ibm9uZSI+PGNpcmNsZSBjeD0iNiIgY3k9IjEyIiByPSIyLjc1Ii8+PGNpcmNsZSBjeD0iMTQiIGN5PSI5IiByPSIyLjc1Ii8+PGNpcmNsZSBjeD0iMjIuNSIgY3k9IjgiIHI9IjIuNzUiLz48Y2lyY2xlIGN4PSIzMSIgY3k9IjkiIHI9IjIuNzUiLz48Y2lyY2xlIGN4PSIzOSIgY3k9IjEyIiByPSIyLjc1Ii8+PC9nPjxwYXRoIGQ9Ik05IDI2YzguNS0xLjUgMjEtMS41IDI3IDBsMi41LTEyLjVMMzEgMjVsLS4zLTE0LjEtNS4yIDEzLjYtMy0xNC41LTMgMTQuNS01LjItMTMuNkwxNCAyNSA2LjUgMTMuNSA5IDI2eiIgc3Ryb2tlLWxpbmVjYXA9ImJ1dHQiLz48cGF0aCBkPSJNOSAyNmMwIDIgMS41IDIgMi41IDQgMSAxLjUgMSAxIC41IDMuNS0xLjUgMS0xLjUgMi41LTEuNSAyLjUtMS41IDEuNS41IDIuNS41IDIuNSA2LjUgMSAxNi41IDEgMjMgMCAwIDAgMS41LTEgMC0yLjUgMCAwIC41LTEuNS0xLTIuNS0uNS0yLjUtLjUtMiAuNS0zLjUgMS0yIDIuNS0yIDIuNS00LTguNS0xLjUtMTguNS0xLjUtMjcgMHoiIHN0cm9rZS1saW5lY2FwPSJidXR0Ii8+PHBhdGggZD0iTTExIDM4LjVhMzUgMzUgMSAwIDAgMjMgMCIgZmlsbD0ibm9uZSIgc3Ryb2tlLWxpbmVjYXA9ImJ1dHQiLz48cGF0aCBkPSJNMTEgMjlhMzUgMzUgMSAwIDEgMjMgMG0tMjEuNSAyLjVoMjBtLTIxIDNhMzUgMzUgMSAwIDAgMjIgMG0tMjMgM2EzNSAzNSAxIDAgMCAyNCAwIiBmaWxsPSJub25lIiBzdHJva2U9IiNlY2VjZWMiLz48L2c+PC9zdmc+", "bK": "data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSI0NSIgaGVpZ2h0PSI0NSI+PGcgZmlsbD0ibm9uZSIgZmlsbC1ydWxlPSJldmVub2RkIiBzdHJva2U9IiMwMDAiIHN0cm9rZS13aWR0aD0iMS41IiBzdHJva2UtbGluZWNhcD0icm91bmQiIHN0cm9rZS1saW5lam9pbj0icm91bmQiPjxwYXRoIGQ9Ik0yMi41IDExLjYzVjYiIHN0cm9rZS1saW5lam9pbj0ibWl0ZXIiLz48cGF0aCBkPSJNMjIuNSAyNXM0LjUtNy41IDMtMTAuNWMwIDAtMS0yLjUtMy0yLjVzLTMgMi41LTMgMi41Yy0xLjUgMyAzIDEwLjUgMyAxMC41IiBmaWxsPSIjMDAwIiBzdHJva2UtbGluZWNhcD0iYnV0dCIgc3Ryb2tlLWxpbmVqb2luPSJtaXRlciIvPjxwYXRoIGQ9Ik0xMS41IDM3YzUuNSAzLjUgMTUuNSAzLjUgMjEgMHYtN3M5LTQuNSA2LTEwLjVjLTQtNi41LTEzLjUtMy41LTE2IDRWMjd2LTMuNWMtMy41LTcuNS0xMy0xMC41LTE2LTQtMyA2IDUgMTAgNSAxMFYzN3oiIGZpbGw9IiMwMDAiLz48cGF0aCBkPSJNMjAgOGg1IiBzdHJva2UtbGluZWpvaW49Im1pdGVyIi8+PHBhdGggZD0iTTMyIDI5LjVzOC41LTQgNi4wMy05LjY1QzM0LjE1IDE0IDI1IDE4IDIyLjUgMjQuNWwuMDEgMi4xLS4wMS0yLjFDMjAgMTggOS45MDYgMTQgNi45OTcgMTkuODVjLTIuNDk3IDUuNjUgNC44NTMgOSA0Ljg1MyA5IiBzdHJva2U9IiNlY2VjZWMiLz48cGF0aCBkPSJNMTEuNSAzMGM1LjUtMyAxNS41LTMgMjEgMG0tMjEgMy41YzUuNS0zIDE1LjUtMyAyMSAwbS0yMSAzLjVjNS41LTMgMTUuNS0zIDIxIDAiIHN0cm9rZT0iI2VjZWNlYyIvPjwvZz48L3N2Zz4="};
 // la explicación detallada vive dentro del globo del entrenador, debajo de su mensaje
 // número de versión (lo pone tools/build_web.py en cada actualización)
-const APPVER='1.2.18';
+const APPVER='1.2.19';
 document.body.insertAdjacentHTML('beforeend',`<div id="ver" title="Versión de la app">v${APPVER}</div>`);
 const CUR=document.createElement('div');CUR.id='cur';
 CUR.addEventListener('click',e=>{if(!e.target.closest('.jtog'))return;e.stopPropagation();JERGA=!JERGA;try{localStorage.setItem('jerga',JERGA?'1':'0')}catch(x){}drawAnalysis();if(!view&&an&&idx>0&&!(an.ia&&an.ia[idx-1]))coach()});
@@ -2164,6 +2164,7 @@ $('board').addEventListener('pointerdown',e=>{
   if(!trySt||!view||!view.trying)return;
   const s=sqAt(e.clientX,e.clientY);if(!s)return;
   if(trySt.vis){e.preventDefault();visTap(s);return}
+  if(trySt.toca){e.preventDefault();plToca(s);return}
   const g=new Chess(trySt.fen),pc=g.get(s);
   if(pc&&pc.color===g.turn()){
     e.preventDefault();selectSq(s);if(LS.get('soloClic',false))return;
@@ -2724,8 +2725,8 @@ function pracDone(force){
   if(!end)return false;
   trySt=null;view.trying=false;view.arrows='';draw();setTimeout(()=>sfx('ok'),200);
   const nm=esc(esName(prac.t.name||prac.name));
-  if(prac.learn)pracSay(`🎉 ¡Muy bien! Te aprendiste la línea completa de la <b>${nm}</b>.${prac.idea?`<br><b>Y después:</b> ${esc(prac.idea[2])}<br>`:''} ¿Te la sabes sin ayuda?`,'<button class="pri" data-c="ptest">Ponerme a prueba</button><button data-c="potra">Elegir otra apertura</button><button data-c="pagain">Repasar otra vez</button>');
-  else pracSay(`🎉 ¡Completaste la línea! Llegaste a: <b>${nm}</b>.`,'<button class="pri" data-c="pagain">Otra vez</button><button data-c="potra">Elegir otra apertura</button><button data-c="plearn">Repasar con flechas</button>');
+  if(prac.learn)pracSay(`🎉 ¡Muy bien! Te aprendiste la línea completa de la <b>${nm}</b>.${prac.idea?`<br><b>Y después:</b> ${esc(prac.idea[2])}<br>`:''} ¿Te la sabes sin ayuda?`,'<button class="pri" data-c="ptest">Ponerme a prueba</button><button data-c="ejplan" title="Lecciones: qué hacer cuando termina la apertura">¿Y ahora qué hago?</button><button data-c="potra">Elegir otra apertura</button><button data-c="pagain">Repasar otra vez</button>');
+  else pracSay(`🎉 ¡Completaste la línea! Llegaste a: <b>${nm}</b>.`,'<button class="pri" data-c="pagain">Otra vez</button><button data-c="ejplan" title="Lecciones: qué hacer cuando termina la apertura">¿Y ahora qué hago?</button><button data-c="potra">Elegir otra apertura</button><button data-c="plearn">Repasar con flechas</button>');
   return true}
 function pracReply(){
   if(pracDone())return;
@@ -6904,11 +6905,130 @@ const EJT={
   paso:{t:'j',n:'Comer al paso',d:'La captura especial de los peones.',i:'Solo vale justo después de que el peón rival avance dos casillas y quede al lado del tuyo.'},
   corona:{t:'j',n:'Corona tu peón',d:'Llega a la última fila y consigue una dama.',q:'Tu peón está a un paso de <b>convertirse en dama</b>. Corónalo.',i:'Un peón que llega a la última fila se cambia por la pieza que quieras: casi siempre, una dama.'},
   sacar:{t:'j',n:'Saca una pieza nueva',d:'En la apertura: caballos, alfiles y enroque.',q:'Es el comienzo de la partida. <b>Saca un caballo o un alfil que siga en su casilla de inicio, o enroca</b>, sin perder nada.',i:'Cada pieza que sale es una más que ayuda. Mueve una que todavía no haya salido.'}};
+// --- "¿Y ahora qué hago?": qué hacer cuando termina la apertura y no hay nada que ganar ya mismo. Primero tocas en el tablero
+// lo que hay que ver (la peor pieza, la columna, el punto débil…) y luego haces la jugada. Todas son la mejor jugada según Stockfish.
+//   [fen, jugadas que valen, casilla o columna que hay que tocar] · cambio [fen, jugada, motivo] · mezcla [fen, jugadas que valen, idea:casilla]
+const PLX={"peor":[["r6r/ppk2b1p/2pbn1p1/4p1P1/4B2R/2PPB1P1/PP3P2/RN2K3 w Q -","b1d2","b1"],["2rq3r/ppk1p1bp/2np1np1/8/4P3/1Q1P1N2/P2B1PPP/RN2K2R w KQ -","b1c3","b1"],["r1b1k2r/p2p1ppp/1p2p3/4P3/1nBP1n2/N4N2/PP3PPP/R4RK1 b kq -","c8b7","c8"],["r2r2k1/1p1bnppp/1p2p3/nNb1P3/P1pN1P2/2P3P1/1P2K1BP/R1B4R w - -","c1e3","c1"],["r2q1rk1/pp2npbp/2n1p1p1/3pP3/3P1P2/5N1P/PP2B1P1/R1BQ1RK1 b - -","e7f5","e7"],["r2qk1nr/pp1np1bp/6p1/3p1p2/3P4/1P3N2/PBP2PPP/RN1Q1RK1 b kq -","g8f6","g8"],["r1bq1rk1/p2p2pp/1ppP1n2/4np2/8/2P1P1P1/P3NPBP/R1BQ1RK1 b - -","c8a6","c8"],["2kr1b1r/1ppq1p2/p1n1bn1p/P3p1p1/4P3/2P3BP/1PQN1PP1/R3KBNR w KQ -","g1f3","g1"]],"columna":[["6k1/pp2r2p/2p3p1/3p4/3PbPP1/1PN5/P4KP1/2R5 w - -","c1e1","e"],["2rr2k1/6pp/8/p2p1p2/2pP4/4P2P/P2RKPP1/2R5 w - -","d2b2 c1b1","b"],["7r/4nk1p/p1nR1pp1/1pB1p3/4P1PN/P1P5/5P1P/6K1 b - -","h8d8","d"],["2k4r/1pp3pp/p1p1bp2/8/4P3/1P6/P1r1NPPP/R3R1K1 b - -","h8d8","d"],["r1b1r1k1/4qppp/1n6/p2p4/Pp6/1B1P2NP/1PPQ1PK1/R4R2 w - -","a1e1 f1e1","e"],["2k4r/1pp5/pnnrq2p/4Npp1/8/P2P3P/1PP1QPP1/R1B1R1K1 b - -","h8e8","e"],["r4n1k/ppq3pp/2p2pn1/2Pp4/3P2P1/4rN1P/PP1N2P1/R2Q1RK1 w - -","f1e1","e"],["r2q1rk1/ppp2ppp/2nb1n2/8/2BP1Pb1/2N1BN2/PP4PP/R2Q1RK1 b - -","f8e8","e"]],"fuerte":[["4r1k1/5ppp/8/1pbp4/8/1PP2N1P/3B1nP1/R4K2 b - -","f2e4","e4"],["k5rr/pp2qp2/2b5/7p/4PQ2/2N5/P4PPP/3R1RK1 w - -","c3d5","d5"],["2r4r/2pk4/2Rnpp1p/pp6/3PP3/P2K1NP1/5PP1/2R5 b - -","d6c4","c4"],["2r1r1k1/p1q2p1p/6p1/2nR4/1Q1Np3/2P1P2P/P4PP1/R5K1 b - -","c5d3","d3"],["r4rk1/pp2bppp/2n1qn2/1BPp4/Q2P4/4BN2/PP4PP/4RRK1 b - -","f6e4","e4"],["r4k1r/ppqnn1p1/2p2p2/2P2b2/1P1PN2p/1Q2P2P/P2N1PP1/R4RK1 w - -","e4d6","d6"],["r3k2r/p4p1p/bqpbp1p1/3nN3/3p1PQ1/1P1P4/PBPN2PP/R4RK1 w kq -","e5c4 d2c4","c4"],["r6r/1pkbbp2/1q3p2/n1p1pP2/p1PpP1NP/P2P4/KPBB2P1/1R2Q2R b - -","a5b3","b3"]],"debil":[["r4rk1/1b6/p1p3p1/3p2p1/3P4/2N4P/PPP5/R4RK1 b - -","b7c8","h3"],["r5k1/pp4pp/8/2r5/4pn2/2P5/PP3PPP/RN3RK1 w - -","b1d2","e4"],["6k1/5pp1/2np2bp/1rp1p3/4P1P1/3PP2P/3N2B1/2R3K1 w - -","d2c4","d6"],["r1rb2k1/p4pp1/Q3p1qp/PP1pP3/5P2/2P5/6PP/RN3RK1 b - -","g6d3","c3"],["r2qkb1r/p2b1ppp/4p2n/2ppP3/3P1P2/5N2/PP4PP/RNBQ1RK1 b kq -","h6f5","d4"],["r4rk1/p3bppp/b1p1p3/2ppP3/3P3q/2P1P1N1/PP1N1RPP/R2Q2K1 b - -","h4h6 h4g5","e3"],["1r3rk1/p1qnbppp/2bpp3/2p4n/2P5/P1NP1NP1/2QBPPBP/1R3RK1 w - -","c3b5","a7"],["r1b1nrk1/pp1nbpp1/3p3p/q1pPp2P/2P1P2N/2N2P2/PP2B1P1/R1BQK2R w KQ -","h4f5","d6"]],"palanca":[["2R5/1p1r2pk/p2q3p/3p1p2/PP2p3/2Q1P2P/5PP1/6K1 b - -","d5d4"],["8/rbb2k1p/1p4p1/4p2n/1PPp2N1/1P1B2PP/5P2/1RN3K1 w - -","c4c5"],["1r3rk1/2q2p1p/1n2p1p1/8/2p5/P3P1P1/1PQ2PP1/1RR1N1K1 w - -","b2b3"],["r3k2r/pbp2pb1/1p3q1p/3np1p1/6P1/P2PBN1P/1PPQBP2/2KR3R w kq -","d3d4"],["rn3rk1/p1pq1ppp/1p2pn2/1P1p4/P4Q2/3P2P1/1P2PPBP/R3K1NR b KQ -","a7a6"],["r1bq1rk1/2bp1ppp/p1p1pn2/8/1P2P3/P1NQBP2/2P1B1PP/R3K2R b KQ -","d7d5 a6a5"],["r3r1k1/pbq1bppp/1pp1p1n1/8/1PPPN3/P4NP1/2Q1BPP1/3RR1K1 b - -","c6c5 a7a5"],["rnbqk1nr/4bpp1/p2p3p/1p1Pp3/1Pp1P3/P1N2N1P/2P2PP1/R1BQKB1R w KQkq -","a3a4"]],"cambio":[["6k1/R4r2/3q2r1/1P1p4/2pP1p1Q/2P3P1/4PP1P/R5K1 w - -","a7f7","gana"],["rnb2rk1/5p1p/pb1p1p2/3Pp3/4P3/1NP2P2/1P4PP/2KR1BNR b - -","b6g1","activa"],["r1b2rk1/pp1p1pp1/2n1pn1p/q7/2P4B/P1Q1PN2/1P3PPP/R3KB1R w KQ -","h4f6","pasiva"],["r1b2rk1/p4p1p/1p2p1p1/2p4P/2Bq2Q1/3P2R1/P5P1/5R1K b - -","d4g4","gana"],["2rqk2r/1p2pp2/p2p1bp1/8/2nNPP2/2NQB2b/PPP5/2KR3R b k -","c4e3","activa"],["r1bq1rk1/1p2bppp/p1p5/3p4/1n1P1B2/3B1N1P/PPPQ1PP1/1K1RR3 b - -","b4d3","pasiva"],["r1b2rk1/pp3pbp/3p2p1/1B1P4/N2q1P2/3Q4/PP4PP/5R1K b - -","d4d3","gana"],["1r1q1rk1/1bp2pp1/n3p2p/p3N3/3Pp3/P3Q3/R3BPPP/2B2RK1 w - -","e2a6","activa"]],"mezcla":[["3r1r1k/ppp2ppp/2n1bq2/2b1p3/4P2P/2P3Q1/PP1NBPP1/R3K1NR w KQ -","g1f3","peor:g1"],["2bqk2r/rp5p/3p1p2/p2Pnnp1/8/2P2NP1/P1QB1PBP/R4RK1 w k -","f3d4","fuerte:d4"],["2kr3r/p2p2pp/bpp2p2/8/3nPN2/P1N5/1PP3PP/2K1R2R b - -","d8e8 h8e8","debil:e4"],["r4rk1/pppq1ppp/1bn1b3/3p2N1/1P6/P5P1/1B1PPPBP/R2Q1RK1 b - -","e6g4 e6f5","peor:e6"],["2r2rk1/pp2nppb/1qn1p2p/3pP2P/3P2PR/P1B2N2/1P2BP2/2RQK3 w - -","g4g5","palanca:"],["r2q1rk1/1p3p2/p3b2p/2p1p1p1/1b2P3/1PN3P1/1PP1N1PP/R2Q1R1K w - -","c3d5","fuerte:d5"],["r4r1k/1b3ppp/p2bp3/1p2n3/1P1B4/P1N4P/5PP1/1BR2RK1 b - -","e5c4","debil:a3"],["r5k1/pp3pp1/2p1rn1p/2P5/1P1q4/P2p1BPP/3P1PK1/R2Q3R w - -","h1e1","columna:e"],["r1br2k1/p1q2pp1/1ppbpn1p/8/2PP4/3BBN1P/PPQ2PP1/3R1RK1 b - -","c6c5","palanca:"],["r4rk1/1n4pp/p2p4/1p2qP2/2pN2P1/2P2K1P/PPQ5/R4R2 w - -","a1e1 f1e1","columna:e"]]};
+// un ejemplo resuelto por lección, que sale al empezarla
+const PLE={"peor":["r1b1k2r/pp2nppp/1qn1p3/3pP3/3P4/P4N2/1P1Q1PPP/RN2KB1R w KQkq -","b1c3","b1"],"columna":["1k3r2/ppq2p2/2p1p1p1/4P2p/5P1P/P3Q3/1PP3P1/1K1R4 b - -","f8d8","d"],"fuerte":["r5k1/1q3pp1/pn2pb1p/3p4/1P3P2/PN1QB2P/2R3P1/6K1 b - -","b6c4","c4"],"debil":["1r3rk1/5ppp/B1p5/P2p4/6Q1/2n1P2P/3q1PP1/R4RK1 w - -","g4d7","c6"],"palanca":["2r3k1/pb6/q3p1pp/1p3p1n/3PP3/1P3Q2/PB1N1PPP/R5K1 w - -","d4d5",""],"cambio":["3r2k1/1bprbppp/1p2p3/p3P3/4P3/1PBn2P1/PN3PBP/3R1RK1 w - -","b2d3","pasiva"],"mezcla":["3r1r1k/ppp2ppp/2n1bq2/2b1p3/4P2P/2P3Q1/PP1NBPP1/R3K1NR w KQ -","g1f3","peor:g1"]};
+Object.assign(EJX,PLX);
+const PLT={
+  peor:{t:'j',n:'Mejora tu peor pieza',d:'Busca la pieza que menos hace y llévala a un sitio mejor.',
+    q:'No hay nada que ganar ya mismo. <b>¿Cuál de tus caballos y alfiles trabaja menos? Tócalo.</b>',i:'Cuenta a cuántas casillas llega cada uno. El que llega a menos es tu peor pieza.',
+    q2:'<b>¿A dónde lo llevas para que trabaje más?</b>'},
+  columna:{t:'j',n:'La torre a la columna abierta',d:'Una columna sin peones es una autopista para tu torre.',
+    q:'<b>¿Qué columna no tiene ningún peón, ni tuyo ni del rival? Toca cualquiera de sus casillas.</b>',i:'Una torre detrás de sus propios peones no ve nada. En una columna sin peones llega hasta el otro lado.',
+    q2:'<b>Ahora pon una torre ahí.</b>'},
+  fuerte:{t:'j',n:'Una casilla fuerte para el caballo',d:'Un sitio cerca del rival de donde ningún peón lo puede echar.',
+    q:'Tu caballo puede llegar en una jugada a una <b>casilla fuerte</b>. <b>¿Cuál es? Tócala.</b>',i:'Tiene que cumplir dos cosas: la cuida un peón tuyo, y ningún peón del rival puede llegar a atacarla.',
+    q2:'<b>Lleva tu caballo ahí.</b>'},
+  debil:{t:'j',n:'Ataca su punto débil',d:'¿Por dónde ataco? Por el peón que ningún otro peón cuida.',
+    q:'<b>¿Qué peón del rival no puede ser cuidado por otro peón? Tócalo.</b>',i:'Un peón se cuida con otro peón de la columna de al lado que esté detrás de él. Si no hay ninguno, tienen que cuidarlo las piezas.',
+    q2:'<b>Ahora atácalo con una pieza más.</b>'},
+  palanca:{t:'j',n:'Abre el juego con un peón',d:'Si todo está cerrado, choca un peón contra los suyos.',
+    q:'Tus torres necesitan un camino. <b>¿Qué peón avanzas para que choque con uno del rival?</b>',i:'Un peón choca cuando puede comerse a un peón rival. Si se cambian, se abre una columna.'},
+  cambio:{t:'q',n:'¿Cambio piezas o no?',d:'Cuándo te conviene cambiar una pieza por otra igual.',
+    i:'Las dos piezas valen lo mismo. Mira quién va ganando y, si van iguales, a cuántas casillas llega cada pieza.'},
+  mezcla:{t:'j',n:'Ahora tú: ¿qué harías?',d:'Sin decirte la idea: elige tú el plan.',
+    q:'No hay nada que ganar ya mismo. <b>¿Qué jugada harías?</b>',i:'Pregúntate en orden: ¿tengo una pieza que casi no trabaja?, ¿hay una columna sin peones?, ¿una casilla fuerte?, ¿un peón rival débil?, ¿un peón mío que pueda chocar?'}};
+Object.assign(EJT,PLT);
+const PLK=Object.keys(PLT),PLSEC='¿Y ahora qué hago?';
+const plMio=(b,s,W)=>{const p=mtEn(b,s);return !!p&&(p===p.toUpperCase())===W};
+// casillas a las que llega una pieza (sin contar las que ocupan las suyas)
+const plLlega=(b,s)=>{const W=mtEn(b,s)===mtEn(b,s).toUpperCase();return [...attackSet(b,W,null,s)].filter(q=>!plMio(b,q,W))};
+const plN=n=>`<b>${n} casilla${n===1?'':'s'}</b>`;
+const plCol=f=>[1,2,3,4,5,6,7,8].map(r=>f+r);
+const plPeones=(b,W)=>findP(b,W?'P':'p');
+// lo mismo visto desde un bando: fila 0 = la suya de salida
+const plFila=(s,W)=>W?+s[1]-1:8-s[1];
+const plVec=(a,b)=>Math.abs(a.charCodeAt(0)-b.charCodeAt(0));
+const plMenores=(b,W)=>[...findP(b,W?'N':'n'),...findP(b,W?'B':'b')];
+const plTu=(b,s)=>'tu '+mtNom(b,s),plSu=(b,s)=>'su '+mtNom(b,s),plMay=t=>t.replace(/^(<b>)?([a-zñáéíóú])/,(m,a,c)=>(a||'')+c.toUpperCase());
+// peones de W que cuidan una casilla y peones rivales que podrían llegar a atacarla
+const plCuida=(b,s,W)=>mtAtac(b,W,s).filter(q=>mtEn(b,q).toLowerCase()==='p');
+const plEcha=(b,s,W)=>plPeones(b,!W).filter(p=>plVec(p,s)===1&&plFila(p,W)>plFila(s,W));
+// peones que pueden cuidar a otro peón de su bando
+const plApoyo=(b,s,W)=>plPeones(b,W).filter(p=>plVec(p,s)===1&&plFila(p,W)<=plFila(s,W));
+// peones rivales con los que choca un peón
+const plChoca=(b,s,W)=>[...attackSet(b,W,null,s)].filter(q=>(mtEn(b,q)||'').toLowerCase()==='p'&&!plMio(b,q,W));
+const plToque=(k,x)=>k==='columna'?plCol(x[2]):x[2]?[x[2]]:null;
+// lo que hay que ver en la posición, ya encontrado: dibujo y explicación
+function plVe(k,fen,z){const b=parseFen(fen),W=fen.split(' ')[1]==='w';
+  if(k==='peor'){const L=plLlega(b,z),o=plMenores(b,W).filter(s=>s!==z);
+    return {svg:ring(z,'#d0473c',.43)+L.map(q=>dot(q,'#d0473c',.13)).join(''),t:`${plMay(plTu(b,z))} solo llega a ${plN(L.length)}${L.length?' (puntos rojos)':''}. ${plMay(mtY(o.map(s=>`${plTu(b,s)} llega a ${plLlega(b,s).length}`)))}.`}}
+  if(k==='columna')return {svg:plCol(z).map(s=>shade(s,'#2f9e4f',.35)).join(''),t:`La columna <b>${z}</b> no tiene peones: está <b>abierta</b> (en verde).`};
+  if(k==='fuerte'){const c=plCuida(b,z,W);return {svg:shade(z,'#2f9e4f',.45)+c.map(s=>arrow(s+z,'#2f9e4f')).join(''),t:`<b>${z}</b> es una casilla fuerte: la cuida ${mtY(c.map(s=>plTu(b,s)))} (flecha verde) y ningún peón rival puede llegar a atacarla.`}}
+  if(k==='debil'){const c=mtAtac(b,!W,z);return {svg:ring(z,'#d0473c',.43),t:`${plMay(plSu(b,z))} es débil: ya no le queda ningún peón que lo cuide${c.length?`, así que depende de ${mtY(c.map(s=>plSu(b,s)))}`:''}.`}}
+  return {svg:'',t:''}}
+// por qué la jugada es la buena
+function plHecho(k,fen,mv,fA,z){const b=parseFen(fen),B=parseFen(fA),W=mv.color==='w',S=`<b>${esc(es(mv.san))}</b>`,a=mv.to;
+  if(k==='peor'){const n=plLlega(b,mv.from).length,L=plLlega(B,a);return {svg:L.map(q=>dot(q,'#2f9e4f',.15)).join(''),t:`${S}: en ${a} tu ${NAME[mv.piece]} llega a ${plN(L.length)} (puntos verdes). Antes llegaba a ${n}. Así ayuda mucho más.`}}
+  if(k==='columna'){const L=plLlega(B,a).filter(q=>q[0]===a[0]),fin=L.filter(q=>plFila(q,W)>plFila(a,W)).sort((p,q)=>plFila(q,W)-plFila(p,W))[0],r=[...findP(B,W?'r':'R'),...findP(B,W?'q':'Q')].filter(q=>q[0]===a[0]);
+    return {svg:L.map(q=>shade(q,'#2f9e4f',.35)).join('')+(fin?arrow(a+fin,'#2f9e4f'):''),t:`${S}: tu torre ya no choca con peones.${fin?` Por la columna ${a[0]} llega hasta ${fin}.`:''} ${r.length?`Allí está ${mtY(r.map(q=>plSu(B,q)))}, y ahora le disputas la columna.`:'El rival todavía no tiene ahí ni torre ni dama, así que la columna es tuya.'}`}}
+  if(k==='fuerte'){const L=plLlega(B,a),c=plCuida(B,a,W);return {svg:L.map(q=>dot(q,'#2f9e4f',.15)).join('')+c.map(s=>arrow(s+a,'#2f9e4f')).join(''),t:`${S}: desde ${a} tu caballo llega a ${plN(L.length)} (puntos verdes), lo cuida ${mtY(c.map(s=>plTu(B,s)))} y ningún peón lo puede echar. Para quitártelo, el rival tendrá que cambiarlo por una pieza suya.`}}
+  if(k==='debil'){const p=mtAtac(B,W,z),c=mtAtac(B,!W,z);return {svg:ring(z,'#d0473c',.43)+p.map(s=>arrow(s+z,'#2f9e4f')).join('')+c.map(s=>arrow(s+z,'#d0473c')).join(''),
+    t:`${S}: ahora ${p.length>1?'atacan':'ataca'} el peón de ${z} ${mtY(p.map(s=>plTu(B,s)))} (${p.length>1?'flechas verdes':'flecha verde'}). ${c.length?`Lo ${c.length>1?'cuidan':'cuida'} ${mtY(c.map(s=>plSu(B,s)))} (en rojo), y ${c.length>1?'esas piezas quedan atadas':'esa pieza queda atada'} a cuidarlo. Mientras tanto, tú puedes sumar más atacantes.`:'No lo cuida nadie, así que amenazas comértelo.'}`}}
+  if(k==='palanca'){const c=plChoca(B,a,W),t=[...findP(B,W?'R':'r')],f=mv.from[0];return {svg:c.map(s=>arrow(a+s,'#2f9e4f')).join('')+plCol(f).map(s=>shade(s,'#2f9e4f',.2)).join(''),
+    t:`${S}: tu peón choca con ${mtY(c.map(s=>plSu(B,s)))} (${c.length>1?'flechas verdes':'flecha verde'}). Si se cambian, puede abrirse la columna ${f} (en verde), y por ahí entra${t.length>1?'n tus torres':' tu torre'}.`}}
+  return {svg:'',t:''}}
+// por qué lo que tocaste no es
+function plNo(k,fen,s,z){const b=parseFen(fen),W=fen.split(' ')[1]==='w',p=mtEn(b,s),t=p?p.toLowerCase():'';
+  if(k==='peor')return !p||!plMio(b,s,W)||!'nb'.includes(t)?'Toca uno de <b>tus</b> caballos o alfiles.':`${plMay(plTu(b,s))} llega a ${plN(plLlega(b,s).length)}. Tienes otro que llega a menos.`;
+  if(k==='columna'){const c=[...plPeones(b,true),...plPeones(b,false)].filter(q=>q[0]===s[0]);return `En la columna ${s[0]} hay peones (${mtY(c)}): tu torre chocaría con ellos.`}
+  if(k==='fuerte'){const e=plEcha(b,s,W);
+    if(plMio(b,s,W))return 'Ahí ya hay una pieza tuya. Busca una casilla a la que pueda saltar un caballo.';
+    if(!mtAtac(b,W,s).some(q=>mtEn(b,q).toLowerCase()==='n'))return `A ${s} no llega ningún caballo tuyo en una jugada.`;
+    if(e.length)return `En ${s} lo puede echar ${mtY(e.map(q=>plSu(b,q)))}.`;
+    if(!plCuida(b,s,W).length)return `En ${s} no lo cuida ningún peón tuyo.`;
+    return `${s} está demasiado lejos del rival: ahí el caballo no molesta.`}
+  if(k==='debil'){if(t!=='p'||plMio(b,s,W))return 'Toca un <b>peón del rival</b>.';const a=plApoyo(b,s,!W),at=a.filter(q=>q[1]!==s[1]);
+    return at.length?`A ese lo puede cuidar ${mtY(at.map(q=>plSu(b,q)))}.`:`Ese tiene al lado ${mtY(a.map(q=>plSu(b,q)))}: si uno avanza, el otro lo cuida.`}
+  return ''}
+// qué le falta a una jugada que no pierde nada, pero no cumple la idea. Vacío: la cumple, y entonces responde el motor
+function plRefuta(k,fen,mv,fA,x){const b=parseFen(fen),B=parseFen(fA),W=mv.color==='w',z=x[2];
+  if(k==='peor'){if(mv.from!==z)return `${plTu(b,z)} se queda donde estaba, llegando a ${plN(plLlega(b,z).length)}. Mueve esa pieza.`;const n=plLlega(B,mv.to).length,a=plLlega(b,z).length;return n<a+2?`en ${mv.to} llega a ${plN(n)}, y antes llegaba a ${a}. Busca un sitio donde trabaje más.`:''}
+  if(k==='columna')return mv.piece==='r'&&mv.to[0]===z?'':`ninguna torre queda en la columna ${z}, la única sin peones.`;
+  if(k==='fuerte')return mv.to===z&&mv.piece==='n'?'':`tu caballo no llega a ${z}, la casilla fuerte.`;
+  if(k==='debil'){if(!mtAtac(B,W,z).includes(mv.to))return `en ${mv.to} tu ${NAME[mv.piece]} no ataca el peón de ${z}.`;return ''}
+  if(k==='palanca')return mv.piece!=='p'?'esa no es una jugada de peón, y todo sigue igual de cerrado.':mv.captured?'ahí ya te comes algo. Busca un avance que choque con un peón suyo.':plChoca(B,mv.to,W).length?'':'ese peón no choca con ninguno del rival.';
+  return ''}
+const plIdea=x=>x[2].split(':');
+// tocar en el tablero lo que pide la primera pregunta
+function plToca(s){const st=trySt,k=EJ&&EJ.k;if(!EJ||!st||!st.toca)return;const x=EJX[k][EJ.i];
+  if(st.toca.includes(s)){st.toca=null;st.pn=0;const V=plVe(k,st.fen,x[2]);st.svg=V.svg;st.q=EJT[k].q2;view.arrows=V.svg;view.marks={};draw();setTimeout(()=>sfx('ok'),60);
+    ejSay(`${V.t} ${EJT[k].q2}`,'<button data-c="ejpista">Pista</button>');senal(true,'','¡Eso es!');return}
+  st.fails++;EJ.mal=true;sfx('bad');flash(s);ejSay(`${plNo(k,st.fen,s,x[2])} Prueba otra vez.<span class="line">${EJT[k].i}</span>`,'<button data-c="ejpista">Pista</button>');senal(false,'','Ahí no es')}
+// pista dibujada: primero el método y, si la pides otra vez, la respuesta (la pone ejPista)
+function plPista(k,st,x){const b=parseFen(st.fen),W=st.fen.split(' ')[1]==='w',z=x[2];
+  if(st.toca){
+    if(st.pn>1){const V=plVe(k,st.fen,z);st.toca=null;st.pn=0;st.q=EJT[k].q2;return {h:V.svg,t:`${V.t} ${EJT[k].q2}`,b:'Pista'}}
+    if(k==='peor'){const L=plMenores(b,W);return {h:L.map(s=>ring(s,'#2d7fd0')).join(''),t:`Estos son tus caballos y alfiles (círculos azules): ${mtY(L.map(s=>mtNom(b,s)))}. Para cada uno, cuenta las casillas a las que puede ir.`}}
+    if(k==='columna'){const P=[...plPeones(b,true),...plPeones(b,false)];return {h:P.map(s=>ring(s,'#d0473c')).join(''),t:'Marqué todos los peones. Busca la columna sin ningún círculo.'}}
+    if(k==='fuerte'){const N=[...new Set(findP(b,W?'N':'n').flatMap(s=>plLlega(b,s)))].filter(s=>!mtEn(b,s));return {h:N.map(s=>dot(s,'#2d7fd0',.15)).join(''),t:'Los puntos azules son las casillas a las que saltan tus caballos. ¿Cuál cuida un peón tuyo?'}}
+    const P=plPeones(b,!W);return {h:P.map(s=>ring(s,'#2d7fd0')).join(''),t:'Estos son sus peones. Para cada uno, mira las dos columnas de al lado: ¿tiene un compañero a su altura o más atrás?'}}
+  if(k==='mezcla'){const [i,q]=plIdea(x),V=plVe(i,st.fen,q);return {h:V.svg,t:i==='palanca'?PLT.palanca.q:`Idea: <b>${PLT[i].n.toLowerCase()}</b>. ${V.t}`}}
+  const S=[...new Set(st.ok.map(u=>k==='palanca'?u.slice(0,2):u.slice(2,4)))];
+  return {h:st.svg+S.map(s=>ring(s,'#2d7fd0')).join(''),t:k==='palanca'?`${S.length>1?'Puede ser uno de los peones':'Es el peón'} del círculo azul.`:`Llévala al círculo azul.`.replace('Llévala',k==='columna'?'Lleva una torre':k==='debil'?`Lleva ${mtY([...new Set(st.ok.map(u=>u.slice(0,2)))].map(s=>plTu(b,s))).replace(/ y /g,' o ')}`:'Llévalo')}}
+// respuesta de "¿cambio piezas o no?"
+function plCambio(fen,u,por){const b=parseFen(fen),a=u.slice(0,2),c=u.slice(2,4),W=fen.split(' ')[1]==='w',A=plLlega(b,a).length,E=plLlega(b,c).length,p=NAME[mtEn(b,a).toLowerCase()],e=NAME[mtEn(b,c).toLowerCase()];
+  const v=w=>b.flat().filter(q=>q&&q.toLowerCase()!=='k'&&(q===q.toUpperCase())===w).reduce((s,q)=>s+VAL[q.toLowerCase()],0),d=Math.abs(v(W)-v(!W)),pt=`${d} punto${d===1?'':'s'}`;
+  return {gana:`<b>Sí te conviene.</b> Vas ganando por ${pt}. Con menos piezas en el tablero, al rival le queda menos con qué atacarte y tu ventaja pesa más. (Si vas perdiendo es al revés: guarda tus piezas.)`,
+    pasiva:`<b>Sí te conviene.</b> Tu ${p} solo llega a ${plN(A)} y su ${e} llega a ${plN(E)}. Cambias una pieza que trabaja poco por una que trabaja mucho.`,
+    activa:`<b>No te conviene.</b> Tu ${p} llega a ${plN(A)} y su ${e} solo a ${plN(E)}. Le quitarías de encima una pieza que casi no le sirve, a cambio de una de las tuyas buenas.`}[por]}
+const plSi=por=>por==='gana'||por==='pasiva';
+// el ejemplo resuelto
+function plEjemplo(k){const x=PLE[k],fen=x[0]+' 0 1',me=x[0].split(' ')[1],u=x[1].split(' ')[0];solTok++;game=null;gs=null;prac=null;MT=null;TL=null;PZN='Tu rival';trySt=null;SEN=null;flipped=me==='b';EJ.ejem=true;
+  const g=new Chess(fen),mv=mtMv(g,u),V=k==='cambio'||k==='palanca'?null:plVe(k,fen,x[2]);let t;
+  if(k==='mezcla')t=`<b>Cuando no sepas qué hacer:</b><br>1. Primero, el peligro: ¿hay jaques, capturas o amenazas, tuyas o del rival?<br>2. Si no hay nada, elige una idea:${['peor','columna','fuerte','debil','palanca'].map(i=>`<br>• ${PLT[i].n}`).join('')}<br>Ahora te toca elegir a ti, sin que te diga cuál es.`;
+  else if(k==='cambio')t=`<b>Ejemplo.</b> Tus piezas y las del rival valen lo mismo en este cambio (flecha verde). ${plCambio(fen,u,x[2])}`;
+  else t=`<b>Ejemplo.</b> ${V?V.t:PLT[k].i} ${plHecho(k,fen,mv,g.fen(),x[2]).t.replace(/ \((puntos|flechas?|en) (verdes?|rojo)\)/g,'')}`;
+  view={fen,hl:null,trying:false,preg:true,marks:{},arrows:k==='mezcla'?'':(V?V.svg:'')+arrow(u,'#5b9e3a')};draw();
+  puzSay(`<b>${PLT[k].n}</b><br>${t}`,`<button class="pri" data-c="ejya">${k==='mezcla'?'Empezar':'Entendido, ahora yo'}</button>${EJB}`)}
 const EJSEC=[['Cómo se mueven',['e:torre','e:alfil','e:dama','e:rey','e:caballo','e:peon']],['Cuidar y ganar piezas',['e:suelta','e:segura','e:salva','e:cuenta','e:valor']],
-  ['Jaque y mate',['e:salir','e:fin','e:mate1','e:para']],['Reglas especiales',['e:enroque','e:paso','e:corona']],['Empezar la partida',['e:sacar']],
+  ['Jaque y mate',['e:salir','e:fin','e:mate1','e:para']],['Reglas especiales',['e:enroque','e:paso','e:corona']],['Empezar la partida',['e:sacar']],[PLSEC,PLK.map(k=>'e:'+k)],
   ['Tácticas',TACT.flatMap(([,L])=>L.map(x=>'t:'+x[0]))],['Preparar el mate',MATES.map(l=>'m:'+l.k)],['Finales',LESSONS.map(l=>'f:'+l.id)]];
 // tipo de error que se repite -> ejercicio que lo trabaja
-const EJK={missWin:'e:suelta',hang:'e:segura',capture:'e:segura',matLoss:'e:salva',badTrade:'e:cuenta',mateMiss:'e:mate1',mateAllow:'e:para',backRank:'e:para',dev:'e:sacar',queen:'e:sacar',king:'e:enroque',
+const EJK={missWin:'e:suelta',hang:'e:segura',capture:'e:segura',matLoss:'e:salva',badTrade:'e:cuenta',mateMiss:'e:mate1',mateAllow:'e:para',backRank:'e:para',dev:'e:sacar',queen:'e:sacar',king:'e:enroque',slow:'e:peor',passive:'e:peor',
   fork:'t:fork',pin:'t:pin',skewer:'t:skewer',disc:'t:discoveredAttack'};
 function ejLink(k){return EJK[k]?` <button type="button" class="small" data-ej="${EJK[k]}" title="Se abre en otra pestaña: tu partida se queda como está">Practicar esto</button>`:''}
 document.addEventListener('click',e=>{const b=e.target.closest('[data-ej]');if(b&&!b.closest('#ejer'))window.open(location.pathname+location.search+'#ej='+b.dataset.ej,'_blank')});
@@ -6930,7 +7050,7 @@ function ejPinta(arriba){const P=ejParaTi(),G=L=>`<div class="apG">${L.join('')}
   $('ejbody').innerHTML=(ejTab===''&&P.length?`<h3>Para ti: lo que más se te repite</h3>${G(P.map(([id,p])=>ejCard(id,p)))}`:'')
     +EJSEC.map(([n,L],i)=>{if(ejTab!==''&&ejTab!==String(i))return '';const I=L.map(ejInfo).filter(Boolean),h=I.filter(o=>o.hay>=o.de).length;return `<h3>${n} <small>${h} de ${I.length}</small></h3>${G(L.map(id=>ejCard(id)))}`}).join('');
   if(arriba)$('ejbody').scrollTop=0}
-function showEjer(){ejBack=document.activeElement;ejTab='';$('stats').classList.add('hid');if(!$('odrawer').classList.contains('pinned'))$('odrawer').classList.remove('open');$('ejer').classList.remove('hid');ejPinta(true);$('ejclose').focus({preventScroll:true})}
+function showEjer(sec){ejBack=document.activeElement;ejTab=typeof sec==='string'?String(EJSEC.findIndex(s=>s[0]===sec)):'';$('stats').classList.add('hid');if(!$('odrawer').classList.contains('pinned'))$('odrawer').classList.remove('open');$('ejer').classList.remove('hid');ejPinta(true);$('ejclose').focus({preventScroll:true})}
 function hideEjer(){if($('ejer').classList.contains('hid'))return;$('ejer').classList.add('hid');$('ejbody').innerHTML='';if(ejBack&&ejBack.isConnected)ejBack.focus({preventScroll:true});ejBack=null}
 window.showEjer=showEjer;$('ejclose').onclick=hideEjer;
 $('ejer').addEventListener('click',e=>{if(e.target.id==='ejer'){hideEjer();return}
@@ -6944,12 +7064,12 @@ function ejAbre(id){const t=id[0],k=id.slice(2);if(!ejInfo(id))return;hideEjer()
 // --- hacer un ejercicio
 let EJ=null;
 // los que resuelves sin ayuda se tachan; los demás vuelven al final de la lista
-function ejStart(k){const D=LS.get('ejercicios',{})[k]||[],T=EJX[k].map((_,i)=>i),P=T.filter(i=>!D.includes(String(i)));EJ={k,cola:P.length?P:T,rep:!P.length};ejPone()}
+function ejStart(k){const D=LS.get('ejercicios',{})[k]||[],T=EJX[k].map((_,i)=>i),P=T.filter(i=>!D.includes(String(i)));EJ={k,cola:P.length?P:T,rep:!P.length};if(PLE[k]&&!D.length)plEjemplo(k);else ejPone()}
 const ejHead=()=>`<b>${EJT[EJ.k].n}</b> · ${EJ.i+1} de ${EJX[EJ.k].length}<br>`;
 const EJB='<button data-c="ejlista">Ejercicios</button>';
 const ejSay=(t,b)=>puzSay(ejHead()+t,(b||'')+EJB);
 const ejTu=t=>`${'qr'.includes(t)?'la':'lo'}`;
-function ejPone(){const k=EJ.k,T=EJT[k],i=EJ.i=EJ.cola[0],x=EJX[k][i];solTok++;game=null;gs=null;prac=null;MT=null;TL=null;PZN=T.t==='e'?'':'Tu rival';EJ.mal=false;
+function ejPone(){const k=EJ.k,T=EJT[k],i=EJ.i=EJ.cola[0],x=EJX[k][i];solTok++;game=null;gs=null;prac=null;MT=null;TL=null;PZN=T.t==='e'?'':'Tu rival';EJ.mal=false;EJ.ejem=false;
   if(T.t==='e'){flipped=false;const S=x[1].split(' '),fen=x[0]+' w - - 0 1';trySt={fen,best:'',sel:null,fails:0,ej:1,S,n:0};view={fen,hl:null,trying:true,marks:{},arrows:S.map(s=>star(s,'#e0a020')).join('')};draw();
     ejSay(`${T.d} <b>Recoge todas las estrellas</b> en ${x[2]} jugadas o menos si puedes.${k==='peon'?' El peón blanco sube hacia la fila 8; en su primera jugada puede avanzar dos casillas.':''}`,'<button data-c="ejotra">Empezar otra vez</button>');return}
   const fen=x[0]+' 0 1',me=x[0].split(' ')[1],yo=k==='fin'?(me==='w'?'b':'w'):me;flipped=yo==='b';const J=`Juegas con ${yo==='w'?'blancas':'negras'}. `;
@@ -6959,15 +7079,16 @@ function ejPone(){const k=EJ.k,T=EJT[k],i=EJ.i=EJ.cola[0],x=EJX[k][i];solTok++;g
     EJ.q=[k==='fin'?`Acabas de hacer la jugada marcada y le toca al rival. <b>¿Qué pasa con su rey?</b><span class="line">${T.i}</span>`
       :k==='segura'?`${J}Quieres jugar <b>${esc(es(c.san))}</b> (flecha azul). <b>¿Es segura, o el rival podrá ganarte algo?</b><span class="line">${T.i}</span>`
       :k==='cuenta'?`${J}Puedes comerte ${pz(c.captured,c.to)} con tu ${NAME[c.piece]} (flecha azul). ${ejTu(c.captured)==='la'?'La':'Lo'} ${(L=>`cuida${L.length>1?'n':''} ${mtY(L.map(s=>'su '+mtNom(parseFen(fen),s)))}`)(mtAtac(parseFen(fen),me!=='w',c.to))}. <b>¿Te conviene comer?</b><span class="line">${T.i}</span>`
+      :k==='cambio'?`${J}Puedes cambiar tu ${mtNom(parseFen(fen),c.from)} por su ${mtNom(parseFen(fen),c.to)} (flecha azul). <b>¿Te conviene?</b><span class="line">${T.i}</span>`
       :`${J}Ni tu rey ni tu torre se han movido todavía. <b>¿Puedes enrocar ahora hacia el lado de la flecha?</b><span class="line">${T.i}</span>`,
-      B.map(([v,n])=>`<button class="pri" data-c="ejr" data-v="${v}">${k==='segura'?(v==='1'?'Es segura':'No es segura'):k==='cuenta'?(v==='1'?'Sí, me conviene':'No me conviene'):n}</button>`).join('')+(k==='enroque'||k==='fin'?'':'<button data-c="ejpista">Pista</button>')+'<i class="ejbr"></i>'];ejSay(...EJ.q);return}
-  const st=trySt={fen,best:x[1].split(' ')[0]||'',sel:null,fails:0,ej:1,pn:0,ok:x[1].split(' ').filter(Boolean),svg:''};
+      B.map(([v,n])=>`<button class="pri" data-c="ejr" data-v="${v}">${k==='segura'?(v==='1'?'Es segura':'No es segura'):k==='cuenta'||k==='cambio'?(v==='1'?'Sí, me conviene':'No me conviene'):n}</button>`).join('')+(k==='enroque'||k==='fin'?'':'<button data-c="ejpista">Pista</button>')+'<i class="ejbr"></i>'];ejSay(...EJ.q);return}
+  const st=trySt={fen,best:x[1].split(' ')[0]||'',sel:null,fails:0,ej:1,pn:0,ok:x[1].split(' ').filter(Boolean),svg:'',toca:PLK.includes(k)&&k!=='mezcla'?plToque(k,x):null};
   let q=T.q;
   if(k==='paso'){const f0=x[2]+' 0 1',g=new Chess(f0),m=mtMv(g,x[3]);st.busy=true;view={fen:f0,hl:null,trying:true,marks:{},arrows:''};draw();
     setTimeout(()=>{if(trySt!==st)return;view={fen,hl:m,trying:true,marks:{},arrows:''};draw();animate(m.from,m.to,m);st.busy=false},500);
     q=`El rival acaba de avanzar su peón dos casillas, de ${m.from} a ${m.to}, y quedó al lado del tuyo. <b>Cómetelo al paso</b>: tu peón va en diagonal a la casilla que el suyo se saltó.`}
   else{view={fen,hl:null,trying:true,marks:{},arrows:''};draw()}
-  ejSay(`${J}${q}<span class="line">${T.i}</span>`,'<button data-c="ejpista">Pista</button>')}
+  ejSay(`${J}${q}<span class="line">${T.i}</span>`,'<button data-c="ejpista">Pista</button>'+(PLE[k]?'<button data-c="ejejem">Ejemplo</button>':''))}
 // quién ataca (rojo) y quién cuida (verde) una casilla
 function ejPelea(fen,sq,me){const b=parseFen(fen),W=me==='w';return mtAtac(b,!W,sq).filter(s=>s!==sq).map(s=>arrow(s+sq,'#d0473c')).join('')+mtAtac(b,W,sq).filter(s=>s!==sq).map(s=>arrow(s+sq,'#2f9e4f')).join('')+ring(sq,'#e0a020')}
 // la amenaza de mate del rival si tú no hicieras nada
@@ -6975,11 +7096,14 @@ const ejMate=(fen,op)=>legalFor(fen,op).find(m=>m.san.includes('#'));
 const ejCae=fen=>new Chess(fen).moves({verbose:true}).filter(m=>m.captured).map(m=>[seeGain(fen,m),m]).filter(x=>x[0]>0).sort((a,b)=>b[0]-a[0]);
 function ejPista(){if(!EJ)return;const k=EJ.k,x=EJX[k][EJ.i],st=trySt,fen=x[0]+' 0 1',me=x[0].split(' ')[1],op=me==='w'?'b':'w';EJ.mal=true;let h='',t='';
   if(EJT[k].t==='q'){if(EJ.resp)return;const sq=x[1].slice(2,4);
-    if(k==='cuenta'){h=arrow(x[1],'#2d7fd0')+ejPelea(fen,sq,me);t='Flechas <b>rojas</b>: las piezas rivales que pueden recuperar en esa casilla. <b>Verdes</b>: las tuyas que llegan a ella.'}
+    if(k==='cambio'){const b=parseFen(fen),a=x[1].slice(0,2),A=plLlega(b,a),E=plLlega(b,sq);h=arrow(x[1],'#2d7fd0')+A.map(s=>dot(s,'#2f9e4f',.17)).join('')+E.map(s=>dot(s,'#d0473c',.1)).join('');t=`Puntos <b>verdes</b>: a dónde llega tu ${NAME[mtEn(b,a).toLowerCase()]}. <b>Rojos</b>: a dónde llega su ${NAME[mtEn(b,sq).toLowerCase()]}. Y cuenta las piezas de los dos: ¿alguien va ganando?`}
+    else if(k==='cuenta'){h=arrow(x[1],'#2d7fd0')+ejPelea(fen,sq,me);t='Flechas <b>rojas</b>: las piezas rivales que pueden recuperar en esa casilla. <b>Verdes</b>: las tuyas que llegan a ella.'}
     else{const g=new Chess(fen);mtMv(g,x[1]);view.fen=g.fen();const b=parseFen(view.fen),W=me==='w',Q=[];for(let r=0;r<8;r++)for(let c=0;c<8;c++){const p=b[r][c],s=SQN(r,c);if(p&&(p===p.toUpperCase())===W&&p.toLowerCase()!=='k')for(const a of mtAtac(b,!W,s))Q.push(a+s)}
       h=Q.map(u=>arrow(u,'#d0473c')).join('');t='Así queda el tablero. Las flechas <b>rojas</b> son todo lo que el rival te ataca. Para cada una: ¿quién cuida esa pieza?'}
     view.arrows=h;draw();ejSay(`${EJ.q[0]}<span class="line">💡 ${t}</span>`,EJ.q[1]);return}
-  if(!st||!st.ej||st.busy)return;senalFuera();st.pn++;const b=parseFen(fen),u=st.ok[0]||(()=>{const m=new Chess(fen).moves({verbose:true}).find(m=>m.san.includes('#'));return m?mtUci(m):''})(),K=kingSq(fen,me);
+  if(!st||!st.ej||st.busy)return;senalFuera();st.pn++;
+  if(PLK.includes(k)&&(st.toca||st.pn===1)){const P=plPista(k,st,x);st.svg=P.h;view.arrows=P.h;view.marks={};draw();ejSay(P.t,`<button data-c="ejpista">${P.b||(st.toca?'Enséñame cuál es':'Ver la jugada')}</button>`);return}
+  const b=parseFen(fen),u=st.ok[0]||(()=>{const m=new Chess(fen).moves({verbose:true}).find(m=>m.san.includes('#'));return m?mtUci(m):''})(),K=kingSq(fen,me);
   if(st.pn>1){view.arrows=arrow(u,'#5b9e3a');view.marks={[u.slice(0,2)]:'sel'};draw();ejSay(`La jugada es <b>${esc(es(uciToSan(fen,u)||''))}</b> (flecha verde). Hazla y te explico por qué.`);return}
   if(k==='suelta'||k==='valor'){const Q=[...new Set(new Chess(fen).moves({verbose:true}).filter(m=>m.captured).map(m=>m.to))];h=Q.map(s=>ring(s,'#e0a020')).join('');t=k==='valor'?`En círculos, todo lo que puedes comer: ${mtY(Q.map(s=>mtNom(b,s)))}. ¿Cuál deja más ganancia?`:`En círculos, lo que puedes comer: ${mtY(Q.map(s=>mtNom(b,s)))}. ¿Cuál no cuida nadie?`}
   else if(k==='salva'){const m=legalFor(fen,op).filter(m=>m.captured).map(m=>[(()=>{const f=fen.split(' ');f[1]=op;f[3]='-';return seeGain(f.join(' '),m)})(),m]).sort((x,y)=>y[0]-x[0])[0][1];h=arrow(m.from+m.to,'#d0473c')+ring(m.to,'#e0a020');t=`El peligro está en ${m.to}: su ${NAME[m.piece]} de ${m.from} se quiere comer tu ${NAME[m.captured]}.`}
@@ -6990,17 +7114,18 @@ function ejPista(){if(!EJ)return;const k=EJ.k,x=EJX[k][EJ.i],st=trySt,fen=x[0]+'
   else if(k==='corona'){h=ring(u.slice(0,2),'#2d7fd0');t='Es el peón del círculo azul.'}
   else if(k==='sacar'){h=[...new Set(st.ok.map(m=>m.slice(0,2)))].map(s=>ring(s,'#2d7fd0')).join('');t='En círculos azules, las piezas que puedes sacar ahora sin perder nada.'}
   st.svg=h;view.arrows=h;view.marks={};draw();ejSay(`${t}`,'<button data-c="ejpista">Ver la jugada</button>')}
-function ejMove(from,to){const st=trySt,k=EJ&&EJ.k;if(!EJ||st.busy)return;const g=new Chess(st.fen),mv=g.move({from,to,promotion:'q'});if(!mv){st.sel=null;view.marks={};draw();return}
+function ejMove(from,to){const st=trySt,k=EJ&&EJ.k;if(!EJ||st.busy||st.toca)return;const g=new Chess(st.fen),mv=g.move({from,to,promotion:'q'});if(!mv){st.sel=null;view.marks={};draw();return}
   if(EJT[k].t==='e')return ejEstrella(st,g,mv);
   const x=EJX[k][EJ.i],bien=st.ok.includes(mtUci(mv))||g.in_checkmate(),me=mv.color;st.sel=null;
   view={fen:g.fen(),hl:mv,trying:false,marks:{},arrows:''};
   view.badge=sello(mv,bien);senal(bien,mv.san);if(bien){setTimeout(()=>sfx('ok'),150);let t='';
     const S=`<b>${esc(es(mv.san))}</b>`;
     if(g.in_checkmate()){const F=mtFinal(g.fen(),mv.to);view.arrows=F.cub[0].q.length||F.own.length?mtFinSvg(F):'';t=`${S} es <b>jaque mate</b>. ¿Por qué no se salva?${mtFinTxt(F)}`}
+    else if(PLK.includes(k)){const [i,z]=k==='mezcla'?plIdea(x):[k,x[2]],H=plHecho(i,st.fen,mv,view.fen,z);view.arrows=H.svg;t=(k==='mezcla'?`<b>${PLT[i].n}.</b> `:'')+H.t}
     else if(k==='paso')t=`${S}: tu peón acaba en ${mv.to}, detrás del suyo, y el peón rival desaparece. Solo podías hacerlo en este momento: una jugada después ya no vale.`;
     else if(k==='corona')t=`${S}: tu peón llegó a la última fila y ahora es una <b>dama</b>.${mv.captured?` Y de paso te comes ${pz(mv.captured)}.`:''} Pasas de tener 1 punto ahí a tener 9.`;
     else t=`${S}. ${k==='salva'?ejSalvada(st.fen,mv,g.fen()):k==='para'?ejParado(st.fen,mv,g.fen(),ejMate(st.fen,me==='w'?'b':'w')):explainMove(st.fen,mtUci(mv),'me',me,'',null,null,2)}`;
-    draw();animate(from,to,mv);trySt=null;ejBien(t,!st.fails&&!st.pn);return}
+    draw();animate(from,to,mv);trySt=null;ejBien(t,!st.fails&&!st.pn&&!EJ.mal);return}
   st.fails++;st.busy=true;EJ.mal=true;sfx('bad');const R=ejRefuta(st.fen,mv,g.fen(),me);if(R.u)view.arrows=arrow(R.u,'#d0473c');draw();animate(from,to,mv);
   const di=t=>ejSay(`${CO().s.no} ${t.replace(/^[a-zé]/,c=>c.toUpperCase())}`,'<button class="pri" data-c="ejvuelve">Probar otra</button><button data-c="ejpista2">Pista</button>');
   di(R.t);
@@ -7013,11 +7138,12 @@ function ejRefuta(fen,mv,fA,me){const k=EJ.k,g=new Chess(fA);
   const m=g.moves({verbose:true}).find(x=>x.san.includes('#'));if(m)return {u:mtUci(m),t:`el rival juega <b>${esc(es(m.san.replace('#','')))}</b> y es <b>jaque mate</b>.`};
   if(k==='paso')return {t:'eso no es comer al paso. Tu peón tiene que ir en diagonal a la casilla vacía que el peón rival se saltó.'};
   const c=ejCae(fA)[0];if(c&&c[0]>=2){const L=lossWhy(fen,fA,c[1],mv),R=`<b>${esc(es(c[1].san))}</b>`;return {u:mtUci(c[1]),t:L?lossTxt(L,R):`el rival juega ${R} y se come ${pz(c[1].captured).replace(/^(el|la)/,'tu')}.`}}
+  if(PLK.includes(k)&&k!=='mezcla'){const t=plRefuta(k,fen,mv,fA,EJX[k][EJ.i]);if(t)return {t}}
   if(k==='suelta'||k==='valor')return {t:mv.captured?`te comes ${pz(mv.captured)} (${VAL[mv.captured]}), pero hay algo mejor para comer.`:k==='valor'?'con eso no te comes nada, y hay piezas rivales para comer.':'con eso no te comes nada, y hay una pieza rival que puedes ganar gratis.'};
   if(k==='corona')return {t:'así no corona. Lleva el peón a la última fila.'};
   if(k==='sacar'&&!('nb'.includes(mv.piece)&&mv.from[1]===(me==='w'?'1':'8')))return {t:mv.piece==='p'?'mueves un peón, pero no sale ninguna pieza nueva.':mv.piece==='k'?'mueves el rey y pierdes el enroque, sin sacar ninguna pieza nueva.':mv.piece==='q'?'la dama puede esperar: si sale pronto, el rival la ataca y pierdes tiempo moviéndola.':'esa pieza ya había salido. Mueve una que siga en su casilla de inicio.'};
   return {vago:1,t:k==='salir'?'sales del jaque, pero hay una manera mejor.':k==='salva'?'así no quedas bien del todo. Hay una manera mejor de salvarla.':k==='para'?'paras ese mate, pero te cuesta demasiado. Hay una defensa mejor.':'no pierdes nada al momento, pero el rival queda mejor. Hay otra mejor.'}}
-function ejVuelve(){const st=trySt;if(!st||!st.ej||!st.busy)return;SEN=null;st.busy=false;view={fen:st.fen,hl:null,trying:true,marks:{},arrows:st.svg||''};draw();const T=EJT[EJ.k];ejSay(`${T.q||'Cómetelo al paso.'}<span class="line">${T.i}</span>`,'<button data-c="ejpista">Pista</button>')}
+function ejVuelve(){const st=trySt;if(!st||!st.ej||!st.busy)return;SEN=null;st.busy=false;view={fen:st.fen,hl:null,trying:true,marks:{},arrows:st.svg||''};draw();const T=EJT[EJ.k];ejSay(`${st.q||T.q||'Cómetelo al paso.'}${st.q?'':`<span class="line">${T.i}</span>`}`,'<button data-c="ejpista">Pista</button>')}
 function ejEstrella(st,g,mv){st.n++;st.sel=null;const f=g.fen().split(' ');f[1]='w';f[3]='-';st.fen=f.join(' ');const antes=st.S.length;st.S=st.S.filter(s=>s!==mv.to);const x=EJX[EJ.k][EJ.i];
   view={fen:st.fen,hl:mv,trying:!!st.S.length,marks:{},arrows:st.S.map(s=>star(s,'#e0a020')).join(''),badge:st.S.length<antes?sello(mv,true):null};draw();animate(mv.from,mv.to,mv);if(st.S.length<antes)setTimeout(()=>sfx('ok'),120);
   if(!st.S.length){trySt=null;senal(true,'','¡Todas las estrellas!');ejBien(st.n<=x[2]?`Todas las estrellas en ${st.n} jugadas: no se puede hacer en menos.`:`Todas las estrellas en ${st.n} jugadas. Se puede en ${x[2]}: si quieres, inténtalo otra vez.`,true);return}
@@ -7062,6 +7188,8 @@ function ejResp(v){if(!EJ||EJ.resp||EJT[EJ.k].t!=='q')return;const k=EJ.k,x=EJX[
   else if(k==='cuenta'){bien=v===String(x[2]);const C=ejCambio(fen,u),g=new Chess(fen),tok=++solTok;let i=0;
     t=`<b>${x[2]?'Sí te conviene':'No te conviene'}.</b> Mira el cambio completo:<ol class="thrl">${C.L.map((m,j)=>`<li>${j%2?`Él se come tu ${NAME[m.captured]} con su ${NAME[m.piece]} (−${VAL[m.captured]})`:`${j?'Tú te comes':'Te comes'} su ${NAME[m.captured]} con tu ${NAME[m.piece]} (+${VAL[m.captured]})`}.</li>`).join('')}</ol>Al final ${C.t>0?`<b>ganas ${C.t}</b>`:`<b>pierdes ${-C.t}</b>`}${C.t===1||C.t===-1?' punto':' puntos'}.${x[2]?ejPorque(C):''}`;
     const paso=()=>{if(tok!==solTok||!EJ||trySt||i>=C.L.length)return;const m=C.L[i++],r=g.move({from:m.from,to:m.to,promotion:'q'});view={fen:g.fen(),hl:r,trying:true,marks:{},arrows:''};draw();animate(r.from,r.to,r);setTimeout(paso,1100)};setTimeout(paso,150)}
+  else if(k==='cambio'){const si=plSi(x[2]);bien=v===(si?'1':'0');t=plCambio(fen,u,x[2]);const g=new Chess(fen),m=mtMv(g,u);
+    if(si){view={fen:g.fen(),hl:m,trying:false,marks:{},arrows:''};draw();animate(m.from,m.to,m)}else draw()}
   else{bien=v===String(x[2]);const g=new Chess(fen),m=mtMv(g,u),fA=g.fen(),S=`<b>${esc(es(m.san))}</b>`;let ar='';
     if(x[2]){const A=g.moves({verbose:true}).filter(y=>y.to===m.to&&y.captured).sort((a,b)=>VAL[a.piece]-VAL[b.piece])[0],h=new Chess(fA);mtMv(h,mtUci(A));const D=h.moves({verbose:true}).filter(y=>y.to===m.to).sort((a,b)=>VAL[a.piece]-VAL[b.piece])[0],l=ejTu(m.piece);
       ar=arrow(A.from+A.to,'#d0473c')+(D?arrow(D.from+D.to,'#2f9e4f'):'');t=`<b>Es segura.</b> Su ${NAME[A.piece]} de ${A.from} puede comerse tu ${NAME[m.piece]}, pero ${l} cuida tu ${D?NAME[D.piece]+' de '+D.from:'otra pieza'}: si se ${l} come, tú te comes su ${NAME[A.piece]} y ${VAL[A.piece]>VAL[m.piece]?'sales ganando':'el cambio queda igual'}.`}
@@ -7073,7 +7201,7 @@ function ejBien(t,limpio,mal){const k=EJ.k,D=LS.get('ejercicios',{}),l=D[k]=D[k]
   const fin=!EJ.cola.length;
   ejSay(`${mal?CO().s.no:CO().s.ok} ${t}${limpio?'':`<span class="line">${EJ.cola.length>1?'Te lo repito más adelante para que lo hagas sin ayuda.':'Prueba a hacerlo ahora sin ayuda.'}</span>`}${fin?`<br>🏁 <b>Terminaste «${EJT[k].n}».</b>`:''}`,fin?ejFinB(k):`<button class="pri" data-c="ejsig">${limpio||EJ.cola.length>1?'Siguiente':'Repetir'}</button>`)}
 function ejFinB(k){const T=EJSEC.flatMap(s=>s[1]),n=T[T.indexOf('e:'+k)+1],o=n&&ejInfo(n);return (o?`<button class="pri" data-c="ejir" data-id="${n}" title="${esc(o.n)}">Siguiente ejercicio</button>`:'')+'<button data-c="ejrep">Repetir</button>'}
-Object.assign(TRAIN_C,{ejlista:showEjer,ejpista:ejPista,ejpista2:()=>{ejVuelve();ejPista()},ejvuelve:ejVuelve,ejsig:()=>{if(EJ&&EJ.cola.length){EJ.resp=false;ejPone()}},ejotra:()=>EJ&&ejPone(),ejrep:()=>EJ&&ejStart(EJ.k)});
+Object.assign(TRAIN_C,{ejya:()=>EJ&&ejPone(),ejplan:()=>showEjer(PLSEC),ejejem:()=>EJ&&PLE[EJ.k]&&plEjemplo(EJ.k),ejlista:()=>showEjer(),ejpista:ejPista,ejpista2:()=>{ejVuelve();ejPista()},ejvuelve:ejVuelve,ejsig:()=>{if(EJ&&EJ.cola.length){EJ.resp=false;ejPone()}},ejotra:()=>EJ&&ejPone(),ejrep:()=>EJ&&ejStart(EJ.k)});
 $('coach').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;if(b.dataset.c==='ejr')ejResp(b.dataset.v);else if(b.dataset.c==='ejir')ejAbre(b.dataset.id)});
 // durante un ejercicio o un puzzle se esconde la partida que tenías abierta (jugadas, resultado, "Analizar partida"): vuelve al salir
 new MutationObserver(()=>{const c=$('coach'),on=!!(view&&!game&&!(trySt&&trySt.explore)&&c.querySelector('.say.pz'));if(on===document.body.classList.contains('enejer'))return;
@@ -7475,7 +7603,7 @@ const A={
   puzzles:go(()=>click('puzbtn')),entrenar:go(()=>click('trainbtn')),finales:go(()=>click('finbtn')),mates:go(()=>window.showMates()),maestros:go(()=>click('mastbtn')),
   explorar:go(()=>click('explore')),
   aperturas:()=>window.showAper(),
-  ejercicios:()=>window.showEjer(),
+  ejercicios:()=>window.showEjer(),plan:()=>window.showEjer('¿Y ahora qué hago?'),
   progreso:go(()=>click('statbtn')),logros:()=>window.showLogros(),amigos:()=>window.showAmigos&&window.showAmigos(),
   modo:()=>setModo(B.classList.contains('simple')?'completo':'simple'),
   guia:()=>{put('guia','0');hideHome();state()}
@@ -7516,6 +7644,7 @@ window.TI=TI;
 const practItems=()=>[{h:'Practicar'},
   {i:'estrella',t:'Ejercicios',s:'por secciones',f:A.ejercicios},
   {i:'libro',t:'Aperturas',s:'ver y probar',f:A.aperturas},
+  {i:'mapa',t:'¿Y ahora qué hago?',s:'tras la apertura',f:A.plan},
   {i:'practicar',t:'Puzzles de mis errores',s:dueN()?`${dueN()} para hoy`:'',f:A.puzzles},
   {i:'fuego',t:'Entrenamiento diario',s:strk()?`racha ${strk()}`:'',f:A.entrenar,title:$('trainbtn')&&$('trainbtn').title},
   {i:'diana',t:'Prepara el mate',s:'lecciones',f:A.mates},
