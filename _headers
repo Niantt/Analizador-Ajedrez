@@ -1,0 +1,6 @@
+# Cabeceras de seguridad (las lee Cloudflare Pages; GitHub Pages las ignora). El resto de la política está en index.html
+/*
+  Content-Security-Policy: frame-ancestors 'none'
+  X-Frame-Options: DENY
+  X-Content-Type-Options: nosniff
+  Referrer-Policy: strict-origin-when-cross-origin
