@@ -119,7 +119,7 @@ body.engame #sum,body.engame #rtabs [data-rt="tabR"],body.engame #ecard{display:
 #coach.bad .tx,#coach.bad .tx::before{border-color:var(--warn)}#coach.blun .tx,#coach.blun .tx::before{border-color:var(--bad)}
 #coach .av{flex:none;width:52px;height:52px;margin-top:6px;border-radius:50%;background:#1f3a2b;display:flex;align-items:center;justify-content:center}
 #coach .tx{flex:1;display:flex;flex-direction:column;min-width:0}#coach .say{flex:1;overflow:auto;min-height:0}#coach .say p{margin:0 0 6px}#coach .say{font-size:16px;line-height:1.5}#coach .row{flex:none;flex-wrap:nowrap;margin-top:6px;min-height:38px}
-#coach .row button{min-height:38px;font-size:14px;padding:0 10px;white-space:nowrap}
+#coach .row>button{flex:none;max-width:100%}#coach .row button{min-height:38px;font-size:14px;padding:0 10px;white-space:nowrap}
 @keyframes pop{from{opacity:0;transform:translateY(8px) scale(.97)}to{opacity:1;transform:none}}
 @media(prefers-reduced-motion:reduce){#coach{animation:none}}
 .sq.sel::after{content:"";position:absolute;inset:0;background:rgba(80,160,255,.45)}
@@ -246,7 +246,7 @@ progress{width:100%;height:8px;margin-top:6px;display:block}
  #drawer.open #dtab::before,#odrawer.open #otab::before{content:"✕ "}
  #drawer .din,#odrawer .din{padding-bottom:70px}
  body:has(#odrawer.open) #dtab,body:has(#drawer.open) #otab{display:none}
- #coach .row{overflow-x:auto;scrollbar-width:none}#coach .row button{flex:none}
+ #coach .row{flex-wrap:wrap}
 }
 @media(min-width:900px){
  main{--bs:clamp(280px,min(calc(100vh - 260px),calc(100vw - 860px)),600px);max-width:1500px;grid-template-columns:calc(var(--bs) + var(--eb,28px)) 12px minmax(0,1fr);column-gap:6px;height:calc(100vh - 80px);padding-top:12px;padding-bottom:12px}
@@ -333,7 +333,7 @@ button.pri,#moves button.on,.tabs button[aria-selected=true],.nb,#opan .eco{colo
 .edpal{display:flex;gap:3px;flex-wrap:wrap;margin:4px 0}.edpal .edb{min-height:0;width:40px;height:40px;padding:2px}.edpal .edb img{width:100%;height:100%}
 .edrow{display:flex;gap:4px;align-items:center;flex-wrap:wrap;margin:4px 0}.edrow input{flex:1 1 200px;font-size:12px;padding:4px 6px;font-family:ui-monospace,monospace}.edrow .small,.say .small{min-height:30px;font-size:13px;padding:0 8px}
 .xtabs{display:flex;gap:4px;margin:6px 0;flex-wrap:wrap}.xtabs .on{background:var(--acc);color:var(--accfg);border-color:var(--acc)}.xdb{display:flex;gap:4px;margin:2px 0 6px}
-.exr{display:grid!important;grid-template-columns:4.2em 4.6em minmax(60px,1fr) minmax(0,9em);gap:8px;align-items:center;width:100%;min-height:30px!important;text-align:left;padding:2px 6px!important;margin:1px 0;font-size:14px}
+.exr{display:grid!important;grid-template-columns:minmax(3.3em,4.2em) minmax(2.6em,4.6em) minmax(24px,1fr) minmax(0,9em);gap:8px;align-items:center;width:100%;min-height:30px!important;text-align:left;padding:2px 6px!important;margin:1px 0;font-size:14px}
 .exr .exn{text-align:right;font-variant-numeric:tabular-nums}.exr .exx{color:var(--mute);font-size:12px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .wdl{display:flex;height:12px;border-radius:3px;overflow:hidden;border:1px solid var(--line)}.wdl i{display:block;height:100%}
 .stud{margin-top:8px;display:flex;gap:4px;flex-wrap:wrap;align-items:center}.stud .note{flex:1 1 100%;background:color-mix(in srgb,var(--acc) 12%,transparent);border-left:3px solid var(--warn);padding:4px 8px;border-radius:4px}.stud textarea{flex:1 1 100%;font-family:inherit;font-size:14px}
@@ -343,7 +343,7 @@ button.pri,#moves button.on,.tabs button[aria-selected=true],.nb,#opan .eco{colo
 #themes .ajg label{text-align:left}#themes .ajg input[type=range]{flex:none;width:120px}#themes .ajg select{width:auto;max-width:100%}
 .pthg{display:grid;grid-template-columns:repeat(5,1fr);gap:6px;margin-top:6px}.pthl{display:flex!important;flex-direction:column;align-items:center;min-height:52px!important;padding:4px!important}.pthl span{font-size:11px;min-height:14px}.pthl:disabled{opacity:.45}
 .duelh{font-variant-numeric:tabular-nums}
-#toast{position:fixed;left:50%;bottom:18px;transform:translate(-50%,140%);z-index:200;background:var(--card);color:var(--ink);border:2px solid var(--acc);border-radius:min(var(--rc),14px);padding:10px 16px;box-shadow:0 6px 24px rgba(0,0,0,.4);font-size:15px;transition:transform .35s cubic-bezier(.3,1.4,.5,1);pointer-events:none;max-width:92vw}
+#toast{position:fixed;left:50%;bottom:18px;transform:translate(-50%,140%);z-index:200;background:var(--card);color:var(--ink);border:2px solid var(--acc);border-radius:min(var(--rc),14px);padding:10px 16px;box-shadow:0 6px 24px rgba(0,0,0,.4);font-size:15px;transition:transform .35s cubic-bezier(.3,1.4,.5,1);pointer-events:none;width:max-content;max-width:92vw;box-sizing:border-box}
 #livenote{position:fixed;left:12px;bottom:6px;z-index:150;display:flex;gap:6px;align-items:center;background:var(--card);color:var(--ink);border:1px solid var(--line);border-radius:10px;padding:5px 8px;font-size:12.5px;box-shadow:0 3px 12px rgba(0,0,0,.3);max-width:92vw;animation:lnin .25s ease-out}#livenote .small{padding:3px 8px;font-size:12px}@keyframes lnin{from{opacity:0;transform:translateY(8px)}}
 .rbk{background:color-mix(in srgb,var(--acc) 12%,transparent);border-left:3px solid var(--acc);border-radius:6px;padding:6px 9px;margin:0 0 6px;font-size:.95em}.rbk.real{background:color-mix(in srgb,var(--bad) 12%,transparent);border-left-color:var(--bad)}
 #nuevaver{position:fixed;left:50%;bottom:12px;transform:translateX(-50%);z-index:9999;display:flex;gap:8px;align-items:center;background:var(--card);color:var(--ink);border:2px solid var(--acc);border-radius:12px;padding:8px 10px;box-shadow:0 6px 24px rgba(0,0,0,.4);white-space:nowrap}
@@ -477,7 +477,7 @@ button.pri,#moves button.on,.tabs button[aria-selected=true],.nb,#opan .eco{colo
 .lay-E #ctl .row{flex-wrap:nowrap}.lay-E #ctl .row>*{flex:1;min-width:0}
 .lay-E #ctl .msg{font-size:12px;margin:4px 0 0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .lay-E #side>.nav{flex:none;margin:0;padding:8px 12px 12px;grid-template-columns:repeat(4,1fr) repeat(4,.6fr)}
-.lay-E #side>.nav button{min-height:46px;font-size:18px}
+.lay-E #side>.nav button{min-height:46px;font-size:18px;padding:0}
 .lay-E #themes{position:fixed;right:20px;bottom:90px;left:auto;top:auto;z-index:60}
 .lay-E .pl{font-size:16px;padding:6px 2px;align-items:center}
 .lay-E .pl>span:first-child{display:inline-flex;align-items:center;gap:10px}
@@ -752,6 +752,8 @@ body[data-ico=pixel] .ti{width:24px;height:24px}body[data-ico=pixel] .ti .tv{dis
 #ecard .ecbt{display:grid;grid-template-columns:1fr 1fr;gap:8px}#ecard .ecbt .pri{grid-column:1/-1;min-height:46px;font-size:17px;font-weight:700}
 #ecard .ecbt button{min-height:40px}
 #ecard .ecbt{position:sticky;bottom:-14px;background:var(--card);padding:8px 0 14px;margin-bottom:-14px}
+/* celular y media pantalla: la tarjeta usa toda la pantalla, no solo el tablero */
+@media(max-width:1150px){#ecard{position:fixed;z-index:150}}
 @media(max-height:820px){#ecard .ec{padding:10px 14px 12px;font-size:13.5px}#ecard h3{font-size:19px}#ecard .ecsub{margin-bottom:6px}
  #ecard .ecacc{margin-bottom:6px}#ecard .ecacc b{font-size:21px}#ecard .ectl{margin-bottom:8px;gap:4px}#ecard .ectl b{font-size:15px}#ecard .ectl>div{padding:3px 2px;font-size:10.5px}
  #ecard .ecsay .av{width:38px;height:38px}#ecard .ecsay .bb{padding:7px 10px;line-height:1.4}#ecard .ectips li{margin:3px 0}
@@ -802,6 +804,29 @@ body:not(.lay-E) :is(#rtabs,#rinfo){display:none}
  .lay-E #side>#rtabs{order:4}.lay-E #side>#ropen{order:5}.lay-E #side>#movc{order:6}
  .lay-E #rtabs .rbigc{display:none}
 }
+/* las pestañas van siempre en una línea */
+.lay-E .rtabs button{white-space:nowrap;padding-left:3px;padding-right:3px;letter-spacing:0}
+@media(min-width:900px){
+ /* al elegir la partida nueva, el formulario ocupa el lugar de la lista de jugadas (todavía no hay ninguna) */
+ .lay-E:has(#coach .gsu) #side>#movc{display:none!important}
+ /* entrenador angosto (los dos paneles fijados): se queda lo importante, entero */
+ body.angosto #coach .av{display:none}
+ body.angosto #coach .tx::before,body.angosto #coach .tx::after{display:none}
+ body.angosto #coach{padding-left:8px;padding-right:8px}
+ body.angosto .rtabs [data-rt],body.angosto .rtabs .shtab,body.angosto .rtabs .rbigc{font-size:0!important;gap:0;min-width:0}
+ body.angosto .rtabs svg{width:19px;height:19px;margin:0}
+ body.angosto .rtabs .shtab{padding:0 9px!important;margin:6px 3px}body.angosto .rtabs .rbigc{padding:0 9px}
+ body.angosto #side>.nav{grid-template-columns:repeat(4,1fr) .8fr}body.angosto #side>.nav :is(#theme,#snd,#voz){display:none}
+ body.angosto #ctl .row{flex-wrap:wrap}body.angosto #ctl select{flex:1 0 100%}body.angosto #rctl{display:block}body.angosto #rbig{padding:0 12px 6px}body.angosto #ctl{padding:0 12px!important}
+ body.angosto #ctl .row button{font-size:13px;padding:0 4px;white-space:nowrap}
+ body.angosto #moves small,body.angosto #moves .tm{display:none}
+ body.angosto .gsu-h,body.angosto .gfg .seg{flex-wrap:wrap}body.angosto .gfg{grid-template-columns:minmax(0,1fr)}
+ body.angosto .exr{grid-template-columns:auto auto minmax(0,1fr)}body.angosto .exr>:nth-child(3){display:none}
+ body.angosto #coach .row button{padding:0 8px;font-size:13px}body.angosto #coach .gtiles>button span{display:none}body.angosto #coach button.sw{white-space:normal;font-size:12px}
+ body.angosto #coach button.big{padding:0 10px;font-size:14px}
+ body.angosto .rtabs .rbigc{display:none}
+ @media(max-height:820px){body.angosto #coach .gtiles>button{min-height:34px}body.angosto #coach .gfoot button.sw{display:none}body.angosto.engame #movc{height:80px!important}}
+}
 @media(min-width:600px) and (max-width:899px){
  main>section:first-child{width:min(100%,max(420px,calc(100vh - 400px)));justify-self:center}
 }
@@ -827,10 +852,10 @@ body:not(.lay-E) :is(#rtabs,#rinfo){display:none}
 #coach .gtiles>button span{max-width:100%;overflow:hidden;text-overflow:ellipsis}
 #coach .gtiles .gico{width:20px;height:20px}
 #coach .gtiles>button.warn{color:var(--bad)}
-.gfoot{display:flex;justify-content:space-between;align-items:center;gap:8px;margin-top:6px;width:100%}
+.gfoot{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:8px;margin-top:6px;width:100%}
 .gch{display:flex;flex-wrap:wrap;gap:8px;align-items:center;width:100%}
 #coach .gch>button{display:inline-flex;align-items:center;justify-content:center;gap:7px;white-space:nowrap}
-.gch .sp{flex:1}
+.gch .sp{flex:0 0 100%;height:0;margin-top:-8px}
 #coach button.gh{background:transparent;border-color:transparent;color:var(--mute);box-shadow:none;display:inline-flex;align-items:center;gap:6px}
 #coach button.gh:hover{color:var(--ink)}
 #coach .gfoot button.gh{min-height:32px;padding:0 8px}
@@ -990,8 +1015,8 @@ body:not(.has-an) .shbtn,body.engame .shbtn{display:none!important}
 .lay-E .rtabs .shtab{flex:none!important;margin:6px 8px;min-height:34px!important;padding:0 14px;font-size:15px!important;box-shadow:0 0 0 3px color-mix(in srgb,var(--acc) 30%,transparent)!important}
 body.rail.pinL.pinR .rtabs .shtab{padding:0 8px;font-size:12px!important;margin:6px 4px}
 .shhd{display:none;font-size:15px;padding:7px 12px;min-height:0!important}
-@media (max-width:899px){body:not(.lay-E).has-an:not(.engame) .shhd{display:inline-flex;align-items:center;gap:6px;position:absolute;top:10px;right:12px;z-index:5}header{position:relative}}
-.ecbt .ecsh{display:grid;grid-template-columns:1fr auto;gap:8px;grid-column:1/-1}
+@media (max-width:899px){body:not(.lay-E).has-an:not(.engame) .shhd{display:inline-flex;align-items:center;gap:6px;position:absolute;top:4px;right:12px;height:27px;padding:0 12px;font-size:14px;z-index:5}header{position:relative}}
+.ecbt .ecsh{display:grid;grid-template-columns:1fr;gap:8px;grid-column:1/-1}
 .ecbt .ecsh [data-share]{padding:0 20px;background:var(--card);color:var(--rm);border:0;box-shadow:inset 0 0 0 2px var(--acc);border-radius:10px;font-weight:700;cursor:pointer;white-space:nowrap}
 #shov{position:fixed;inset:0;background:#000a;z-index:9000;display:flex;align-items:center;justify-content:center;padding:12px;box-sizing:border-box}
 #shm{position:relative;background:var(--card);color:var(--ink);border:1px solid var(--line);border-radius:16px;box-shadow:0 20px 60px #000a;display:grid;grid-template-columns:minmax(0,380px) 340px;gap:22px;padding:22px;font-family:var(--font);max-height:100%;overflow:auto;box-sizing:border-box}
@@ -1353,7 +1378,7 @@ var PZN='',CURPGN='',SHSIDE=null;function load(pgn){PZN='';SHSIDE=null;LASTG=nul
   const clkRaw=[...pgn.matchAll(/\[%clk\s+(\d+):(\d+):(\d+(?:\.\d+)?)\]/g)].map(m=>+m[1]*3600+ +m[2]*60+ +m[3]);
   const clean=pgn.replace(/\{[^}]*\}/g,'').replace(/\r/g,'').trim();
   if(!g.load_pgn(clean,{sloppy:true}))return false;
-  try{if(game){game=null;trySt=null;view=null}}catch(e){}
+  try{game=null;trySt=null;view=null;prac=null}catch(e){} // también si estabas en un puzzle, un ejercicio o practicando una apertura
   meta=g.header();hist=g.history({verbose:true});LIEV=parseEvals(pgn,hist.length);
   // tiempo usado en cada jugada (si el PGN trae los relojes)
   TIME=null;{const tc=String(meta.TimeControl||''),mm=tc.match(/^(\d+)(?:\+(\d+(?:\.\d+)?))?$/);
@@ -2156,7 +2181,7 @@ window.addEventListener('pointerup',e=>{if(!drag)return;const d=drag;drag=null;d
 
 // ---------- Aperturas ----------
 const FAM={'Sicilian Defense':'Defensa Siciliana','French Defense':'Defensa Francesa','Caro-Kann Defense':'Defensa Caro-Kann',"Queen's Gambit Declined":'Gambito de Dama Rehusado',"Queen's Gambit Accepted":'Gambito de Dama Aceptado',"Queen's Gambit":'Gambito de Dama','Italian Game':'Apertura Italiana','Ruy Lopez':'Apertura Española (Ruy López)','Scotch Game':'Apertura Escocesa',"King's Indian Defense":'Defensa India de Rey',"Queen's Indian Defense":'Defensa India de Dama',"Queen's Pawn Game":'Apertura de Peón de Dama',"King's Pawn Game":'Apertura de Peón de Rey','English Opening':'Apertura Inglesa','Slav Defense':'Defensa Eslava','Semi-Slav Defense':'Defensa Semieslava','Pirc Defense':'Defensa Pirc','Scandinavian Defense':'Defensa Escandinava','Dutch Defense':'Defensa Holandesa','Nimzo-Indian Defense':'Defensa Nimzoindia','Grünfeld Defense':'Defensa Grünfeld','Russian Game':'Defensa Petrov (Partida Rusa)','Vienna Game':'Partida Vienesa',"King's Gambit Accepted":'Gambito de Rey Aceptado',"King's Gambit Declined":'Gambito de Rey Rehusado',"King's Gambit":'Gambito de Rey','Four Knights Game':'Partida de los Cuatro Caballos','Three Knights Opening':'Apertura de los Tres Caballos','Philidor Defense':'Defensa Philidor','Alekhine Defense':'Defensa Alekhine','Modern Defense':'Defensa Moderna','Indian Defense':'Defensa India','Catalan Opening':'Apertura Catalana','Benoni Defense':'Defensa Benoni',"Bishop's Opening":'Apertura de Alfil','Zukertort Opening':'Apertura Zukertort','Réti Opening':'Apertura Réti','Center Game':'Partida del Centro','Ponziani Opening':'Apertura Ponziani','Bird Opening':'Apertura Bird','Tarrasch Defense':'Defensa Tarrasch','Nimzowitsch Defense':'Defensa Nimzowitsch','Owen Defense':'Defensa Owen','Petrov\'s Defense':'Defensa Petrov','London System':'Sistema Londres',"King's Indian Attack":'Ataque Indio de Rey','Englund Gambit':'Gambito Englund','Latvian Gambit':'Gambito Letón','Elephant Gambit':'Gambito Elefante','Danish Gambit':'Gambito Danés','Evans Gambit':'Gambito Evans','Budapest Defense':'Defensa Budapest','Old Indian Defense':'Defensa India Antigua','Bogo-Indian Defense':'Defensa Bogo-India','Trompowsky Attack':'Ataque Trompowsky'};
-const esName=n=>{const [f,...v]=n.split(':');return (FAM[f.trim()]||varQ(f.trim()))+(v.length?' · '+v.join(':').trim():'')};
+const esName=n=>{const [f,...v]=n.split(':');return varQ(f.trim())+(v.length?' · '+v.join(':').split(',').map(x=>varQ(x.trim())).join(', '):'')};
 // árbol de jugadas de la teoría
 const OT={ch:{},n:0};
 for(const [eco,name,mv] of OPENINGS){let t=OT;t.n++;for(const u of mv.split(' ')){t=t.ch[u]||(t.ch[u]={ch:{},n:0});t.n++}t.eco=eco;t.name=name}
@@ -2183,11 +2208,13 @@ function detectOpening(S){const H=(S||OSRC()).h;
 }
 // --- qué apertura jugó cada uno: cada parte del nombre es de quien la eligió con su jugada
 const FAMQ={"King's Pawn":'Peón de Rey',"King's Pawn Game":'Peón de Rey',"King's Pawn Opening":'Peón de Rey',"Queen's Pawn Game":'Peón de Dama',"King's Knight Opening":'Apertura de Caballo de Rey','Giuoco Piano':'Giuoco Piano','Center Game Accepted':'Partida del Centro Aceptada','Danish Gambit Accepted':'Gambito Danés Aceptado','Danish Gambit Declined':'Gambito Danés Rehusado','Horwitz Defense':'Defensa Horwitz','Neo-Grünfeld Defense':'Defensa Neo-Grünfeld'};
-const VARQ={'Two Knights Defense':'Defensa de los Dos Caballos','Knight Variation':'Variante del Caballo','Open':'Variante Abierta','Closed':'Variante Cerrada','Exchange Variation':'Variante del Cambio','Dragon Variation':'Variante del Dragón','Advance Variation':'Variante del Avance','Classical Variation':'Variante Clásica','Modern Variation':'Variante Moderna','Berlin Defense':'Defensa Berlinesa','Four Knights Variation':'Variante de los Cuatro Caballos','Three Knights Variation':'Variante de los Tres Caballos','Wayward Queen Attack':'Ataque de Dama temprano (Wayward Queen)','Vienna Gambit':'Gambito Vienés','English Attack':'Ataque Inglés','Fried Liver Attack':'Ataque Fegatello (Fried Liver)','Symmetrical Variation':'Variante Simétrica','French Variation':'Variante Francesa','Scotch Gambit':'Gambito Escocés',"King's Knight Variation":'con el caballo de rey'};
+const VARQ={'Main Line':'Línea Principal','Kingside Fianchetto':'Fianchetto de Rey','Queenside Fianchetto':'Fianchetto de Dama','Kingside Fianchetto Variation':'Variante del Fianchetto de Rey','Queenside Fianchetto Variation':'Variante del Fianchetto de Dama','Double Fianchetto Variation':'Variante del Doble Fianchetto','Double Grob':'Doble Grob','Old Benoni':'Benoni Antigua','French Benoni':'Benoni Francesa','Hyperaccelerated Dragon':'Dragón Hiperacelerado','Accelerated Dragon':'Dragón Acelerado','Fianchetto Traditional':'Fianchetto Tradicional','Double Spanish':'Doble Española','Vienna Hybrid':'Híbrido Vienés','Central Exchange':'Cambio Central','Early Deviations':'Desvíos Tempranos','Sicilian Two Knights':'Siciliana de los Dos Caballos','Two Knights Defense':'Defensa de los Dos Caballos','Knight Variation':'Variante del Caballo','Open':'Variante Abierta','Closed':'Variante Cerrada','Exchange Variation':'Variante del Cambio','Dragon Variation':'Variante del Dragón','Advance Variation':'Variante del Avance','Classical Variation':'Variante Clásica','Modern Variation':'Variante Moderna','Berlin Defense':'Defensa Berlinesa','Four Knights Variation':'Variante de los Cuatro Caballos','Three Knights Variation':'Variante de los Tres Caballos','Wayward Queen Attack':'Ataque de Dama temprano (Wayward Queen)','Vienna Gambit':'Gambito Vienés','English Attack':'Ataque Inglés','Fried Liver Attack':'Ataque Fegatello (Fried Liver)','Symmetrical Variation':'Variante Simétrica','French Variation':'Variante Francesa','Scotch Gambit':'Gambito Escocés',"King's Knight Variation":'con el caballo de rey'};
 const NOMQ=/^(Main Line|Normal Variation|Normal Defense|Modern Variations|General)$/; // nombres que no dicen nada
 const famQ=n=>FAMQ[n]||FAM[n]||varQ(n);
 // adjetivos en inglés: [masculino, femenino]
-const ADJQ={English:['Inglés','Inglesa'],'East Indian':['Indio del Este','India del Este'],Indian:['Indio','India'],'Old Indian':['Indio Antiguo','India Antigua'],"King's Indian":['Indio de Rey','India de Rey'],"Queen's Indian":['Indio de Dama','India de Dama'],
+const ADJQ={Main:['Principal','Principal'],Normal:['Normal','Normal'],Fianchetto:['del Fianchetto','del Fianchetto'],Declined:['Rehusado','Rehusada'],'Fully Accepted':['Aceptado','Aceptada'],Old:['Antiguo','Antigua'],Russian:['Ruso','Rusa'],German:['Alemán','Alemana'],American:['Americano','Americana'],Vienna:['Vienés','Vienesa'],Danish:['Danés','Danesa'],Early:['Temprano','Temprana'],
+  "King's English":['Inglés de Rey','Inglesa de Rey'],"King's Knight":['del Caballo de Rey','del Caballo de Rey'],"Queen's Knight":['del Caballo de Dama','del Caballo de Dama'],'Four Pawns':['de los Cuatro Peones','de los Cuatro Peones'],'Three Pawns':['de los Tres Peones','de los Tres Peones'],'Three Pawn':['de los Tres Peones','de los Tres Peones'],'Two Pawn':['de los Dos Peones','de los Dos Peones'],Knights:['de los Caballos','de los Caballos'],'Rook Pawn':['del Peón de Torre','del Peón de Torre'],'Semi-Classical':['Semiclásico','Semiclásica'],
+  'Anglo-Indian':['Angloindio','Angloindia'],'Anglo-Dutch':['Angloholandés','Angloholandesa'],'Anglo-Scandinavian':['Angloescandinavo','Angloescandinava'],English:['Inglés','Inglesa'],'East Indian':['Indio del Este','India del Este'],Indian:['Indio','India'],'Old Indian':['Indio Antiguo','India Antigua'],"King's Indian":['Indio de Rey','India de Rey'],"Queen's Indian":['Indio de Dama','India de Dama'],
   French:['Francés','Francesa'],Dutch:['Holandés','Holandesa'],Spanish:['Español','Española'],Italian:['Italiano','Italiana'],Hungarian:['Húngaro','Húngara'],Polish:['Polaco','Polaca'],Czech:['Checo','Checa'],Australian:['Australiano','Australiana'],Mexican:['Mexicano','Mexicana'],
   Norwegian:['Noruego','Noruega'],Portuguese:['Portugués','Portuguesa'],Irish:['Irlandés','Irlandesa'],Austrian:['Austriaco','Austriaca'],Yugoslav:['Yugoslavo','Yugoslava'],Swiss:['Suizo','Suiza'],Argentine:['Argentino','Argentina'],Scotch:['Escocés','Escocesa'],Scandinavian:['Escandinavo','Escandinava'],
   Sicilian:['Siciliano','Siciliana'],Slav:['Eslavo','Eslava'],Catalan:['Catalán','Catalana'],Benoni:['Benoni','Benoni'],Center:['del Centro','del Centro'],Central:['Central','Central'],Symmetrical:['Simétrico','Simétrica'],Traditional:['Tradicional','Tradicional'],Orthodox:['Ortodoxo','Ortodoxa'],
@@ -2196,8 +2223,9 @@ const ADJQ={English:['Inglés','Inglesa'],'East Indian':['Indio del Este','India
   'Three Knights':['de los Tres Caballos','de los Tres Caballos'],'Four Knights':['de los Cuatro Caballos','de los Cuatro Caballos'],Lion:['del León','del León'],Rat:['de la Rata','de la Rata'],Hippopotamus:['del Hipopótamo','del Hipopótamo'],Kangaroo:['del Canguro','del Canguro']};
 const TIPOQ={Variation:['Variante',1],Attack:['Ataque',0],Defense:['Defensa',1],Gambit:['Gambito',0],System:['Sistema',0],Opening:['Apertura',1],Countergambit:['Contragambito',0],Counterattack:['Contraataque',0],Formation:['Formación',1],Line:['Línea',1],Game:['Partida',1],Trap:['Trampa',1]};
 function varQ(n){if(VARQ[n]||FAM[n])return VARQ[n]||FAM[n];
-  let m=/^(.+),? (Accepted|Declined|Reversed)$/.exec(n.replace(/^Reversed (.+)$/,'$1 Reversed'));
-  if(m){const b=varQ(m[1]),f=/^(Defensa|Variante|Apertura|Formación|Línea|Partida)/.test(b)?'a':'o';return b+' '+({Accepted:'Aceptad',Declined:'Rehusad',Reversed:'Invertid'})[m[2]]+f}
+  let m=/^(.+?),? (Accepted|Declined|Reversed|Deferred)$/.exec(n.replace(/^Reversed (.+)$/,'$1 Reversed'));
+  if(m){const b=varQ(m[1]),f=/^(Defensa|Variante|Apertura|Formación|Línea|Partida)/.test(b)?'a':'o';return b+' '+({Accepted:'Aceptad',Declined:'Rehusad',Reversed:'Invertid',Deferred:'Diferid'})[m[2]]+f}
+  if(n.includes(', '))return n.split(', ').map(varQ).join(', ');
   m=/^(.+) (\w+)$/.exec(n);const t=m&&TIPOQ[m[2]];if(!t)return ADJQ[n]?'Variante '+ADJQ[n][1]:n;
   return t[0]+' '+(ADJQ[m[1]]?ADJQ[m[1]][t[1]]:m[1].replace(/'s$/,''))}
 // de quién es una apertura: las defensas son de las negras aunque el nombre se complete con una jugada blanca, y al revés
@@ -5241,8 +5269,7 @@ function lpResult(st,ok){const L=st.lp,p=L.p,done=LS.get('lpdone',[]);if(!done.i
   if(L.mode==='tema'){const r=lpRating(),E=1/(1+Math.pow(10,(p[3]-r)/400)),nr=Math.max(100,Math.round(r+24*((ok?1:0)-E)));LS.set('lpr',nr);const H=LS.get('lprH',{});H[new Date().toLocaleDateString('sv')]=[nr,LS.get('lpdone',[]).length];LS.set('lprH',H);return nr-r}return 0}
 function lpMove(from,to){
   const st=trySt,L=st.lp;if(st.busy)return;
-  const g=new Chess(st.fen),mv=g.move({from,to,promotion:'q'});if(!mv){st.sel=null;view.marks={};draw();return}
-  const want=L.mv[L.k];
+  const want=L.mv[L.k],g=new Chess(st.fen),mv=g.move({from,to,promotion:from+to===want.slice(0,4)&&want[4]||'q'});if(!mv){st.sel=null;view.marks={};draw();return} // a veces hay que coronar un caballo
   if(from+to===want.slice(0,4)||g.in_checkmate()){
     st.fen=g.fen();L.k++;st.sel=null;st.pn=0;st.svg='';view={fen:st.fen,hl:mv,trying:true,marks:{[mv.to]:'ok'},arrows:'',badge:sello(mv,true)};draw();senal(true,mv.san);animate(mv.from,mv.to,mv);
     if(L.k>=L.mv.length||g.in_checkmate())return lpSolved(st,mv);
@@ -5571,7 +5598,7 @@ function edCheck(){const f=edFen(),pos=f.split(' ')[0],R=pos.split('/');
   const v=new Chess().validate_fen(f);return v.valid?'':'Posición no válida: '+v.error}
 function edStart(fen){autoStop&&autoStop();game=null;gs=null;prac=null;trySt=null;ED={b:parseFen(fen||curFen()||new Chess().fen()),turn:(fen||curFen()||'x w').split(' ')[1]||'w',sel:'P'};edRender()}
 function edRender(){view={fen:edFen(),hl:null,trying:true,marks:{},arrows:'',preview:true};draw();
-  const pb=(p)=>`<button data-c="edp" data-p="${p}" class="edb${ED.sel===p?' pri':''}" title="${p==='x'?'Borrar':''}">${p==='x'?'🧽':`<img src="${PIECES[(p===p.toUpperCase()?'w':'b')+p.toUpperCase()]}" alt="${p}">`}</button>`;
+  const pb=(p)=>`<button data-c="edp" data-p="${p}" class="edb${ED.sel===p?' pri':''}" title="${p==='x'?'Borrar':({K:'Rey',Q:'Dama',R:'Torre',B:'Alfil',N:'Caballo',P:'Peón'})[p.toUpperCase()]+(/[QR]/.test(p.toUpperCase())?(p===p.toUpperCase()?' blanca':' negra'):(p===p.toUpperCase()?' blanco':' negro'))}">${p==='x'?'🧽':`<img src="${PIECES[(p===p.toUpperCase()?'w':'b')+p.toUpperCase()]}" alt="${p}">`}</button>`;
   const err=edCheck();
   puzSay(`<b>✏ Editor de posición</b> <span class="line">Elige una pieza y toca las casillas para ponerla (clic derecho o 🧽 para borrar).</span>
   <span class="edpal">${'KQRBNP'.split('').map(pb).join('')}</span><span class="edpal">${'kqrbnp'.split('').map(pb).join('')}${pb('x')}</span>
@@ -7534,11 +7561,17 @@ function setModo(m){put('modo',m);B.classList.toggle('simple',m==='simple');rail
 function fixCoach(redo){document.querySelectorAll('#coach .row').forEach(row=>{
   if(redo&&row.dataset.mk){row.querySelectorAll('.mkx').forEach(b=>b.classList.remove('mkx'));const m=row.querySelector('.mkmore');if(m)m.remove();delete row.dataset.mk}
   if(row.dataset.mk)return;const bs=[...row.children].filter(b=>b.tagName==='BUTTON'&&!b.classList.contains('mkmore'));
-  const keep=B.classList.contains('simple')?2:4;if(bs.length<=keep+1)return;row.dataset.mk='1';
+  let keep=B.classList.contains('simple')?2:4;if(bs.length<=keep+1)keep=bs.length;
+  // si no caben en una línea (panel fijado, ventana chica), los últimos también pasan a "Más ▾": nunca se corta el texto de un botón
+  const cs=getComputedStyle(row);if(desk()&&row.clientWidth&&cs.flexDirection==='row'&&cs.flexWrap==='nowrap'&&bs.length>1){
+    const g=parseFloat(cs.columnGap)||0,w=bs.map(b=>b.offsetWidth+g),fijo=[...row.children].filter(c=>!bs.includes(c)&&!c.classList.contains('mkmore')).reduce((t,c)=>t+c.offsetWidth+g,0),
+      cabe=n=>fijo+w.slice(0,n).reduce((a,b)=>a+b,0)+(n<bs.length?68:-g)<=row.clientWidth+1;while(keep>1&&!cabe(keep))keep--}
+  if(keep>=bs.length)return;row.dataset.mk='1';
   const extra=bs.slice(keep);extra.forEach(b=>b.classList.add('mkx'));
   const m=document.createElement('button');m.type='button';m.className='mkmore';m.textContent='Más ▾';m.title='Más opciones';
   m.onclick=e=>{e.stopPropagation();menu(m,extra.map(b=>({t:esc(b.textContent),title:b.title,f:()=>b.click()})))};row.append(m)})}
 new MutationObserver(()=>fixCoach()).observe($('coach'),{childList:true,subtree:true});
+{let w=0,t=0;new ResizeObserver(()=>requestAnimationFrame(()=>{const n=$('coach').clientWidth;B.classList.toggle('angosto',desk()&&n>0&&n<345);if(n===w)return;w=n;clearTimeout(t);t=setTimeout(()=>fixCoach(true),120)})).observe($('coach'))}
 
 // --- sin partida cargada: una sola tarjeta para empezar
 const S=document.createElement('div');S.id='startc';$('side').prepend(S);
