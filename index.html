@@ -185,7 +185,7 @@ main{padding-left:52px;padding-right:52px}
 .say.pz .vsw{display:flex;align-items:flex-start;gap:14px;flex-wrap:wrap;margin-top:4px}.say.pz table.vs{border-collapse:collapse;font-size:13.5px;flex:1 1 220px}.say.pz table.vs td,.say.pz table.vs th{padding:1px 6px;border-bottom:1px solid var(--line);text-align:left}.say.pz table.vs .n{text-align:right}
 .say.pz .line{display:block;margin-top:6px;font-size:14px;color:var(--mute)}
 .tt{font-size:11px;margin-left:2px}
-#cur .idea{background:rgba(91,158,58,.08);border:1px solid rgba(91,158,58,.35);border-radius:8px;padding:6px 10px}#cur .idea ol{margin:4px 0;padding-left:20px}#cur .idea li{margin:2px 0;font-size:15px;cursor:pointer;border-radius:5px;padding:1px 4px}#cur .idea li:hover,#cur .idea li.on{background:rgba(91,158,58,.18)}#cur .idea button{margin-top:6px}
+:is(#cur,#coach) .idea{background:rgba(91,158,58,.08);border:1px solid rgba(91,158,58,.35);border-radius:8px;padding:6px 10px}:is(#cur,#coach) .idea ol{margin:4px 0;padding-left:20px}:is(#cur,#coach) .idea li{margin:2px 0;font-size:15px;cursor:pointer;border-radius:5px;padding:1px 4px}:is(#cur,#coach) .idea li:hover,:is(#cur,#coach) .idea li.on{background:rgba(91,158,58,.18)}:is(#cur,#coach) .idea button{margin-top:6px}
 .repw{background:color-mix(in srgb,var(--warn) 16%,var(--card));color:var(--ink);border:1px solid var(--warn);border-radius:8px;padding:8px 10px;margin:8px 0}
 .repbox{border-top:1px solid var(--line);margin-top:14px;padding-top:6px}.repbox .ln{display:flex;gap:6px;align-items:center;flex-wrap:wrap;margin:6px 0}.repbox .ln span{flex:1;min-width:140px}
 .lessons{display:flex;flex-direction:column;gap:6px;margin-top:6px}.lessons button{text-align:left}
@@ -543,7 +543,7 @@ button.pri,#moves button.on,.tabs button[aria-selected=true],.nb,#opan .eco{colo
 #opan .ocit{justify-content:flex-start}#opan .ocit>div{flex:1}
 #opan .ocit{flex-wrap:wrap}#opan .ocit>div{flex:1 1 0}#opan .ocit>.apx{flex:1 0 100%}#opan .ocit .apx b{display:inline;font-size:inherit}.apx>p{margin:0;font-size:14px;line-height:1.4}
 #coach .prv{display:flex;align-items:center;gap:8px;margin:0 0 8px;padding:6px 10px;border-radius:8px;border-left:4px solid var(--ok);background:color-mix(in srgb,var(--ok) 16%,transparent);line-height:1.35}
-#coach .prv .tag{flex:none;margin:0;min-width:24px;height:24px;border-radius:50%;font-size:14px}#coach .prv.no{border-left-color:var(--bad);background:color-mix(in srgb,var(--bad) 16%,transparent)}
+#coach .say:has(.rushh,.duelh){display:flex;flex-direction:column}#coach .say:has(.rushh,.duelh) .prv{order:1;margin:8px 0 0}#coach .pzw{margin:8px 0}#coach .pzm{display:block;margin-top:6px}#coach .idea{margin:8px 0}#coach .prv .tag{flex:none;margin:0;min-width:24px;height:24px;border-radius:50%;font-size:14px}#coach .prv.no{border-left-color:var(--bad);background:color-mix(in srgb,var(--bad) 16%,transparent)}
 .apid{font-size:14px;line-height:1.45}.apid summary{cursor:pointer;color:var(--acc);padding:6px 0;font-weight:600}.apid ul{margin:6px 0;padding-left:18px}.apid li{margin:3px 0}.apid p{margin:6px 0}
 #opan .ocst,#opan .ostar{flex:none;background:none;border:0;box-shadow:none;min-height:32px;min-width:32px;padding:0;font-size:21px;line-height:1;color:var(--mute);cursor:pointer}#opan .ocit .ocst{min-height:32px;padding:0;font-size:21px}
 #opan .ocst.on,#opan .ostar.on{color:var(--rm)}#opan .ocst:hover,#opan .ostar:hover{transform:scale(1.15)}
@@ -1289,7 +1289,7 @@ function draw(){document.body.classList.toggle('enlinea',!!(game&&game.online&&!
   if(view&&view.ev)setBar(view.ev.cp,view.ev.sc);
   if(trySt&&(trySt.puzzle||trySt.lp||trySt.thr||trySt.vis)){$('efill').style.height='50%';$('etxt').textContent=''}
   if(view&&view.trying)CUR.innerHTML='<p class="msg">Modo entrenamiento: oculto la explicación para no darte la respuesta.</p>';
-  else coach();
+  else if(!(view&&!game&&$('coach').querySelector('.say.pz')))coach(); // el texto de un puzzle se queda (al girar el tablero, por ejemplo)
   const W=[meta.White||'Blancas',meta.WhiteElo||''],B=[meta.Black||'Negras',meta.BlackElo||''];
   const gN=c=>game&&game.online&&game.online.mira?[game.online.mira[c],'']:c===(game?game.color:(flipped?'b':'w'))?['Tú','']:[!game||game.lesson?'Rival':game.online?game.online.rival:game.elo?eloTxt(game.elo):'Rival',''];
   const [t,bo]=game||inSetup()?[gN(flipped?'w':'b'),gN(flipped?'b':'w')]:PZN?[[PZN,''],['Tú','']]:flipped?[W,B]:[B,W];
@@ -1826,8 +1826,10 @@ function ideaStep(anim){
 }
 // pasar el ratón por un paso: el tablero muestra la línea hasta esa jugada (animada); al salir vuelve
 let pvHover=null;
-CUR.addEventListener('mouseover',e=>{const li=e.target.closest('.idea li');if(!li||!an)return;const ol=li.parentElement,k=+li.dataset.k;
-  if(!pvHover||pvHover.ol!==ol){const [i,who,pl]=ol.dataset.pv.split(':');pvHover={ol,saved:view,N:narrate(fens[+i],pl?playedU(+i)+' '+((an.pos[+i+1]||{}).pv||''):an.pos[+i].pv,who),k:-1}}
+// en los puzzles los pasos están en el texto del entrenador (ol[data-pz], con la línea en PZW) y no en CUR
+var PZW=null;const pvFuera=e=>e.currentTarget!==CUR&&CUR.contains(e.target);
+for(const Q of [CUR,$('coach')])Q.addEventListener('mouseover',e=>{const li=e.target.closest('.idea li');if(!li||pvFuera(e))return;const ol=li.parentElement,k=+li.dataset.k,pzl='pz' in ol.dataset;if(pzl?!PZW:!an)return;if(pzl)solTok++;
+  if(!pvHover||pvHover.ol!==ol){const [i,who,pl]=(ol.dataset.pv||'').split(':');pvHover={ol,saved:view,N:pzl?PZW:narrate(fens[+i],pl?playedU(+i)+' '+((an.pos[+i+1]||{}).pv||''):an.pos[+i].pv,who),k:-1}}
   if(pvHover.k===k)return;const N=pvHover.N,st=N.steps[k];if(!st)return;
   const after=k+1<N.steps.length?N.steps[k+1].fen:N.end;
   ol.querySelectorAll('li').forEach(x=>{x.classList.toggle('on',+x.dataset.k<=k);x.classList.toggle('cur',+x.dataset.k===k)});
@@ -1839,13 +1841,13 @@ function pvRestore(){if(!pvHover)return;const box=pvHover.ol.closest('.idea');pv
   // la explicación se vuelve a pegar en el globo de forma asíncrona (MutationObserver): restaurar el scroll después
   const sy=$('coach').querySelector('.say'),keep=sy?sy.scrollTop:0,mv=$('moves'),mk=mv.scrollTop;draw();
   const back=()=>{const sy2=$('coach').querySelector('.say');if(sy2)sy2.scrollTop=keep;mv.scrollTop=mk};back();setTimeout(back,0);requestAnimationFrame(back)}
-CUR.addEventListener('mouseout',e=>{if(!pvHover||pvHover.pin)return;const box=pvHover.ol.closest('.idea')||pvHover.ol,to=e.relatedTarget;if(to&&box.contains(to))return;
+for(const Q of [CUR,$('coach')])Q.addEventListener('mouseout',e=>{if(!pvHover||pvHover.pin||pvFuera(e))return;const box=pvHover.ol.closest('.idea')||pvHover.ol,to=e.relatedTarget;if(to&&box.contains(to))return;
   if(!e.target.closest||!box.contains(e.target))return;pvRestore()});
-CUR.addEventListener('click',e=>{if(e.target.closest('.pvback')){e.stopPropagation();pvRestore();return}
+for(const Q of [CUR,$('coach')])Q.addEventListener('click',e=>{if(pvFuera(e))return;if(e.target.closest('.pvback')){e.stopPropagation();pvRestore();return}
   const li=e.target.closest('.idea li');if(!li||!pvHover||pvHover.ol!==li.parentElement)return;e.stopPropagation();const k=+li.dataset.k;
   if(pvHover.pin&&pvHover.pk===k){pvRestore();return}
   pvHover.pin=true;pvHover.pk=k;pvHover.ol.classList.add('pvpin');const box=pvHover.ol.closest('.idea');
-  if(box&&!box.querySelector('.pvback'))pvHover.ol.insertAdjacentHTML('afterend','<button type="button" class="small pvback">↩ Volver a la partida</button>')});
+  if(box&&!box.querySelector('.pvback'))pvHover.ol.insertAdjacentHTML('afterend','<button type="button" class="small pvback">↩ '+('pz' in pvHover.ol.dataset?'Volver al puzzle':'Volver a la partida')+'</button>')});
 CUR.addEventListener('click',e=>{const b=e.target.closest('[data-idea]');if(!b)return;e.stopPropagation();
   const [k,who,pl]=b.dataset.idea.split(':');const i=+k,q=an.pos[i];if(pl){showIdea(fens[i],playedU(i)+' '+((an.pos[i+1]||{}).pv||''),who);return}if(q&&q.pv)showIdea(fens[i],q.pv,who)});
 
@@ -2063,8 +2065,8 @@ $('coach').onclick=e=>{const b=e.target.closest('button');if(!b)return;if(b.data
     if(u){view.arrows=arrow(u,'#d0473c');draw()}
     $('coach').querySelector('.say p').innerHTML=`En la partida jugaste <b>${esc(es(p.played))}</b> (flecha roja). No era lo mejor: busca algo más fuerte.`;return}
   if((c==='zhint'||c==='zsol')&&trySt&&trySt.puzzle)trySt.helped=true;
-  if(c==='zhint'&&trySt&&trySt.puzzle){const w=trySt.steps[trySt.step]||trySt.best;const pc=new Chess(trySt.fen).get(w.slice(0,2));if(!pc)return;$('coach').querySelector('.say p').innerHTML=`Pista: mueve ${pz(pc.type)} de ${w.slice(0,2)}.`.replace(/ a el /g,' al ');return}
-  if(c==='zsol'&&trySt&&trySt.puzzle){const w=trySt.steps[trySt.step]||trySt.best;view.arrows=arrow(w,'#5b9e3a');draw();$('coach').querySelector('.say p').innerHTML=`La solución es <b>${esc(es(uciToSan(trySt.fen,w)))}</b> (flecha verde). Juégala en el tablero.`;return}
+  if(c==='zhint'&&trySt&&trySt.puzzle){const w=trySt.steps[trySt.step]||trySt.best;const pc=new Chess(trySt.fen).get(w.slice(0,2));if(!pc)return;if(trySt.busy)return;const t=pistaVer(trySt,w);$('coach').querySelector('.say p').innerHTML=t;return}
+  if(c==='zsol'&&trySt&&trySt.puzzle){const w=trySt.steps[trySt.step]||trySt.best;senalFuera();view.arrows=arrow(w,'#5b9e3a');draw();$('coach').querySelector('.say p').innerHTML=`La solución es <b>${esc(es(uciToSan(trySt.fen,w)))}</b> (flecha verde). Juégala en el tablero.`;return}
   if(c==='xundo'&&trySt&&trySt.explore){const f=exStack.pop();if(f){trySt={fen:f,best:'',sel:null,fails:0,explore:true};view={fen:f,hl:null,trying:true,marks:{},arrows:''};draw();evalExplore()}return}
   if(c==='pagain'&&prac){startPractice(prac.d,prac.learn);return}
   if(c==='potra'){showAper();return}
@@ -2086,7 +2088,7 @@ $('coach').onclick=e=>{const b=e.target.closest('button');if(!b)return;if(b.data
   else if(c==='show2'&&trySt){const k=fens.indexOf(trySt.fen);showBest(k,trySt.best,an.pos[k].pv)}
 };
 // selecciona una pieza y marca sus jugadas legales (puntos y anillos, como en Chess.com)
-function selectSq(s){const g=new Chess(trySt.fen);trySt.sel=s;view.marks={[s]:'sel'};
+function selectSq(s){const g=new Chess(trySt.fen);trySt.sel=s;if(view.badge&&view.badge.cat==='pno')view.badge=null;view.marks={[s]:'sel'};
   for(const m of g.moves({square:s,verbose:true}))view.marks[m.to]=m.captured?'cap':'dot';draw();
   if(prac||trySt.explore||trySt.puzzle||trySt.game||trySt.guess||trySt.lp||trySt.thr||trySt.ej)return;
   const p=$('coach').querySelector('.say p');if(!p)return;
@@ -2111,11 +2113,12 @@ function attempt0(from,to,dragged){
     const line=sanLine(fens[k],an.pos[k].pv,6);
     $('coach').className='';
     const whyK=k<hist.length?whyBest(k):[];
-    $('coach').innerHTML=`<div class="av">${AV}</div><div class="tx"><div class="say"><p>¡Correcto! <b>${esc(es(mv.san))}</b> es la mejor jugada${whyK.length?' porque '+whyK.join(', y ').replace(/ a el /g,' al '):''}.</p>${line?`<p class="line">La idea continúa así: ${esc(line)}</p>`:''}</div><div class="row"><button class="pri" data-c="next">Seguir</button><button data-c="back">Volver a la partida</button></div></div>`;
+    $('coach').innerHTML=`<div class="av">${AV}</div><div class="tx"><div class="say"><p><b>${esc(es(mv.san))}</b> es la mejor jugada${whyK.length?' porque '+whyK.join(', y ').replace(/ a el /g,' al '):''}.</p>${line?`<p class="line">La idea continúa así: ${esc(line)}</p>`:''}</div><div class="row"><button class="pri" data-c="next">Seguir</button><button data-c="back">Volver a la partida</button></div></div>`;setTimeout(()=>sfx('ok'),150);senal(true,mv.san,'¡Correcto!');
   }else{
     trySt.fails++;trySt.sel=null;view.marks={[mv.to]:'no'};draw();
     const bp=new Chess(trySt.fen).get(trySt.best.slice(0,2));
-    const hint=trySt.fails>=2&&bp?` Pista: mueve ${pz(bp.type)} de ${trySt.best.slice(0,2)}.`:'';
+    view.badge=sello(mv);if(trySt.fails>=2&&bp)view.arrows=ring(trySt.best.slice(0,2),'#2d7fd0',.43);draw();sfx('bad');senal(false,mv.san);
+    const hint=trySt.fails>=2&&bp?` Pista: mueve ${pz(bp.type)} de ${trySt.best.slice(0,2)} (círculo azul).`:'';
     const p=$('coach').querySelector('.say p');p.innerHTML=`No, ${esc(es(mv.san))} no. Prueba otra vez.${hint}`.replace(/ a el /g,' al ');
     // pregunta rápida al motor: ¿qué contesta el rival a esa jugada?
     const myTry=trySt,after=g.fen(),side=mv.color==='w'?1:-1;
@@ -3618,7 +3621,7 @@ const dXY=sq=>{const [r,c]=rcOf(sq);return flipped?[7-c,7-r]:[c,r]};
 const shade=(sq,f,o)=>{const [x,y]=dXY(sq);return `<rect x="${x}" y="${y}" width="1" height="1" fill="${f}" opacity="${o}"/>`};
 const dot=(sq,f,rad)=>{const [x,y]=dXY(sq);return `<circle cx="${x+.5}" cy="${y+.5}" r="${rad||.17}" fill="${f}" stroke="#fff" stroke-width=".04"/>`};
 const xmark=(sq,f)=>{const [x,y]=dXY(sq);return `<path d="M${x+.3} ${y+.3}L${x+.7} ${y+.7}M${x+.7} ${y+.3}L${x+.3} ${y+.7}" stroke="${f}" stroke-width=".09" stroke-linecap="round"/>`};
-const ring=(sq,f)=>{const [x,y]=dXY(sq);return `<circle cx="${x+.5}" cy="${y+.5}" r=".3" fill="none" stroke="${f}" stroke-width=".08"/>`};
+const ring=(sq,f,r=.3)=>{const [x,y]=dXY(sq);return `<circle cx="${x+.5}" cy="${y+.5}" r="${r}" fill="none" stroke="${f}" stroke-width=".08"/>`};
 const star=(sq,f)=>{const [x,y]=dXY(sq);return `<text x="${x+.5}" y="${y+.68}" text-anchor="middle" font-size=".5" fill="${f}" stroke="#fff" stroke-width=".02">★</text>`};
 // contorno de una zona (solo los bordes exteriores)
 function outline(set,f){let h='';const has=(r,c)=>onB(r,c)&&set.has(SQN(r,c));
@@ -3891,12 +3894,12 @@ function guessNext(){const S=gs;if(!S)return;
     S.ply++;view={fen:guessFen(),hl:m,trying:true,marks:{},arrows:''};trySt={fen:view.fen,best:'',sel:null,fails:0,guess:true};draw();animate(m.from,m.to,m);
     setTimeout(guessNext,350);return}
   const n=Math.floor(S.ply/2)+1;
-  const L0=S.last||'';S.last='';
+  const L0=S.last||'';S.last='';if(L0&&SEN)SEN.st=trySt;
   puzSay(`${L0?L0+'<span class="line">':''}Puntos: <b>${S.pts}</b> de ${S.max}. ${S.ply?`El rival jugó <b>${esc(es(S.moves[S.ply-1].san))}</b>. `:''}Jugada ${n}: ¿qué jugarías tú?${L0?'</span>':''}`,'<button data-c="mskip">Ver la jugada</button>');
 }
 async function guessMove(from,to){const S=gs;if(!S||S.busy)return;
   const fen=guessFen(),g=new Chess(fen),mv=g.move({from,to,promotion:'q'});if(!mv){trySt.sel=null;view.marks={};draw();return}
-  const real=S.moves[S.ply];S.busy=true;S.max+=10;
+  const real=S.moves[S.ply];S.busy=true;S.max+=10;SEN=null;
   view={fen:g.fen(),hl:mv,trying:true,marks:{},arrows:''};draw();animate(mv.from,mv.to,mv);
   let pts=0,msg='';
   if(mv.from===real.from&&mv.to===real.to){pts=10;msg=`🎯 ¡Exacto! <b>${esc(es(real.san))}</b> es lo que jugó el maestro. +10`;setTimeout(()=>sfx('ok'),150)}
@@ -3907,9 +3910,10 @@ async function guessMove(from,to){const S=gs;if(!S||S.busy)return;
       msg=`${pts>=8?'👍 ¡Muy cerca!':pts>=5?'Bastante bien.':pts?'Se puede mejorar.':'Lejos de la idea del maestro.'} Tu <b>${esc(es(mv.san))}</b> vale ${pts} de 10. El maestro jugó <b>${esc(es(real.san))}</b> (flecha verde).`}
     catch(e){msg=`El maestro jugó <b>${esc(es(real.san))}</b> (flecha verde).`}}
   if(gs!==S)return;S.pts+=pts;
-  setTimeout(()=>{if(gs!==S)return;S.ply++;view={fen:guessFen(),hl:real,trying:true,marks:{},arrows:pts===10?'':arrow(real.from+real.to,'#5b9e3a')};trySt={fen:view.fen,best:'',sel:null,fails:0,guess:true};draw();
+  view.badge={sq:mv.to,cat:pts===10?'best':pts>=8?'exc':pts>=5?'good':pts?'inac':'mist'};draw();senal(pts>=5,mv.san,pts===10?'¡Exacto!':`${pts} de 10`);
+  setTimeout(()=>{if(gs!==S)return;S.ply++;view={fen:guessFen(),hl:real,trying:true,marks:{},arrows:pts===10?'':arrow(real.from+real.to,'#5b9e3a'),badge:pts===10?sello(real,true):null};trySt={fen:view.fen,best:'',sel:null,fails:0,guess:true};draw();
     if(pts!==10)animate(real.from,real.to,real);S.busy=false;
-    S.last=pts===10?'':msg;puzSay(msg+` <span class="line">Puntos: ${S.pts} de ${S.max}.</span>`,'');setTimeout(guessNext,pts===10?900:2200)},pts===10?300:900);
+    S.last=pts===10?'':msg;if(SEN)SEN.st=trySt;puzSay(msg+` <span class="line">Puntos: ${S.pts} de ${S.max}.</span>`,'');setTimeout(guessNext,pts===10?900:2200)},pts===10?300:900);
 }
 function guessSkip(){const S=gs;if(!S||S.busy)return;const real=S.moves[S.ply];S.max+=10;S.ply++;
   view={fen:guessFen(),hl:real,trying:true,marks:{},arrows:arrow(real.from+real.to,'#5b9e3a')};trySt={fen:view.fen,best:'',sel:null,fails:0,guess:true};draw();animate(real.from,real.to,real);
@@ -4403,7 +4407,41 @@ function nextPuzzle(kind,any){
     puzSay(`${intro} Tu rival acaba de jugar <b>${esc(es(mv.san))}</b>. ¿Cuál es la mejor respuesta?`,btns);
   }else{view={fen:p.fen,hl:null,trying:true,marks:{},arrows:''};draw();puzSay(`${intro} Encuentra la mejor jugada.`,btns)}
 }
-function puzSay(t,b){$('coach').className='';$('coach').innerHTML=`<div class="av">${AV}</div><div class="tx"><div class="say pz"><p>${t}</p></div><div class="row">${b||''}<button data-c="pback">Salir</button></div></div>`}
+// señal de acierto o error en puzzles y ejercicios: insignia en la casilla (sello) y franja de color en el texto (senal).
+// La franja sigue puesta mientras dure ese intento (SEN.st) y la quitan una pista o el puzzle siguiente
+var SEN=null;
+// por qué era la mejor jugada, con las mismas explicaciones que el análisis: lo que hace, y la línea paso a paso
+function pzPorque(fen,pv,me,prev){const u=String(pv||'').split(' ')[0],up=t=>t.replace(/^(<b>)?([a-zñáéíóú])/,(m,a,c)=>(a||'')+c.toUpperCase());if(!u)return '';
+  let t='',N=null;try{t=bestIdea(fen,u,pv,me,prev||null,false)}catch(e){}
+  if(!t)try{t=explainMove(fen,u,'me',me,'',prev||null,null,2).trim().replace(/\.$/,'')}catch(e){}
+  try{N=narrate(fen,pv,me)}catch(e){}
+  let h=t?`<div class="pzw"><b>¿Por qué ${esc(es(uciToSan(fen,u)||''))}?</b> ${up(t)}.</div>`:'';
+  if(N&&N.steps.length>1){PZW=N;const S=/^(No se gana|Entregas algo|Los cambios quedan)/.test(N.summary)?'':N.summary;
+    h+=`<div class="idea"><b>Cómo sigue, paso a paso:</b> <span class="line">Pasa el ratón por un paso para verlo en el tablero. Con clic se queda fijo.</span><ol data-pz>${N.steps.map((s,k)=>`<li data-k="${k}">${s.text}</li>`).join('')}</ol>${S?`<div>${S}</div>`:''}</div>`}
+  if(N&&N.last&&N.last.color===me&&N.last.san.includes('#')){const F=mtFinal(N.end,N.last.to);h+=`<div class="pzw"><b>¿Por qué es mate?</b> ${mtFinTxt(F)}</div>`}
+  return h}
+// qué tiene de malo una jugada que no era la buena (la que pruebas o la de tu partida). Usa el motor: devuelve una promesa
+async function pzFallo(fen,san,me,best,pv){const g=new Chess(fen),mv=g.move(san,{sloppy:true});if(!mv||g.game_over())return '';const fA=g.fen(),s=me==='w'?1:-1;
+  const b=await evalPos(fen,12,500),a=await evalPos(fA,12,500);if(!a||!b||!a.best)return '';
+  const flojo=winPct(s*b.cp)-winPct(s*a.cp)<5&&!(a.sc&&a.sc.t==='mate');
+  if(flojo)return 'Esa jugada no es mala, pero hay otra todavía mejor.';
+  const t=liveWhy(fen,fA,a,me,mv,{...b,best,pv});return /^El rival responde <b>[^<]*<\/b>\.$/.test(t.trim())?'No pierdes nada al momento, pero hay una jugada más fuerte.':t}
+// texto que llega después (lo calcula el motor): solo se pone si sigues en el mismo punto
+const pzLuego=(id,p,f)=>p.then(t=>{const e=document.getElementById(id);if(!e)return;if(t)e.innerHTML=f(t);else e.remove()}).catch(()=>{const e=document.getElementById(id);if(e)e.remove()});
+// al fallar: se cambia el aviso general por el motivo, sin decir la jugada buena
+function pzMotivo(st,mv,pv){const n=st.fails,p=$('coach').querySelector('.say p'),fen=st.fen,u=String(pv).split(' ')[0],sol=es(uciToSan(fen,u)||'').replace(/[+#]/g,'');
+  pzFallo(fen,mv.san,mv.color,u,pv).then(t=>{if(!t||trySt!==st||st.fails!==n||st.fen!==fen||!p||!p.isConnected||st.pn)return;const plano=t.replace(/<[^>]+>/g,'');
+    p.insertAdjacentHTML('beforeend',`<span class="pzm">${plano.includes(sol)?'El rival queda mejor así.':t}</span>`)}).catch(()=>{})}
+const sello=(mv,ok)=>({sq:mv.to,cat:ok?'best':'pno',c:ok?CATS.best:['✗','No es la jugada','c-blun']});
+function senal(ok,san,txt){const S=SEN={st:trySt,ya:true,h:pracVer(ok,`${san?`<b>${esc(es(san))}</b> · `:''}<b class="cw-${ok?'ok':'blun'}">${txt||(ok?['¡Eso es!','¡Muy bien!','¡Perfecto!','¡Bien hecho!'][Math.floor(Math.random()*4)]:'No es esa')}</b>`)};
+  setTimeout(()=>{S.ya=false});const y=$('coach').querySelector('.say');if(y){y.querySelectorAll('.prv').forEach(e=>e.remove());y.insertAdjacentHTML('afterbegin',S.h)}}
+function senalFuera(){SEN=null;$('coach').querySelectorAll('.prv').forEach(e=>e.remove())}
+// pista en dos pasos: primero la pieza (círculo azul) y, si la pides otra vez, la jugada (flecha verde). Devuelve el texto.
+// st.svg guarda el dibujo para volver a ponerlo si fallas después
+function pistaVer(st,u){senalFuera();st.pn=(st.pn||0)+1;const s=u.slice(0,2),p=new Chess(st.fen).get(s),mas=st.pn>1;
+  st.svg=mas?arrow(u,'#5b9e3a'):ring(s,'#2d7fd0',.43);view.marks={[s]:'sel'};view.arrows=st.svg;view.badge=null;st.sel=null;draw();
+  return mas?`La jugada es <b>${esc(es(uciToSan(st.fen,u)||''))}</b> (flecha verde).`:`💡 Mueve ${pz(p.type)} de ${s} (círculo azul). ¿A dónde?`}
+function puzSay(t,b){$('coach').className='';$('coach').innerHTML=`<div class="av">${AV}</div><div class="tx"><div class="say pz">${SEN&&(SEN.ya||trySt&&SEN.st===trySt)?SEN.h:''}<p>${t}</p></div><div class="row">${b||''}<button data-c="pback">Salir</button></div></div>`}
 function flash(sq,c='210,50,40'){const el=document.querySelector(`[data-sq="${sq}"]`);if(el)el.animate([{boxShadow:`inset 0 0 0 100px rgba(${c},.65)`},{boxShadow:`inset 0 0 0 100px rgba(${c},0)`}],{duration:700})}
 function puzzleMove(from,to){
   const st=trySt,p=st.puzzle;if(st.busy)return;
@@ -4411,24 +4449,24 @@ function puzzleMove(from,to){
   if(!mv){st.sel=null;view.marks={};draw();return}
   const want=st.steps[st.step]||'',P=LS.get('puzzles',{}),q=P[p.fen];
   if((from+to)===want.slice(0,4)){
-    st.fen=g.fen();st.step++;st.sel=null;
-    view={fen:st.fen,hl:mv,trying:true,marks:{[mv.to]:'ok'},arrows:''};draw();animate(mv.from,mv.to,mv);setTimeout(()=>sfx('ok'),150);
+    st.fen=g.fen();st.step++;st.sel=null;st.pn=0;st.svg='';
+    view={fen:st.fen,hl:mv,trying:true,marks:{[mv.to]:'ok'},arrows:'',badge:sello(mv,true)};draw();senal(true,mv.san);animate(mv.from,mv.to,mv);setTimeout(()=>sfx('ok'),150);
     const reply=st.steps[st.step];
     if(st.step<st.steps.length-1&&reply){ // el rival responde solo y sigues tú
       st.busy=true;
-      puzSay(`¡Bien! <b>${esc(es(mv.san))}</b>. Ahora responde tu rival…`,'<button data-c="zhint">Pista</button><button data-c="zsol">Solución</button>');
+      puzSay(`Ahora responde tu rival…`,'<button data-c="zhint">Pista</button><button data-c="zsol">Solución</button>');
       setTimeout(()=>{const g2=new Chess(st.fen),r=g2.move({from:reply.slice(0,2),to:reply.slice(2,4),promotion:reply[4]||'q'});
         if(!r){finishPuzzle(mv);return}
-        st.fen=g2.fen();st.step++;st.busy=false;view={fen:st.fen,hl:r,trying:true,marks:{},arrows:''};draw();animate(r.from,r.to,r);
-        puzSay(`¡Bien! Tu rival contesta <b>${esc(es(r.san))}</b>. ¿Y ahora?`,'<button data-c="zhint">Pista</button><button data-c="zsol">Solución</button>')},800);
+        st.fen=g2.fen();st.step++;st.busy=false;view={fen:st.fen,hl:r,trying:true,marks:{},arrows:'',badge:r.to===mv.to?null:sello(mv,true)};draw();animate(r.from,r.to,r);
+        puzSay(`Tu rival contesta <b>${esc(es(r.san))}</b>. ¿Y ahora?`,'<button data-c="zhint">Pista</button><button data-c="zsol">Solución</button>')},800);
     }else finishPuzzle(mv);
   }else{
     // jugada equivocada: se ve, suena el error y la pieza vuelve sola
     st.fails++;st.sel=null;st.busy=true;if(q){q.tries++;LS.set('puzzles',P)}
-    view={fen:g.fen(),hl:mv,trying:true,marks:{},arrows:''};draw();animate(mv.from,mv.to,mv);sfx('bad');
-    $('coach').querySelector('.say p').innerHTML=`No, ${esc(es(mv.san))} no es la mejor. Prueba otra vez.${st.fails>=2?' Si quieres, pulsa "Pista".':''}`;
-    setTimeout(()=>{if(trySt!==st)return;view={fen:st.fen,hl:null,trying:true,marks:{},arrows:''};draw();
-      const back={from:mv.to,to:mv.from};animate(back.from,back.to,null);flash(mv.from);st.busy=false},750);
+    view={fen:g.fen(),hl:mv,trying:true,marks:{},arrows:'',badge:sello(mv)};draw();animate(mv.from,mv.to,mv);flash(mv.to);sfx('bad');senal(false,mv.san);
+    $('coach').querySelector('.say p').innerHTML=`Hay una jugada mejor. Prueba otra vez.${st.fails>=2?' Si quieres, pulsa "Pista".':''}`;pzMotivo(st,mv,st.steps.slice(st.step).join(' '));
+    setTimeout(()=>{if(trySt!==st)return;view={fen:st.fen,hl:null,trying:true,marks:{},arrows:st.svg||''};draw();
+      const back={from:mv.to,to:mv.from};animate(back.from,back.to,null);flash(mv.from);st.busy=false},1100);
   }
 }
 function finishPuzzle(mv){
@@ -4439,9 +4477,10 @@ function finishPuzzle(mv){
     else{q.box=0;q.due=Date.now()+DAY-36e5;when='Como necesitaste ayuda o fallaste, volverá mañana para repasarlo.'}
     LS.set('puzzles',P)}updPuzBtn();if(clean)dg('puz');
   PZEND={fen:st.fen,color:new Chess(p.fen).turn(),vs:p.vs};
-  view.badge={sq:mv.to,cat:'best'};view.trying=false;trySt=null;draw();
-  const line=sanLine(p.fen,p.pv,5);
-  puzSay(`¡Resuelto! <b>${esc(es(uciToSan(p.fen,p.best)))}</b> era la mejor jugada. ${when}${line?` <span class="line">La idea: ${esc(line)}</span>`:''}`,'<button class="pri" data-c="znext">Siguiente puzzle</button><button data-c="zplay" title="Sigue la partida desde aquí contra el bot, para practicar cómo ganarla">♟ Seguir contra el bot</button>');
+  view.badge=sello(mv,true);view.trying=false;trySt=null;draw();senal(true,mv.san,'¡Resuelto!');
+  const me=new Chess(p.fen).turn(),pv=(p.pv||'').split(' ')[0]===p.best?p.pv:p.best,jug=p.played&&es(p.played);let prev=null;try{if(p.prevFen&&p.prev)prev=mtMv(new Chess(p.prevFen),p.prev)}catch(e){}
+  puzSay(`${pzPorque(p.fen,pv,me,prev)||`<b>${esc(es(uciToSan(p.fen,p.best)))}</b> era la mejor jugada.`}${jug?`<div class="pzw" id="pzjug"><b>En la partida jugaste ${esc(jug)}.</b> <span class="line">Mirando qué tenía de malo…</span></div>`:''}${when?`<span class="line">${when}</span>`:''}`,'<button class="pri" data-c="znext">Siguiente puzzle</button><button data-c="zplay" title="Sigue la partida desde aquí contra el bot, para practicar cómo ganarla">♟ Seguir contra el bot</button>');
+  if(jug)pzLuego('pzjug',pzFallo(p.fen,p.played,me,p.best,pv),t=>`<b>En la partida jugaste ${esc(jug)}.</b> ${t}`);
 }
 $('puzbtn').onclick=showPuzMenu;
 // --- estadísticas
@@ -5047,35 +5086,37 @@ function lpMove(from,to){
   const g=new Chess(st.fen),mv=g.move({from,to,promotion:'q'});if(!mv){st.sel=null;view.marks={};draw();return}
   const want=L.mv[L.k];
   if(from+to===want.slice(0,4)||g.in_checkmate()){
-    st.fen=g.fen();L.k++;st.sel=null;view={fen:st.fen,hl:mv,trying:true,marks:{[mv.to]:'ok'},arrows:''};draw();animate(mv.from,mv.to,mv);
+    st.fen=g.fen();L.k++;st.sel=null;st.pn=0;st.svg='';view={fen:st.fen,hl:mv,trying:true,marks:{[mv.to]:'ok'},arrows:'',badge:sello(mv,true)};draw();senal(true,mv.san);animate(mv.from,mv.to,mv);
     if(L.k>=L.mv.length||g.in_checkmate())return lpSolved(st,mv);
     if(LPH[L.mode]&&LPH[L.mode].paso&&LPH[L.mode].paso(st,mv))return;
-    st.busy=true;setTimeout(()=>sfx('ok'),120);
+    st.busy=true;setTimeout(()=>sfx('ok'),120);if(L.mode!=='rush')lpSay('Ahora responde tu rival…',lpBtns());
     const u=L.mv[L.k];setTimeout(()=>{if(trySt!==st)return;const g2=new Chess(st.fen),r=g2.move({from:u.slice(0,2),to:u.slice(2,4),promotion:u[4]||'q'});
-      st.fen=g2.fen();L.k++;st.best=L.mv[L.k]||'';st.busy=false;view={fen:st.fen,hl:r,trying:true,marks:{},arrows:''};draw();animate(r.from,r.to,r);
-      if(L.mode!=='rush')lpSay(`¡Bien! El rival responde <b>${esc(es(r.san))}</b>. ¿Y ahora?`,lpBtns())},650);
+      st.fen=g2.fen();L.k++;st.best=L.mv[L.k]||'';st.busy=false;view={fen:st.fen,hl:r,trying:true,marks:{},arrows:'',badge:r.to===mv.to?null:sello(mv,true)};draw();animate(r.from,r.to,r);
+      if(L.mode!=='rush')lpSay(`El rival responde <b>${esc(es(r.san))}</b>. ¿Y ahora?`,lpBtns())},650);
     return}
   // error
-  st.sel=null;sfx('bad');
+  st.sel=null;sfx('bad');senal(false,mv.san);
   if(LPH[L.mode]&&LPH[L.mode].fail&&LPH[L.mode].fail(st,mv,g))return;
-  if(L.mode==='rush'){view={fen:g.fen(),hl:mv,trying:true,marks:{},arrows:''};draw();animate(mv.from,mv.to,mv);flash(mv.to);return rushFail(st)}
+  if(L.mode==='rush'){view={fen:g.fen(),hl:mv,trying:true,marks:{},arrows:'',badge:sello(mv)};draw();animate(mv.from,mv.to,mv);flash(mv.to);return rushFail(st)}
   if(!L.fail){L.fail=true;const d=lpResult(st,false);L.delta=d}
-  st.fails++;st.busy=true;view={fen:g.fen(),hl:mv,trying:true,marks:{},arrows:''};draw();animate(mv.from,mv.to,mv);
-  const p=$('coach').querySelector('.say p');if(p)p.innerHTML=`${CO().s.no} <b>${esc(es(mv.san))}</b> no funciona. Prueba otra.${st.fails>=2?' Si quieres, pulsa "Pista".':''}`;
-  setTimeout(()=>{if(trySt!==st)return;view={fen:st.fen,hl:null,trying:true,marks:{},arrows:''};draw();animate(mv.to,mv.from,null);flash(mv.from);st.busy=false},750)}
-function lpSolved(st,mv){const L=st.lp;setTimeout(()=>sfx('ok'),150);view.badge={sq:mv.to,cat:'best'};
+  st.fails++;st.busy=true;view={fen:g.fen(),hl:mv,trying:true,marks:{},arrows:'',badge:sello(mv)};draw();animate(mv.from,mv.to,mv);flash(mv.to);
+  const p=$('coach').querySelector('.say p');if(p)p.innerHTML=`${CO().s.no} Prueba otra.${st.fails>=2?' Si quieres, pulsa "Pista".':''}`;pzMotivo(st,mv,L.mv.slice(L.k).join(' '));
+  setTimeout(()=>{if(trySt!==st)return;view={fen:st.fen,hl:null,trying:true,marks:{},arrows:st.svg||''};draw();animate(mv.to,mv.from,null);flash(mv.from);st.busy=false},1100)}
+// posición y línea completa de un puzzle de Lichess (desde tu primera jugada)
+function lpPorque(p){const m=p[2].split(' '),g=new Chess(p[1]),r=mtMv(g,m[0]);return r?pzPorque(g.fen(),m.slice(1).join(' '),g.turn(),r):''}
+function lpSolved(st,mv){const L=st.lp;setTimeout(()=>sfx('ok'),150);senal(true,mv.san,new Chess(st.fen).in_checkmate()?'¡Jaque mate!':'¡Resuelto!');
   if(L.mode==='rush')return rushOk(st);
   if(LPH[L.mode])return LPH[L.mode].ok(st,mv);
   const d=L.fail?L.delta:lpResult(st,!L.hint);if(!L.fail)dg('puz');
   trySt=null;view.trying=false;draw();const T=LPT[lpTema]||LPT[lpTh(L.p)];
-  puzSay(`${CO().s.ok} ${L.fail||L.hint?'Lo lograste, aunque con ayuda.':'¡A la primera!'} ${d?`Tu nivel de puzzles: <b>${lpRating()}</b> (${d>0?'+':''}${d}).`:''}${T?` <span class="line">${T[1]} ${T[0]}: ${T[2]}</span>`:''}`,`<button class="pri" data-c="lpnext">Siguiente</button><button data-c="${LPG?'zmenu':'ttemas'}">Cambiar tema</button>`)}
+  puzSay(`${CO().s.ok} ${L.fail||L.hint?'Lo lograste, aunque con ayuda.':'¡A la primera!'} ${d?`Tu nivel de puzzles: <b>${lpRating()}</b> (${d>0?'+':''}${d}).`:''}${T?` <span class="line">${T[1]} ${T[0]}: ${T[2]}</span>`:''}${lpPorque(L.p)}`,`<button class="pri" data-c="lpnext">Siguiente</button><button data-c="${LPG?'zmenu':'ttemas'}">Cambiar tema</button>`)}
 let solTok=0;
 function lpSolution(){const st=trySt;if(!st||!st.lp)return;const L=st.lp;if(!L.fail){L.fail=true;L.delta=lpResult(st,false)}
   const rest=L.mv.slice(L.k),line=sanLine(st.fen,rest.join(' '),rest.length);
   view.arrows=arrow(rest[0],'#5b9e3a');trySt=null;draw();
   const fen=st.fen;st.busy=true;let k=0;const g=new Chess(fen);
   const tok=++solTok;const step=()=>{if(k>=rest.length||tok!==solTok||trySt)return;const u=rest[k++],m=g.move({from:u.slice(0,2),to:u.slice(2,4),promotion:u[4]||'q'});if(!m)return;view={fen:g.fen(),hl:m,trying:true,marks:{},arrows:''};draw();animate(m.from,m.to,m);setTimeout(step,900)};setTimeout(step,700);
-  puzSay(`La solución era: <b>${esc(line)}</b>. ${L.delta?`Tu nivel de puzzles: <b>${lpRating()}</b> (${L.delta}).`:''}`,`<button class="pri" data-c="lpnext">Siguiente</button><button data-c="${LPG?'zmenu':'ttemas'}">Cambiar tema</button>`)}
+  puzSay(`La solución era: <b>${esc(line)}</b>. ${L.delta?`Tu nivel de puzzles: <b>${lpRating()}</b> (${L.delta}).`:''}${lpPorque(L.p)}`,`<button class="pri" data-c="lpnext">Siguiente</button><button data-c="${LPG?'zmenu':'ttemas'}">Cambiar tema</button>`)}
 
 // --- Puzzle Rush: 3 minutos, 3 fallos y se acaba
 let rush=null;
@@ -5088,10 +5129,10 @@ function rushTick(){if(!rush||rush.over)return;const h=$('coach').querySelector(
   h.outerHTML=rushHead();if(rushLeft()<=10&&!rush.lw){rush.lw=1;play('lowtime')}if(rushLeft()<=0)rushEnd()}
 function rushNext(){if(!rush||rush.over)return;const p=lpPick(()=>true,rush.target,rush.seen);if(!p)return rushEnd();rush.seen.add(p[0]);
   const st=lpStart(p,'rush');rushSay(`Juegan ${st.lp.me==='w'?'blancas':'negras'}. ¡Rápido!`)}
-function rushOk(st){rush.n++;rush.target+=rush.n<10?70:50;dg('puz');trySt=null;setTimeout(rushNext,500);rushSay('✔ ¡Bien!')}
+function rushOk(st){rush.n++;rush.target+=rush.n<10?70:50;dg('puz');trySt=null;setTimeout(rushNext,500);rushSay('')}
 function rushFail(st){rush.err++;rush.target=Math.max(400,rush.target-40);trySt=null;
-  const L=st.lp,u=L.mv[L.k];setTimeout(()=>{if(trySt||!rush||rush.over)return;view={fen:st.fen,hl:null,trying:true,marks:{},arrows:arrow(u,'#5b9e3a')};draw()},500);
-  rushSay(`✘ Era <b>${esc(es(uciToSan(st.fen,u)||''))}</b> (flecha verde).`);setTimeout(()=>{if(!rush||rush.over)return;rush.err>=3?rushEnd():rushNext()},1600)}
+  const L=st.lp,u=L.mv[L.k];setTimeout(()=>{if(trySt||!rush||rush.over)return;view={fen:st.fen,hl:null,trying:true,marks:{},arrows:arrow(u,'#5b9e3a')};draw()},650);
+  rushSay(`Era <b>${esc(es(uciToSan(st.fen,u)||''))}</b> (flecha verde).`);setTimeout(()=>{if(!rush||rush.over)return;rush.err>=3?rushEnd():rushNext()},1600)}
 function rushEnd(){if(!rush||rush.over)return;rush.over=true;clearInterval(rush.tick);trySt=null;if(view)view.trying=false;draw();
   const b=LS.get('rushBest',0),rec=rush.n>b;if(rec)LS.set('rushBest',rush.n);sfx(rec?'ok':'bad');
   puzSay(`🏁 <b>Puzzle Rush terminado:</b> resolviste <b>${rush.n}</b> ${rush.n===1?'puzzle':'puzzles'}. ${rec?'🏆 ¡Nuevo récord!':`Tu récord: ${b}.`} ${rush.err>=3?'Te quedaste sin vidas.':'Se acabó el tiempo.'}`,'<button class="pri" data-c="trush">Otra vez</button><button data-c="tmenu">Volver</button>')}
@@ -5105,16 +5146,17 @@ function thrNext(){const r=LS.get('thrr',650),p=lpPick(x=>!/mateIn1\b/.test(x[4]
   setTimeout(()=>{if(trySt!==st)return;view={fen:st.fen,hl:first,trying:true,marks:{},arrows:''};draw();animate(first.from,first.to,first)},450);
   const S=LS.get('amenaza',{ok:0,n:0});
   puzSay(`🛡 Acabas de jugar <b>${esc(es(first.san))}</b>. Ahora le toca a tu rival.<br><b>¿Qué te amenaza?</b> Mueve <u>su</u> pieza como lo haría él. <span class="line">Aciertos: ${S.ok} de ${S.n}</span>`,'<button data-c="thrhint">Pista</button><button data-c="thrsol">No lo veo</button><button data-c="tmenu">Volver</button>')}
-function thrMove(from,to){const st=trySt,T=st.thr;
+function thrMove(from,to){const st=trySt,T=st.thr;if(st.busy)return;
   const g=new Chess(st.fen),mv=g.move({from,to,promotion:'q'});if(!mv){st.sel=null;view.marks={};draw();return}
   if(from+to===T.mv[1].slice(0,4)||(g.in_checkmate()))return thrReveal(st,true);
-  st.fails++;st.sel=null;sfx('bad');view={fen:st.fen,hl:T.first,trying:true,marks:{},arrows:''};draw();flash(from);
-  const p=$('coach').querySelector('.say p');if(p)p.innerHTML=`Con <b>${esc(es(mv.san))}</b> no te hace tanto daño. Busca algo más fuerte: capturas, jaques, ataques dobles.${st.fails>=2?' Prueba "Pista".':''}`}
+  st.fails++;st.sel=null;st.busy=true;sfx('bad');view={fen:g.fen(),hl:mv,trying:true,marks:{},arrows:'',badge:sello(mv)};draw();animate(mv.from,mv.to,mv);flash(mv.to);senal(false,mv.san);
+  setTimeout(()=>{if(trySt!==st)return;view={fen:st.fen,hl:T.first,trying:true,marks:{},arrows:st.svg||''};draw();animate(mv.to,mv.from,null);flash(mv.from);st.busy=false},1100);
+  const p=$('coach').querySelector('.say p');if(p)p.innerHTML=`Así no te hace tanto daño. Busca algo más fuerte: capturas, jaques, ataques dobles.${st.fails>=2?' Prueba "Pista".':''}`}
 function thrReveal(st,ok){const T=st.thr,S=LS.get('amenaza',{ok:0,n:0});S.n++;const clean=ok&&!st.fails&&!st.hint;if(clean)S.ok++;LS.set('amenaza',S);
   const r=LS.get('thrr',650);LS.set('thrr',Math.max(300,r+(clean?40:-30)));if(clean)dg('puz');
   trySt=null;const N=narrate(st.fen,T.mv.slice(1).join(' '),T.me),th=LPT[lpTh(T.p)];
   const g=new Chess(st.fen),m=g.move({from:T.mv[1].slice(0,2),to:T.mv[1].slice(2,4),promotion:T.mv[1][4]||'q'});
-  view={fen:st.fen,hl:T.first,trying:false,marks:{},arrows:arrow(T.mv[1],'#d03a2f')};draw();if(clean)setTimeout(()=>sfx('ok'),100);
+  view={fen:st.fen,hl:T.first,trying:false,marks:{},arrows:arrow(T.mv[1],'#d03a2f')};draw();if(clean)setTimeout(()=>sfx('ok'),100);if(ok){view.badge={...sello(m,true),sq:m.from};draw();senal(true,m.san,clean?'¡La viste!':'¡La encontraste!')}
   const steps=N.steps.slice(0,4).map(s=>`<li>${s.text}</li>`).join('');
   puzSay(`${clean?`${CO().s.ok} Sí: la amenaza es <b>${esc(es(m.san))}</b>.`:`La amenaza era <b>${esc(es(m.san))}</b> (flecha roja).`}${th?` <span class="line">${th[1]} ${th[0]}: ${th[2]}</span>`:''}${steps?`<ol class="thrl">${steps}</ol>`:''}<span class="line">Antes de cada jugada, pregúntate: «¿qué quiere hacer mi rival?»</span>`,'<button class="pri" data-c="thrnext">Otra</button><button data-c="tmenu">Volver</button>')}
 
@@ -5133,7 +5175,7 @@ function visTap(s){if(!vis)return;
     visAsk();return}
   if(vis.mode==='blind'&&!vis.done){vis.done=true;const ok=s===vis.ans;const L=LS.get('ciego',{lv:1,ok:0});
     if(ok){L.ok++;if(L.ok>=2){L.lv=Math.min(10,L.lv+1);L.ok=0}}else{L.ok=0;L.lv=Math.max(1,L.lv-1)}LS.set('ciego',L);
-    trySt=null;$('board').classList.remove('nocoord');view={fen:vis.fen,hl:vis.last,trying:false,marks:{[vis.ans]:'ok'},arrows:''};draw();if(!ok)flash(s);sfx(ok?'ok':'bad');
+    trySt=null;$('board').classList.remove('nocoord');view={fen:vis.fen,hl:vis.last,trying:false,marks:{[vis.ans]:'ok',...(ok?{}:{[s]:'no'})},arrows:'',badge:sello({to:s},ok)};draw();if(!ok)flash(s);sfx(ok?'ok':'bad');senal(ok,'',ok?'¡Correcto!':'No está ahí');
     puzSay(`${ok?CO().s.ok+' Está en <b>'+vis.ans+'</b>.':`No: está en <b>${vis.ans}</b> (tocaste ${s}).`} Así quedó el tablero. <span class="line">Nivel a ciegas: ${L.lv}</span>`,'<button class="pri" data-c="tblind">Otra</button><button data-c="tmenu">Volver</button>')}}
 function visEnd(){if(!vis)return;clearInterval(vis.tick);const k='visBest'+vis.col,b=LS.get(k,0),rec=vis.n>b;if(rec)LS.set(k,vis.n);
   trySt=null;$('board').classList.remove('nocoord');view=null;draw();vis.mode='end';if(rec)sfx('ok');
@@ -5156,8 +5198,9 @@ const PIECE_START=(()=>{const o={},R='rnbqkbnr',N={r:'la torre',n:'el caballo',b
 const TRAIN_C={tplay:showPlaySetup,tmenu:showTrain,tcoaches:showCoaches,ttemas:showTemas,trush:rushStart,tthr:thrNext,thrnext:thrNext,tblind:blindStart,lpnext:lpNext,lpsol:lpSolution,
   tvis:()=>visStart(LS.get('visCol','w')),tvisb:()=>{const c=vis&&vis.col==='b'?'w':'b';LS.set('visCol',c);clearInterval(vis&&vis.tick);visStart(c)},
   rushend:rushEnd,clk:showClock,thrsol:()=>trySt&&trySt.thr&&thrReveal(trySt,false),
-  thrhint:()=>{const st=trySt;if(!st||!st.thr)return;st.hint=1;view.marks={[st.thr.mv[1].slice(0,2)]:'sel'};draw()},
-  lphint:()=>{const st=trySt;if(!st||!st.lp||st.busy)return;st.lp.hint++;if(st.lp.hint>1)view.arrows=arrow(st.lp.mv[st.lp.k],'#5b9e3a');else view.marks={[st.lp.mv[st.lp.k].slice(0,2)]:'sel'};draw()}};
+  thrhint:()=>{const st=trySt;if(!st||!st.thr)return;st.hint=1;if(st.busy)return;const s=st.thr.mv[1].slice(0,2);senalFuera();st.svg=ring(s,'#2d7fd0',.43);view.marks={[s]:'sel'};view.arrows=st.svg;draw();
+    const p=$('coach').querySelector('.say p');if(p)p.innerHTML=`💡 Mira su ${NAME[new Chess(st.fen).get(s).type]} de ${s} (círculo azul). ¿Qué daño puede hacerte?`},
+  lphint:()=>{const st=trySt;if(!st||!st.lp||st.busy)return;st.lp.hint++;const t=pistaVer(st,st.lp.mv[st.lp.k]);lpSay(t,lpBtns())}};
 $('coach').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;const c=b.dataset.c;solTok++;
   if(c==='pback'||c==='tmenu'){if(rush){rush.over=true;clearInterval(rush.tick);rush=null}if(vis){clearInterval(vis.tick);vis=null}$('board').classList.remove('nocoord')}
   if(c==='tcoach'){setCoach(b.dataset.k);showCoaches();return}
@@ -5548,9 +5591,9 @@ SETCH.asent=t=>LS.set('asentar',t.checked);SETCH.velmov=t=>{LS.set('velMov',t.va
 
 // ================= Puzzles: del día, camino por mundos, duelo y lecciones de táctica =================
 var LPH={};   // ganchos por modo de puzzle: ok(st,mv), fail(st,mv,g) -> true si lo maneja, say(t,b)
-function lpBounce(st,mv,g){st.fails++;st.busy=true;view={fen:g.fen(),hl:mv,trying:true,marks:{},arrows:''};draw();animate(mv.from,mv.to,mv);
-  setTimeout(()=>{if(trySt!==st)return;view={fen:st.fen,hl:null,trying:true,marks:{},arrows:''};draw();animate(mv.to,mv.from,null);flash(mv.from);st.busy=false},750)}
-function lpShowAnswer(st){const L=st.lp,u=L.mv[L.k];trySt=null;setTimeout(()=>{if(trySt)return;view={fen:st.fen,hl:null,trying:true,marks:{},arrows:arrow(u,'#5b9e3a')};draw()},450);return es(uciToSan(st.fen,u)||'')}
+function lpBounce(st,mv,g){st.fails++;st.busy=true;view={fen:g.fen(),hl:mv,trying:true,marks:{},arrows:'',badge:sello(mv)};draw();animate(mv.from,mv.to,mv);
+  setTimeout(()=>{if(trySt!==st)return;view={fen:st.fen,hl:null,trying:true,marks:{},arrows:st.svg||''};draw();animate(mv.to,mv.from,null);flash(mv.from);st.busy=false},1100)}
+function lpShowAnswer(st){const L=st.lp,u=L.mv[L.k];trySt=null;setTimeout(()=>{if(trySt)return;view={fen:st.fen,hl:null,trying:true,marks:{},arrows:arrow(u,'#5b9e3a')};draw()},650);return es(uciToSan(st.fen,u)||'')}
 const hashStr=s=>{let h=2166136261;for(const c of s)h=Math.imul(h^c.charCodeAt(0),16777619);return h>>>0};
 const shuffleSeed=(a,seed)=>{const o=a.slice();let x=seed||1;for(let i=o.length-1;i>0;i--){x=Math.imul(x^(x>>>15),2246822507)>>>0;const j=x%(i+1);[o[i],o[j]]=[o[j],o[i]]}return o};
 
@@ -5569,11 +5612,11 @@ function dayOpen(d){d=d||today();DAYD=d;const p=dayPuzzle(d),S=dayState(d);
 LPH.dia={say(t){const d=DAYD,S=dayState(d);puzSay(`<b>📅 Puzzle del día</b> <span class="line">${d===today()?'Hoy':d} · ${hearts(S.lives)} · racha ${dayStreak()} 🔥</span><br>${t}`,'<button data-c="lphint">Pista</button><button data-c="pdarch">Días anteriores</button>')},
   fail(st,mv,g){const d=st.lp.day,S=dayState(d);S.lives=Math.max(0,S.lives-1);daySave(d,S);
     if(S.lives<=0){S.done=true;S.ok=false;daySave(d,S);const a=lpShowAnswer(st);dayEnd(d,false,a);return true}
-    lpBounce(st,mv,g);LPH.dia.say(`${CO().s.no} <b>${esc(es(mv.san))}</b> no funciona. Te quedan ${S.lives} ${S.lives>1?'vidas':'vida'}.`);return true},
+    lpBounce(st,mv,g);LPH.dia.say(`${CO().s.no} Te quedan ${S.lives} ${S.lives>1?'vidas':'vida'}.`);pzMotivo(st,mv,st.lp.mv.slice(st.lp.k).join(' '));return true},
   ok(st,mv){const d=st.lp.day,S=dayState(d);S.done=true;S.ok=true;daySave(d,S);dg('puz');trySt=null;view.trying=false;draw();dayEnd(d,false)}};
 function dayEnd(d,again,ans){const S=dayState(d),p=dayPuzzle(d);
   const share=`♟ Puzzle del día ${d}: ${S.ok?'✅':'❌'} ${hearts(S.lives)}${S.ok?` · racha ${dayStreak()} 🔥`:''}`;
-  puzSay(`<b>📅 Puzzle del día</b> <span class="line">${d}</span><br>${S.ok?`${CO().s.ok} Resuelto con ${hearts(S.lives)}.`:`Se acabaron las vidas.${ans?` Era <b>${esc(ans)}</b> (flecha verde).`:''}`}${again?' <span class="line">Ya lo jugaste.</span>':''} Racha: <b>${dayStreak()}</b> ${dayStreak()===1?'día':'días'} 🔥. ${d===today()?'Mañana a medianoche hay otro.':''}<span class="line">Puzzle de ${p[3]} puntos · ${esc(share)}</span>`,
+  puzSay(`<b>📅 Puzzle del día</b> <span class="line">${d}</span><br>${S.ok?`${CO().s.ok} Resuelto con ${hearts(S.lives)}.`:`Se acabaron las vidas.${ans?` Era <b>${esc(ans)}</b> (flecha verde).`:''}`}${again?' <span class="line">Ya lo jugaste.</span>':''} Racha: <b>${dayStreak()}</b> ${dayStreak()===1?'día':'días'} 🔥. ${d===today()?'Mañana a medianoche hay otro.':''}<span class="line">Puzzle de ${p[3]} puntos · ${esc(share)}</span>${lpPorque(p)}`,
     `<button class="pri" data-c="pdshare" data-t="${esc(share)}">📋 Copiar resultado</button><button data-c="pdarch">Días anteriores</button><button data-c="tmenu">Volver</button>`)}
 function dayArchive(){const L=[];for(let k=0;k<14;k++){const d=new Date(Date.now()-k*DAY).toLocaleDateString('sv'),S=dayState(d);L.push(`<button data-c="pdgo" data-d="${d}">${k===0?'Hoy':d} · ${S.done?(S.ok?'✅ '+hearts(S.lives):'❌'):'sin jugar'}</button>`)}
   puzSay(`<b>📅 Puzzles de días anteriores</b> <span class="line">Los de días pasados no cuentan para la racha.</span><div class="lessons tgrid">${L.join('')}</div>`,'<button data-c="tmenu">Volver</button>')}
@@ -5592,10 +5635,10 @@ function pathStart(L){const seen=new Set(),list=[];for(let k=0;k<5;k++){const p=
 function pathHead(){const P=PATH,W=WORLDS[Math.floor(P.L/10)];return `<b>${W[1]} Nivel ${P.L+1}</b> · puzzle ${Math.min(P.k+1,5)} de 5 · ${P.res.map(r=>r?'✅':'❌').join('')}${'▫️'.repeat(5-P.res.length)}`}
 function pathNext(){const P=PATH;if(!P)return;if(P.k>=P.list.length)return pathEnd();const st=lpStart(P.list[P.k],'path');LPH.path.say(`Juegan ${st.lp.me==='w'?'blancas':'negras'}.`)}
 LPH.path={say(t){if(!PATH)return;puzSay(`${pathHead()}<br>${t}`,'<button data-c="lphint">Pista</button><button data-c="pthmap">Mapa</button>')},
-  fail(st,mv,g){const P=PATH;if(!P)return false;P.res.push(false);P.k++;view={fen:g.fen(),hl:mv,trying:true,marks:{},arrows:''};draw();animate(mv.from,mv.to,mv);
-    const a=lpShowAnswer(st);LPH.path.say(`✘ Era <b>${esc(a)}</b> (flecha verde).`);setTimeout(()=>{if(PATH===P)pathNext()},1800);return true},
+  fail(st,mv,g){const P=PATH;if(!P)return false;P.res.push(false);P.k++;view={fen:g.fen(),hl:mv,trying:true,marks:{},arrows:'',badge:sello(mv)};draw();animate(mv.from,mv.to,mv);
+    const a=lpShowAnswer(st);LPH.path.say(`Era <b>${esc(a)}</b> (flecha verde).`);setTimeout(()=>{if(PATH===P)pathNext()},1800);return true},
   ok(st){const P=PATH;if(!P)return;const L=st.lp,good=!L.hint&&!L.fail;P.res.push(good);if(good){P.ok++;dg('puz')}P.k++;trySt=null;
-    LPH.path.say(good?'✔ ¡Bien!':'✔ Resuelto, pero con pista (no cuenta).');setTimeout(()=>{if(PATH===P)pathNext()},900)}};
+    LPH.path.say(good?'':'Con pista no cuenta.');setTimeout(()=>{if(PATH===P)pathNext()},900)}};
 function pathEnd(){const P=PATH;PATH=null;const C=LS.get('camino',{lv:0,st:{}}),s=P.ok>=5?3:P.ok>=4?2:0,pass=s>0;
   if(pass){C.st[P.L]=Math.max(C.st[P.L]||0,s);if(P.L===C.lv)C.lv=Math.min(99,C.lv+1);LS.set('camino',C);sfx('ok')}else sfx('bad');
   const newWorld=pass&&P.L%10===9;
@@ -5621,9 +5664,9 @@ function duelTick(){const D=DUEL;if(!D||D.over)return;const h=$('coach').querySe
 function duelNext(){const D=DUEL;if(!D||D.over)return;if(D.me.e>=3){LPH.duel.say('Te quedaste sin vidas: mira cómo termina tu rival…');trySt=null;return}
   const p=D.list[D.me.k];if(!p)return duelEnd();const st=lpStart(p,'duel');LPH.duel.say(`Juegan ${st.lp.me==='w'?'blancas':'negras'}. ¡Rápido!`)}
 LPH.duel={say(t){if(!DUEL)return;puzSay(`${duelHead()}<br>${t}`,'<button data-c="duelend">Terminar</button>')},
-  fail(st,mv,g){const D=DUEL;if(!D)return false;D.me.e++;D.me.k++;view={fen:g.fen(),hl:mv,trying:true,marks:{},arrows:''};draw();animate(mv.from,mv.to,mv);flash(mv.to);
-    const a=lpShowAnswer(st);LPH.duel.say(`✘ Era <b>${esc(a)}</b>.`);setTimeout(()=>{if(DUEL===D)duelNext()},1400);return true},
-  ok(st){const D=DUEL;if(!D)return;D.me.n++;D.me.k++;dg('puz');trySt=null;LPH.duel.say('✔ ¡Bien!');setTimeout(()=>{if(DUEL===D)duelNext()},450)}};
+  fail(st,mv,g){const D=DUEL;if(!D)return false;D.me.e++;D.me.k++;view={fen:g.fen(),hl:mv,trying:true,marks:{},arrows:'',badge:sello(mv)};draw();animate(mv.from,mv.to,mv);flash(mv.to);
+    const a=lpShowAnswer(st);LPH.duel.say(`Era <b>${esc(a)}</b>.`);setTimeout(()=>{if(DUEL===D)duelNext()},1400);return true},
+  ok(st){const D=DUEL;if(!D)return;D.me.n++;D.me.k++;dg('puz');trySt=null;LPH.duel.say('');setTimeout(()=>{if(DUEL===D)duelNext()},450)}};
 function duelEnd(){const D=DUEL;if(!D||D.over)return;D.over=true;clearInterval(D.tick);trySt=null;if(view)view.trying=false;draw();
   const a=D.me.n,b=D.rv.n,R=LS.get('duelo',{w:0,l:0,d:0}),res=a>b?'w':a<b?'l':'d';R[res]++;LS.set('duelo',R);sfx(res==='w'?'ok':'bad');DUEL=null;
   puzSay(`🏁 <b>${res==='w'?'¡Ganaste el duelo!':res==='l'?'Ganó tu rival.':'¡Empate!'}</b> Tú ${a} · ${esc(D.R.n)} ${b}. <span class="line">Marcador total: ${R.w} ganados · ${R.d} empates · ${R.l} perdidos.</span>`,`<button class="pri" data-c="duelgo" data-k="${D.R.k}">Revancha</button><button data-c="tduel">Otro rival</button><button data-c="tmenu">Volver</button>`)}
@@ -5653,7 +5696,7 @@ function tactPlay(){const p=TL.ex,mv=p[2].split(' '),g=new Chess(p[1]);g.move({f
 function tactNext(){const T=TL;if(!T)return;T.i++;if(T.i>=T.list.length)return tactEnd();const st=lpStart(T.list[T.i],'tles');LPH.tles.say(`Juegan ${st.lp.me==='w'?'blancas':'negras'}. Busca la ${LPT[T.k][0].toLowerCase()}.`)}
 LPH.tles={say(t){if(!TL)return;const L=LPT[TL.k];puzSay(`<b>${L[1]} ${L[0]}</b> · puzzle ${TL.i+1} de ${TL.list.length}<br>${t}<span class="line">${L[2]}</span>`,'<button data-c="lphint">Pista</button><button data-c="tlex">Ver el ejemplo otra vez</button>')},
   ok(st){const T=TL;if(!T)return;const L=st.lp;if(!L.hint&&!L.fail){T.ok++;dg('puz')}trySt=null;view.trying=false;draw();
-    LPH.tles.say(`${CO().s.ok} ${L.fail||L.hint?'Lo lograste con ayuda.':'¡A la primera!'}`);const r=$('coach').querySelector('.row');if(r)r.insertAdjacentHTML('afterbegin','<button class="pri" data-c="tlnext">Siguiente</button>')}};
+    LPH.tles.say(`${CO().s.ok} ${L.fail||L.hint?'Lo lograste con ayuda.':'¡A la primera!'}${lpPorque(L.p)}`);const r=$('coach').querySelector('.row');if(r)r.insertAdjacentHTML('afterbegin','<button class="pri" data-c="tlnext">Siguiente</button>')}};
 function tactEnd(){const T=TL;const D=LS.get('tacticas',{});if(T.ok>=2)D[T.k]=Math.max(D[T.k]||0,T.ok);LS.set('tacticas',D);const L=LPT[T.k];
   puzSay(`🏁 <b>${L[1]} ${L[0]}</b>: ${T.ok} de ${T.list.length} a la primera. ${T.ok>=2?'¡Lección superada! ✅':'Repítela cuando quieras para afianzarla.'}`,`<button class="pri" data-c="tlp" data-t="${T.k}">Más puzzles de este tema</button><button data-c="tles">Otras lecciones</button><button data-c="tmenu">Volver</button>`);TL=null}
 
@@ -5762,9 +5805,9 @@ function mtPlay(nv){const P=MT.P,st=lpStart(MT.p,'mate');PZN='Tu rival';MT.ayuda
   if(nv){st.svg=mtSvg(P);setTimeout(()=>{if(trySt===st&&!st.fails&&st.lp.k===1){view.arrows=st.svg;draw()}},480)}
   LPH.mate.say(nv?`<b>2 de 3 · ¿Qué te falta?</b> La partida, un poco antes:<br>${mtFalta(P)}<br>${mtPreg(P)} Muévela tú.`
     :`Juegan ${P.me==='w'?'blancas':'negras'} y hay un mate en ${P.n}. Antes de mover, piensa: ¿cómo terminaría y qué pieza te falta?`)}
-function mtPista(){const st=trySt;if(!st||!st.lp||st.lp.mode!=='mate'||st.busy)return;const L=st.lp,P=st.pp,u=L.mv[L.k];if(!P)return;st.pn=(st.pn||0)+1;L.hint++;
+function mtPista(){const st=trySt;if(!st||!st.lp||st.lp.mode!=='mate'||st.busy)return;const L=st.lp,P=st.pp,u=L.mv[L.k];if(!P)return;senalFuera();st.pn=(st.pn||0)+1;L.hint++;
   if(L.k===1&&!MT.ayuda){MT.ayuda=1;st.pn=0;st.svg=mtSvg(P);view.arrows=st.svg;draw();LPH.mate.say(`${mtFalta(P)}<br>${mtPreg(P)}`);return}
-  if(st.pn===1){view.marks={[u.slice(0,2)]:'sel'};draw();LPH.mate.say(`Mueve ${pz(new Chess(st.fen).get(u.slice(0,2)).type,u.slice(0,2))}. ¿A dónde?`);return}
+  if(st.pn===1){view.marks={[u.slice(0,2)]:'sel'};view.arrows=(st.svg||'')+ring(u.slice(0,2),'#2d7fd0',.43);senalFuera();draw();LPH.mate.say(`Mueve ${pz(new Chess(st.fen).get(u.slice(0,2)).type,u.slice(0,2))}. ¿A dónde?`);return}
   view.marks={[u.slice(0,2)]:'sel'};view.arrows=arrow(u,'#5b9e3a');draw();LPH.mate.say(`La jugada es <b>${esc(es(uciToSan(st.fen,u)||''))}</b> (flecha verde). Hazla y te explico por qué.`)}
 function mtResp(){const st=trySt;if(!st||!st.lp||st.lp.mode!=='mate'||!st.espera)return;st.espera=false;const L=st.lp,u=L.mv[L.k],g=new Chess(st.fen),r=mtMv(g,u);if(!r)return;
   st.fen=g.fen();L.k++;st.best=L.mv[L.k]||'';st.sel=null;st.pn=0;st.pp=mtPlan(st.fen,L.mv.slice(L.k).join(' '));st.busy=false;
@@ -5776,7 +5819,7 @@ LPH.mate={say(t,b){if(MT)puzSay(mtHead()+t,b||mtBtns())},
     view.arrows=(P.jaque?'':P.ms[2]?ring(P.K0,'#c0392b')+star(P.S,'#e0a020'):'')||'';draw();
     this.say(`${L.k===2&&MT.i<2?'<b>3 de 3 · ¡Mate preparado!</b> ':CO().s.ok+' '}${mtTras(P)}`,'<button class="pri" data-c="mtresp">Que responda el rival</button><button data-c="mates">Lecciones</button>');return true},
   fail(st,mv,g){const L=st.lp,S=`<b>${esc(es(mv.san))}</b>`,ult=L.k===L.mv.length-1,fen=g.fen(),P=st.pp;L.fail=true;
-    st.fails++;st.busy=true;view={fen,hl:mv,trying:true,marks:{},arrows:''};draw();animate(mv.from,mv.to,mv);
+    st.fails++;st.busy=true;view={fen,hl:mv,trying:true,marks:{},arrows:'',badge:sello(mv)};draw();animate(mv.from,mv.to,mv);
     setTimeout(()=>{if(trySt!==st)return;view={fen:st.fen,hl:null,trying:true,marks:{},arrows:st.svg||''};draw();animate(mv.to,mv.from,null);flash(mv.from);st.busy=false},1100);
     const n=st.fails,no=mtNoMate(fen);this.say(`${S}: ${no} Prueba otra.`);
     if(!ult)evalPos(fen,12,600).then(e=>{if(trySt!==st||st.fails!==n||st.lp.k!==L.k||st.espera||!e||!e.sc)return;
@@ -6751,7 +6794,7 @@ function ejPista(){if(!EJ)return;const k=EJ.k,x=EJX[k][EJ.i],st=trySt,fen=x[0]+'
     else{const g=new Chess(fen);mtMv(g,x[1]);view.fen=g.fen();const b=parseFen(view.fen),W=me==='w',Q=[];for(let r=0;r<8;r++)for(let c=0;c<8;c++){const p=b[r][c],s=SQN(r,c);if(p&&(p===p.toUpperCase())===W&&p.toLowerCase()!=='k')for(const a of mtAtac(b,!W,s))Q.push(a+s)}
       h=Q.map(u=>arrow(u,'#d0473c')).join('');t='Así queda el tablero. Las flechas <b>rojas</b> son todo lo que el rival te ataca. Para cada una: ¿quién cuida esa pieza?'}
     view.arrows=h;draw();ejSay(`${EJ.q[0]}<span class="line">💡 ${t}</span>`,EJ.q[1]);return}
-  if(!st||!st.ej||st.busy)return;st.pn++;const b=parseFen(fen),u=st.ok[0]||(()=>{const m=new Chess(fen).moves({verbose:true}).find(m=>m.san.includes('#'));return m?mtUci(m):''})(),K=kingSq(fen,me);
+  if(!st||!st.ej||st.busy)return;senalFuera();st.pn++;const b=parseFen(fen),u=st.ok[0]||(()=>{const m=new Chess(fen).moves({verbose:true}).find(m=>m.san.includes('#'));return m?mtUci(m):''})(),K=kingSq(fen,me);
   if(st.pn>1){view.arrows=arrow(u,'#5b9e3a');view.marks={[u.slice(0,2)]:'sel'};draw();ejSay(`La jugada es <b>${esc(es(uciToSan(fen,u)||''))}</b> (flecha verde). Hazla y te explico por qué.`);return}
   if(k==='suelta'||k==='valor'){const Q=[...new Set(new Chess(fen).moves({verbose:true}).filter(m=>m.captured).map(m=>m.to))];h=Q.map(s=>ring(s,'#e0a020')).join('');t=k==='valor'?`En círculos, todo lo que puedes comer: ${mtY(Q.map(s=>mtNom(b,s)))}. ¿Cuál deja más ganancia?`:`En círculos, lo que puedes comer: ${mtY(Q.map(s=>mtNom(b,s)))}. ¿Cuál no cuida nadie?`}
   else if(k==='salva'){const m=legalFor(fen,op).filter(m=>m.captured).map(m=>[(()=>{const f=fen.split(' ');f[1]=op;f[3]='-';return seeGain(f.join(' '),m)})(),m]).sort((x,y)=>y[0]-x[0])[0][1];h=arrow(m.from+m.to,'#d0473c')+ring(m.to,'#e0a020');t=`El peligro está en ${m.to}: su ${NAME[m.piece]} de ${m.from} se quiere comer tu ${NAME[m.captured]}.`}
@@ -6766,7 +6809,7 @@ function ejMove(from,to){const st=trySt,k=EJ&&EJ.k;if(!EJ||st.busy)return;const 
   if(EJT[k].t==='e')return ejEstrella(st,g,mv);
   const x=EJX[k][EJ.i],bien=st.ok.includes(mtUci(mv))||g.in_checkmate(),me=mv.color;st.sel=null;
   view={fen:g.fen(),hl:mv,trying:false,marks:{},arrows:''};
-  if(bien){view.badge={sq:mv.to,cat:'best'};setTimeout(()=>sfx('ok'),150);let t='';
+  view.badge=sello(mv,bien);senal(bien,mv.san);if(bien){setTimeout(()=>sfx('ok'),150);let t='';
     const S=`<b>${esc(es(mv.san))}</b>`;
     if(g.in_checkmate()){const F=mtFinal(g.fen(),mv.to);view.arrows=F.cub[0].q.length||F.own.length?mtFinSvg(F):'';t=`${S} es <b>jaque mate</b>. ¿Por qué no se salva?${mtFinTxt(F)}`}
     else if(k==='paso')t=`${S}: tu peón acaba en ${mv.to}, detrás del suyo, y el peón rival desaparece. Solo podías hacerlo en este momento: una jugada después ya no vale.`;
@@ -6774,7 +6817,7 @@ function ejMove(from,to){const st=trySt,k=EJ&&EJ.k;if(!EJ||st.busy)return;const 
     else t=`${S}. ${k==='salva'?ejSalvada(st.fen,mv,g.fen()):k==='para'?ejParado(st.fen,mv,g.fen(),ejMate(st.fen,me==='w'?'b':'w')):explainMove(st.fen,mtUci(mv),'me',me,'',null,null,2)}`;
     draw();animate(from,to,mv);trySt=null;ejBien(t,!st.fails&&!st.pn);return}
   st.fails++;st.busy=true;EJ.mal=true;sfx('bad');const R=ejRefuta(st.fen,mv,g.fen(),me);if(R.u)view.arrows=arrow(R.u,'#d0473c');draw();animate(from,to,mv);
-  const di=t=>ejSay(`${CO().s.no} <b>${esc(es(mv.san))}</b>. ${t.replace(/^[a-zé]/,c=>c.toUpperCase())}`,'<button class="pri" data-c="ejvuelve">Probar otra</button><button data-c="ejpista2">Pista</button>');
+  const di=t=>ejSay(`${CO().s.no} ${t.replace(/^[a-zé]/,c=>c.toUpperCase())}`,'<button class="pri" data-c="ejvuelve">Probar otra</button><button data-c="ejpista2">Pista</button>');
   di(R.t);
   if(R.vago){const fA=g.fen(),n=st.fails;evalPos(fA,12,700).then(a=>{if(trySt!==st||st.fails!==n||!st.busy||!a||!a.pv)return;
     const l=concreteLine(st.fen,mv.san,fA,a.pv,me,st.ok.join(' ').split(' ')[0]);if(l){const u=a.pv.split(' ')[0];view.arrows=arrow(u,'#d0473c');draw();di(l)}}).catch(()=>{})}}
@@ -6789,11 +6832,11 @@ function ejRefuta(fen,mv,fA,me){const k=EJ.k,g=new Chess(fA);
   if(k==='corona')return {t:'así no corona. Lleva el peón a la última fila.'};
   if(k==='sacar'&&!('nb'.includes(mv.piece)&&mv.from[1]===(me==='w'?'1':'8')))return {t:mv.piece==='p'?'mueves un peón, pero no sale ninguna pieza nueva.':mv.piece==='k'?'mueves el rey y pierdes el enroque, sin sacar ninguna pieza nueva.':mv.piece==='q'?'la dama puede esperar: si sale pronto, el rival la ataca y pierdes tiempo moviéndola.':'esa pieza ya había salido. Mueve una que siga en su casilla de inicio.'};
   return {vago:1,t:k==='salir'?'sales del jaque, pero hay una manera mejor.':k==='salva'?'así no quedas bien del todo. Hay una manera mejor de salvarla.':k==='para'?'paras ese mate, pero te cuesta demasiado. Hay una defensa mejor.':'no pierdes nada al momento, pero el rival queda mejor. Hay otra mejor.'}}
-function ejVuelve(){const st=trySt;if(!st||!st.ej||!st.busy)return;st.busy=false;view={fen:st.fen,hl:null,trying:true,marks:{},arrows:st.svg||''};draw();const T=EJT[EJ.k];ejSay(`${T.q||'Cómetelo al paso.'}<span class="line">${T.i}</span>`,'<button data-c="ejpista">Pista</button>')}
+function ejVuelve(){const st=trySt;if(!st||!st.ej||!st.busy)return;SEN=null;st.busy=false;view={fen:st.fen,hl:null,trying:true,marks:{},arrows:st.svg||''};draw();const T=EJT[EJ.k];ejSay(`${T.q||'Cómetelo al paso.'}<span class="line">${T.i}</span>`,'<button data-c="ejpista">Pista</button>')}
 function ejEstrella(st,g,mv){st.n++;st.sel=null;const f=g.fen().split(' ');f[1]='w';f[3]='-';st.fen=f.join(' ');const antes=st.S.length;st.S=st.S.filter(s=>s!==mv.to);const x=EJX[EJ.k][EJ.i];
-  view={fen:st.fen,hl:mv,trying:!!st.S.length,marks:{},arrows:st.S.map(s=>star(s,'#e0a020')).join('')};draw();animate(mv.from,mv.to,mv);if(st.S.length<antes)setTimeout(()=>sfx('ok'),120);
-  if(!st.S.length){trySt=null;ejBien(st.n<=x[2]?`Todas las estrellas en ${st.n} jugadas: no se puede hacer en menos.`:`Todas las estrellas en ${st.n} jugadas. Se puede en ${x[2]}: si quieres, inténtalo otra vez.`,true);return}
-  if(EJ.k==='peon'&&st.S.some(s=>+s[1]<=+mv.to[1])||!new Chess(st.fen).moves().length){view.trying=false;st.busy=true;sfx('bad');ejSay('El peón nunca vuelve atrás, así que ya no alcanza las estrellas que faltan. Recuerda: avanza recto y come en diagonal.','<button class="pri" data-c="ejotra">Empezar otra vez</button>')}}
+  view={fen:st.fen,hl:mv,trying:!!st.S.length,marks:{},arrows:st.S.map(s=>star(s,'#e0a020')).join(''),badge:st.S.length<antes?sello(mv,true):null};draw();animate(mv.from,mv.to,mv);if(st.S.length<antes)setTimeout(()=>sfx('ok'),120);
+  if(!st.S.length){trySt=null;senal(true,'','¡Todas las estrellas!');ejBien(st.n<=x[2]?`Todas las estrellas en ${st.n} jugadas: no se puede hacer en menos.`:`Todas las estrellas en ${st.n} jugadas. Se puede en ${x[2]}: si quieres, inténtalo otra vez.`,true);return}
+  if(EJ.k==='peon'&&st.S.some(s=>+s[1]<=+mv.to[1])||!new Chess(st.fen).moves().length){view.trying=false;st.busy=true;sfx('bad');senal(false,'','Ya no llega');ejSay('El peón nunca vuelve atrás, así que ya no alcanza las estrellas que faltan. Recuerda: avanza recto y come en diagonal.','<button class="pri" data-c="ejotra">Empezar otra vez</button>')}}
 // un cambio de piezas en una casilla, contado captura a captura (cada uno sigue solo si le conviene)
 function ejCambio(fen,u){const g=new Chess(fen),L=[];let m=mtMv(g,u),t=VAL[m.captured],s=-1;L.push(m);
   for(;;){const c=g.moves({verbose:true}).filter(x=>x.to===m.to&&x.captured).sort((a,b)=>VAL[a.piece]-VAL[b.piece])[0];if(!c||seeGain(g.fen(),c)<0)return {L,t,c,g};const r=g.move({from:c.from,to:c.to,promotion:'q'});t+=s*VAL[r.captured];s=-s;L.push(r)}}
@@ -6839,7 +6882,7 @@ function ejResp(v){if(!EJ||EJ.resp||EJT[EJ.k].t!=='q')return;const k=EJ.k,x=EJX[
       ar=arrow(A.from+A.to,'#d0473c')+(D?arrow(D.from+D.to,'#2f9e4f'):'');t=`<b>Es segura.</b> Su ${NAME[A.piece]} de ${A.from} puede comerse tu ${NAME[m.piece]}, pero ${l} cuida tu ${D?NAME[D.piece]+' de '+D.from:'otra pieza'}: si se ${l} come, tú te comes su ${NAME[A.piece]} y ${VAL[A.piece]>VAL[m.piece]?'sales ganando':'el cambio queda igual'}.`}
     else{const c=ejCae(fA)[0][1],L=lossWhy(fen,fA,c,m),R=`<b>${esc(es(c.san))}</b>`;ar=arrow(mtUci(c),'#d0473c');t=`<b>No es segura.</b> ${L?lossTxt(L,R):`El rival juega ${R} y se come tu ${NAME[c.captured]} de ${c.to}.`}`}
     view={fen:fA,hl:m,trying:false,marks:{},arrows:ar};draw();animate(m.from,m.to,m)}
-  EJ.resp=true;sfx(bien?'ok':'bad');ejBien(t,bien&&!EJ.mal,!bien)}
+  EJ.resp=true;sfx(bien?'ok':'bad');senal(bien,'',bien?'¡Correcto!':'No es eso');ejBien(t,bien&&!EJ.mal,!bien)}
 function ejBien(t,limpio,mal){const k=EJ.k,D=LS.get('ejercicios',{}),l=D[k]=D[k]||[],i=EJ.cola.shift(),id=String(i);
   if(limpio){if(!l.includes(id)){l.push(id);LS.set('ejercicios',D);if(EJT[k].t!=='e')dg('puz')}}else EJ.cola.push(i);
   const fin=!EJ.cola.length;
@@ -6847,8 +6890,8 @@ function ejBien(t,limpio,mal){const k=EJ.k,D=LS.get('ejercicios',{}),l=D[k]=D[k]
 function ejFinB(k){const T=EJSEC.flatMap(s=>s[1]),n=T[T.indexOf('e:'+k)+1],o=n&&ejInfo(n);return (o?`<button class="pri" data-c="ejir" data-id="${n}" title="${esc(o.n)}">Siguiente ejercicio</button>`:'')+'<button data-c="ejrep">Repetir</button>'}
 Object.assign(TRAIN_C,{ejlista:showEjer,ejpista:ejPista,ejpista2:()=>{ejVuelve();ejPista()},ejvuelve:ejVuelve,ejsig:()=>{if(EJ&&EJ.cola.length){EJ.resp=false;ejPone()}},ejotra:()=>EJ&&ejPone(),ejrep:()=>EJ&&ejStart(EJ.k)});
 $('coach').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;if(b.dataset.c==='ejr')ejResp(b.dataset.v);else if(b.dataset.c==='ejir')ejAbre(b.dataset.id)});
-// durante un ejercicio se esconde la partida que tenías abierta (jugadas, resultado, "Analizar partida"): vuelve al salir
-new MutationObserver(()=>{const c=$('coach'),on=!!(view&&!game&&c.querySelector('.say.pz')&&(TL||MT||c.querySelector('[data-c="ejlista"],[data-c="tles"]')));if(on===document.body.classList.contains('enejer'))return;
+// durante un ejercicio o un puzzle se esconde la partida que tenías abierta (jugadas, resultado, "Analizar partida"): vuelve al salir
+new MutationObserver(()=>{const c=$('coach'),on=!!(view&&!game&&!(trySt&&trySt.explore)&&c.querySelector('.say.pz'));if(on===document.body.classList.contains('enejer'))return;
   if(on){const t=document.querySelector('#rtabs [data-rt=""]');if(t&&/\btab[RI]\b/.test($('movc').className))t.click()}
   document.body.classList.toggle('enejer',on)}).observe($('coach'),{childList:true});
 if(/^#ej=/.test(location.hash)){const id=decodeURIComponent(location.hash.slice(4));try{history.replaceState(null,'',location.pathname+location.search)}catch(e){}if(/^[etmf]:\w+$/.test(id))setTimeout(()=>ejAbre(id),400)}
