@@ -1,0 +1,8 @@
+
+/* tablero 3D de verdad: el dibujo WebGL va detrás y el tablero normal queda transparente encima (clics, flechas y marcas) */
+#b3gl{position:absolute;pointer-events:none;z-index:0}
+body.b3gl #board{z-index:1}
+body.b3gl #board::before,body.b3gl #board::after{display:none}
+body.b3gl #board .sq{background:transparent!important}
+body.b3gl #board .pc{opacity:0!important;filter:none!important;animation:none!important}
+body.b3gl .ghost,body.b3gl .jaq{opacity:0!important}

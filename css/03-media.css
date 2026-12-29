@@ -1,0 +1,51 @@
+
+/* ventana angosta (por ejemplo, media pantalla): el tablero va arriba, bien grande, y lo demás debajo; la página se desplaza */
+body:not(.lay-E) :is(#rtabs,#rinfo){display:none}
+@media(min-width:900px){body:not(.lay-E) #ropen{display:none}}
+@media(min-width:900px) and (max-width:1150px){
+ body.rail main:not(#_){--av:calc(100vw - 184px);--bs:min(var(--av),max(460px,calc(100vh - 370px)))!important;
+  height:auto;min-height:100vh;grid-template-columns:minmax(0,1fr);align-content:start;row-gap:10px}
+ body.rail:is(.pinL,.pinR) main:not(#_){padding-left:16px;padding-right:52px}
+ body.rail #split{display:none}
+ /* aquí un panel fijado no cabe al lado del tablero: se abre encima con su botón y se vuelve a esconder */
+ body.rail #odrawer.pinned:not(.open,:hover){transform:translateX(calc(100% - 40px));pointer-events:none}
+ body.rail #odrawer.pinned :is(#otab,.pin){pointer-events:auto}
+ body.rail #drawer.pinned:not(.open){transform:translateX(calc(-100% - 80px))}
+ body.rail.pinL.pinR #odrawer.pinned #otab{display:block}
+ body.rail main>section:first-child{width:calc(var(--bs) + var(--eb,28px));max-width:100%;justify-self:center}
+ body.rail #side:not(#_){height:auto;overflow:visible}
+ body.rail #side>#coach:not(#_){flex:none!important;height:max(210px,calc(100vh - var(--bs) - 185px))!important}
+ body.rail:not(.engame) #side>#coach:not(#_){height:max(300px,calc(100vh - var(--bs) - 185px))!important}
+ body.rail:not(#_) #side>#coach:has(.gsu):not(#_){height:auto!important}#coach:has(.gsu) .say{overflow:visible}
+ body.rail #side>#movc:not(#_){flex:none!important;height:auto!important}
+ body.rail #side>#movc #moves{max-height:260px}
+ .lay-E #side>.nav{order:1;border-bottom:1px solid var(--line)}.lay-E #side>#coach{order:2}.lay-E #side>#rctl{order:3;padding-bottom:10px;border-bottom:1px solid var(--line)}
+ .lay-E #side>#rtabs{order:4}.lay-E #side>#ropen{order:5}.lay-E #side>#movc{order:6}
+ .lay-E #rtabs .rbigc{display:none}
+}
+/* las pestañas van siempre en una línea */
+.lay-E .rtabs button{white-space:nowrap;padding-left:3px;padding-right:3px;letter-spacing:0}
+@media(min-width:900px){
+ /* al elegir la partida nueva, el formulario ocupa el lugar de la lista de jugadas (todavía no hay ninguna) */
+ .lay-E:has(#coach .gsu) #side>#movc{display:none!important}
+ /* entrenador angosto (los dos paneles fijados): se queda lo importante, entero */
+ body.angosto #coach .av{display:none}
+ body.angosto #coach .tx::before,body.angosto #coach .tx::after{display:none}
+ body.angosto #coach{padding-left:8px;padding-right:8px}
+ body.angosto .rtabs [data-rt],body.angosto .rtabs .shtab,body.angosto .rtabs .rbigc{font-size:0!important;gap:0;min-width:0}
+ body.angosto .rtabs svg{width:19px;height:19px;margin:0}
+ body.angosto .rtabs .shtab{padding:0 9px!important;margin:6px 3px}body.angosto .rtabs .rbigc{padding:0 9px}
+ body.angosto #side>.nav{grid-template-columns:repeat(4,1fr) .8fr}body.angosto #side>.nav :is(#theme,#snd,#voz){display:none}
+ body.angosto #ctl .row{flex-wrap:wrap}body.angosto #ctl select{flex:1 0 100%}body.angosto #rctl{display:block}body.angosto #rbig{padding:0 12px 6px}body.angosto #ctl{padding:0 12px!important}
+ body.angosto #ctl .row button{font-size:13px;padding:0 4px;white-space:nowrap}
+ body.angosto #moves small,body.angosto #moves .tm{display:none}
+ body.angosto .gsu-h,body.angosto .gfg .seg{flex-wrap:wrap}body.angosto .gfg{grid-template-columns:minmax(0,1fr)}
+ body.angosto .exr{grid-template-columns:auto auto minmax(0,1fr)}body.angosto .exr>:nth-child(3){display:none}
+ body.angosto #coach .row button{padding:0 8px;font-size:13px}body.angosto #coach .gtiles>button span{display:none}body.angosto #coach button.sw{white-space:normal;font-size:12px}
+ body.angosto #coach button.big{padding:0 10px;font-size:14px}
+ body.angosto .rtabs .rbigc{display:none}
+ @media(max-height:820px){body.angosto #coach .gtiles>button{min-height:34px}body.angosto #coach .gfoot button.sw{display:none}body.angosto.engame #movc{height:80px!important}}
+}
+@media(min-width:600px) and (max-width:899px){
+ main>section:first-child{width:min(100%,max(420px,calc(100vh - 400px)));justify-self:center}
+}

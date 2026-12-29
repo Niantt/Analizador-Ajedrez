@@ -1,5 +1,5 @@
-// guarda la app en el teléfono para que funcione sin internet (versión d6f77c8a21)
-const C='ajedrez-d6f77c8a21',FILES=["./", "manifest.json", "chess.min.js", "three.min.js", "icono-192.png", "icono-512.png", "sf/stockfish-19-lite-single.js", "sf/stockfish-19-lite-single.wasm"],
+// guarda la app en el teléfono para que funcione sin internet (versión 4b8647be7e)
+const C='ajedrez-4b8647be7e',FILES=["./", "manifest.json", "chess.min.js", "three.min.js", "icono-192.png", "icono-512.png", "sf/stockfish-19-lite-single.js", "sf/stockfish-19-lite-single.wasm", "css/01-base.css", "css/02-ux.css", "css/03-media.css", "css/04-mat.css", "css/05-kit.css", "css/06-b3d.css", "css/07-b3gl.css", "css/08-share.css", "css/09-cta.css", "css/10-ami.css", "js/01-datos-aperturas.js", "js/02-app.js", "js/03-pwa.js", "js/04-interfaz.js", "js/05-b3gl.js", "js/06-cta.js", "js/07-ami.js", "js/08-tor.js"],
   // aparte: si falta uno de estos, el resto de la app se guarda igual
   EXTRAS=["datos/aperturas.json", "datos/piezas.js", "datos/sonidos.json", "sounds/captura.mp3", "sounds/enroque.mp3", "sounds/jaque.mp3", "sounds/juegoempieza.mp3", "sounds/juegotermina.mp3", "sounds/movilegal.mp3", "sounds/movmismo.mp3", "sounds/movoponente.mp3", "sounds/notificacion.mp3", "sounds/pocotiempo.mp3", "sounds/premove.mp3", "sounds/promote.mp3"];
 // las fotos de los tableros se guardan al usarlas y quedan entre versiones (si cambia una foto, cambiarle el nombre)
