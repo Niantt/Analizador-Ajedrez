@@ -2995,7 +2995,7 @@ function size3D(){const b=document.getElementById('board');if(b)b.parentElement.
 try{new ResizeObserver(size3D).observe(document.getElementById('board'))}catch(e){}
 function applyBoard(){const k=LSk.get('tabColor','tema'),b=BOARDS[k],c=SKINS[curSkin].c,r=document.documentElement.style;
   r.setProperty('--lt',b&&b[1]?b[1]:c[7]);r.setProperty('--dk',b&&b[2]?b[2]:c[8]);
-  const im=boardImg(k);if(im)r.setProperty('--bimg',`url("${im}")`);document.body.classList.toggle('tabimg',!!im);markMenu()}
+  const im=boardImg(k);if(im)r.setProperty('--bimg',`url("${new URL(im,document.baseURI).href}")`);document.body.classList.toggle('tabimg',!!im);markMenu()}
 // dónde van las coordenadas: adentro de las casillas, afuera del tablero o en ningún lado
 const COORDS={in:'Adentro',out:'Afuera',no:'Sin coordenadas'};
 function setCoords(k){if(!COORDS[k])k='in';LSk.set('coords',k);applyCoords()}
