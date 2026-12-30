@@ -2123,9 +2123,24 @@ function endCardG(G,g,t,win){const draw_=!win&&(g.in_draw()||g.in_stalemate()||!
     sub=[G.elo?eloTxt(G.elo)+(G.elo<3200?' · '+eloName(G.elo):''):'Rival',`${Math.ceil(G.sans.length/2)} jugada${Math.ceil(G.sans.length/2)===1?'':'s'}`,G.color==='w'?'con blancas':'con negras',G.clk?tcTxt(G.opts.tc):''].filter(Boolean).join(' · '),
     txt=t.replace(/^(¡Jaque mate! 🎉 Ganaste\.|Te rendiste\.|Te dieron jaque mate\.)\s*/,'').trim();
   const chips=G.sans.length>1?`<span class="gres-c"><span class="ok"><b>${ok}</b> buena${ok===1?'':'s'}</span>${c.inac?`<span class="er"><b>${c.inac}</b> imprecisi${c.inac===1?'ón':'ones'}</span>`:''}<span class="${err?'bad':''}"><b>${err}</b> error${err===1?'':'es'}</span><span><b>${G.hints}</b> pista${G.hints===1?'':'s'}</span>${dur?`<span title="Duración de la partida">${GI.clock}<b>${dur}</b></span>`:''}</span>`:'';
-  const tail=[txt,!err&&!c.inac&&G.sans.length>1?'¡Sin errores en toda la partida!':'',G.sans.length>=6?'En unos segundos la analizamos juntos…':''].filter(Boolean).join(' ');
+  const tail=[txt,!err&&!c.inac&&G.sans.length>1?'¡Sin errores en toda la partida!':'',!draw_&&G.sans.length>=6?'En unos segundos la analizamos juntos…':''].filter(Boolean).join(' ');
   let niv='';if(G.elo&&!G.retry&&!conPistas(G))try{const N=nivelJugador();niv=N.need?`📈 Juega ${plur(N.need,'partida','partidas')} más sin pistas y te digo tu nivel y qué rival te conviene.`:`📈 <b>Tu nivel: ~${N.est}.</b> ${N.sug===G.elo?`${eloTxt(G.elo)} sigue siendo el rival justo para ti.`:`Para seguir mejorando te sugiero <b>${eloTxt(N.sug)}</b>${N.dir==='down'?' por ahora':''}.`}`}catch(e){}
   return `<span class="gres"><span class="gres-h"><span class="gres-i ${kind}">${ic}</span><span><b class="gres-t">${tit}</b><span class="gres-s">${esc(sub)}</span></span></span>${chips}${G.retry?'':avisoPistas(G.hints)}${tail?`<span class="gres-x">${tail}</span>`:''}${niv?`<span class="gres-x gres-n">${niv}</span>`:''}</span>`}
+// ---------- Mates que se te escaparon ----------
+function mate1(fen){return new Chess(fen).moves({verbose:true}).find(m=>/#$/.test(m.san))||null}
+// ¿tenías mate antes de jugar mv? El mate en 1 se busca directo; los más largos (hasta 5) los dice Stockfish
+function mateTenias(fenB,mv,before){if(/#$/.test(mv.san))return null;
+  const m=mate1(fenB);if(m)return {n:1,u:m.from+m.to+(m.promotion||''),san:m.san,fen:fenB};
+  const s=mv.color==='w'?1:-1,x=before&&before.sc;
+  if(before&&before.best&&x&&x.t==='mate'&&Math.sign(x.v)===s&&Math.abs(x.v)<=5)return {n:Math.abs(x.v),u:before.best,san:uciToSan(fenB,before.best),fen:fenB};
+  return null}
+const mateTxt=M=>`jaque mate${M.n>1?' en '+M.n:''}`;
+// resumen para cuando la partida termina en tablas: en qué jugada tenías el mate
+function mateResumen(G){const c=new Chess(G.fen0),L=[];
+  G.sans.forEach((san,i)=>{const fen=c.fen(),mio=c.turn()===G.color,mv=c.move(san,{sloppy:true});if(!mv||!mio)return;
+    const M=(G.mates&&G.mates[i+1])||mateTenias(fen,mv,null);if(M&&M.fen===fen)L.push({M,san:mv.san,num:fen.split(' ')[5]})});
+  if(!L.length)return '<span class="line">No vi ningún mate que se te escapara.</span>';
+  return L.slice(-3).map(x=>`<span class="line">En la jugada <b>${x.num}</b> tenías ${mateTxt(x.M)} con ${lvMove(x.M.fen,[x.M.u],es(x.M.san))} (jugaste ${esc(es(x.san))}). Toca la jugada para verla en el tablero.</span>`).join('')}
 function gameOver(){
   const G=game,g=new Chess(G.fen);let t='',win=false;
   if(G.lesson&&G.lesson.goal==='promote'&&G.sans.some(x=>x.includes('=')))t='¡Coronaste! 🎉 Con la dama nueva la partida está ganada.',win=true;
@@ -2149,7 +2164,8 @@ function gameOver(){
   if(G.lesson&&win){const F=LS.get('finales',{});F[G.lesson.id]=Math.max(F[G.lesson.id]||0,1);LS.set('finales',F)}
   const c=G.cnt,tot=c.inac+c.mist+c.blun,res=!G.lesson&&G.sans.length>1?`<span class="line">${tot?`Tus fallos: ${[c.blun&&`${c.blun} ${c.blun>1?'errores graves':'error grave'}`,c.mist&&`${c.mist} ${c.mist>1?'errores':'error'}`,c.inac&&`${c.inac} ${c.inac>1?'imprecisiones':'imprecisión'}`].filter(Boolean).join(', ')}.`:'¡Sin errores en toda la partida!'}${G.hints?` Pistas usadas: ${G.hints}.`:''}</span>`:'';
   if(G.lesson)gameSay(t+(win&&G.errs===0&&G.hints===0?' ¡Y sin ayuda!':'')+res,gameBtns(true));
-  else gameSay(endCardG(G,g,t,win),gameBtns(true));
+  else{const tablas=g.in_draw()||g.in_stalemate()||!!G.tdraw;
+    gameSay(endCardG(G,g,t,win)+(tablas?mateResumen(G):''),gameBtns(true));if(tablas)return true} // en tablas no se analiza sola
   if(!G.lesson&&!G.retry&&G.sans.length>=6){clearTimeout(reviewT);reviewT=setTimeout(()=>{if(game===G)reviewGame()},3500)}
   return true;
 }
@@ -2194,6 +2210,8 @@ async function gameMove(from,to){lvDrop();if(game&&game.online)return onMueve(ga
   if(!before&&G.evP&&G.evFen===fenB){gameSay(`Tu jugada <b>${esc(es(mv.san))}</b>… <span class="line">mirando qué tal fue</span>`,gameBtns());before=await G.evP;if(game!==G||G.gen!==gen)return}
   G.pk=null;G.liveV=G.liveT=null;G.fen=g.fen();G.sans.push(mv.san);clkMoved(G,mv.color);G.rev=true;trySt={fen:G.fen,best:'',sel:null,fails:0,game:true};
   view={fen:G.fen,hl:mv,trying:true,marks:{},arrows:''};draw();animate(mv.from,mv.to,mv);
+  G.mates=G.mates||{};delete G.mates[G.sans.length];
+  if(!G.lesson){const M=mateTenias(fenB,mv,before);if(M)G.mates[G.sans.length]=M}
   if(gameOver()){G.busy=false;return}
   gameSay(`Tu jugada <b>${esc(es(mv.san))}</b>… <span class="line">mirando qué tal fue</span>`,gameBtns());
   let after=null;try{after=await evalPos(G.fen,14,1000)}catch(e){}
@@ -2238,18 +2256,23 @@ async function gameMove(from,to){lvDrop();if(game&&game.online)return onMueve(ga
       msg=`Tu jugada <b>${esc(es(mv.san))}</b>: <b class="cw-ok">${CO().s[cat]}</b>${I?` ${I}`:''}`}
     if(G.retry&&G.retry.san&&G.sans.length===1)msg=retryNote(G.retry,mv,cat)+msg;
     if(['mist','blun'].includes(cat))G.errs++;
+    let M=G.mates[G.sans.length];
+    // si tu jugada igual lleva al mate en los mismos pasos, no se te escapó
+    if(M&&M.n>1&&after.sc&&after.sc.t==='mate'&&Math.sign(after.sc.v)===s&&Math.abs(after.sc.v)<M.n){delete G.mates[G.sans.length];M=null}
+    if(M)msg=`<span class="lvb"><b class="cw-mist">¡Tenías ${mateTxt(M)}!</b> Era ${lvMove(M.fen,[M.u],es(M.san))} y jugaste <b>${esc(es(mv.san))}</b>.</span>`;
     G.last={n:G.sans.length,san:mv.san,cat,fenB,best:before.best&&!isB?before.best:'',pv:before.pv||'',why:['inac','mist','blun'].includes(cat)?(G.lastWhy||''):'',kind:['inac','mist','blun'].includes(cat)?(G.lastKind||''):''};
     if(G.cnt[cat]!=null)G.cnt[cat]++;
     const stop=(['inac','mist','blun'].includes(cat)||missed)&&!G.lesson; // con "Sin parar" apagado, la partida se pausa también en las imprecisiones
     // flechas: roja = cómo te castiga el rival, azul tenue = lo que era mejor
     const pinta=()=>{barSave(G,after);view.badge={sq:mv.to,cat:missed?'miss':cat};
       if(stop){view.arrows=(after.best&&cat!=='inac'?arrow(after.best,'#d03a2f'):'')+(before.best&&!isB?arrow(before.best,'rgba(70,120,220,.55)'):'');if(cat!=='inac')setTimeout(()=>play('blun'),250)}
+      if(M)view.arrows=arrow(M.u,'#5b9e3a');
       draw()};
     if(stop&&pzOn())try{duda=pzPierde(fenB,mv,G.fen,after,before,G.color)}catch(e){}
     if(duda){G.wait=after;G.busy=false;G.pz={mv,after,msg,duda,pinta,fen:G.fen,fails:0};pzPon(G);return}
     pinta();
     // en un error, el rival espera: puedes deshacer o dejar que te castigue
-    if(stop&&!LS.get('sinParar',false)){G.wait=after;G.busy=false;
+    if(M||(stop&&!LS.get('sinParar',false))){G.wait=after;G.busy=false;
       gameSay(msg,`<div class="gch"><button class="pri" data-c="gundo">${GI.rew} Rebobinar y probar otra</button><button data-c="gcont">Seguir así</button><span class="sp"></span>${sinpBtn('No parar más')}</div>`);return}
   }else barSave(G,after);
   sigueRival(G,after,msg);
