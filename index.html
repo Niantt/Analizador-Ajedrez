@@ -131,7 +131,17 @@ try{(function(){var ls=localStorage,b=document.body,m=ls.getItem('modo');
 // si usas un juego de piezas de Lichess, se carga antes de dibujar el tablero (así no parpadea con las clásicas)
 try{if(!/^(cburnett|ojitos)$/.test(localStorage.getItem('piezas')||'cburnett'))document.write('<script src="datos/piezas.js"><\/script>')}catch(e){}
 </script>
-<script src="js/02-app.js"></script>
+<script src="js/app/01-datos.js"></script>
+<script src="js/app/02-tablero.js"></script>
+<script src="js/app/03-stockfish.js"></script>
+<script src="js/app/04-aperturas-y-jugar.js"></script>
+<script src="js/app/05-entrenador.js"></script>
+<script src="js/app/06-temas-sonidos-historial.js"></script>
+<script src="js/app/07-entrenamiento.js"></script>
+<script src="js/app/08-compartir.js"></script>
+<script src="js/app/09-ejercicios.js"></script>
+<script src="js/app/10-en-linea.js"></script>
+<script src="js/app/11-inicio.js"></script>
 <script src="js/03-pwa.js"></script>
 <script src="js/04-interfaz.js"></script>
 <script src="js/05-b3gl.js" id="b3gl-js"></script>
