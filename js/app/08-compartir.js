@@ -214,7 +214,11 @@ function shareOpen(){if(!an||!hist.length){toast('Primero analiza una partida');
   o.querySelector('.shn input').onchange=e=>{SHSTATE.names=e.target.checked;LS.set('shNames',SHSTATE.names);shRefresh()};
   shRefresh()}
 // ---------- abrir un link compartido ----------
-async function shImport(){const h=location.hash;let o=null;
+async function shImport(){
+  if(window.SHP){const t=await window.SHP;window.SHP=null;
+    if(!/^#pj?=/.test(t)){toast('No se pudo abrir el link compartido.');return}
+    history.replaceState(null,'',location.pathname+t)}
+  const h=location.hash;let o=null;
   try{if(/^#p=/.test(h))o=JSON.parse(await zip(ub64(h.slice(3)),true));else if(/^#pj=/.test(h))o=JSON.parse(new TextDecoder().decode(ub64(h.slice(4))))}catch(e){}
   try{history.replaceState(null,'',location.pathname+location.search)}catch(e){}
   if(!o||!o.g||!Array.isArray(o.p)){toast('Ese link de partida está incompleto o dañado.');return}

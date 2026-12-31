@@ -612,11 +612,31 @@ function acTurno(G){G.acU='';G.acF=false;
   const last=G.sans[k-1],rv=`El rival jugó <b>${esc(es(last))}</b>`;
   const tras=A.rp===k-2,yo=tras?H[k-2]!==A.ru:(ult%2===0)===(G.color==='w'); // tras: el turno anterior ya fue una respuesta fuera de la línea; yo: te saliste tú
   const r=acResp(A.n,G.fen),libre='Desde aquí juegas tú: saca los caballos y alfiles que falten, enroca y no muevas dos veces la misma pieza sin motivo.';
+  if(A.ad&&!r)return acEspera(G,nm);
   if(yo)return cierra(`Te saliste del consejo con <b>${esc(es(G.sans[tras?k-2:ult]))}</b>. No pasa nada, no era obligatoria. ${libre}`);
-  if(r){A.rp=k;A.ru=r.u;return acPaso(G,r.u,acMove(G.fen,r.u),r.por,tras?rv:`${rv} y se salió de la línea`)}
-  const otra=k<=6&&acLista(G,H,key).find(x=>x.n!==A.n);
-  if(otra){A.st='';A.at=k;A.i=0;return acOferta(G,H,key,`${rv}, así que la ${nm} ya no sale.`)}
-  return cierra(`${rv}${tras?'':' y se salió de la línea'}. ${libre}`)}
+  if(r){A.rp=k;A.ru=r.u;A.ad=true;return acPaso(G,r.u,acMove(G.fen,r.u),r.por,tras?rv:`${rv} y se salió de la línea`)}
+  A.ad=true;return acEspera(G,nm)} // el rival se salió: se sigue aconsejando, adaptado a la posición
+// Cuando el rival se sale de la línea, el plan se adapta: tus jugadas que faltan, si aquí siguen siendo buenas
+const AC_MARGEN=60; // centipeones que puede costar la jugada del plan frente a la mejor
+function acPendientes(G,H){const yo=G.color==='w'?0:1,hechas=H.filter((u,i)=>i%2===yo);
+  return ltip(G.ac.n).filter((u,i)=>i%2===yo&&!hechas.includes(u)&&lvLegal(G.fen,u))}
+function lvLegal(fen,u){return !!new Chess(fen).move({from:u.slice(0,2),to:u.slice(2,4),promotion:u[4]||'q'})}
+function acEspera(G,nm){const fen=G.fen;setTimeout(()=>acAdapta(G,fen,nm),0);
+  return `<div class="acon"><b class="acon-t">${nm}, adaptada</b><p>El rival cambió el orden. Estoy viendo cómo seguir…</p></div>`}
+async function acAdapta(G,fen,nm){const vale=()=>game===G&&G.fen===fen&&!G.busy&&!G.over&&G.ac&&G.ac.st!=='no';
+  if(!vale())return;let u='',w='',quedan=0;
+  try{const H=[],g=new Chess();for(const x of G.sans){const m=g.move(x);H.push(m.from+m.to+(m.promotion||''))}
+    const P=acPendientes(G,H);quedan=P.length;const s=G.color==='w'?1:-1;
+    const base=G.evFen===fen&&G.evP?await G.evP:await evalPos(fen,12,600);
+    for(const c of P.slice(0,4)){if(!vale())return;const h=new Chess(fen);h.move({from:c.slice(0,2),to:c.slice(2,4),promotion:c[4]||'q'});
+      const e=h.game_over()?null:await evalPos(h.fen(),12,400);
+      if(e&&s*(base.cp-e.cp)<=AC_MARGEN){u=c;w='sigue tu plan y aquí es segura';break}}
+    if(!u&&base&&base.best){u=base.best;w=quedan?'las jugadas que faltan de tu plan no convienen todavía':'ya hiciste las jugadas de tu plan; esta es la mejor ahora'}
+  }catch(e){}
+  const el=$('coach').querySelector('.acon');if(!vale()||!el)return;
+  if(!u){el.innerHTML=`<b class="acon-t">${nm}</b><p>No pude revisar la posición. Desde aquí juegas tú.</p>`;return}
+  el.outerHTML=acPaso(G,u,acMove(fen,u),w,`${nm}, adaptada`);acFlecha(G);
+  const p=$('coach').querySelector('.say p');if(G.say&&p)G.say[0]=p.innerHTML;saveLive()}
 function acPaso(G,u,mv,w,tit){G.acU=u;G.acF=true;w=String(w||'').replace(/\.\s*$/,'');
   return `<div class="acon"><b class="acon-t">${tit}</b><p>Te aconsejo <b>${esc(es(mv.san))}</b>${w?`: ${w[0]==='<'?w:w[0].toLowerCase()+w.slice(1)}`:''}.</p><button type="button" class="small" data-c="acno">Dejar de seguirla</button></div>`}
 function acOferta(G,H,key,pre){const A=G.ac,X=acLista(G,H,key);

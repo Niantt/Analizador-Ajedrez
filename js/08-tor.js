@@ -119,7 +119,7 @@ const H={
   todas:()=>{todas=!todas;pinta()},
   mirar:n=>{window.cerrarAmigos();window.mirarPartida(n)},
   jugar:async(n,b)=>{b.disabled=true;try{await window.torneoJugar(n,b.dataset.r);window.cerrarAmigos()}catch(e){window.amigosAviso(msg(e),true);refresca()}if(b.isConnected)b.disabled=false}};
-document.addEventListener('click',e=>{const b=e.target.closest&&e.target.closest('[data-to]');if(!b||b.disabled)return;e.stopPropagation();H[b.dataset.to](b.dataset.n,b)},true);
+document.addEventListener('click',e=>{const b=e.target.closest&&e.target.closest('[data-to]');if(!b||b.disabled||!Object.prototype.hasOwnProperty.call(H,b.dataset.to))return;e.stopPropagation();H[b.dataset.to](b.dataset.n,b)},true);
 document.addEventListener('input',e=>{if(!nuevo)return;const c=e.target;if(c.id==='to-nom')nuevo.nombre=c.value;
   else if(c.dataset&&c.dataset.toc){nuevo.con[c.checked?'add':'delete'](c.dataset.toc);pinta()}});
 })();

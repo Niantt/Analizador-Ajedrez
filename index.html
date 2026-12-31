@@ -28,10 +28,8 @@
 </head>
 <body>
 <script>
-(function(){var id=new URLSearchParams(location.search).get('s');if(!id)return;
-  fetch('/api/s?id='+encodeURIComponent(id)).then(function(r){if(!r.ok)throw 0;return r.text()})
-  .then(function(t){location.replace(location.pathname+t)})
-  .catch(function(){document.addEventListener('DOMContentLoaded',function(){alert('No se pudo abrir el link compartido.')});if(document.readyState!=='loading')alert('No se pudo abrir el link compartido.')})})();
+// link corto (?s=...): la partida se pide al mismo tiempo que carga la app; la abre shImport
+(function(){var id=new URLSearchParams(location.search).get('s');if(id)window.SHP=fetch('/api/s?id='+encodeURIComponent(id)).then(function(r){return r.ok?r.text():''}).catch(function(){return ''})})();
 </script>
 <script>
 // últimos errores de esta visita, para verlos en el modo debug (datos/debug.js). No salen de este navegador
@@ -41,7 +39,7 @@ window.fallas=[];(function(){const F=window.fallas,n=t=>{F.push(new Date().toLoc
 // pantalla más simple: barra de íconos, modo simple/completo, inicio y guía (ver el módulo "ux" al final)
 try{(function(){var ls=localStorage,b=document.body,m=ls.getItem('modo');
   if(!m){var old=ls.length>0;m=old?'completo':'simple';ls.setItem('modo',m);if(!ls.getItem('guia'))ls.setItem('guia',old?'hecha':'0')}
-  b.classList.add('rail');if(m==='simple')b.classList.add('simple');if(ls.getItem('inicio')!=='no'&&!/^#(ap|pj?=)/.test(location.hash))b.classList.add('home-on')})()}catch(e){}
+  b.classList.add('rail');if(m==='simple')b.classList.add('simple');if(ls.getItem('inicio')!=='no'&&!window.SHP&&!/^#(ap|pj?=)/.test(location.hash))b.classList.add('home-on')})()}catch(e){}
 // Mientras carga el resto, se ve el Inicio de la última vez con tu tema (LS 'fotoInicio') y no el tablero a medio armar.
 // body.cargando esconde lo demás; lo quita el último script. Si haces clic antes de tiempo, el clic se repite al terminar.
 (function(){const b=document.body,h=document.documentElement;let F={};try{F=JSON.parse(localStorage.getItem('fotoInicio'))||{}}catch(e){}

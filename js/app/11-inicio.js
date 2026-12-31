@@ -1477,8 +1477,8 @@ document.addEventListener('keydown',e=>{if(e.key==='Escape'){const o=$('shov');i
 (function shButtons(){const mk=(id,cls)=>{const b=document.createElement('button');b.type='button';b.id=id;b.className='shbtn '+cls;b.dataset.share='1';b.innerHTML=SHICO+' Compartir';b.title='Compartir esta partida analizada';return b};
   const put=()=>{const t=$('rtabs');if(t&&!$('shtab')){t.insertBefore(mk('shtab','shtab'),t.querySelector('.rbigc'))}};put();setTimeout(put,500);setTimeout(put,2000);
   const h=document.querySelector('header h1');if(h&&!$('shhd'))h.after(mk('shhd','shhd'))})();
-try{const p=localStorage.getItem('ultimaPGN');if(p&&!/^#(ap|pj?=)/.test(location.hash)){$('pgn').value=p;load(p)}}catch(e){}
-if(/^#pj?=/.test(location.hash)){try{if(localStorage.getItem('guia')==='0')localStorage.setItem('guia','hecha')}catch(e){}document.addEventListener('DOMContentLoaded',()=>setTimeout(shImport,50))}
+try{const p=localStorage.getItem('ultimaPGN');if(p&&!window.SHP&&!/^#(ap|pj?=)/.test(location.hash)){$('pgn').value=p;load(p)}}catch(e){}
+if(window.SHP||/^#pj?=/.test(location.hash)){try{if(localStorage.getItem('guia')==='0')localStorage.setItem('guia','hecha')}catch(e){}document.addEventListener('DOMContentLoaded',()=>setTimeout(shImport,50))}
 
 try{const S=liveSaved();if(S)setTimeout(()=>{if(game||trySt||$('livenote'))return;const d=document.createElement('div');d.id='livenote';d.setAttribute('role','status');
   d.innerHTML=`<span>⏯ Partida a medias vs ${esc(game0Txt(S.o))} · jugada ${Math.ceil(S.sans.length/2)||1}</span><button type="button" class="small pri" data-ln="go">Seguir partida</button><button type="button" class="small" data-ln="no">Descartar</button>`;document.body.append(d)},900)}catch(e){}
