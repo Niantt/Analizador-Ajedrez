@@ -27,7 +27,12 @@ function openCat(){const P=$('opan');if(!P)return;const S=OSRC(),has=S.h.length>
   if(S.odd&&S.h.length)return;
   const rb=P.querySelector('.repbox');[...P.children].forEach(c=>{if(c.tagName!=='H2'&&c.id!=='oexb'&&c.id!=='opnew')c.remove()});
   if(prac&&prac.name)P.insertAdjacentHTML('beforeend',`<div class="dev">🎯 Estás practicando: <b>${esc(esName(prac.name))}</b> con ${prac.myC==='b'?'negras':'blancas'}.${ocFind(prac.name)?' '+favBtn(prac.name,prac.myC,'ostar'):''}</div>`);
-  P.insertAdjacentHTML('beforeend',ocHtml());if(rb)P.append(rb)}
+  P.insertAdjacentHTML('beforeend','<div class="ocat" data-pend style="min-height:40px"><p class="msg">Cargando aperturas…</p></div>');if(rb)P.append(rb);ocLuego(P.querySelector('.ocat[data-pend]'))}
+// el catálogo completo tarda en armarse: solo se hace cuando de verdad se ve en pantalla
+let ocVis=null;
+function ocLuego(el){if(ocVis)ocVis.disconnect();if(!el)return;
+  if(!window.IntersectionObserver){el.outerHTML=ocHtml();return}
+  ocVis=new IntersectionObserver(v=>{if(!v.some(x=>x.isIntersecting))return;ocVis.disconnect();if(el.isConnected)el.outerHTML=ocHtml()});ocVis.observe(el)}
 // posición de la apertura y sus jugadas en texto
 function apPos(o){if(apFen[o[1]])return apFen[o[1]];let f=new Chess().fen();const pv=[],P=o[2].split(' ');P.forEach((u,k)=>{const [san,nf]=sanOf(f,u);if(k<8)pv.push((k%2?'':(k/2+1)+'.')+es(san));f=nf});return apFen[o[1]]={fen:f,pv:pv.join(' ')+(P.length>8?' …':''),last:P[P.length-1]}}
 function apCard(n){const o=ocFind(n);if(!o)return '';const p=apPos(o),c=apCol(n),id=apIdea(n,c),d=`data-n="${esc(n)}"`;

@@ -93,12 +93,18 @@ function summary(){document.body.classList.toggle('has-an',!!an);
   const acc=w=>{const a=sideAcc(w);return a==null?'–':a.toFixed(1)};
   let h=`<div class="accs"><span><i>${esc(meta.White||'Blancas')}</i> <b>${acc(true)}</b></span><span>Precisión<br><small>Elo est. ~${gameElo(true)||'–'} · ~${gameElo(false)||'–'}</small>${an.crit==='li'?`<small title="Pérdida promedio en centipeones, como la muestra Lichess">Criterio Lichess${an.liEv?' (sus evaluaciones)':''} · pérdida ${sideAcpl(true)} · ${sideAcpl(false)}</small>`:''}</span><span><b>${acc(false)}</b> <i>${esc(meta.Black||'Negras')}</i></span></div><div class="cnts">`;
   for(const k in CATS){const c=CATS[k];if(!an.moves.some(m=>dcat(m)===k))continue;
-    h+=`<span title="${c[1]}"><span class="tag ${c[2]}">${c[0]}</span><em class="cl">${c[1]}</em> <span class="cv"><span>${side(true).filter(m=>dcat(m)===k).length}</span><span>${side(false).filter(m=>dcat(m)===k).length}</span></span></span>`}
+    h+=`<span data-k="${k}" style="cursor:pointer" title="${c[1]}: toca para ir a la jugada (otra vez: la siguiente)"><span class="tag ${c[2]}">${c[0]}</span><em class="cl">${c[1]}</em> <span class="cv">${[true,false].map(w=>{const n=side(w).filter(m=>dcat(m)===k).length;return `<span role="button" tabindex="0" data-w="${w?1:0}"${n?' style="text-decoration:underline dotted;text-underline-offset:3px"':''}>${n}</span>`}).join('')}</span></span>`}
   h+=`<button type="button" class="small legb" title="Qué significa cada símbolo">ⓘ Símbolos</button><button type="button" class="small ecopen" title="Ver la tarjeta con el resumen del entrenador">🏁 Tarjeta</button><button type="button" class="small" data-share="1" title="Compartir esta partida analizada">📤 Compartir</button>`;
   $('sum').innerHTML=h+'</div>';$('movc').classList.add('done');
   $('sum').querySelector('.legb').onclick=showLegend;{const o=$('sum').querySelector('.ecopen');if(o)o.onclick=()=>showEndCard()}
+  $('sum').querySelectorAll('.cnts>[data-k]').forEach(f=>{
+    f.onclick=e=>{const c=e.target.closest('[data-w]');irCategoria(f.dataset.k,c?c.dataset.w==='1':null)};
+    f.onkeydown=e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();e.stopPropagation();f.onclick(e)}}});
   drawGraph();
 }
+// desde el resumen: salta a la siguiente jugada de esa categoría (white: true blancas, false negras, null cualquiera)
+function irCategoria(k,white){const L=an.moves.map((m,i)=>m&&dcat(m)===k&&(white===null||m.white===white)?i+1:0).filter(Boolean);
+  if(!L.length)return;go(L.find(n=>n>idx)||L[0])}
 
 function sqXY(sq){let x='abcdefgh'.indexOf(sq[0]),y=8-+sq[1];if(flipped){x=7-x;y=7-y}return [x+.5,y+.5]}
 function arrow(u,color){const [x1,y1]=sqXY(u.slice(0,2)),[x2,y2]=sqXY(u.slice(2,4));
