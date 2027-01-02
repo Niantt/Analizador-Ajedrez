@@ -101,6 +101,7 @@ function summary(){document.body.classList.toggle('has-an',!!an);
     f.onclick=e=>{const c=e.target.closest('[data-w]'),w=c?c.dataset.w==='1':null;irCategoria(f.dataset.k,w);
       revStart(f.title.split(':')[0],an.moves.map((m,i)=>m&&dcat(m)===f.dataset.k&&(w===null||m.white===w)?i+1:0).filter(Boolean))};
     f.onkeydown=e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();e.stopPropagation();f.onclick(e)}}});
+  {const a=ayudas();if(a.p+a.r)$('sum').insertAdjacentHTML('beforeend',`<p class="msg">Tu precisión y tu Elo estimado bajan por la ayuda: ${a.p} pista${a.p===1?'':'s'} y ${a.r} rebobinada${a.r===1?'':'s'}.</p>`)}
   drawGraph();
 }
 // desde el resumen: salta a la siguiente jugada de esa categoría (white: true blancas, false negras, null cualquiera)

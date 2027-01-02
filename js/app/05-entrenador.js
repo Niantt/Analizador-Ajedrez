@@ -418,6 +418,7 @@ async function engineMove(pre){if(game&&game.online)return;if(game)game.preRival
 function gameUndo(){const G=game;if(!G||G.online||!G.stack.length)return;const Z=G.pz;G.pz=null;
   // funciona al instante: cancela lo que estuviera pendiente (la revisión de tu jugada o la jugada del rival)
   G.gen=(G.gen||0)+1;clearTimeout(G.engT);G.busy=false;PRE=null;PREQ=[];G.wait=null;G.preRival=null;G.over=false;G.rev=false;G.flag='';G.tdraw=false;clearTimeout(reviewT);
+  G.undos=(G.undos||0)+1; // cuenta como ayuda para la precisión
   const to=G.stack.pop(),g=new Chess(G.fen0),key=f=>f.split(' ').slice(0,4).join(' ');let n=0;
   if(key(g.fen())!==key(to))for(const x of G.sans){if(!g.move(x,{sloppy:true}))break;n++;if(key(g.fen())===key(to))break}
   // guarda la jugada que deshiciste (si era mala): se ve en la lista y, si fue un error, queda como puzzle
@@ -499,12 +500,13 @@ function gamePgn(){const G=game,init=G.fen0===new Chess().fen();
   g.header('Event',mi?EVMIRA:G.online?'Partida con un amigo':'Partida contra el entrenador','Site','Jaque y Mate','White',G.color==='w'?me:sf,'Black',G.color==='b'?me:sf,'Result',res,'Date',new Date().toLocaleDateString('sv').replace(/-/g,'.'));
   if(!init)g.header('SetUp','1','FEN',G.fen0);
   if(conPistas(G)&&!G.online)g.header('Pistas',String(G.hints)); // así el análisis sabe que no cuenta
+  if(G.undos&&!G.online)g.header('Rebobinadas',String(G.undos));
   return clkPgn(g,G.clk&&G.opts.tc,clkList(G))}
 function botGames(){const L=LS.get('partidasBot',[]);if(!Array.isArray(L))return [];const F=L.filter(x=>x&&x.res!=='aband');if(F.length<L.length)LS.set('partidasBot',F);return F}
 function saveBotGame(G,res){try{if(!G||G.lesson||G.retry||!G.opts||!G.sans||G.sans.length<2||!['win','lose','draw'].includes(res))return;
   const g=new Chess(G.fen0);for(const x of G.sans)g.move(x);const mate=g.in_checkmate();
   const fin=res==='win'?(mate?'Ganaste por jaque mate':G.flag?'Ganaste por tiempo':'Ganaste'):res==='lose'?(G.resigned?'Te rendiste':mate?'Te dieron jaque mate':G.flag?'Perdiste por tiempo':'Perdiste'):res==='draw'?(g.in_stalemate()?'Tablas por ahogado':g.in_threefold_repetition()?'Tablas por repetición':G.tdraw?'Tablas por tiempo':'Tablas'):'Sin terminar';
-  const t=Date.now(),id=G.t0||t,R={id,t,o:G.opts,fen0:G.fen0,sans:G.sans.slice(),color:G.color,elo:G.elo||0,level:G.level||8,res,fin,cnt:Object.assign({inac:0,mist:0,blun:0},G.cnt),hints:G.hints||0,dur:G.t0?Math.round((t-G.t0)/1000):0,tried:(G.tried||[]).slice(-30)};
+  const t=Date.now(),id=G.t0||t,R={id,t,o:G.opts,fen0:G.fen0,sans:G.sans.slice(),color:G.color,elo:G.elo||0,level:G.level||8,res,fin,cnt:Object.assign({inac:0,mist:0,blun:0},G.cnt),hints:G.hints||0,undos:G.undos||0,dur:G.t0?Math.round((t-G.t0)/1000):0,tried:(G.tried||[]).slice(-30)};
   {const v=Object.values(G.cpl||{});if(v.length){R.acpl=Math.round(v.reduce((a,b)=>a+b,0)/v.length);R.nm=v.length}}
   if(G.cpl)R.kinds=G.kin||{};
   if(G.clk)R.ck=clkList(G);
@@ -518,6 +520,7 @@ function botPgn(r){const g=new Chess(r.fen0),init=r.fen0===new Chess().fen();for
   g.header('Event',r.am?'Partida con un amigo':'Partida contra el entrenador','Site','Jaque y Mate','White',W?me:sf,'Black',W?sf:me,'Result',res,'Date',new Date(r.t).toLocaleDateString('sv').replace(/-/g,'.'));
   if(!init)g.header('SetUp','1','FEN',r.fen0);
   if(conPistas(r))g.header('Pistas',String(r.hints));
+  if(r.undos)g.header('Rebobinadas',String(r.undos));
   return clkPgn(g,r.o&&r.o.tc,r.ck)}
 // clave con la que el análisis guarda la partida en 'historial' (para mostrar la precisión si ya la analizaste)
 // repetir la partida con chess.js es lento: se hace una sola vez por partida y el resultado queda guardado

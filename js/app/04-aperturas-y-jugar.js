@@ -121,7 +121,7 @@ function olArrow(){const old=document.getElementById('olarr');if(old)old.remove(
   if((view?view.fen:fens[idx])!==now.fen)return;
   $('arrows').insertAdjacentHTML('beforeend',`<g id="olarr">${arrow(now.u,'#3fae49')}</g>`)}
 // partida contra el rival: volver a ella sin perderla, y guardarla por si se recarga la página
-function saveLive(){const G=game;if(!G||G.lesson||!G.opts||G.over||G.online)return;const Z=G.pz,n=G.sans.length-1,q=Z&&G.clk&&G.clk.sn[n];try{LS.set('partidaViva',{o:G.opts,t0:G.t0||0,sans:Z?G.sans.slice(0,n):G.sans,tried:Z?[...(G.tried||[]),probada(G.last)]:G.tried||[],cnt:G.cnt,cpl:G.cpl||{},kin:G.kin||{},errs:G.errs,hints:G.hints,ac:G.ac||null,plv:G.plv||0,clk:Z?q?{w:q[0],b:q[1],sn:G.clk.sn.slice(0,n+1)}:undefined:clkCopia(G),t:Date.now()})}catch(e){}}
+function saveLive(){const G=game;if(!G||G.lesson||!G.opts||G.over||G.online)return;const Z=G.pz,n=G.sans.length-1,q=Z&&G.clk&&G.clk.sn[n];try{LS.set('partidaViva',{o:G.opts,t0:G.t0||0,sans:Z?G.sans.slice(0,n):G.sans,tried:Z?[...(G.tried||[]),probada(G.last)]:G.tried||[],cnt:G.cnt,cpl:G.cpl||{},kin:G.kin||{},errs:G.errs,hints:G.hints,undos:G.undos||0,ac:G.ac||null,plv:G.plv||0,clk:Z?q?{w:q[0],b:q[1],sn:G.clk.sn.slice(0,n+1)}:undefined:clkCopia(G),t:Date.now()})}catch(e){}}
 function resumeGame(){const G=game;if(!G)return;{const n=document.getElementById('livenote');if(n)n.remove()}G.paused=false;olTok++;PRE=null;PREQ=[];prac=null;idea=null;
   for(const d of ['drawer','odrawer']){const e=$(d);if(e&&!e.classList.contains('pinned'))e.classList.remove('open')}
   const g=new Chess(G.fen0);let hl=null;for(const x of G.sans)hl=g.move(x)||hl;
@@ -135,7 +135,7 @@ function resumeGame(){const G=game;if(!G)return;{const n=document.getElementById
   else{acFlecha(G);if(!G.ev||G.evFen!==G.fen){G.busy=false;userTurn('')}}}
 function restoreGame(S){if(!S||!S.o)return;PRE=null;PREQ=[];prac=null;exStack=[];const o=S.o,g=new Chess(o.fen),stack=[];
   for(const x of S.sans){if(g.turn()===o.color)stack.push(g.fen());if(!g.move(x))break}
-  game={t0:S.t0||0,opts:o,style:o.style||'',fav:o.fav||'',variant:o.variant||'',fen0:o.fen,fen:g.fen(),color:o.color,level:o.level||8,elo:o.elo||0,lesson:null,sans:g.history(),stack,ev:null,busy:false,hints:S.hints||0,errs:S.errs||0,cnt:S.cnt||{inac:0,mist:0,blun:0},cpl:S.cpl||{},kin:S.kin||{},tried:S.tried||[],clk:clkNew(o.tc,S.clk,S.sans.length),say:[`Recuperé tu partida contra el rival (${game0Txt(o)}), jugada ${Math.ceil(S.sans.length/2)||1}. Seguimos.`,'']};
+  game={t0:S.t0||0,opts:o,style:o.style||'',fav:o.fav||'',variant:o.variant||'',fen0:o.fen,fen:g.fen(),color:o.color,level:o.level||8,elo:o.elo||0,lesson:null,sans:g.history(),stack,ev:null,busy:false,hints:S.hints||0,undos:S.undos||0,errs:S.errs||0,cnt:S.cnt||{inac:0,mist:0,blun:0},cpl:S.cpl||{},kin:S.kin||{},tried:S.tried||[],clk:clkNew(o.tc,S.clk,S.sans.length),say:[`Recuperé tu partida contra el rival (${game0Txt(o)}), jugada ${Math.ceil(S.sans.length/2)||1}. Seguimos.`,'']};
   game.ac=S.ac||{st:'no'};game.plv=S.plv||0;game.say[0]+=acTurno(game);
   resumeGame()}
 function game0Txt(o){return o.elo?eloTxt(o.elo):'nivel '+LVN[(o.level||8)-1]}

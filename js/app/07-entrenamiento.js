@@ -159,7 +159,12 @@ function showClock(){if(!an||!TIME)return;const myW=!flipped,S=clkStats(myW);if(
 function estElo(acc,T){T=T||ELOACC;if(!(acc>=0))return null;for(let k=0;k<T.length-1;k++){const [a,ea]=T[k],[b,eb]=T[k+1];if(acc<=b)return Math.round((ea+(eb-ea)*(acc-a)/(b-a))/25)*25}return 3200}
 // sin contar las jugadas de libro (inflan la precisión); con menos de 5 jugadas propias no se estima
 function gameElo(w){const a=an?an.moves.filter(m=>m.white===w&&m.cat!=='book'):[];return a.length>=5?estElo(sideAcc(w),an.crit==='li'?ELOACC_LI:ELOACC):null}
-function sideAcc(w){if(!an)return null;if(!an.acc)an.acc=lichessAcc(an.pos,an.moves,an.crit==='li');const v=an.acc[w?'w':'b'];return v==null?null:v}
+function sideAcc(w){if(!an)return null;if(!an.acc)an.acc=lichessAcc(an.pos,an.moves,an.crit==='li');const v=an.acc[w?'w':'b'];return v==null?null:conAyuda(v,w)}
+// con pistas o rebobinadas, una parte de tus jugadas no las pensaste: cada ayuda vale como una jugada de precisión 40
+const AYUDA_VALE=40;
+const ayudas=()=>({p:+meta.Pistas||0,r:+meta.Rebobinadas||0});
+function conAyuda(v,w){const a=ayudas(),n=a.p+a.r;if(!n||!isMyGame()||w!==myWhite())return v;
+  const mias=an.moves.filter(m=>m&&m.white===w).length;return mias?v-Math.min(1,n/mias)*Math.max(0,v-AYUDA_VALE):v}
 // precisión de la partida como Lichess: media ponderada por volatilidad + media armónica (castiga los errores graves)
 function lichessAcc(pos,moves,pure){const out={w:null,b:null};try{const W=pos.map(p=>winPct(Math.max(-1000,Math.min(1000,p.cp||0)))),n=moves.length;if(!n)return out;
   const ws=Math.max(2,Math.min(8,Math.floor(n/10))),first=W.slice(0,ws),wins=[];for(let k=0;k<Math.min(ws,W.length)-2;k++)wins.push(first);for(let k=0;k+ws<=W.length;k++)wins.push(W.slice(k,k+ws));
