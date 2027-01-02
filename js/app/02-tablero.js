@@ -124,6 +124,8 @@ function load(pgn){PZN='';SHSIDE=null;LASTG=null;JUP=null;if(JU)juSale();
       TIME={base,inc,left:hist.map((_,i)=>i<clkRaw.length?clkRaw[i]:null),spent:hist.map((_,i)=>i<clkRaw.length?Math.max(0,(i<2?base:clkRaw[i-2])-clkRaw[i]+(i<2?(clkRaw[i]>base?inc:0):inc)):null)}}}
   const r=new Chess(meta.FEN||undefined);fens=[r.fen()];
   for(const m of hist){r.move(m.san,{sloppy:true});fens.push(r.fen())}
+  // el tablero se muestra desde tu lado si reconocemos tu nombre en la partida
+  {const N=myNamesAll(),w=(meta.White||'').trim().toLowerCase(),b=(meta.Black||'').trim().toLowerCase(),yoW=w==='yo'||N.has(w),yoB=b==='yo'||N.has(b);if(yoW!==yoB)flipped=yoB}
   idx=0;an=null;document.body.classList.remove('has-an');setTimeout(renderOpenings,0);$('sum').innerHTML='';$('movc').classList.remove('done');drawGraph();$('amsg').textContent='Pulsa "Analizar partida" para evaluar cada jugada.';list();draw();
   try{localStorage.setItem('ultimaPGN',pgn)}catch(e){}
   CURPGN=pgn;try{if(typeof markGames==='function')markGames()}catch(e){}
