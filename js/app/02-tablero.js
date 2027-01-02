@@ -15,7 +15,7 @@ function matBars(fen){const cnt={w:{p:0,n:0,b:0,r:0,q:0},b:{p:0,n:0,b:0,r:0,q:0}
   for(const [id,c] of [['top',top],['bot',bot]]){const sp=$(id)&&$(id).firstElementChild;if(!sp)continue;const old=sp.querySelector('.mat');if(old)old.remove();const m=html(c);if(m)sp.insertAdjacentHTML('beforeend',m)}}
 function coordsOut(){if(coutK===flipped)return;coutK=flipped;const L=s=>[...s].map(x=>`<i>${x}</i>`).join(''),g=s=>flipped?[...s].reverse().join(''):s;
   $('cout').innerHTML=`<div class="r">${L(g('87654321'))}</div><div class="f">${L(g('abcdefgh'))}</div>`}
-function draw(){document.body.classList.toggle('enlinea',!!(game&&game.online&&!game.over));
+function draw(){revBar();document.body.classList.toggle('enlinea',!!(game&&game.online&&!game.over));
   if(!view&&!game)flippedGame=flipped;
   try{if(game)liveBar();if(LASTBAR)setBar(...LASTBAR);else{$('efill').style.top=flipped?'0':'auto';$('efill').style.bottom=flipped?'auto':'0'}}catch(e){}
   try{drawUser()}catch(e){}

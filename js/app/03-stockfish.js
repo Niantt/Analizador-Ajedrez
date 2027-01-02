@@ -98,7 +98,8 @@ function summary(){document.body.classList.toggle('has-an',!!an);
   $('sum').innerHTML=h+'</div>';$('movc').classList.add('done');
   $('sum').querySelector('.legb').onclick=showLegend;{const o=$('sum').querySelector('.ecopen');if(o)o.onclick=()=>showEndCard()}
   $('sum').querySelectorAll('.cnts>[data-k]').forEach(f=>{
-    f.onclick=e=>{const c=e.target.closest('[data-w]');irCategoria(f.dataset.k,c?c.dataset.w==='1':null)};
+    f.onclick=e=>{const c=e.target.closest('[data-w]'),w=c?c.dataset.w==='1':null;irCategoria(f.dataset.k,w);
+      revStart(f.title.split(':')[0],an.moves.map((m,i)=>m&&dcat(m)===f.dataset.k&&(w===null||m.white===w)?i+1:0).filter(Boolean))};
     f.onkeydown=e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();e.stopPropagation();f.onclick(e)}}});
   drawGraph();
 }
@@ -515,3 +516,23 @@ function attempt0(from,to,dragged){
     }).catch(()=>{});
   }
 }
+// ---------- barra para recorrer lo que estás revisando ("Error grave · 2 de 5") ----------
+let REV=null;
+function revStart(tit,L){if(!L.length)return;REV={tit,L,m:an.moves,i:0};revBar()}
+function revBar(){let el=document.getElementById('revbar');
+  if(REV&&(REV.m!==an.moves||game))REV=null;
+  if(!REV){if(el)el.remove();return}
+  if(!el){el=document.createElement('div');el.id='revbar';
+    el.style.cssText='display:flex;align-items:center;gap:8px;margin:6px 0;padding:4px 10px;border:1px solid #8886;border-radius:10px';
+    el.innerHTML='<b style="flex:1" role="status"></b><button type="button" data-r="-1">‹ Anterior</button><button type="button" class="pri" data-r="1">Siguiente ›</button><button type="button" data-r="0" aria-label="Cerrar">✕</button>';
+    el.onclick=e=>{const b=e.target.closest('[data-r]');if(!b)return;const d=+b.dataset.r;if(!d){REV=null;revBar();return}
+      REV.i=(REV.i+d+REV.L.length)%REV.L.length;go(REV.L[REV.i])};
+    $('coach').before(el)}
+  const p=REV.L.indexOf(idx);if(p>=0)REV.i=p;
+  el.querySelector('b').textContent=`Revisando: ${REV.tit} · ${REV.i+1} de ${REV.L.length}`}
+// los botones "Repasar errores" y "Momentos clave" también abren la barra
+document.addEventListener('click',e=>{const b=e.target.closest&&e.target.closest('[data-c=err],[data-ec=err],[data-c=kmom],[data-ec=kmom]');if(!b)return;
+  const clave=(b.dataset.c||b.dataset.ec)==='kmom';
+  setTimeout(()=>{const mia=isMyGame(),w=mia&&myWhite();
+    revStart(clave?'momentos clave':'errores',clave?keyMoments().map(k=>k.i+1).sort((x,y)=>x-y)
+      :an.moves.map((m,i)=>m&&(!mia||m.white===w)&&['inac','mist','blun'].includes(m.cat)?i+1:0).filter(Boolean))},0)},true);
