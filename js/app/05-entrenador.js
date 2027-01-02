@@ -520,8 +520,15 @@ function botPgn(r){const g=new Chess(r.fen0),init=r.fen0===new Chess().fen();for
   if(conPistas(r))g.header('Pistas',String(r.hints));
   return clkPgn(g,r.o&&r.o.tc,r.ck)}
 // clave con la que el análisis guarda la partida en 'historial' (para mostrar la precisión si ya la analizaste)
-function botKey(r){try{const g=new Chess(r.fen0);let k='';for(const x of r.sans){const m=g.move(x);if(!m)break;k+=m.from+m.to}
-  const sf=r.am||(r.elo?`Rival ${eloTxt(r.elo)}`:`Stockfish (nivel ${r.level})`);return k.slice(0,400)+(r.color==='w'?'Yo'+sf:sf+'Yo')}catch(e){return ''}}
+// repetir la partida con chess.js es lento: se hace una sola vez por partida y el resultado queda guardado
+let BOTK=null,botKT=0;
+function botKey(r){try{
+  if(!BOTK)BOTK=LS.get('clavesBot',{});
+  const id=[r.t,r.fen0||'',r.sans.length,r.sans.slice(-6).join('')].join('|');let k=BOTK[id];
+  if(k===undefined){const g=new Chess(r.fen0);k='';for(const x of r.sans){const m=g.move(x);if(!m)break;k+=m.from+m.to}
+    k=BOTK[id]=k.slice(0,400);clearTimeout(botKT);
+    botKT=setTimeout(()=>LS.set('clavesBot',Object.fromEntries(Object.entries(BOTK).slice(-300))),500)}
+  const sf=r.am||(r.elo?`Rival ${eloTxt(r.elo)}`:`Stockfish (nivel ${r.level})`);return k+(r.color==='w'?'Yo'+sf:sf+'Yo')}catch(e){return ''}}
 function botWhen(t){const d=new Date(t),now=new Date(),hm=d.toLocaleTimeString('es',{hour:'2-digit',minute:'2-digit'}),
     day=x=>x.toLocaleDateString('sv'),yd=new Date(now-864e5);
   return day(d)===day(now)?`hoy, ${hm}`:day(d)===day(yd)?`ayer, ${hm}`:d.toLocaleDateString('es',{day:'numeric',month:'short',year:d.getFullYear()===now.getFullYear()?undefined:'numeric'})+`, ${hm}`}
