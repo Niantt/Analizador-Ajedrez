@@ -337,7 +337,7 @@ async function gameMove(from,to){lvDrop();if(game&&game.online)return onMueve(ga
     if(duda){G.wait=after;G.busy=false;G.pz={mv,after,msg,duda,pinta,fen:G.fen,fails:0};pzPon(G);return}
     pinta();
     // en un error, el rival espera: puedes deshacer o dejar que te castigue
-    if(M||(stop&&!LS.get('sinParar',false))){G.wait=after;G.busy=false;
+    if((M||stop)&&!LS.get('sinParar',false)){G.wait=after;G.busy=false;
       gameSay(msg,`<div class="gch"><button class="pri" data-c="gundo">${GI.rew} Rebobinar y probar otra</button><button data-c="gcont">Seguir así</button><span class="sp"></span>${sinpBtn('No parar más')}</div>`);return}
   }else barSave(G,after);
   sigueRival(G,after,msg);
